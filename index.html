@@ -649,6 +649,50 @@ body.kids .blk { padding: 22px; border-radius: 24px; background: var(--surface);
 body.kids .blk h3 { font-size: 1.8rem; }
 body.kids .remember { border-radius: 24px; }
 body.kids .lv-no { font-size: 1.5rem; }
+
+/* ===== Domussino, la mascotte della Domus (solo Kids) ===== */
+.dm { display: inline-block; line-height: 0; }
+.dm-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dm-svg .dm-note { animation: dmNote 2.6s ease-in-out infinite; transform-origin: 100px 20px; }
+.dm-svg .dm-wave { animation: dmWave 1.1s ease-in-out infinite; transform-origin: 100px 104px; }
+.dm-svg .dm-spark { animation: dmSpark 1.3s ease-in-out infinite; }
+@keyframes dmBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes dmWave { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-20deg); } }
+@keyframes dmNote { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(4px, -6px) rotate(10deg); } }
+@keyframes dmSpark { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes dmPop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.dm-say { display: flex; align-items: flex-end; gap: 12px; margin: 0 0 20px; }
+.dm-say > .dm { flex: none; width: 84px; animation: dmBob 3s ease-in-out infinite; }
+.dm-bub { position: relative; flex: 1; min-width: 0; background: #FFF6D6; color: #3A2A1A; border: 3px solid #F2B600; border-radius: 22px; padding: 12px 16px; font-weight: 700; line-height: 1.45; margin-bottom: 26px; box-shadow: 0 4px 0 rgba(242, 182, 0, .35); }
+.dm-bub::before { content: ''; position: absolute; left: -12px; bottom: 16px; width: 18px; height: 18px; background: #FFF6D6; border-left: 3px solid #F2B600; border-bottom: 3px solid #F2B600; transform: rotate(45deg); }
+.dm-bub strong { color: #C2410C; }
+.dm-say.big > .dm { width: 124px; }
+.dm-say.big .dm-bub { font-size: 1.12em; margin-bottom: 40px; }
+.dm-say.sm > .dm { width: 58px; }
+.dm-say.sm .dm-bub { margin-bottom: 14px; padding: 9px 14px; }
+.dm-say.pop > .dm { animation: dmPop .45s ease-out; }
+.blk.dm-p { position: relative; }
+.blk.dm-p h3 { padding-right: 62px; }
+.dm-peek { position: absolute; right: 12px; top: -26px; width: 56px; }
+.remember .dm-say { margin-bottom: 10px; }
+.fb .dm { width: 40px; vertical-align: middle; margin-right: 8px; animation: dmPop .45s ease-out; }
+.hero .dm-say { max-width: 680px; margin: 22px 0 0; }
+.sec-card { position: relative; }
+.sec-dm { position: absolute; right: 12px; top: -20px; width: 52px; }
+.board.kids .dm-say > .dm { width: min(18vh, 150px); }
+.board.kids .dm-say .dm-bub { font-size: 1.2em; }
+.board.kids .dm-say.sm > .dm { width: min(11vh, 96px); }
+.bd-dmx { margin-top: 12px; }
+.imp-ov { position: fixed; inset: 0; background: rgba(10, 14, 30, .55); z-index: 90; display: grid; place-items: center; padding: 16px; }
+.imp-box { background: var(--surface); color: var(--ink); border-radius: 18px; max-width: 640px; width: 100%; max-height: 88vh; overflow: auto; padding: 20px 22px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+.imp-box h2 { font-size: 1.4rem; margin: 0 0 6px; }
+.imp-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.imp-row input { margin-top: 5px; width: 20px; height: 20px; flex: none; }
+.imp-row small { display: block; color: var(--muted); }
+.imp-tag { display: inline-block; font-size: .78rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; margin-left: 6px; background: var(--ok-soft); color: var(--ok); }
+.imp-tag.old { background: #FFF1D6; color: #9A5B00; }
+.imp-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .dm-svg *, .dm-say > .dm, .fb .dm { animation: none !important; } }
 /* lavagna */
 body.board-on { overflow: hidden; }
 .board { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
@@ -913,7 +957,8 @@ const NOTA = (function () {
         const ledger = [];
         for (let o = bottom - 2; o >= it.lo - 0; o -= 2) if (o <= bottom - 2 && o >= it.lo) ledger.push(o);
         for (let o = top + 2; o <= it.hi; o += 2) ledger.push(o);
-        ledger.forEach(o => parts.push(`<rect class="lg" x="${xx - 230}" y="${Y(o) - 8}" width="460" height="16"/>`));
+        const lw = it.d === 'w' ? 330 : 230; // la semibreve è larga: taglio più lungo, così si vede anche quando la attraversa
+        ledger.forEach(o => parts.push(`<rect class="lg" x="${xx - lw}" y="${Y(o) - 8}" width="${2 * lw}" height="16"/>`));
         // gambo
         const stem = !(it.d === 'w' || P.nostem);
         if (stem && !it.beam) {
@@ -1423,6 +1468,7 @@ const NOTA = (function () {
     let h = '<div class="bd-ex"><p class="bd-no">' + lab + '</p><div class="bd-q">' + md(e.q) + '</div>';
     if (e.staff) h += '<figure class="fig">' + staff(e.staff, 'Pentagramma dell\'esercizio ' + (s.i + 1)) + '</figure>';
     if (e.tipo === 'scelta') h += '<div class="bd-opts">' + e.opz.map((o, j) => '<button type="button" class="bd-opt" data-bd="opt" data-j="' + j + '"><span class="opt-l">' + ('ABCD'[j] || (j + 1)) + '</span><span>' + esc(o) + '</span></button>').join('') + '</div>';
+    if (isKids()) h += '<div class="bd-dmx">' + domSay('Qual è la risposta giusta? Pensiamoci insieme!', 'pensa', 'sm') + '</div>';
     h += '<p class="bd-why" hidden></p><div class="bd-solbar"><button type="button" class="btn ghost" data-bd="sol">👁 Mostra la soluzione (S)</button></div><div class="bd-sol" hidden>' + (e.tipo === 'scelta' ? '<p><strong>Risposta: ' + esc('ABCD'[e.ok] || '') + '.</strong></p>' : '') + md(e.sol || '') + '</div></div>';
     return h;
   }
@@ -1444,9 +1490,9 @@ const NOTA = (function () {
   }
   function boardShow() {
     const o = document.getElementById('board'), s = BD.slides[BD.i], n = BD.slides.length; let h;
-    if (s.t) h = '<div class="bd-title"><p class="bd-no">Capitolo ' + BD.no + '</p><h1>' + esc(BD.ch.titolo) + '</h1>' + (BD.ch.obiettivi && BD.ch.obiettivi.length ? '<ul>' + BD.ch.obiettivi.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + '</div>';
-    else if (s.r) h = '<div class="bd-rem"><h2>⭐ Da ricordare</h2><ul>' + s.r.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
-    else if (s.x) h = '<div class="bd-title"><p class="bd-no">Capitolo ' + BD.no + '</p><h1>Esercizi in aula</h1><p class="bd-sub">' + (DPE() ? Math.ceil(s.x / DPE()) + ' esercizi (' + s.x + ' domande)' : s.x + (s.x === 1 ? ' esercizio' : ' esercizi')) + ' da fare insieme. Tocca una risposta; premi S per mostrare la soluzione.</p></div>';
+    if (s.t) h = '<div class="bd-title"><p class="bd-no">Capitolo ' + BD.no + '</p><h1>' + esc(BD.ch.titolo) + '</h1>' + (BD.ch.obiettivi && BD.ch.obiettivi.length ? '<ul>' + BD.ch.obiettivi.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + (isKids() ? domSay(BD.ch.dom || 'Ciao bambini! Oggi scopriamo insieme **' + BD.ch.titolo + '**. Pronti?', 'ciao', 'big') : '') + '</div>';
+    else if (s.r) h = '<div class="bd-rem">' + (isKids() ? domSay('Ripetiamo insieme le cose più importanti!', 'leggi', 'sm') : '') + '<h2>⭐ Da ricordare</h2><ul>' + s.r.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
+    else if (s.x) h = '<div class="bd-title"><p class="bd-no">Capitolo ' + BD.no + '</p><h1>Esercizi in aula</h1><p class="bd-sub">' + (DPE() ? Math.ceil(s.x / DPE()) + ' esercizi (' + s.x + ' domande)' : s.x + (s.x === 1 ? ' esercizio' : ' esercizi')) + ' da fare insieme. Tocca una risposta; premi S per mostrare la soluzione.</p>' + (isKids() ? domSay('Pronti? Adesso si gioca con le domande!', 'festa', 'big') : '') + '</div>';
     else if (s.e) h = boardEx(s);
     else if (s.bs.length > 1) h = '<div class="bd-multi n' + s.bs.length + '">' + s.bs.map(blockHTML).join('') + '</div>';
     else h = blockHTML(s.bs[0]);
@@ -1471,7 +1517,7 @@ const NOTA = (function () {
     o.addEventListener('click', e => {
       const x = e.target.closest('[data-bd]'); if (!x) return; const k = x.getAttribute('data-bd');
       if (k === 'close') boardClose(); else if (k === 'zm') boardZoom(-.1); else if (k === 'zp') boardZoom(.1); else if (k === 'full') boardFull(); else if (k === 'sol') boardSol();
-      else if (k === 'opt') { const s = BD.slides[BD.i]; if (s.e) { const j = +x.getAttribute('data-j'); x.classList.remove('right', 'wrong'); x.classList.add(j === s.e.ok ? 'right' : 'wrong'); const w = o.querySelector('.bd-why'); if (w) { w.textContent = j === s.e.ok ? '' : ((s.e.perche || [])[j] || ''); w.hidden = !w.textContent; } } }
+      else if (k === 'opt') { const s = BD.slides[BD.i]; if (s.e) { const j = +x.getAttribute('data-j'); x.classList.remove('right', 'wrong'); x.classList.add(j === s.e.ok ? 'right' : 'wrong'); const dx = o.querySelector('.bd-dmx'); if (dx) dx.innerHTML = j === s.e.ok ? domSay(dmPick(DM_OK, BD.i + '-' + j) + ' 🎉', 'bravo', 'sm pop') : domSay(dmPick(DM_NO, BD.i + '-' + j) + ' Riproviamo!', 'pensa', 'sm pop'); const w = o.querySelector('.bd-why'); if (w) { w.textContent = j === s.e.ok ? '' : ((s.e.perche || [])[j] || ''); w.hidden = !w.textContent; } } }
       else if (k === 'prev' && BD.i > 0) { BD.i--; boardShow(); } else if (k === 'next' && BD.i < BD.slides.length - 1) { BD.i++; boardShow(); }
     });
     document.body.appendChild(o); document.body.classList.add('board-on'); boardShow();
@@ -1488,9 +1534,84 @@ const NOTA = (function () {
     else if ((e.key === 'ArrowLeft' || e.key === 'PageUp') && BD.i > 0) { BD.i--; boardShow(); e.preventDefault(); }
   });
 
+  /* ---------- Domussino: la mascotte della Domus (Kids) ---------- */
+  /* una casetta musicale con faccia, braccia e gambe; pose: ciao, spiega, bravo, pensa, festa, leggi */
+  function domussino(pose, size, extra) {
+    pose = pose || 'ciao';
+    const S = '#3A2A1A'; // contorno
+    const arm = (x1, y1, x2, y2, cx, cy) => '<path d="M' + x1 + ' ' + y1 + ' Q' + cx + ' ' + cy + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="' + S + '" stroke-width="5" stroke-linecap="round"/><circle cx="' + x2 + '" cy="' + y2 + '" r="7" fill="#FFF3D6" stroke="' + S + '" stroke-width="3.5"/>';
+    let la, ra, mouth, brows = '', fx = '', front = '', eyes;
+    const eyeO = (x, y) => '<ellipse cx="' + x + '" cy="' + y + '" rx="8.5" ry="10" fill="#fff" stroke="' + S + '" stroke-width="3"/><circle cx="' + (x + 1.5) + '" cy="' + (y + 2) + '" r="5" fill="' + S + '"/><circle cx="' + (x + 3.3) + '" cy="' + (y - 0.5) + '" r="1.9" fill="#fff"/>';
+    const eyeHappy = (x, y) => '<path d="M' + (x - 8) + ' ' + (y + 3) + ' Q' + x + ' ' + (y - 9) + ' ' + (x + 8) + ' ' + (y + 3) + '" fill="none" stroke="' + S + '" stroke-width="4" stroke-linecap="round"/>';
+    eyes = eyeO(50, 92) + eyeO(80, 92);
+    mouth = '<path d="M55 108 Q65 120 75 108" fill="#E5484D" stroke="' + S + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    if (pose === 'ciao') {
+      la = arm(30, 112, 14, 128, 18, 118);
+      ra = '<g class="dm-wave">' + arm(100, 104, 120, 74, 116, 96) + '</g>';
+    } else if (pose === 'spiega') {
+      la = arm(30, 112, 14, 128, 18, 118);
+      ra = arm(100, 106, 128, 98, 114, 108) + '<path d="M128 98 l9 -3" stroke="' + S + '" stroke-width="4" stroke-linecap="round"/>';
+      mouth = '<path d="M56 107 Q65 117 74 107 Z" fill="#E5484D" stroke="' + S + '" stroke-width="3.5" stroke-linejoin="round"/>';
+    } else if (pose === 'bravo' || pose === 'festa') {
+      la = arm(30, 104, 8, 72, 12, 96);
+      ra = arm(100, 104, 122, 72, 118, 96);
+      eyes = eyeHappy(50, 92) + eyeHappy(80, 92);
+      mouth = '<path d="M52 104 Q65 126 78 104 Z" fill="#E5484D" stroke="' + S + '" stroke-width="3.5" stroke-linejoin="round"/><path d="M58 111 Q65 117 72 111" fill="#FF9AA0"/>';
+      fx = '<g class="dm-spark"><path d="M14 52 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" fill="#E8B800"/><path d="M118 46 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z" fill="#2F9E50"/>' + (pose === 'festa' ? '<path d="M126 22 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#E5484D"/><circle cx="8" cy="30" r="3" fill="#4B5BD6"/><circle cx="132" cy="70" r="3" fill="#9B4DCA"/><rect x="20" y="20" width="6" height="6" rx="1" fill="#119BAD" transform="rotate(20 23 23)"/>' : '') + '</g>';
+    } else if (pose === 'pensa') {
+      la = arm(30, 112, 14, 128, 18, 118);
+      ra = ''; front = arm(100, 116, 76, 122, 96, 132);
+      eyes = eyeO(50, 92) + eyeO(80, 92);
+      brows = '<path d="M41 80 L57 75" stroke="' + S + '" stroke-width="3.5" stroke-linecap="round"/><path d="M73 75 L89 80" stroke="' + S + '" stroke-width="3.5" stroke-linecap="round"/>';
+      mouth = '<ellipse cx="64" cy="110" rx="4.5" ry="3.5" fill="#E5484D" stroke="' + S + '" stroke-width="3"/>';
+      fx = '<text x="112" y="58" font-size="30" font-weight="900" fill="#4B5BD6" font-family="Nunito,Comic Sans MS,sans-serif">?</text>';
+    } else if (pose === 'leggi') {
+      la = ''; ra = '';
+      front = arm(30, 112, 44, 126, 30, 128) + arm(100, 112, 86, 126, 100, 128) + '<g transform="translate(40 116)"><path d="M0 4 Q12 -2 25 4 V24 Q12 18 0 24Z" fill="#fff" stroke="' + S + '" stroke-width="3"/><path d="M25 4 Q38 -2 50 4 V24 Q38 18 25 24Z" fill="#fff" stroke="' + S + '" stroke-width="3"/><text x="6" y="18" font-size="11" fill="#E5484D">♪</text><text x="33" y="18" font-size="11" fill="#4B5BD6">♫</text></g>';
+    }
+    const svg = '<svg class="dm-svg dm-' + pose + '" viewBox="-4 0 146 172" aria-hidden="true" style="' + (size ? 'width:' + size + 'px;height:auto' : '') + '">' +
+      fx +
+      // nota che esce dal comignolo
+      '<g class="dm-note"><path d="M96 20 v-14 l12 -3 v14" fill="none" stroke="#4B5BD6" stroke-width="3" stroke-linecap="round"/><ellipse cx="93" cy="21" rx="4.5" ry="3.5" fill="#4B5BD6"/><ellipse cx="105" cy="18" rx="4.5" ry="3.5" fill="#4B5BD6"/></g>' +
+      // comignolo
+      '<rect x="88" y="30" width="14" height="24" rx="3" fill="#B8432F" stroke="' + S + '" stroke-width="3.5"/>' +
+      // gambe e scarpette
+      '<path d="M50 148 v12 M80 148 v12" stroke="' + S + '" stroke-width="5" stroke-linecap="round"/><path d="M39 163 q11 -8 17 0 z" fill="#4B5BD6" stroke="' + S + '" stroke-width="3" stroke-linejoin="round"/><path d="M74 163 q11 -8 17 0 z" fill="#4B5BD6" stroke="' + S + '" stroke-width="3" stroke-linejoin="round"/>' +
+      la + ra +
+      // corpo della casetta
+      '<rect x="28" y="62" width="74" height="88" rx="14" fill="#FFD45C" stroke="' + S + '" stroke-width="4"/>' +
+      // tetto
+      '<path d="M18 68 L65 26 L112 68 Q114 72 108 72 L22 72 Q16 72 18 68Z" fill="#E5484D" stroke="' + S + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M40 60 L65 38 L90 60" fill="none" stroke="#FF8A8E" stroke-width="3" stroke-linecap="round"/>' +
+      // finestrella con la D di Domus
+      '<circle cx="65" cy="54" r="8" fill="#fff" stroke="' + S + '" stroke-width="3"/><text x="65" y="58.5" text-anchor="middle" font-size="12" font-weight="900" fill="#4B5BD6" font-family="Nunito,Arial,sans-serif">D</text>' +
+      // guance, occhi, bocca
+      '<circle cx="40" cy="106" r="6" fill="#FF9AA0" opacity=".75"/><circle cx="90" cy="106" r="6" fill="#FF9AA0" opacity=".75"/>' +
+      brows + eyes + mouth +
+      // porticina con pentagramma
+      '<path d="M55 150 V134 Q65 124 75 134 V150" fill="#2F9E50" stroke="' + S + '" stroke-width="3.5"/><circle cx="71" cy="142" r="1.8" fill="#FFD45C"/>' +
+      front + '</svg>';
+    return extra === 'svg' ? svg : '<span class="dm' + (extra ? ' ' + extra : '') + '">' + svg + '</span>';
+  }
+  /* Domussino con il fumetto */
+  function domSay(text, pose, cls) {
+    if (!text) return '';
+    return '<div class="dm-say ' + (cls || '') + '">' + domussino(pose || 'spiega', 0) + '<div class="dm-bub">' + md(String(text)).replace(/^<p>|<\/p>$/g, '') + '</div></div>';
+  }
+
+  const isKids = () => !!(SEZ && SEZ.id === 'kids');
+  const dmHash = t => { let h = 0; t = String(t || ''); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return Math.abs(h); };
+  const dmPick = (arr, k) => arr[dmHash(k) % arr.length];
+  const DM_POSE = ['spiega', 'leggi', 'ciao', 'spiega', 'pensa'];
+  const DM_OK = ['Bravissimo!', 'Esatto, che orecchio!', 'Super, hai fatto centro!', 'Perfetto, continua così!', 'Evviva, è giusto!', 'Grande! Sei un vero musicista!'];
+  const DM_NO = ['Uhm… quasi!', 'Niente paura, si impara sbagliando!', 'Non è questa, ma ce la fai!', 'Ops! Leggi il mio consiglio.'];
+  const DM_SCH = ['Ciao! Sono **Domussino**. Leggi bene ogni attività e usa tanti colori!', 'Prendi la matita: oggi giochiamo con la musica insieme!', 'Pronto? Vai piano, con calma: ogni risposta è un passo in più!', 'Che bello lavorare insieme! Se hai un dubbio, chiedi alla maestra o al maestro.'];
+
   /* ---------- blocchi di teoria ---------- */
   function blockHTML(b) {
-    let h = `<section class="blk"><h3>${esc(b.h)}</h3>${md(b.p || '')}`;
+    const kd = isKids(), pz = DM_POSE[dmHash(b.h) % DM_POSE.length];
+    let h = `<section class="blk${kd && !b.dom ? ' dm-p' : ''}">${kd && !b.dom ? domussino(pz, 0, 'dm-peek') : ''}<h3>${esc(b.h)}</h3>${md(b.p || '')}`;
+    if (kd && b.dom) h += domSay(b.dom, pz);
     if (b.anim) h += animHTML(b.anim);
     if (b.staff) h += `<figure class="fig">${staff(b.staff, b.cap || b.h)}${b.cap ? `<figcaption>${esc(b.cap)}</figcaption>` : ''}</figure>`;
     if (b.keys) h += keyboard();
@@ -1550,6 +1671,8 @@ const NOTA = (function () {
       else if (r && r.s === 'none') { fc = 'none'; fb = 'Senza risposta.'; }
       else if (busy[k]) { fb = 'Correzione in corso…'; }
       else if (isAll() && isDone(ch, tab, i) && !testRes[testKey(ch, tab, i)]) { fb = '<small>Già risolta in un test precedente.</small>'; }
+      if (isKids() && fc === 'ok') fb = domussino('bravo', 0) + '<strong>' + dmPick(DM_OK, k) + '</strong> ' + esc(expl[k] || '');
+      else if (isKids() && fc === 'no') fb = domussino('pensa', 0) + '<strong>' + dmPick(DM_NO, k) + '</strong>' + (r.why ? '<span class="why">' + esc(r.why) + '</span>' : ' Rileggi la domanda e riprova.');
       h += '<p class="fb ' + fc + '" aria-live="polite">' + fb + '</p>';
     } else {
       const r = subito() ? null : res[k];
@@ -1598,7 +1721,8 @@ const NOTA = (function () {
     const sb = st.sbagliate + st.vuote;
     const voto = st.nScelta ? 'Giuste: <strong>' + st.giuste + ' su ' + st.nScelta + '</strong> (' + Math.round(st.giuste / st.nScelta * 100) + '%)' : '';
     const prima = tr.primo != null && tr.primo !== st.giuste && st.nScelta ? ' · alla prima consegna: ' + tr.primo + ' su ' + st.nScelta : '';
-    return '<div class="ts-res' + (sb ? ' mid' : '') + '" role="status"><h3>' + (sb ? 'Risultati del test' : (st.nScelta ? 'Tutte giuste. Bravo!' : 'Test consegnato')) + '</h3><p>' + voto + prima + (st.consegnate ? (voto ? ' · ' : '') + 'Risposte aperte consegnate: ' + st.consegnate : '') + '</p>' +
+    const dmr = isKids() ? domSay(sb ? (st.giuste ? 'Hai fatto **' + st.giuste + ' giuste**! Guarda il perché degli errori e riprova: imparare è un gioco!' : 'Niente paura! Leggi i consigli sotto le domande e riproviamo insieme.') : 'Tutte giuste! Sei un **campione della musica**! 🏆', sb ? 'pensa' : 'festa', 'sm pop') : '';
+    return '<div class="ts-res' + (sb ? ' mid' : '') + '" role="status">' + dmr + '<h3>' + (sb ? 'Risultati del test' : (st.nScelta ? 'Tutte giuste. Bravo!' : 'Test consegnato')) + '</h3><p>' + voto + prima + (st.consegnate ? (voto ? ' · ' : '') + 'Risposte aperte consegnate: ' + st.consegnate : '') + '</p>' +
       (sb ? '<p>Sotto ogni domanda sbagliata trovi il perché. Rileggi e poi riprova solo quelle, oppure rifai tutto il test da capo.</p>' : '<p>Puoi rifare il test da capo quando vuoi per esercitarti.</p>') +
       '<div class="ts-acts">' + (sb ? '<button type="button" class="btn" data-act="ts-retry" data-t="' + tab + '" data-b="' + bb + '">Riprova le domande sbagliate (' + sb + ')</button>' : '') +
       '<button type="button" class="btn' + (sb ? ' ghost' : '') + '" data-act="ts-redo" data-t="' + tab + '" data-b="' + bb + '">Rifai il test da capo</button></div>' +
@@ -1752,7 +1876,7 @@ const NOTA = (function () {
       '.stf{display:block;color:#111}.sl,.lg{fill:var(--staff)}.hole{fill:#fff}.tie{fill:#111}.ts{font-family:Georgia,serif;font-weight:700}' +
       '.sols{margin-top:28px;padding-top:12px;border-top:2px dashed #999;break-before:page}.sols h2{font-size:17px}footer{margin-top:24px;font-size:11px;color:#666;border-top:1px solid #ccc;padding-top:6px}' +
       '.pbar{position:sticky;top:0;background:#fff;padding:8px 0;margin-bottom:8px}.pbar button{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid #3446D6;background:#3446D6;color:#fff;cursor:pointer}@media print{.pbar{display:none}}' +
-      '</style></head><body><div class="pbar"><button onclick="window.print()">Stampa la scheda</button></div><header><div class="brand">Domus Form Academy<small>' + esc(SEZ ? SEZ.nome : 'Teoria musicale') + '</small></div><div style="text-align:right"><div style="font-size:12px;color:#555">Capitolo ' + idx + ' · ' + esc(title) + '</div></div></header><h1>' + esc(ch.titolo) + '</h1><div class="meta"><span>Nome:</span><span>Sezione: ' + esc(SEZ ? SEZ.nome : '') + '</span><span>Data:</span></div>' + body + sol + '<footer>Domus Form Academy · ' + esc(SEZ ? SEZ.nome : 'Teoria musicale') + ' · ' + esc(ch.titolo) + '</footer></body></html>';
+      '</style></head><body><div class="pbar"><button onclick="window.print()">Stampa la scheda</button></div><header><div class="brand"' + (isKids() ? ' style="display:flex;align-items:center;gap:10px"><div style="width:58px;flex:none">' + domussino('spiega', 0, 'svg') + '</div><div' : '') + '>Domus Form Academy<small>' + esc(SEZ ? SEZ.nome : 'Teoria musicale') + '</small></div>' + (isKids() ? '</div>' : '') + '<div style="text-align:right"><div style="font-size:12px;color:#555">Capitolo ' + idx + ' · ' + esc(title) + '</div></div></header><h1>' + esc(ch.titolo) + '</h1><div class="meta"><span>Nome:</span><span>Sezione: ' + esc(SEZ ? SEZ.nome : '') + '</span><span>Data:</span></div>' + body + sol + '<footer>Domus Form Academy · ' + esc(SEZ ? SEZ.nome : 'Teoria musicale') + ' · ' + esc(ch.titolo) + '</footer></body></html>';
   }
   function openHtml(html, name) {
     let url;
@@ -1772,6 +1896,71 @@ const NOTA = (function () {
     openHtml(html, 'DomusForm-' + (SEZ ? SEZ.id : 'teoria') + '-Cap' + idx + '-' + (useB ? 'Esercizio' + esNum(ch, tab, b) : (tab === 'aula' ? 'Aula' : 'Casa')) + (withSol ? '-Soluzioni' : '') + '.html');
   }
 
+
+  /* ---------- importa capitoli da un file .json (solo segreteria) ---------- */
+  const normT = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^(il|lo|la|i|gli|le|l')\s*/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  function impScegli() {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+    inp.onchange = () => {
+      const f = inp.files && inp.files[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        let j; try { j = JSON.parse(String(rd.result || '')); } catch (e) { toast('Il file non è valido: serve il file .json dei capitoli.'); return; }
+        const caps = Array.isArray(j) ? j : (j && Array.isArray(j.capitoli) ? j.capitoli : null);
+        if (!caps || !caps.length || !caps.every(c => c && c.titolo && Array.isArray(c.teoria))) { toast('Nel file non ci sono capitoli da importare.'); return; }
+        if (j.sezione && SEZ && j.sezione !== SEZ.id) { toast('Questo file è per la sezione «' + j.sezione + '»: apri quella sezione e riprova.'); return; }
+        impApri(caps);
+      };
+      rd.readAsText(f);
+    };
+    inp.click();
+  }
+  function impApri(caps) {
+    const old = document.getElementById('imp'); if (old) old.remove();
+    const rows = caps.map((c, n) => {
+      const ix = DATA.capitoli.findIndex(x => (c.id && x.id === c.id) || normT(x.titolo) === normT(c.titolo));
+      return { c: c, ix: ix, n: n };
+    });
+    const lv = DATA.percorsi.map((p, i) => '<option value="' + i + '"' + (i === DATA.percorsi.length - 1 ? ' selected' : '') + '>' + esc(p.nome) + '</option>').join('');
+    const o = document.createElement('div'); o.id = 'imp'; o.className = 'imp-ov';
+    o.innerHTML = '<div class="imp-box" role="dialog" aria-modal="true" aria-label="Importa capitoli"><h2>Importa capitoli</h2><p class="note">Sezione: <strong>' + esc(SEZ.nome) + '</strong>. Scegli i capitoli da aggiungere. Quelli già presenti (stesso titolo) restano come sono, a meno che tu non li spunti: in quel caso vengono sostituiti dalla nuova versione.</p>' +
+      rows.map(r => '<label class="imp-row"><input type="checkbox" data-n="' + r.n + '"' + (r.ix < 0 ? ' checked' : '') + '><span><strong>' + esc((r.c.icona ? r.c.icona + ' ' : '') + r.c.titolo) + '</strong>' + (r.ix < 0 ? '<span class="imp-tag">nuovo</span>' : '<span class="imp-tag old">già presente (cap. ' + (r.ix + 1) + ')</span>') + '<small>' + r.c.teoria.length + ' paragrafi · ' + ((r.c.aula || []).length + (r.c.casa || []).length) + ' esercizi · ' + (r.c.giochi || []).length + ' giochi · ' + (r.c.schede || []).length + ' schede' + (r.ix >= 0 ? ' · se spuntato sostituisce il capitolo ' + (r.ix + 1) : '') + '</small></span></label>').join('') +
+      '<p style="margin:10px 0 0"><button type="button" class="btn ghost sm" data-imp="all">Seleziona tutti</button> <button type="button" class="btn ghost sm" data-imp="none">Nessuno</button></p>' +
+      (rows.some(r => r.ix < 0 && !(r.c.percorso >= 0 && r.c.percorso < DATA.percorsi.length)) ? '<p style="margin:14px 0 0"><label>I capitoli nuovi vanno nel livello: <select data-imp="lv">' + lv + '</select></label></p>' : '') +
+      '<div class="imp-acts"><button type="button" class="btn" data-imp="ok">Aggiungi e pubblica</button><button type="button" class="btn ghost" data-imp="no">Annulla</button><span class="ed-msg" data-imp="msg" aria-live="polite"></span></div></div>';
+    o.addEventListener('click', e => {
+      const b = e.target.closest('[data-imp]'); if (!b) { if (e.target === o) o.remove(); return; }
+      const k = b.getAttribute('data-imp');
+      if (k === 'no') { o.remove(); return; }
+      if (k === 'all' || k === 'none') { $$('input[data-n]', o).forEach(x => { x.checked = k === 'all'; }); return; }
+      if (k !== 'ok') return;
+      const scelti = $$('input[data-n]', o).filter(x => x.checked).map(x => rows[+x.dataset.n]);
+      if (!scelti.length) { $('[data-imp=msg]', o).textContent = 'Spunta almeno un capitolo.'; return; }
+      const lvs = $('select[data-imp=lv]', o), prima = JSON.parse(JSON.stringify(DATA.capitoli)), lvn = lvs ? (+lvs.value || 0) : DATA.percorsi.length - 1;
+      let nuovi = 0, sost = 0;
+      // prima le sostituzioni (posizioni ancora valide), poi i capitoli nuovi
+      scelti.slice().sort((x, y) => (x.ix < 0) - (y.ix < 0)).forEach(r => {
+        const c = JSON.parse(JSON.stringify(r.c));
+        c.aula = c.aula || []; c.casa = c.casa || []; c.ricorda = c.ricorda || []; c.obiettivi = c.obiettivi || [];
+        if (r.ix >= 0) { const v = DATA.capitoli[r.ix]; c.id = v.id; c.percorso = v.percorso; DATA.capitoli[r.ix] = c; sost++; }
+        else {
+          if (!c.id || DATA.capitoli.some(x => x.id === c.id)) c.id = 'k' + Date.now().toString(36) + nuovi;
+          if (!(c.percorso >= 0 && c.percorso < DATA.percorsi.length)) c.percorso = lvn;
+          // subito dopo l'ultimo capitolo dello stesso livello, così la numerazione resta in ordine
+          let at = -1; DATA.capitoli.forEach((x, i) => { if (x.percorso <= c.percorso) at = i; });
+          DATA.capitoli.splice(at + 1, 0, c); nuovi++;
+        }
+      });
+      b.disabled = true; $('[data-imp=msg]', o).textContent = 'Pubblicazione in corso…';
+      tcall('salvaContenuti', SEZ.id, DATA).then(() => {
+        dirty = false; o.remove();
+        toast((nuovi ? nuovi + (nuovi === 1 ? ' capitolo aggiunto' : ' capitoli aggiunti') : '') + (nuovi && sost ? ', ' : '') + (sost ? sost + (sost === 1 ? ' sostituito' : ' sostituiti') : '') + '. Gli allievi li vedono subito.');
+        render();
+      }).catch(e => { DATA.capitoli = prima; b.disabled = false; $('[data-imp=msg]', o).textContent = cleanErr(e); });
+    });
+    document.body.appendChild(o);
+  }
+
   /* ---------- schede colorate (Kids) ---------- */
   const KCOL = ['#E5484D', '#F2872F', '#E8B800', '#2F9E50', '#119BAD', '#4B5BD6', '#9B4DCA'];
   function schedaAtt(a, n, sol) {
@@ -1783,15 +1972,15 @@ const NOTA = (function () {
     } else if (t === 'vf') {
       h += '<ul class="vf">' + a.frasi.map(x => '<li><span class="vfb">V <i class="bx' + (sol && x[1] ? ' on' : '') + '"></i> F <i class="bx' + (sol && !x[1] ? ' on' : '') + '"></i></span> ' + esc(x[0]) + '</li>').join('') + '</ul>';
     } else if (t === 'collega') {
-      const n2 = a.sx.length, H = 46, W = 520;
+      const n2 = a.sx.length, H = 46, W = 520, cfs = x => { const l = String(x).length; return l > 17 ? Math.max(10, Math.round(17 * 17 / l * 10) / 10) : 17; };
       let svg = '<svg viewBox="0 0 ' + W + ' ' + (n2 * H) + '" class="col" role="img" aria-label="Collega le parole">';
       a.sx.forEach((x, i) => {
         const y = i * H + H / 2;
-        svg += '<rect x="2" y="' + (y - 17) + '" width="200" height="34" rx="17" fill="#fff" stroke="' + KCOL[i % 7] + '" stroke-width="3"/><text x="102" y="' + (y + 6) + '" text-anchor="middle" font-size="17" font-weight="700">' + esc(x) + '</text><circle cx="214" cy="' + y + '" r="6" fill="' + KCOL[i % 7] + '"/>';
+        svg += '<rect x="2" y="' + (y - 17) + '" width="200" height="34" rx="17" fill="#fff" stroke="' + KCOL[i % 7] + '" stroke-width="3"/><text x="102" y="' + (y + 6) + '" text-anchor="middle" font-size="' + cfs(x) + '" font-weight="700">' + esc(x) + '</text><circle cx="214" cy="' + y + '" r="6" fill="' + KCOL[i % 7] + '"/>';
       });
       a.dx.forEach((x, i) => {
         const y = i * H + H / 2;
-        svg += '<rect x="318" y="' + (y - 17) + '" width="200" height="34" rx="17" fill="#fff" stroke="#444" stroke-width="3"/><text x="418" y="' + (y + 6) + '" text-anchor="middle" font-size="17" font-weight="700">' + esc(x) + '</text><circle cx="306" cy="' + y + '" r="6" fill="#444"/>';
+        svg += '<rect x="318" y="' + (y - 17) + '" width="200" height="34" rx="17" fill="#fff" stroke="#444" stroke-width="3"/><text x="418" y="' + (y + 6) + '" text-anchor="middle" font-size="' + cfs(x) + '" font-weight="700">' + esc(x) + '</text><circle cx="306" cy="' + y + '" r="6" fill="#444"/>';
       });
       if (sol) a.sol.forEach((j, i) => { svg += '<line x1="214" y1="' + (i * H + H / 2) + '" x2="306" y2="' + (j * H + H / 2) + '" stroke="' + KCOL[i % 7] + '" stroke-width="4" stroke-linecap="round"/>'; });
       h += svg + '</svg>';
@@ -1807,6 +1996,8 @@ const NOTA = (function () {
       h += a.righe.map((r, i) => '<div class="rt">' + r.split(/\s+/).map(c => '<span class="rc">' + nsym(c === 'r' ? 'q' : c) + (c === 'r' ? '<em>pausa</em>' : '') + '<i class="ln2"></i></span>').join('') + '</div>').join('') + (sol ? '<p class="sl2">Soluzione: ' + esc(a.sol || '') + '</p>' : '');
     } else if (t === 'penta') {
       h += Array.from({ length: a.n || 2 }).map(() => '<svg class="pt" viewBox="0 0 300 60" aria-hidden="true">' + [0, 1, 2, 3, 4].map(i => '<line x1="4" x2="296" y1="' + (10 + i * 10) + '" y2="' + (10 + i * 10) + '" stroke="#333" stroke-width="1.6"/>').join('') + '</svg>').join('');
+    } else if (t === 'staff') {
+      h += '<div class="sg">' + (a.items || []).map(x => '<div class="sc">' + NOTA.render(x[0], { label: 'Pentagramma', scale: a.sc || 0.065 }) + (a.risp === false ? '' : '<div class="sa">' + (sol ? esc(x[1] || '') : '') + '</div>') + '</div>').join('') + '</div>';
     } else if (t === 'scrivi') {
       h += Array.from({ length: a.righe || 2 }).map(() => '<div class="ln"></div>').join('');
     }
@@ -1823,18 +2014,24 @@ const NOTA = (function () {
       '.vf{list-style:none;margin:0;padding:0;display:grid;gap:8px}.vfb{font-weight:900;color:#4B5BD6;margin-right:8px;white-space:nowrap}.bx{display:inline-block;width:22px;height:22px;border:3px solid #4B5BD6;border-radius:6px;vertical-align:-5px;margin:0 6px 0 2px}.bx.on{background:#2F9E50;border-color:#2F9E50}' +
       '.col{width:100%;height:auto;display:block}.ct{font-size:20px;line-height:2.2;margin:0 0 6px}.bl{display:inline-block;min-width:110px;border-bottom:3px solid #333;text-align:center;color:#2F9E50;font-weight:900;margin:0 4px}.wb{display:flex;flex-wrap:wrap;gap:8px}.wd{background:#FFF1B8;border:2px solid #E8B800;border-radius:999px;padding:3px 14px;font-weight:800}' +
       '.dr{border:3px dashed #9B4DCA;border-radius:18px;background:repeating-linear-gradient(0deg,#fff,#fff 22px,#f6eefb 23px)}.rt{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap}.rc{display:flex;flex-direction:column;align-items:center;width:64px}.kd-ns{width:34px;height:54px;color:#4B5BD6}.rc em{font-size:11px;color:#777;font-style:normal}.ln2{display:block;width:54px;border-bottom:3px solid #333;height:22px}.sl2{color:#2F9E50;font-weight:800;margin:4px 0 0}' +
-      '.pt{width:100%;max-width:520px;height:auto;display:block;margin:6px 0}.ln{border-bottom:3px solid #aab;height:34px}footer{margin-top:14px;text-align:center;font-weight:800;color:#F2872F;font-size:13px}';
+      '.pt{width:100%;max-width:520px;height:auto;display:block;margin:6px 0}.ln{border-bottom:3px solid #aab;height:34px}footer{margin-top:14px;text-align:center;font-weight:800;color:#F2872F;font-size:13px}' +
+      '.stf{display:block;color:#111;max-width:100%;height:auto;margin:0 auto}.sl,.lg{fill:#555}.hole{fill:#fff}.tie{fill:#111}.ts{font-family:Georgia,serif;font-weight:700}.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.sc{border:2px dashed #c9c9d6;border-radius:16px;padding:6px 6px 8px;text-align:center}.sa{border-bottom:3px solid #333;height:30px;margin:4px 12px 0;color:#2F9E50;font-weight:900;font-size:18px;line-height:30px}' +
+      '.dmh{width:84px;flex:none}.say{display:flex;align-items:flex-end;gap:10px;margin:10px 0 14px}.say .dmh{width:62px}.bub{position:relative;flex:1;background:#FFF6D6;border:3px solid #F2B600;border-radius:20px;padding:8px 14px;font-weight:800;margin-bottom:12px}.bub:before{content:"";position:absolute;left:-11px;bottom:12px;width:16px;height:16px;background:#FFF6D6;border-left:3px solid #F2B600;border-bottom:3px solid #F2B600;transform:rotate(45deg)}.bub strong{color:#C2410C}' +
+      '.end{display:flex;align-items:center;gap:14px;margin-top:16px;border:3px dashed #2F9E50;border-radius:22px;padding:10px 16px}.end .dmh{width:70px}.end b{display:block;font-size:18px}.fc{display:flex;gap:18px;margin-top:6px;font-size:30px}.fc span{display:inline-flex;align-items:center;gap:6px}.fc i{display:inline-block;width:22px;height:22px;border:3px solid #333;border-radius:6px}';
     const body = sc.att.map((a, n) => schedaAtt(a, n, withSol)).join('');
     return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Domus Form Academy - ' + esc(ch.titolo) + ' - ' + esc(sc.titolo) + '</title><style>' + css + '</style></head><body><div class="pbar"><button onclick="window.print()">🖨️ Stampa la scheda</button></div>' +
-      '<div class="top"><div class="ic">' + esc(ch.icona || '🎵') + '</div><div><h1>' + esc(sc.titolo) + (withSol ? ' · soluzioni' : '') + '</h1><p>Capitolo ' + ci + ' · ' + esc(ch.titolo) + (sc.intro ? ' · ' + esc(sc.intro) : '') + '</p></div></div>' +
-      '<div class="who"><span>Nome:</span><span>Data:</span></div>' + body + '<footer>Domus Form Academy – ' + esc(SEZ ? SEZ.nome : 'Teoria Musicale Kids') + '</footer></body></html>';
+      '<div class="top"><div class="dmh">' + domussino(withSol ? 'bravo' : 'ciao', 0, 'svg') + '</div><div class="ic">' + esc(ch.icona || '🎵') + '</div><div><h1>' + esc(sc.titolo) + (withSol ? ' · soluzioni' : '') + '</h1><p>Capitolo ' + ci + ' · ' + esc(ch.titolo) + (sc.intro ? ' · ' + esc(sc.intro) : '') + '</p></div></div>' +
+      '<div class="who"><span>Nome:</span><span>Data:</span></div>' +
+      '<div class="say"><div class="dmh">' + domussino('spiega', 0, 'svg') + '</div><div class="bub">' + md(sc.dom || DM_SCH[idx % DM_SCH.length]).replace(/^<p>|<\/p>$/g, '') + '</div></div>' + body +
+      '<div class="end"><div class="dmh">' + domussino('festa', 0, 'svg') + '</div><div><b>Hai finito! Domussino è fiero di te!</b>Come è andata? Colora la casella.<div class="fc"><span>😀<i></i></span><span>🙂<i></i></span><span>😕<i></i></span></div></div></div>' +
+      '<footer>Domus Form Academy – ' + esc(SEZ ? SEZ.nome : 'Teoria Musicale Kids') + '</footer></body></html>';
   }
   function giochiHTML(ch) {
-    return '<div class="ex-h"><div><h2>Giochi per la classe</h2><p>Attività da fare insieme, in aula. Materiale per il docente.</p></div></div>' + ch.giochi.map(g =>
+    return (isKids() ? domSay('Giochiamo insieme! Ecco i giochi da fare in classe per imparare divertendosi.', 'festa') : '') + '<div class="ex-h"><div><h2>Giochi per la classe</h2><p>Attività da fare insieme, in aula. Materiale per il docente.</p></div></div>' + ch.giochi.map(g =>
       '<article class="game"><h3>🎲 ' + esc(g.titolo) + '</h3><p class="gm"><span>⏱ ' + esc(g.durata || '') + '</span>' + (g.materiali ? '<span>🧰 ' + esc(g.materiali) + '</span>' : '') + '</p>' + md(g.passi || '') + '</article>').join('');
   }
   function schedeHTML(ch) {
-    return '<div class="ex-h"><div><h2>Schede da stampare</h2><p>Due schede colorate su questo argomento, da dare ai bambini a lezione.</p></div></div>' + ch.schede.map((sc, i) =>
+    return (isKids() ? domSay('Ho preparato per te ' + ch.schede.length + ' schede da colorare e completare. Stampale e divertiti!', 'leggi') : '') + '<div class="ex-h"><div><h2>Schede da stampare</h2><p>' + (ch.schede.length === 2 ? 'Due schede colorate' : ch.schede.length + ' schede colorate') + ' su questo argomento, da dare ai bambini a lezione.</p></div></div>' + ch.schede.map((sc, i) =>
       '<article class="game"><h3>🖍️ ' + esc(sc.titolo) + '</h3><p>' + esc(sc.intro || '') + '</p><div class="ex-dl"><button type="button" class="btn" data-act="sch" data-i="' + i + '">Scheda da stampare</button><button type="button" class="btn ghost" data-act="sch" data-i="' + i + '" data-sol="1">Con soluzioni</button></div></article>').join('');
   }
 
@@ -1883,13 +2080,13 @@ const NOTA = (function () {
     if (isStaff()) {
       h += '<div class="n-sep">Gestione</div>' + go_('progressi') + ' class="n-home ' + (route.v === 'progressi' ? 'cur' : '') + '">Progressi degli allievi</a>';
     }
-    if (canEd() && route.v !== 'progressi') h += '<button type="button" class="btn ghost n-add" data-act="addcap">+ Nuovo capitolo</button>';
+    if (canEd() && route.v !== 'progressi') h += '<button type="button" class="btn ghost n-add" data-act="addcap">+ Nuovo capitolo</button><button type="button" class="btn ghost n-add" data-act="impcap">⤓ Importa capitoli da file</button>';
     return h + '</nav>';
   }
 
   function homeView() {
     const t = totals();
-    let h = '<section class="hero"><p class="eyebrow">Domus Form Academy</p><h1>' + esc(SEZ ? SEZ.nome : 'Teoria musicale') + '</h1><p class="lead">' + t.cap + ' capitoli, ' + t.ex + ' esercizi da fare in aula e a casa. Studia la teoria, esercitati e stampa le schede.</p><div class="hero-staff" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></section>';
+    let h = '<section class="hero"><p class="eyebrow">Domus Form Academy</p><h1>' + esc(SEZ ? SEZ.nome : 'Teoria musicale') + '</h1><p class="lead">' + t.cap + ' capitoli, ' + t.ex + ' esercizi da fare in aula e a casa. Studia la teoria, esercitati e stampa le schede.</p><div class="hero-staff" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>' + (isKids() ? domSay('Ciao! Sono **Domussino**, la casetta musicale della Domus. Ti accompagno in ogni lezione, in ogni esercizio e in ogni scheda: impariamo la musica giocando!', 'ciao', 'big') : '') + '</section>';
     if (SESS.user.ruolo === 'docente') h += TEACH_BANNER;
     h += '<div class="levels">';
     DATA.percorsi.forEach((p, pi) => {
@@ -1903,7 +2100,7 @@ const NOTA = (function () {
       h += '</ol></section>';
     });
     h += '</div>';
-    h += '<section class="howto"><h2>Come si usa</h2><ol><li><strong>Studia</strong><span>Leggi i paragrafi del capitolo. I pentagrammi mostrano ogni esempio.</span></li><li><strong>In aula</strong><span>Gli esercizi da svolgere con l\'insegnante, uno alla volta.</span></li><li><strong>A casa</strong><span>Gli esercizi per ripassare da soli. Rispondi a tutte le domande e premi «Conferma» per vedere i risultati; puoi rifare il test quante volte vuoi.</span></li><li><strong>Stampa</strong><span>Ogni capitolo ha due schede pronte da stampare.</span></li></ol></section>';
+    h += '<section class="howto"><h2>Come si usa</h2><ol><li><strong>Studia</strong><span>Leggi i paragrafi del capitolo. I pentagrammi mostrano ogni esempio.</span></li><li><strong>In aula</strong><span>Gli esercizi da svolgere con l\'insegnante, uno alla volta.</span></li><li><strong>A casa</strong><span>Gli esercizi per ripassare da soli. Rispondi a tutte le domande e premi «Conferma» per vedere i risultati; puoi rifare il test quante volte vuoi.</span></li><li><strong>Stampa</strong><span>' + (isKids() ? 'Ogni capitolo ha le schede colorate di Domussino, pronte da stampare.' : 'Ogni capitolo ha due schede pronte da stampare.') + '</span></li></ol></section>';
     return h;
   }
 
@@ -1922,8 +2119,9 @@ const NOTA = (function () {
     h += '<div class="tabs" role="tablist">' + tb('teoria', 'Teoria') + tb('aula', 'In aula', DPE() ? 'Es. ' + esNum(ch, 'aula', 0) + (nBlk(ch, 'aula') > 1 ? '–' + esNum(ch, 'aula', nBlk(ch, 'aula') - 1) : '') : ch.aula.length) + tb('casa', 'A casa', DPE() ? 'Es. ' + esNum(ch, 'casa', 0) + (nBlk(ch, 'casa') > 1 ? '–' + esNum(ch, 'casa', nBlk(ch, 'casa') - 1) : '') : ch.casa.length) + (showT() && ch.giochi && ch.giochi.length ? tb('giochi', 'Giochi', ch.giochi.length) : '') + (showT() && ch.schede && ch.schede.length ? tb('schede', 'Schede', ch.schede.length) : '') + '</div><div class="panel">';
     if (route.tab === 'teoria') {
       if (showT()) h += '<div class="board-bar"><button type="button" class="btn" data-act="board">🖥️ Modalità lavagna (proiezione)</button><span>Versione per schermo grande o proiettore: teoria ed esercizi in aula a tutto schermo, un passaggio alla volta, con caratteri regolabili. Frecce ← → per scorrere.</span></div>';
+      if (isKids()) h += domSay(ch.dom || 'Ciao! Oggi scopriamo insieme **' + ch.titolo + '**. Sei pronto? Si parte!', 'ciao', 'big');
       h += ch.teoria.map(blockHTML).join('');
-      if (ch.ricorda && ch.ricorda.length) h += '<aside class="remember"><h3>Da ricordare</h3><ul>' + ch.ricorda.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul></aside>';
+      if (ch.ricorda && ch.ricorda.length) h += '<aside class="remember">' + (isKids() ? domSay('Ecco le cose più importanti. Ripetile con me!', 'leggi', 'sm') : '') + '<h3>Da ricordare</h3><ul>' + ch.ricorda.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul></aside>';
       if (showT() && ch.docente) h += '<aside class="tnote"><h3>Nota per il docente</h3>' + md(ch.docente) + '</aside>';
     } else if (route.tab === 'giochi' && showT() && ch.giochi) {
       h += giochiHTML(ch);
@@ -1932,6 +2130,7 @@ const NOTA = (function () {
     } else {
       const tab = route.tab === 'casa' ? 'casa' : 'aula';
       const dove = tab === 'aula' ? 'Da svolgere con l\'insegnante durante la lezione.' : 'Da svolgere da solo, a casa, per ripassare.';
+      if (isKids()) h += domSay(tab === 'aula' ? 'Facciamo gli esercizi tutti insieme! Leggi la domanda, pensa bene e tocca la risposta giusta.' : (isAll() ? 'Ora tocca a te! Rispondi a tutte le domande e poi premi **«Conferma»**: ti dirò come è andata.' : 'Questi sono gli esercizi da fare a casa. Rispondi a tutte le domande e premi «Conferma»!'), tab === 'aula' ? 'spiega' : 'leggi', 'sm');
       if (DPE() && ch[tab].length) {
         const nb = nBlk(ch, tab), b = curBlk(ch, tab), rg = blkRange(ch, tab, b);
         if (nb > 1) h += '<div class="blk-tabs" role="group" aria-label="Esercizi">' + Array.from({ length: nb }, (x, q) => {
@@ -2381,7 +2580,7 @@ const NOTA = (function () {
     return h;
   }
   function secCard(s, extra) {
-    return '<article class="sec-card"><h3>' + esc(s.nome) + '</h3><p>' + esc(s.desc) + '</p><p class="sec-n">' + s.capitoli + ' capitoli · ' + s.esercizi + ' esercizi' + (extra || '') + '</p><button type="button" class="btn" data-act="open-sez" data-s="' + esc(s.id) + '">Apri lezioni e materiali</button></article>';
+    return '<article class="sec-card">' + (s.id === 'kids' ? '<span class="sec-dm">' + domussino('ciao', 0) + '</span>' : '') + '<h3>' + esc(s.nome) + '</h3><p>' + esc(s.desc) + '</p><p class="sec-n">' + s.capitoli + ' capitoli · ' + s.esercizi + ' esercizi' + (extra || '') + '</p><button type="button" class="btn" data-act="open-sez" data-s="' + esc(s.id) + '">Apri lezioni e materiali</button></article>';
   }
   const pageHead = (eyebrow, title, lead) => '<header class="ch-h"><p class="eyebrow">' + esc(eyebrow) + '</p><h1>' + esc(title) + '</h1>' + (lead ? '<p class="lead sm">' + esc(lead) + '</p>' : '') + '</header>';
   const waiting = () => (adm && adm.err ? '<p class="alert bad" role="alert">' + esc(adm.err) + '</p>' : '') + (adm && adm.busy ? (!(PORTAL && PORTAL.secs) ? '<p class="empty">Caricamento…</p>' : '<p class="sync-note" role="status">Aggiorno i dati…</p>') : '');
@@ -2980,6 +3179,7 @@ const NOTA = (function () {
       case 'e-add': ch[el.dataset.t].push({ tipo: 'aperta', q: 'Scrivi qui la domanda.', sol: '' }); dirty = true; render(); break;
       case 'e-del': { const key = el.dataset.t + el.dataset.i; if (pendingDelete === key) { ch[el.dataset.t].splice(+el.dataset.i, 1); pendingDelete = null; dirty = true; } else pendingDelete = key; render(); break; }
       case 'c-del': if (pendingDelete === 'c') { DATA.capitoli.splice(route.i, 1); pendingDelete = null; dirty = true; editing = false; route = { v: 'home', i: 0, tab: 'teoria' }; render(); } else { pendingDelete = 'c'; render(); } break;
+      case 'impcap': impScegli(); break;
       case 'addcap': DATA.capitoli.push({ id: 'c' + Date.now().toString(36), percorso: 0, titolo: 'Nuovo capitolo', obiettivi: [], teoria: [{ h: 'Primo paragrafo', p: 'Scrivi qui il testo.' }], ricorda: [], docente: '', aula: [], casa: [] }); dirty = true; editOnArrive = true; go_noguard('cap-' + DATA.capitoli.length); break;
       case 'pg-reload': loadProg(); break;
       case 'dp-reload': loadDashProg(true); return;
