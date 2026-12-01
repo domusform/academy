@@ -259,6 +259,33 @@ tbody tr:last-child > * { border-bottom: 0; }
 .boot-err, .loading { padding: 60px 16px; text-align: center; color: var(--muted); }
 .loading { font-family: var(--f-display); font-size: 1.4rem; }
 
+/* menu laterale del portale (gruppi con icone) */
+.side.pnav { gap: 0; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.pnav .pn-g { display: flex; flex-direction: column; gap: 1px; padding: 6px 0; }
+.pnav .pn-g + .pn-g { border-top: 1px solid var(--line); margin-top: 2px; padding-top: 10px; }
+.pnav .pn-t { font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); padding: 0 10px 6px; }
+.pnav .pn-i { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 40px; padding: 5px 10px 5px 6px; border: 0; border-radius: 11px; background: none; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; transition: background .12s; }
+.pnav .pn-i:hover { background: var(--bg); }
+.pnav .pn-i:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pnav .pn-i.cur { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+.pnav .pn-ic { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--bg); color: var(--muted); transition: background .12s, color .12s; }
+.pnav .pn-ic svg { width: 17px; height: 17px; }
+.pnav .pn-i:hover .pn-ic { color: var(--ink); }
+.pnav .pn-i.cur .pn-ic { background: var(--accent); color: var(--accent-ink); }
+.pnav .pn-l { flex: 1; min-width: 0; }
+.pnav .pn-c { flex: none; font-size: 12px; font-weight: 800; color: var(--muted); background: var(--bg); border-radius: 999px; padding: 2px 8px; }
+.pnav .pn-i.cur .pn-c { background: var(--surface); color: var(--accent); }
+.pnav .msg-n { margin-left: 0; flex: none; }
+.pnav .pn-sz { font-family: var(--f-display); font-size: 12px; font-weight: 800; letter-spacing: -.02em; }
+.pnav .pn-sz.kids { background: #FFE9A8; color: #7A4B00; }
+.pnav .pn-sz.basic { background: var(--l1-soft); color: var(--l1); }
+.pnav .pn-sz.teoria { background: var(--l2-soft); color: var(--l2); }
+.pnav .pn-sz.arm { background: var(--l3-soft); color: var(--l3); }
+.pnav .pn-go { flex: none; color: var(--muted); font-size: 18px; line-height: 1; opacity: 0; transition: opacity .12s, transform .12s; }
+.pnav .pn-i:hover .pn-go { opacity: 1; transform: translateX(2px); }
+:root[data-theme="dark"] .pnav .pn-sz.kids { background: #4A3A0A; color: #F5CB3C; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pnav .pn-sz.kids { background: #4A3A0A; color: #F5CB3C; } }
+
 @media (max-width: 940px) {
   .shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .side { display: none; position: static; max-height: none; margin-bottom: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
@@ -2860,17 +2887,48 @@ const NOTA = (function () {
   }
   const msgTopBtn = () => msgOn() ? '<a href="#messaggi" data-go="messaggi" class="btn ghost sm msg-top" aria-label="Messaggi">✉️ <span class="msg-top-t">Messaggi</span><b class="msg-n" data-msg-n' + (MSG && MSG.n ? '' : ' hidden') + '>' + (MSG && MSG.n ? MSG.n : '') + '</b></a>' : '';
 
+  /* ---------- menu laterale del portale: gruppi con icone ---------- */
+  const NAV_ICO = {
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>',
+    chart: '<path d="M4 20V4"/><path d="M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>',
+    note: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+    folder: '<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/>',
+    drive: '<path d="M8 3h8l6 10-4 7H6l-4-7z"/><path d="m8 3 6 10H2"/><path d="m16 3-6 10 4 7"/>',
+    cap: '<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>',
+    teach: '<circle cx="8" cy="6" r="3"/><path d="M2.5 21v-2a5.5 5.5 0 0 1 11 0v2"/><path d="M14 4h8v9h-6"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    invite: '<circle cx="9" cy="7" r="4"/><path d="M2 21v-1.5A5.5 5.5 0 0 1 7.5 14h3"/><path d="M18 14v7M14.5 17.5h7"/>',
+    key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+  };
+  const navIco = k => '<span class="pn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (NAV_ICO[k] || '') + '</svg></span>';
+  const NAV_SEZ = { kids: ['K', 'kids'], basic: ['B', 'basic'], teoria: ['T', 'teoria'], armonia1: ['A1', 'arm'], armonia2: ['A2', 'arm'] };
+  function navItem(route_, label, ico, extra) {
+    const cur = route.v === route_;
+    return go_(route_) + ' class="pn-i' + (cur ? ' cur' : '') + '"' + (cur ? ' aria-current="page"' : '') + '>' + navIco(ico) + '<span class="pn-l">' + esc(label) + '</span>' + (extra || '') + '</a>';
+  }
+  const navCount = n => (n || n === 0) && n !== '' ? '<span class="pn-c">' + esc(n) + '</span>' : '';
+  const navGroup = (title, items) => '<div class="pn-g">' + (title ? '<div class="pn-t">' + esc(title) + '</div>' : '') + items.join('') + '</div>';
+
   function portalNav() {
-    let h = '<nav class="side" aria-label="Menu">';
+    let h = '<nav class="side pnav" aria-label="Menu">';
+    const msgB = () => msgOn() ? navItem('messaggi', 'Messaggi', 'mail', '<b class="msg-n" data-msg-n' + (MSG && MSG.n ? '>' + MSG.n : ' hidden>') + '</b>') : '';
     if (isSeg()) {
-      h += '<div class="n-sep first">Segreteria</div>' + PAGES_SEG.map(p => go_(p[0]) + ' class="n-home ' + (route.v === p[0] ? 'cur' : '') + '">' + esc(p[1]) + '</a>').join('');
+      const d = (PORTAL && PORTAL.dash) || {};
+      h += navGroup('', [navItem('portal', 'Dashboard', 'home'), navItem('p-progressi', 'Progressi allievi', 'chart')]);
+      h += navGroup('Didattica', [navItem('p-solfeggio', 'Classi di solfeggio', 'note'), navItem('p-corsi', 'Corsi e sezioni', 'book'), navItem('materiali', 'Materiali', 'folder'), navItem('p-archivio', 'Archivio Google Drive', 'drive')]);
+      h += navGroup('Allievi e docenti', [navItem('p-allievi', 'Allievi', 'cap', navCount(d.allievi)), navItem('p-elenco-doc', 'Docenti', 'teach', navCount(d.docenti)), navItem('p-docenti', 'Assegnazioni dei docenti', 'link')]);
+      h += navGroup('Accessi', [navItem('p-account', 'Account e inviti', 'invite'), navItem('p-recupero', 'Recupero password', 'key')]);
     } else {
-      h += go_('portal') + ' class="n-home ' + (route.v === 'portal' ? 'cur' : '') + '">' + (isDoc() ? 'Home' : 'Le mie sezioni') + '</a>';
-      if (isStaff()) h += go_('p-progressi') + ' class="n-home ' + (route.v === 'p-progressi' ? 'cur' : '') + '">Progressi allievi</a>';
-      if (msgOn()) h += go_('messaggi') + ' class="n-home ' + (route.v === 'messaggi' ? 'cur' : '') + '">Messaggi <b class="msg-n" data-msg-n' + (MSG && MSG.n ? '>' + MSG.n : ' hidden>') + '</b></a>';
-      if (PORTAL && PORTAL.grp && PORTAL.grp.length) h += go_('materiali') + ' class="n-home ' + (route.v === 'materiali' ? 'cur' : '') + '">' + (isDoc() ? 'Gruppi, assegni e materiali' : 'Materiali') + '</a>';
+      const it = [navItem('portal', isDoc() ? 'Home' : 'Le mie sezioni', 'home')];
+      if (isStaff()) it.push(navItem('p-progressi', 'Progressi allievi', 'chart'));
+      if (msgOn()) it.push(msgB());
+      if (PORTAL && PORTAL.grp && PORTAL.grp.length) it.push(navItem('materiali', isDoc() ? 'Gruppi, assegni e materiali' : 'Materiali', 'folder'));
+      h += navGroup('', it);
     }
-    h += '<div class="n-sep">Sezioni di studio</div>' + ((PORTAL && PORTAL.secs) || []).map(s => '<button type="button" class="n-home as-link" data-act="open-sez" data-s="' + esc(s.id) + '">' + esc(s.nome) + '</button>').join('');
+    const secs = (PORTAL && PORTAL.secs) || [];
+    if (secs.length) h += navGroup('Sezioni di studio', secs.map(s => { const z = NAV_SEZ[s.id] || [String(s.nome || '?').charAt(0), 'arm']; return '<button type="button" class="pn-i" data-act="open-sez" data-s="' + esc(s.id) + '"><span class="pn-ic pn-sz ' + z[1] + '" aria-hidden="true">' + esc(z[0]) + '</span><span class="pn-l">' + esc(s.nome) + '</span><span class="pn-go" aria-hidden="true">›</span></button>'; }));
     return h + '</nav>';
   }
 
