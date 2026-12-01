@@ -768,6 +768,54 @@ body.board-on { overflow: hidden; }
 .bd-ex .fig { padding: 12px 22px; margin: 8px 0; }
 .bd-ex .bd-q { margin-bottom: 4px; }
 
+/* messaggi tra allievi e docenti */
+.msg-n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--bad); color: #fff; font-size: 12px; font-weight: 800; line-height: 1; font-style: normal; }
+.msg-n[hidden] { display: none; }
+.msg-top { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.side .msg-n { margin-left: 6px; vertical-align: 1px; }
+.msg-home { border-left: 5px solid var(--accent); }
+.msg-home.new { border-left-color: var(--bad); background: linear-gradient(90deg, var(--bad-soft), var(--surface) 70%); }
+.msg-home-in { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.msg-home-in > div { flex: 1; min-width: 180px; } .msg-home h2 { margin: 0; font-size: 1.15rem; } .msg-home .note { margin: 2px 0 0; }
+.msg-bell { font-size: 30px; }
+.msg-notif { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.msg-box { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; padding: 0; overflow: hidden; min-height: 420px; }
+.msg-list { border-right: 1px solid var(--line); display: flex; flex-direction: column; max-height: 70vh; overflow-y: auto; }
+.msg-list .empty { padding: 16px; }
+.msg-it { display: flex; align-items: center; gap: 10px; text-align: left; width: 100%; padding: 12px 14px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font: inherit; cursor: pointer; }
+.msg-it:hover { background: var(--fig); } .msg-it.cur { background: var(--accent-soft); }
+.msg-it.new small { color: var(--ink); font-weight: 700; }
+.msg-av { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 800; }
+.msg-it-m { flex: 1; min-width: 0; display: grid; } .msg-it-m small { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.msg-it-r { display: grid; justify-items: end; gap: 3px; } .msg-it-r small { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.msg-new { display: flex; align-items: flex-end; gap: 8px; padding: 12px 14px; margin-top: auto; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.msg-new .fld { flex: 1; min-width: 160px; margin: 0; } .msg-new select { width: 100%; }
+.msg-conv { display: flex; flex-direction: column; min-width: 0; }
+.msg-ph { display: grid; place-items: center; padding: 20px; }
+.msg-ch { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.msg-ch div { display: grid; } .msg-ch small { color: var(--muted); font-size: 13px; }
+.msg-back { display: none; }
+.msg-th { flex: 1; overflow-y: auto; max-height: 55vh; min-height: 220px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: var(--fig); }
+.msg-day { align-self: center; font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 2px 10px; margin: 6px 0; }
+.msg-vuota { align-self: center; margin: auto; }
+.msg-b { max-width: 78%; padding: 8px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.msg-b p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg-b small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); text-align: right; }
+.msg-b.mio { align-self: flex-end; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; }
+.msg-b.mio small { color: inherit; opacity: .85; }
+.msg-b.suo { align-self: flex-start; border-bottom-left-radius: 4px; }
+.msg-form { display: flex; gap: 10px; align-items: flex-end; padding: 12px 16px; border-top: 1px solid var(--line); }
+.msg-form textarea { flex: 1; resize: vertical; min-height: 60px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.msg-conv > .note { padding: 12px 16px; margin: 0; }
+@media (max-width: 760px) {
+  .msg-top-t { display: none; }
+  .msg-box { grid-template-columns: 1fr; min-height: 0; }
+  .msg-list { border-right: 0; max-height: none; }
+  .msg-box.open .msg-list, .msg-box:not(.open) .msg-conv { display: none; }
+  .msg-back { display: inline-block; }
+  .msg-th { max-height: 60vh; }
+  .msg-b { max-width: 88%; }
+}
 </style>
 </head>
 <body>
@@ -1144,7 +1192,7 @@ const NOTA = (function () {
     });
   }
   function expire(msg) {
-    pulisciCache(SESS && SESS.user); DPG = null; COMP = null; DC = null; PEND_NEW = null; PRE_P = null; PRE_C = null;
+    pulisciCache(SESS && SESS.user); MSG = null; try { document.title = TITOLO0; } catch (e) { } DPG = null; COMP = null; DC = null; PEND_NEW = null; PRE_P = null; PRE_C = null;
     SESS = null; DATA = null; SEZ = null; PROG = {}; tries = {}; savedT = {}; adm = null; pg = null; PORTAL = null; MAT = null; editing = false; dirty = false; route = { v: 'portal', i: 0, tab: 'teoria' };
     login.msg = msg || 'La sessione è scaduta. Accedi di nuovo.'; login.busy = false;
     render();
@@ -2282,7 +2330,7 @@ const NOTA = (function () {
   const sezNome = id => (SEZ_LIST.filter(s => s.id === id)[0] || {}).nome || id;
   const gNome = id => ((adm && adm.grp || PORTAL && PORTAL.grp || []).filter(g => g.id === id)[0] || {}).nome || id;
   const PAGES_SEG = [['portal', 'Dashboard'], ['p-progressi', 'Progressi allievi'], ['p-solfeggio', 'Classi di solfeggio'], ['p-allievi', 'Allievi'], ['p-elenco-doc', 'Docenti'], ['p-corsi', 'Corsi e sezioni'], ['p-recupero', 'Recupero password'], ['p-archivio', 'Archivio Google Drive'], ['p-account', 'Account e inviti'], ['p-docenti', 'Assegnazioni dei docenti'], ['materiali', 'Materiali']];
-  const PORTAL_ROUTES = PAGES_SEG.map(p => p[0]);
+  const PORTAL_ROUTES = PAGES_SEG.map(p => p[0]).concat(['messaggi']);
   const isPortal = () => PORTAL_ROUTES.indexOf(route.v) >= 0;
   let PORTAL = null, MAT = null;
   const AREA_VUOTA = 'Altri corsi', AREA_SOLF = 'Teoria e solfeggio', AREE_ORD = ['Teoria e solfeggio', 'Band', 'Recitazione', 'Corsi individuali'];
@@ -2335,6 +2383,7 @@ const NOTA = (function () {
     if (PORTAL.secs && dpVisible()) loadDashProg();
     if (isAll()) loadCompiti();
     if (isDoc()) loadDocCompiti();
+    msgPoll(false);
     const legacy = () => {
       const j = [tcall('elencoSezioni').then(cur(r => { PORTAL.secs = r; })), tcall('elencoGruppi').then(cur(r => { PORTAL.grp = r; }))];
       if (isSeg()) j.push(tcall('cruscottoSegreteria').then(cur(r => { PORTAL.dash = r; })), tcall('elencoUtenze').then(cur(r => { adm.users = r; })), tcall('leggiModelloMessaggio').then(cur(r => { adm.set = r; })), tcall('gestioneGruppi').then(cur(r => { adm.grp = r; })));
@@ -2669,6 +2718,148 @@ const NOTA = (function () {
     return '<details class="card dc-det" data-det="prog"' + (DET_OPEN.prog ? ' open' : '') + '><summary><span class="dc-sum-t">Progressi degli allievi</span><span class="dc-sum-s">Percentuali di risposte esatte e allievi da seguire</span></summary>' + c + '</details>';
   }
 
+  /* ---------- messaggi tra allievi e docenti (motore: Messaggi.gs) ---------- */
+  let MSG = null;               // { n, conv, contatti, busy, off, at, open, sending, err, last, polled }
+  const TITOLO0 = document.title;
+  const msgOn = () => !!SESS && (isAll() || isDoc()) && !(MSG && MSG.off);
+  function msgStato() { MSG = MSG || { n: 0, conv: null, contatti: null, busy: false, off: false, at: 0, open: null, sending: false, err: '', last: '', polled: 0, notifAsked: false }; return MSG; }
+  function msgTitolo() { try { document.title = (MSG && MSG.n ? '(' + MSG.n + ') ' : '') + TITOLO0; } catch (e) { } }
+  const msgNome = id => { const c = MSG && ((MSG.conv || []).concat(MSG.contatti || [])).filter(x => x.id === id)[0]; return c ? c.nome : ''; };
+  function msgNotifica(u) {
+    try {
+      if (!('Notification' in window) || Notification.permission !== 'granted' || !u) return;
+      if (!document.hidden && route.v === 'messaggi') return;
+      const n = new Notification('Nuovo messaggio' + (u.da ? ' da ' + u.da : ''), { body: u.testo || '', icon: 'icona-192.png', tag: 'dfa-msg' });
+      n.onclick = () => { try { window.focus(); } catch (e) { } n.close(); if (SESS) { msgStato().open = u.daId || null; go('messaggi'); } };
+    } catch (e) { }
+  }
+  /* controllo leggero ogni minuto: numero dei non letti */
+  function msgPoll(forza) {
+    if (!msgOn()) return;
+    const M = msgStato();
+    if (M.pollBusy || (!forza && Date.now() - M.polled < 20000)) return;
+    M.pollBusy = true;
+    const uid = SESS.user.id;
+    tcall('contaMessaggi').then(r => {
+      if (!SESS || SESS.user.id !== uid || !MSG) return;
+      const prima = MSG.n, ultimo = r.ultimo;
+      MSG.n = r.n || 0; MSG.polled = Date.now(); msgTitolo();
+      const nuovo = ultimo && ultimo.id !== MSG.last;
+      if (ultimo) MSG.last = ultimo.id;
+      if (nuovo && MSG.n > prima && MSG.polledOnce) {
+        toast('✉️ Nuovo messaggio' + (ultimo.da ? ' da ' + ultimo.da : '') + '.');
+        msgNotifica(ultimo);
+        if (route.v === 'messaggi') { MSG.polledOnce = true; msgCarica(true); return; }
+      }
+      MSG.polledOnce = true;
+      if (MSG.n !== prima && isPortal()) msgRender(); else msgBadge();
+    }).catch(e => { if (MSG && /Operazione non valida|I messaggi sono tra/.test(e.message)) { MSG.off = true; if (isPortal()) render(); } })
+      .then(() => { if (MSG) MSG.pollBusy = false; });
+  }
+  /* aggiorna solo il numerino senza ridisegnare la pagina (anche dentro una sezione di studio) */
+  function msgBadge() {
+    $$('[data-msg-n]').forEach(b => { b.textContent = MSG && MSG.n ? String(MSG.n) : ''; b.hidden = !(MSG && MSG.n); });
+  }
+  setInterval(() => { if (!document.hidden) msgPoll(true); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) msgPoll(false); });
+
+  function msgCarica(silenzioso) {
+    if (!msgOn()) return;
+    const M = msgStato();
+    if (M.busy) return;
+    M.busy = true; M.err = ''; if (!silenzioso) render();
+    const uid = SESS.user.id;
+    tcall('elencoMessaggi').then(r => {
+      if (!SESS || SESS.user.id !== uid || !MSG) return;
+      MSG.conv = r.conv || []; MSG.contatti = r.contatti || []; MSG.n = r.nonLetti || 0; MSG.at = Date.now(); MSG.polled = Date.now(); MSG.polledOnce = true;
+      let ult = null; MSG.conv.forEach(c => c.msgs.forEach(m => { if (!m.mio && !m.letto && (!ult || String(m.data) > String(ult.data))) ult = m; }));
+      if (ult) MSG.last = ult.id;
+      msgTitolo();
+      if (MSG.open) msgSegnaLetti(MSG.open);
+    }).catch(e => { if (!MSG) return; if (/Operazione non valida/.test(e.message)) MSG.off = true; else MSG.err = e.message; })
+      .then(() => { if (!MSG) return; MSG.busy = false; if (isPortal()) msgRender(); });
+  }
+  function msgSegnaLetti(id) {
+    const c = MSG && (MSG.conv || []).filter(x => x.id === id)[0];
+    if (!c || !c.nonLetti) return;
+    const n = c.nonLetti;
+    c.msgs.forEach(m => { if (!m.mio && !m.letto) m.letto = new Date().toISOString(); });
+    c.nonLetti = 0; MSG.n = Math.max(0, MSG.n - n); msgTitolo();
+    tcall('leggiConversazione', id).catch(() => { });
+  }
+  /* ridisegna senza perdere il testo che si sta scrivendo */
+  function msgRender() {
+    const a = document.activeElement, f = a && a.id === 'msg-txt';
+    const pos = f ? a.selectionStart : 0;
+    render(); msgScrollGiu();
+    if (f) { const t = $('#msg-txt'); if (t) { t.focus(); try { t.selectionStart = t.selectionEnd = Math.min(pos, t.value.length); } catch (e) { } } }
+  }
+  function msgScrollGiu() { const b = $('#msg-th'); if (b) b.scrollTop = b.scrollHeight; }
+  /* elenco conversazioni: per l'allievo compaiono sempre tutti i suoi docenti */
+  function msgLista() {
+    const M = MSG, out = (M.conv || []).slice();
+    (M.contatti || []).forEach(c => { if (!out.some(x => x.id === c.id) && (isAll() || c.id === M.open)) out.push({ id: c.id, nome: c.nome, msgs: [], nonLetti: 0, ultimo: '' }); });
+    out.forEach(c => { const k = (M.contatti || []).filter(x => x.id === c.id)[0]; c.gruppi = k ? k.gruppi : []; c.puo = !!k; });
+    return out;
+  }
+  const msgOra = iso => {
+    const d = new Date(iso); if (isNaN(d)) return '';
+    const oggi = new Date(), ieri = new Date(); ieri.setDate(oggi.getDate() - 1);
+    const hm = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+    if (d.toDateString() === oggi.toDateString()) return 'oggi ' + hm;
+    if (d.toDateString() === ieri.toDateString()) return 'ieri ' + hm;
+    return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + ' ' + hm;
+  };
+  function msgView() {
+    const M = msgStato(), all = isAll();
+    let h = pageHead('Domus Form Academy', 'Messaggi', all ? 'Scrivi ai tuoi docenti: ricevono una notifica nell\'app e ti rispondono qui.' : 'I messaggi dei tuoi allievi. Il numero rosso in alto ti avvisa quando ne arriva uno nuovo.');
+    if (M.off) return h + '<p class="empty">I messaggi non sono ancora attivi. Chiedi alla segreteria.</p>';
+    if (M.err) h += '<p class="alert bad" role="alert">' + esc(M.err) + '</p>';
+    if (!M.conv) return h + '<p class="empty">Carico i messaggi…</p>';
+    if (!all && 'Notification' in window && Notification.permission === 'default') h += '<p class="msg-notif">🔔 Vuoi un avviso sul computer o sul telefono quando arriva un messaggio mentre l\'app è aperta? <button type="button" class="mini" data-act="msg-notif">Attiva gli avvisi</button></p>';
+    const lista = msgLista();
+    const aperta = M.open && lista.filter(c => c.id === M.open)[0];
+    // elenco
+    let L = '<div class="msg-list' + (aperta ? ' has-open' : '') + '">';
+    if (!lista.length) L += '<p class="empty">' + (all ? 'Non hai ancora docenti collegati ai tuoi corsi. Scrivi alla segreteria.' : 'Nessun messaggio per ora. Quando un allievo ti scrive, lo trovi qui.') + '</p>';
+    L += lista.map(c => {
+      const ult = c.msgs[c.msgs.length - 1];
+      return '<button type="button" class="msg-it' + (aperta && aperta.id === c.id ? ' cur' : '') + (c.nonLetti ? ' new' : '') + '" data-act="msg-open" data-id="' + esc(c.id) + '"><span class="msg-av" aria-hidden="true">' + esc(String(c.nome).charAt(0).toUpperCase()) + '</span><span class="msg-it-m"><strong>' + esc(c.nome) + '</strong><small>' + (ult ? (ult.mio ? 'Tu: ' : '') + esc(ult.testo.slice(0, 70)) : esc(c.gruppi.join(', ') || 'Nessun messaggio')) + '</small></span><span class="msg-it-r">' + (ult ? '<small>' + esc(msgOra(ult.data)) + '</small>' : '') + (c.nonLetti ? '<b class="msg-n">' + c.nonLetti + '</b>' : '') + '</span></button>';
+    }).join('');
+    if (!all && (M.contatti || []).length) {
+      L += '<form class="msg-new" data-form="msg-nuovo"><label class="fld sm"><span>Scrivi a un allievo</span><select name="a"><option value="">Scegli…</option>' + M.contatti.map(c => '<option value="' + esc(c.id) + '">' + esc(c.nome) + ' · ' + esc(c.gruppi.join(', ')) + '</option>').join('') + '</select></label><button class="btn ghost sm" type="submit">Apri</button></form>';
+    }
+    L += '</div>';
+    // conversazione
+    let T = '';
+    if (aperta) {
+      T = '<div class="msg-conv"><header class="msg-ch"><button type="button" class="mini msg-back" data-act="msg-back">← Tutte</button><div><strong>' + esc(aperta.nome) + '</strong>' + (aperta.gruppi.length ? '<small>' + esc(aperta.gruppi.join(' · ')) + '</small>' : '') + '</div></header><div class="msg-th" id="msg-th">';
+      if (!aperta.msgs.length) T += '<p class="note msg-vuota">' + (all ? 'Scrivi il tuo primo messaggio a ' + esc(aperta.nome) + '.' : 'Nessun messaggio con ' + esc(aperta.nome) + '.') + '</p>';
+      let giorno = '';
+      aperta.msgs.forEach(m => {
+        const d = new Date(m.data), g = isNaN(d) ? '' : d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+        if (g && g !== giorno) { giorno = g; T += '<p class="msg-day">' + esc(g) + '</p>'; }
+        T += '<div class="msg-b ' + (m.mio ? 'mio' : 'suo') + '"><p>' + esc(m.testo) + '</p><small>' + esc(isNaN(d) ? '' : d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })) + (m.mio ? (m.letto ? ' · ✓✓ letto' : ' · ✓ inviato') : '') + '</small></div>';
+      });
+      T += '</div>';
+      if (aperta.puo) T += '<form class="msg-form" data-form="msg-send" data-id="' + esc(aperta.id) + '"><label class="sr" for="msg-txt">Messaggio per ' + esc(aperta.nome) + '</label><textarea id="msg-txt" name="testo" rows="3" maxlength="2000" placeholder="Scrivi un messaggio a ' + esc(aperta.nome) + '…" required>' + esc(M.bozza && M.bozza[aperta.id] || '') + '</textarea><button class="btn" type="submit"' + (M.sending ? ' disabled' : '') + '>' + (M.sending ? 'Invio…' : 'Invia') + '</button></form>';
+      else T += '<p class="note">Non puoi più scrivere a questa persona (non avete più corsi in comune).</p>';
+      T += '</div>';
+    } else if (lista.length) T = '<div class="msg-conv msg-ph"><p class="note">' + (all ? 'Scegli il docente a cui vuoi scrivere.' : 'Scegli una conversazione.') + '</p></div>';
+    return h + '<section class="card msg-box' + (aperta ? ' open' : '') + '">' + L + T + '</section>' + (M.busy ? '<p class="sync-note" role="status">Aggiorno i messaggi…</p>' : '');
+  }
+  /* riquadro nella pagina iniziale */
+  function msgHomeCard() {
+    if (!msgOn()) return '';
+    const M = msgStato(), n = M.n;
+    if (isDoc()) {
+      if (!n) return '';
+      return '<section class="card msg-home new"><div class="msg-home-in"><span class="msg-bell" aria-hidden="true">✉️</span><div><h2>' + (n === 1 ? 'Hai un messaggio nuovo' : 'Hai ' + n + ' messaggi nuovi') + '</h2><p class="note">Dai tuoi allievi.</p></div>' + go_('messaggi') + ' class="btn">Leggi</a></div></section>';
+    }
+    return '<section class="card msg-home' + (n ? ' new' : '') + '"><div class="msg-home-in"><span class="msg-bell" aria-hidden="true">✉️</span><div><h2>' + (n ? (n === 1 ? 'Un docente ti ha risposto' : n + ' messaggi nuovi dai tuoi docenti') : 'Hai una domanda?') + '</h2><p class="note">' + (n ? 'Apri i messaggi per leggerli.' : 'Scrivi un messaggio al tuo docente: lo riceve nell\'app.') + '</p></div>' + go_('messaggi') + ' class="btn">' + (n ? 'Leggi' : 'Scrivi al docente') + '</a></div></section>';
+  }
+  const msgTopBtn = () => msgOn() ? '<a href="#messaggi" data-go="messaggi" class="btn ghost sm msg-top" aria-label="Messaggi">✉️ <span class="msg-top-t">Messaggi</span><b class="msg-n" data-msg-n' + (MSG && MSG.n ? '' : ' hidden') + '>' + (MSG && MSG.n ? MSG.n : '') + '</b></a>' : '';
+
   function portalNav() {
     let h = '<nav class="side" aria-label="Menu">';
     if (isSeg()) {
@@ -2676,6 +2867,7 @@ const NOTA = (function () {
     } else {
       h += go_('portal') + ' class="n-home ' + (route.v === 'portal' ? 'cur' : '') + '">' + (isDoc() ? 'Home' : 'Le mie sezioni') + '</a>';
       if (isStaff()) h += go_('p-progressi') + ' class="n-home ' + (route.v === 'p-progressi' ? 'cur' : '') + '">Progressi allievi</a>';
+      if (msgOn()) h += go_('messaggi') + ' class="n-home ' + (route.v === 'messaggi' ? 'cur' : '') + '">Messaggi <b class="msg-n" data-msg-n' + (MSG && MSG.n ? '>' + MSG.n : ' hidden>') + '</b></a>';
       if (PORTAL && PORTAL.grp && PORTAL.grp.length) h += go_('materiali') + ' class="n-home ' + (route.v === 'materiali' ? 'cur' : '') + '">' + (isDoc() ? 'Gruppi, assegni e materiali' : 'Materiali') + '</a>';
     }
     h += '<div class="n-sep">Sezioni di studio</div>' + ((PORTAL && PORTAL.secs) || []).map(s => '<button type="button" class="n-home as-link" data-act="open-sez" data-s="' + esc(s.id) + '">' + esc(s.nome) + '</button>').join('');
@@ -2685,10 +2877,10 @@ const NOTA = (function () {
   function portalHome() {
     if (!isSeg()) {
       const doc = SESS.user.ruolo === 'docente';
-      if (doc) return pageHead('Domus Form Academy', 'Ciao ' + String(SESS.user.nome).split(' ')[0], 'I tuoi gruppi, gli assegni che hai pubblicato e il materiale didattico.') + waiting() + (PORTAL && PORTAL.secs ? docGruppiCard() + docCompitiCard() + docMaterialeCard() + docProgressiCard() : '');
+      if (doc) return pageHead('Domus Form Academy', 'Ciao ' + String(SESS.user.nome).split(' ')[0], 'I tuoi gruppi, gli assegni che hai pubblicato e il materiale didattico.') + waiting() + msgHomeCard() + (PORTAL && PORTAL.secs ? docGruppiCard() + docCompitiCard() + docMaterialeCard() + docProgressiCard() : '');
       let h = pageHead('Domus Form Academy', 'Ciao ' + String(SESS.user.nome).split(' ')[0], doc ? 'Apri i materiali dei tuoi gruppi e le sezioni di teoria a tua disposizione.' : 'Qui trovi i compiti di tutti i tuoi corsi, le sezioni di studio e i materiali.');
       h += waiting();
-      if (!doc) h += compitiCard();
+      if (!doc) h += MSG && MSG.n ? msgHomeCard() + compitiCard() : compitiCard() + msgHomeCard();
       if (PORTAL && PORTAL.secs) {
         h += doc ? (PORTAL.secs.length ? '<section class="card"><h2>Teoria e armonia · supporto didattico</h2><p class="note">Materiale messo a disposizione dei docenti come supporto alla didattica: teoria, esercizi con soluzioni, note per il docente, giochi e schede. È in sola consultazione.</p><div class="sec-grid">' + PORTAL.secs.map(s => secCard(s)).join('') + '</div></section>' : '') + (PORTAL.grp && PORTAL.grp.length ? '' : (PORTAL.secs.length ? '' : '<p class="empty">Non hai ancora nessun gruppo assegnato. Scrivi alla segreteria.</p>')) : PORTAL.secs.length ? '<div class="sec-grid">' + PORTAL.secs.map(s => secCard(s)).join('') + '</div>' : '<p class="empty">Non hai ancora nessuna sezione abilitata. Scrivi alla segreteria.</p>';
         if (doc) h += dpCard();
@@ -3068,7 +3260,7 @@ const NOTA = (function () {
     if (isPortal()) {
       adm = adm || newAdm();
       const v = route.v;
-      main = v === 'p-allievi' ? allieviView() : v === 'p-corsi' ? corsiView() : v === 'p-recupero' ? recuperoView() : v === 'p-archivio' ? archivioView() : v === 'p-account' ? accountView() : v === 'p-elenco-doc' ? elencoDocentiView() : v === 'p-docenti' ? docentiView() : v === 'materiali' ? materialiView() : v === 'p-progressi' ? dpView() : v === 'p-solfeggio' ? solfView() : portalHome();
+      main = v === 'p-allievi' ? allieviView() : v === 'p-corsi' ? corsiView() : v === 'p-recupero' ? recuperoView() : v === 'p-archivio' ? archivioView() : v === 'p-account' ? accountView() : v === 'p-elenco-doc' ? elencoDocentiView() : v === 'p-docenti' ? docentiView() : v === 'materiali' ? materialiView() : v === 'p-progressi' ? dpView() : v === 'p-solfeggio' ? solfView() : v === 'messaggi' ? msgView() : portalHome();
       side = portalNav();
     } else {
       if (!DATA) { app.innerHTML = '<div class="loading">Domus Form Academy</div>'; return; }
@@ -3080,7 +3272,7 @@ const NOTA = (function () {
     }
     const u = SESS.user;
     const modeSw = isStaff() && !isPortal() ? '<div class="seg" role="group" aria-label="Vista"><button type="button" class="' + (mode === 'allievo' ? 'on' : '') + '" data-act="mode" data-m="allievo">Vista allievo</button><button type="button" class="' + (mode === 'docente' ? 'on' : '') + '" data-act="mode" data-m="docente">Vista docente</button></div>' : '';
-    app.innerHTML = '<div class="top"><div class="top-in"><a class="brand" href="#portal" data-go="portal" aria-label="Domus Form Academy, torna all\'inizio">' + brandHTML() + '</a><div class="top-r">' + modeSw + '<span class="who"><strong>' + esc(u.nome) + '</strong><small>' + esc(RUOLI[u.ruolo]) + '</small></span><button type="button" class="btn ghost sm" data-act="pw-open">Password</button><button type="button" class="btn ghost sm" data-act="logout">Esci</button><button type="button" class="btn ghost idx-btn" data-act="idx" aria-expanded="' + document.body.classList.contains('idx-open') + '">Indice</button></div></div></div><div class="shell">' + side + '<main id="main" tabindex="-1">' + main + '</main></div>';
+    app.innerHTML = '<div class="top"><div class="top-in"><a class="brand" href="#portal" data-go="portal" aria-label="Domus Form Academy, torna all\'inizio">' + brandHTML() + '</a><div class="top-r">' + modeSw + msgTopBtn() + '<span class="who"><strong>' + esc(u.nome) + '</strong><small>' + esc(RUOLI[u.ruolo]) + '</small></span><button type="button" class="btn ghost sm" data-act="pw-open">Password</button><button type="button" class="btn ghost sm" data-act="logout">Esci</button><button type="button" class="btn ghost idx-btn" data-act="idx" aria-expanded="' + document.body.classList.contains('idx-open') + '">Indice</button></div></div></div><div class="shell">' + side + '<main id="main" tabindex="-1">' + main + '</main></div>';
     if (route.v === 'gloss' && !isPortal()) wireGloss();
     loadMedia();
   }
@@ -3100,11 +3292,12 @@ const NOTA = (function () {
     leaveArmed = false;
     let m;
     pendingDelete = null; saveMsg = '';
-    if (PORTAL_ROUTES.indexOf(h) >= 0 && (h === 'portal' || h === 'materiali' || isSeg() || (h === 'p-progressi' && isStaff()))) {
+    if (PORTAL_ROUTES.indexOf(h) >= 0 && (h === 'portal' || h === 'materiali' || isSeg() || (h === 'p-progressi' && isStaff()) || (h === 'messaggi' && !isSeg()))) {
       editing = false; dirty = false; route = { v: h, i: 0, tab: 'teoria' };
       if (adm) { adm.cred = null; adm.editId = null; adm.confirm = null; adm.gEdit = null; adm.gMsg = ''; adm.q = ''; }
       document.body.classList.remove('idx-open'); window.scrollTo({ top: 0 });
       const caricato = PORTAL && PORTAL.secs && (!isSeg() || adm.users);
+      if (h === 'messaggi') msgCarica();
       if (h === 'portal' || !caricato) loadPortal(); else if (h === 'materiali') initMat(); else if (h === 'p-progressi') { render(); loadDashProg(); } else render();
       return;
     }
@@ -3203,6 +3396,9 @@ const NOTA = (function () {
         tcall('eliminaNota', ASS.gid, id).then(() => { toast('Nota eliminata.'); loadAss(); }).catch(e => { ASS.ndel = null; toast(e.message); render(); });
         return;
       }
+      case 'msg-open': { const M = msgStato(); M.open = el.dataset.id; msgSegnaLetti(M.open); render(); msgScrollGiu(); const t = $('#msg-txt'); if (t && window.innerWidth > 800) t.focus(); return; }
+      case 'msg-back': msgStato().open = null; render(); return;
+      case 'msg-notif': try { Notification.requestPermission().then(p => { if (p === 'granted') toast('Avvisi attivati.'); render(); }); } catch (e) { } return;
       case 'cp-letta': {
         const g = COMP && COMP.gruppi.filter(x => x.id === el.dataset.g)[0], n = g && g.note.filter(x => x.id === el.dataset.id)[0]; if (!n) return;
         n.letta = true; render();
@@ -3319,9 +3515,27 @@ const NOTA = (function () {
     const st = chapterStats(ch);
     const b = $('.ch-prog'); if (b) b.innerHTML = bar(st.done, st.total) + '<span>' + st.done + ' di ' + st.total + ' esercizi completati</span>';
   }
+  app.addEventListener('input', ev => {
+    const t = ev.target; if (!t || t.id !== 'msg-txt' || !t.form) return;
+    const M = msgStato(); M.bozza = M.bozza || {}; M.bozza[t.form.dataset.id] = t.value;
+  });
   app.addEventListener('submit', ev => {
     ev.preventDefault();
     const form = ev.target, kind = form.dataset.form, fe = form.elements;
+    if (kind === 'msg-send') {
+      const M = msgStato(), id = form.dataset.id, testo = fe.testo.value.trim();
+      if (!testo || M.sending) return;
+      M.bozza = M.bozza || {}; M.bozza[id] = testo; M.sending = true; msgRender();
+      tcall('inviaMessaggio', id, testo).then(m => {
+        let c = (M.conv || []).filter(x => x.id === id)[0];
+        if (!c) { c = { id: id, nome: msgNome(id), msgs: [], nonLetti: 0 }; M.conv = [c].concat(M.conv || []); }
+        c.msgs.push(m); c.ultimo = m.data; M.conv.sort((p, q) => String(q.ultimo || '').localeCompare(String(p.ultimo || '')));
+        delete M.bozza[id];
+        toast('Messaggio inviato.');
+      }).catch(e => toast(e.message)).then(() => { M.sending = false; if (route.v === 'messaggi') { render(); msgScrollGiu(); } });
+      return;
+    }
+    if (kind === 'msg-nuovo') { const id = fe.a.value; if (!id) return; msgStato().open = id; render(); msgScrollGiu(); const t = $('#msg-txt'); if (t) t.focus(); return; }
     if (kind === 'login') {
       if (login.busy) return;
       const utente = fe.utente.value.trim(), password = fe.password.value;
