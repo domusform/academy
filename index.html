@@ -864,9 +864,13 @@ const NOTA = (function () {
     const toks = String(str || '').trim().split(/\s+/).filter(Boolean);
     let i = 0, clef = 't';
     if (toks[0] === 't' || toks[0] === 'b') { clef = toks[0]; i = 1; }
-    const o = { clef, ts: null, key: null, nostem: false, items: [] };
+    const o = { clef, ts: null, key: null, nostem: false, items: [], tups: [] };
+    let tup = null; // gruppo irregolare aperto: {3 ... }  ({3:2 ... } indica anche quante note normali sostituisce)
     for (; i < toks.length; i++) {
       const t = toks[i]; let m;
+      if ((m = t.match(/^\{(\d{1,2})(?::(\d{1,2}))?$/))) { tup = { n: +m[1], nn: m[2] ? +m[2] : 0, items: [] }; o.tups.push(tup); continue; }
+      if (t === '}') { tup = null; continue; }
+      const before = o.items.length;
       if (t === '@n') { o.nostem = true; continue; }
       if (t === '@c') { o.cmp = true; continue; } // raggruppa le crome a tre anche senza indicazione di tempo
       if (/^\d+\/\d+$/.test(t)) { o.ts = t.split('/'); continue; }
@@ -874,7 +878,7 @@ const NOTA = (function () {
       if (t === '|' || t === '||' || t === '|:' || t === ':|') { o.items.push({ t: 'bar', k: t }); continue; }
       if (t === '(') { o.items.push({ t: 'sl', s: 1 }); continue; }
       if (t === ')') { o.items.push({ t: 'sl', s: 0 }); continue; }
-      if ((m = t.match(/^r:([whqes])(\.{0,3})$/))) { o.items.push({ t: 'rest', d: m[1], dot: m[2].length }); continue; }
+      if ((m = t.match(/^r:([whqes])(\.{0,3})$/))) { const it = { t: 'rest', d: m[1], dot: m[2].length }; o.items.push(it); if (tup) { it.tup = tup; tup.items.push(it); } continue; }
       const parts = t.split(':'); const pitch = parts[0]; const rest = parts[1] || '';
       const dm = rest.match(/^([whqes])?([.'^_]*)$/);
       if (!dm) continue;
@@ -888,7 +892,9 @@ const NOTA = (function () {
       if (!ok || !notes.length) continue;
       const fl = dm[2] || '';
       o.items.push({ t: 'note', notes, d: dm[1] || 'q', dot: (fl.match(/\./g) || []).length, tie: fl.includes('_'), stac: fl.includes("'"), ferm: fl.includes('^') });
+      if (tup && o.items.length > before) { const it = o.items[o.items.length - 1]; it.tup = tup; tup.items.push(it); }
     }
+    o.tups = o.tups.filter(g => g.items.length);
     return o;
   }
 
@@ -958,6 +964,14 @@ const NOTA = (function () {
     const endX = x + 40;
     // raggruppamento in travi (crome e semicrome adiacenti)
     if (!P.nostem) {
+      // gruppi irregolari: le crome/semicrome del gruppo hanno una trave tutta loro
+      P.tups.forEach(g => {
+        const ns = g.items.filter(q => q.t === 'note');
+        if (ns.length > 1 && ns.length === g.items.length && ns.every(q => q.d === 'e' || q.d === 's')) {
+          const avg = ns.reduce((a, q) => a + (q.lo + q.hi) / 2, 0) / ns.length, up = avg < mid;
+          const b = ns.slice(); ns.forEach(q => { q.up = up; q.beam = b; });
+        }
+      });
       let run = [];
       const flush = () => {
         if (run.length > 1) {
@@ -988,9 +1002,15 @@ const NOTA = (function () {
           }
           grp = []; key = null;
         };
-        items.forEach(it => {
+                items.forEach(it => {
           if (it.t === 'bar') { close(); pos = 0; bar++; return; }
           if (it.t === 'sl') return;
+          if (it.tup) { // il gruppo irregolare dura quanto le note normali che sostituisce
+            close();
+            const g = it.tup;
+            if (g.items[0] === it) { const nn = g.nn || ({ 2: 3, 4: 3, 3: 2, 5: 4, 6: 4, 7: 4, 9: 8 }[g.n] || g.n); pos += g.items.reduce((a, q) => a + len(q), 0) * nn / g.n; }
+            return;
+          }
           if (it.t === 'note' && (it.d === 'e' || it.d === 's')) {
             const k = bar + ':' + Math.floor(pos / 6 + 1e-9);
             if (key !== null && k !== key) close();
@@ -1001,7 +1021,8 @@ const NOTA = (function () {
         close();
       } else {
         items.forEach(it => {
-          if (it.t === 'note' && (it.d === 'e' || it.d === 's')) run.push(it);
+          if (it.tup) flush();
+          else if (it.t === 'note' && (it.d === 'e' || it.d === 's')) run.push(it);
           else if (it.t === 'sl') { /* le legature non interrompono */ }
           else flush();
         });
@@ -1090,10 +1111,30 @@ const NOTA = (function () {
         minY = Math.min(minY, bY - 160); maxY = Math.max(maxY, bY + 260);
       });
       const x1 = sx(g[0]), x2 = sx(g[g.length - 1]) + 18, th = 110;
+      g.bY = bY; g.bx1 = x1; g.bx2 = x2;
       const lines = g.every(n => n.d === 's') ? 2 : 1;
       for (let k = 0; k < lines; k++) {
         const dy = up ? k * 175 : -k * 175 - th;
         parts.push(`<rect x="${x1}" y="${bY + (up ? 0 : 0) + dy + (up ? 0 : th * 0)}" width="${x2 - x1}" height="${th}"/>`);
+      }
+    });
+    // gruppi irregolari: numero (e parentesi quadra se le note non sono unite da una trave)
+    P.tups.forEach(g => {
+      const ns = g.items.filter(q => q.t === 'note' || q.t === 'rest'); if (!ns.length) return;
+      const num = (yy, xc) => `<text class="tup" x="${f(xc)}" y="${f(yy)}" text-anchor="middle" font-size="560" font-style="italic" font-weight="700" font-family="Georgia,'Times New Roman',serif">${g.n}</text>`;
+      const b = ns[0].beam;
+      if (b && ns.every(q => q.beam === b) && b.length === ns.length && b.bY != null) {
+        const xc = (b.bx1 + b.bx2) / 2, up = b[0].up;
+        const yy = up ? b.bY - 170 : Math.min(Math.min(...b.map(q => Y(q.hi))) - 260, YB - 4 * S - 120);
+        parts.push(num(yy, xc));
+        minY = Math.min(minY, yy - 520); maxY = Math.max(maxY, yy + 120);
+      } else {
+        const tops = ns.map(q => q.t === 'rest' ? YB - 4 * S : (q.d === 'w' || P.nostem || !q.up) ? Y(q.hi) - 200 : Math.min(Y(q.hi) - 3.5 * S, YB - 2 * S));
+        const yb = Math.min(Math.min(...tops) - 260, YB - 4 * S - 260);
+        const xa = ns[0].x - 170, xz = ns[ns.length - 1].x + 170, xc = (xa + xz) / 2, gap = 260;
+        parts.push(`<rect x="${f(xa)}" y="${f(yb)}" width="16" height="170"/><rect x="${f(xa)}" y="${f(yb)}" width="${f(xc - gap - xa)}" height="16"/><rect x="${f(xc + gap)}" y="${f(yb)}" width="${f(xz - xc - gap)}" height="16"/><rect x="${f(xz - 16)}" y="${f(yb)}" width="16" height="170"/>`);
+        parts.push(num(yb + 190, xc));
+        minY = Math.min(minY, yb - 420);
       }
     });
     // legature di valore
@@ -1993,23 +2034,35 @@ const NOTA = (function () {
   function impApri(caps) {
     const old = document.getElementById('imp'); if (old) old.remove();
     const rows = caps.map((c, n) => {
-      const ix = DATA.capitoli.findIndex(x => (c.id && x.id === c.id) || normT(x.titolo) === normT(c.titolo));
+      let ix = DATA.capitoli.findIndex(x => (c.id && x.id === c.id) || normT(x.titolo) === normT(c.titolo));
+      // il file può indicare quale capitolo sostituire (numero come appare nell'elenco, da 1)
+      if (+c.sostituisci >= 1 && +c.sostituisci <= DATA.capitoli.length) ix = +c.sostituisci - 1;
       return { c: c, ix: ix, n: n };
     });
+    const capOpts = sel => '<option value="-1"' + (sel < 0 ? ' selected' : '') + '>— aggiungi come capitolo nuovo —</option>' + DATA.capitoli.map((x, i) => '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>sostituisce il cap. ' + (i + 1) + ': ' + esc(x.titolo) + '</option>').join('');
     const lv = DATA.percorsi.map((p, i) => '<option value="' + i + '"' + (i === DATA.percorsi.length - 1 ? ' selected' : '') + '>' + esc(p.nome) + '</option>').join('');
     const o = document.createElement('div'); o.id = 'imp'; o.className = 'imp-ov';
     o.innerHTML = '<div class="imp-box" role="dialog" aria-modal="true" aria-label="Importa capitoli"><h2>Importa capitoli</h2><p class="note">Sezione: <strong>' + esc(SEZ.nome) + '</strong>. Scegli i capitoli da aggiungere. Quelli già presenti (stesso titolo) restano come sono, a meno che tu non li spunti: in quel caso vengono sostituiti dalla nuova versione.</p>' +
-      rows.map(r => '<label class="imp-row"><input type="checkbox" data-n="' + r.n + '"' + (r.ix < 0 ? ' checked' : '') + '><span><strong>' + esc((r.c.icona ? r.c.icona + ' ' : '') + r.c.titolo) + '</strong>' + (r.ix < 0 ? '<span class="imp-tag">nuovo</span>' : '<span class="imp-tag old">già presente (cap. ' + (r.ix + 1) + ')</span>') + '<small>' + r.c.teoria.length + ' paragrafi · ' + ((r.c.aula || []).length + (r.c.casa || []).length) + ' esercizi · ' + (r.c.giochi || []).length + ' giochi · ' + (r.c.schede || []).length + ' schede' + (r.ix >= 0 ? ' · se spuntato sostituisce il capitolo ' + (r.ix + 1) : '') + '</small></span></label>').join('') +
+      rows.map(r => '<label class="imp-row"><input type="checkbox" data-n="' + r.n + '"' + (r.ix < 0 || +r.c.sostituisci >= 1 ? ' checked' : '') + '><span><strong>' + esc((r.c.icona ? r.c.icona + ' ' : '') + r.c.titolo) + '</strong>' + (r.ix < 0 ? '<span class="imp-tag">nuovo</span>' : '<span class="imp-tag old">già presente (cap. ' + (r.ix + 1) + ')</span>') + '<small>' + r.c.teoria.length + ' paragrafi · ' + ((r.c.aula || []).length + (r.c.casa || []).length) + ' esercizi · ' + (r.c.giochi || []).length + ' giochi · ' + (r.c.schede || []).length + ' schede' + '</small><select class="imp-sel" data-imp-ix="' + r.n + '" aria-label="Dove inserire il capitolo" style="margin-top:6px;max-width:100%">' + capOpts(r.ix) + '</select></span></label>').join('') +
       '<p style="margin:10px 0 0"><button type="button" class="btn ghost sm" data-imp="all">Seleziona tutti</button> <button type="button" class="btn ghost sm" data-imp="none">Nessuno</button></p>' +
       (rows.some(r => r.ix < 0 && !(r.c.percorso >= 0 && r.c.percorso < DATA.percorsi.length)) ? '<p style="margin:14px 0 0"><label>I capitoli nuovi vanno nel livello: <select data-imp="lv">' + lv + '</select></label></p>' : '') +
       '<div class="imp-acts"><button type="button" class="btn" data-imp="ok">Aggiungi e pubblica</button><button type="button" class="btn ghost" data-imp="no">Annulla</button><span class="ed-msg" data-imp="msg" aria-live="polite"></span></div></div>';
+    o.addEventListener('change', e => {
+      const sx = e.target.closest('select[data-imp-ix]'); if (!sx) return;
+      const lab = sx.closest('.imp-row'), tg = lab && lab.querySelector('.imp-tag'), v = +sx.value;
+      if (tg) { tg.className = 'imp-tag' + (v >= 0 ? ' old' : ''); tg.textContent = v >= 0 ? 'sostituisce il cap. ' + (v + 1) : 'nuovo'; }
+      const cb = lab && lab.querySelector('input[data-n]'); if (cb) cb.checked = true;
+    });
     o.addEventListener('click', e => {
       const b = e.target.closest('[data-imp]'); if (!b) { if (e.target === o) o.remove(); return; }
       const k = b.getAttribute('data-imp');
       if (k === 'no') { o.remove(); return; }
       if (k === 'all' || k === 'none') { $$('input[data-n]', o).forEach(x => { x.checked = k === 'all'; }); return; }
       if (k !== 'ok') return;
+      $$('select[data-imp-ix]', o).forEach(x => { rows[+x.dataset.impIx].ix = +x.value; });
       const scelti = $$('input[data-n]', o).filter(x => x.checked).map(x => rows[+x.dataset.n]);
+      const dup = scelti.filter(r => r.ix >= 0).map(r => r.ix);
+      if (dup.length !== new Set(dup).size) { $('[data-imp=msg]', o).textContent = 'Due capitoli del file sostituiscono lo stesso capitolo: controlla le scelte.'; return; }
       if (!scelti.length) { $('[data-imp=msg]', o).textContent = 'Spunta almeno un capitolo.'; return; }
       const lvs = $('select[data-imp=lv]', o), prima = JSON.parse(JSON.stringify(DATA.capitoli)), lvn = lvs ? (+lvs.value || 0) : DATA.percorsi.length - 1;
       let nuovi = 0, sost = 0;
@@ -2252,7 +2305,7 @@ const NOTA = (function () {
       h += '<div class="ed-card"><div class="ed-card-h"><strong>Paragrafo ' + (i + 1) + '</strong><span><button type="button" class="mini" data-act="b-up" data-i="' + i + '" aria-label="Sposta su">↑</button><button type="button" class="mini" data-act="b-down" data-i="' + i + '" aria-label="Sposta giù">↓</button><button type="button" class="mini bad" data-act="b-del" data-i="' + i + '">' + (pendingDelete === 'b' + i ? 'Conferma' : 'Elimina') + '</button></span></div>';
       h += fld('Titolo', '<input type="text" data-ed="b.h" data-i="' + i + '" value="' + esc(b.h) + '">');
       h += fld('Testo (usa **parola** per il grassetto, «- » per gli elenchi)', '<textarea rows="5" data-ed="b.p" data-i="' + i + '">' + esc(b.p || '') + '</textarea>');
-      h += fld('Pentagramma (facoltativo)', '<input type="text" data-ed="b.staff" data-i="' + i + '" value="' + esc(b.staff || '') + '" placeholder="t 4/4 C4:q D4:q E4:h ||">');
+      h += fld('Pentagramma (facoltativo)', '<input type="text" data-ed="b.staff" data-i="' + i + '" value="' + esc(b.staff || '') + '" placeholder="t 4/4 C4:q D4:q E4:h ||   ·   terzina: {3 C5:e D5:e E5:e }">');
       h += fld('Didascalia del pentagramma', '<input type="text" data-ed="b.cap" data-i="' + i + '" value="' + esc(b.cap || '') + '">');
       h += '<div class="ed-prev">' + (b.staff ? staff(b.staff, 'Anteprima') : '') + '</div></div>';
     });
