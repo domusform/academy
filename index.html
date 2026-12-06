@@ -815,6 +815,7 @@ body.board-on { overflow: hidden; }
 .prs-gr { border-top: 1px solid var(--line); padding: 12px 0; } .prs-gr-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .prs-gr-h > div { flex: 1; min-width: 200px; display: grid; } .prs-gr-h small { color: var(--muted); font-size: 13px; }
 .prs-cfg { margin-top: 10px; }
+.prs-next { margin-top: 12px; background: var(--fig, #f3f5fa); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; } .prs-next .note { margin: 6px 0 0; }
 .prs-list { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
 .prs-it { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .prs-nm { display: grid; min-width: 160px; } .prs-nm small { color: var(--muted); font-size: 13px; }
@@ -3017,11 +3018,11 @@ const NOTA = (function () {
   }
   const prsBadge = (n, soglia) => '<span class="prs-n' + (n >= soglia ? ' max' : n >= soglia - 1 && n > 0 ? ' warn' : '') + '">' + n + ' / ' + soglia + '</span>';
   function prsCfgForm(g) {
-    const c = g.cfg || {}, oggi = (PRS.doc && PRS.doc.oggi) || '';
+    const c = g.cfg || {}, oggi = (PRS.doc && PRS.doc.oggi) || '', lun = prsLun(oggi);
     return '<form class="prs-cfg" data-form="prs-giorno" data-id="' + esc(g.id) + '"><div class="nu-grid">' +
       fld('Giorno della lezione', '<select name="giorno" required><option value="">— scegli —</option>' + [1, 2, 3, 4, 5, 6, 0].map(d => '<option value="' + d + '"' + (c.giorno === d ? ' selected' : '') + '>' + GIORNI_IT[d] + '</option>').join('') + '</select>') +
       fld('Orario (facoltativo)', '<input name="ora" type="time" value="' + esc(c.ora || '') + '">') +
-      fld('Dal', '<input name="inizio" type="date" value="' + esc(c.inizio || oggi) + '">') +
+      fld('Dal (prima lezione da segnare)', '<input name="inizio" type="date" value="' + esc(c.inizio || lun) + '">') +
       fld('Fino al', '<input name="fine" type="date" value="' + esc(c.fine || '') + '" placeholder="30 giugno">') +
       '</div><div class="row"><button class="btn sm" type="submit">Salva il giorno</button></div></form>';
   }
@@ -3033,7 +3034,7 @@ const NOTA = (function () {
     let t = '', s = '';
     if (senza) { t = 'Imposta il giorno delle lezioni'; s = senza === 1 ? 'Un gruppo non ha ancora il giorno fisso della lezione.' : senza + ' gruppi non hanno ancora il giorno fisso della lezione.'; }
     else if (daFare) { t = daFare === 1 ? 'Una lezione da segnare' : daFare + ' lezioni da segnare'; s = oggiL.length ? 'Oggi: ' + oggiL.map(l => l.nome).join(', ') + '.' : 'Segna presenti e assenti delle lezioni passate.'; }
-    else { t = 'Presenze in ordine'; s = d.lezioni.length ? 'Questa settimana: ' + d.lezioni.map(l => l.nome + ' (' + dataBreve(l.data) + ')').join(', ') + '.' : 'Nessuna lezione in programma questa settimana.'; }
+    else { const pr = d.gruppi.filter(g => g.prossima).sort((x, y) => x.prossima.localeCompare(y.prossima))[0]; t = 'Presenze in ordine'; s = pr ? 'Prossima lezione: ' + pr.nome + ', ' + dataBreve(pr.prossima) + (pr.cfg.ora ? ' alle ' + pr.cfg.ora : '') + '.' : 'Nessuna lezione in programma.'; }
     return '<section class="card msg-home' + (daFare || senza ? ' prs-todo' : '') + '"><div class="msg-home-in"><span class="msg-bell" aria-hidden="true">📋</span><div><h2>' + esc(t) + '</h2><p class="note">' + esc(s) + '</p></div>' + go_('presenze') + ' class="btn">Presenze</a></div></section>';
   }
   /* home dell'allievo: le mie presenze */
@@ -3064,18 +3065,21 @@ const NOTA = (function () {
     if (!d.gruppi.length) return h + '<p class="empty">' + (isSeg() ? 'Non ci sono ancora band o classi di solfeggio.' : 'Non hai band o classi di solfeggio: le presenze valgono solo per questi gruppi.') + '</p>';
     // settimana
     h += '<section class="card"><div class="prs-wk"><button type="button" class="btn ghost sm" data-act="prs-week" data-d="' + esc(prsSomma(d.da, -7)) + '">‹ Precedente</button><div class="prs-wk-t"><strong>Settimana dal ' + esc(dataBreve(d.da)) + ' al ' + esc(dataBreve(d.a)) + '</strong>' + (d.oggi >= d.da && d.oggi <= d.a ? '<small>questa settimana</small>' : '<button type="button" class="mini" data-act="prs-week" data-d="">Torna a oggi</button>') + '</div><button type="button" class="btn ghost sm" data-act="prs-week" data-d="' + esc(prsSomma(d.da, 7)) + '">Successiva ›</button></div>';
+    const segnabili = d.lezioni.filter(l => l.stato !== 'futura').length;
     if (!d.lezioni.length) h += '<p class="note">Nessuna lezione in programma in questa settimana.</p>';
     else h += '<ul class="dc-list">' + d.lezioni.map(l => {
-      const cat = catCorso(l.area), st = l.stato === 'fatta' ? '<span class="dc-f ok">✓ ' + l.presenti + (l.presenti === 1 ? ' presente · ' : ' presenti · ') + l.assenti + (l.assenti === 1 ? ' assente' : ' assenti') + (l.giustificati ? ' · ' + l.giustificati + ' giust.' : '') + '</span>' : l.stato === 'annullata' ? '<span class="dc-f">Non svolta</span>' : l.stato === 'futura' ? '<span class="dc-f">In programma</span>' : '<span class="dc-f prs-todo-f">Da segnare</span>';
+      const cat = catCorso(l.area), st = l.stato === 'fatta' ? '<span class="dc-f ok">✓ ' + l.presenti + (l.presenti === 1 ? ' presente · ' : ' presenti · ') + l.assenti + (l.assenti === 1 ? ' assente' : ' assenti') + (l.giustificati ? ' · ' + l.giustificati + ' giust.' : '') + '</span>' : l.stato === 'annullata' ? '<span class="dc-f">Non svolta</span>' : l.stato === 'futura' ? '<span class="dc-f">In programma · si segna quel giorno</span>' : '<span class="dc-f prs-todo-f">Da segnare</span>';
       return '<li><button type="button" class="dc-row cp-' + cat.c + '" data-act="prs-open" data-id="' + esc(l.gid) + '" data-d="' + esc(l.data) + '"' + (l.stato === 'futura' ? ' disabled' : '') + '><span class="dc-d">' + esc(dataBreve(l.data)) + (l.ora ? '<br>' + esc(l.ora) : '') + '</span><span class="dc-m"><strong>' + esc(l.nome) + '</strong><small>' + esc(cat.t) + (l.stato === 'futura' ? '' : ' · tocca per ' + (l.stato === 'fatta' || l.stato === 'annullata' ? 'modificare' : 'fare l\'appello')) + '</small></span>' + st + '</button></li>';
     }).join('') + '</ul>';
+    const pross = d.gruppi.filter(g => g.prossima).sort((x, y) => x.prossima.localeCompare(y.prossima));
+    if (!segnabili && pross.length) h += '<div class="prs-next"><strong>Prossime lezioni</strong>' + pross.map(g => '<div>' + esc(g.nome) + ' · <b>' + esc(dataBreve(g.prossima)) + (g.cfg.ora ? ' alle ' + esc(g.cfg.ora) : '') + '</b></div>').join('') + '<p class="note">Le presenze si segnano dal giorno della lezione: quel giorno la trovi qui sopra, segnata «Da segnare».</p></div>';
     h += '</section>';
     // gruppi: giorno e lezioni da segnare
     const senza = d.gruppi.filter(g => g.cfg.giorno == null);
     h += '<section class="card"><h2>I gruppi e il giorno della lezione</h2><p class="note">Il giorno è fisso per tutto l\'anno, fino a giugno. Le lezioni compaiono da sole ogni settimana.</p>' + (senza.length ? '<p class="alert warn">' + (senza.length === 1 ? 'Un gruppo non ha' : senza.length + ' gruppi non hanno') + ' ancora il giorno della lezione: impostalo qui sotto.</p>' : '') +
       d.gruppi.map(g => {
         const c = g.cfg, aperto = c.giorno == null || P.cfgOpen[g.id];
-        return '<div class="prs-gr"><div class="prs-gr-h"><div><strong>' + esc(g.nome) + '</strong><small>' + esc(catCorso(g.area).t) + ' · ' + g.allievi + (g.allievi === 1 ? ' allievo' : ' allievi') + (c.giorno != null ? ' · ' + esc(c.giornoNome) + (c.ora ? ' alle ' + esc(c.ora) : '') + ' · limite ' + c.soglia + (c.soglia === 1 ? ' assenza' : ' assenze') + (c.esclusione ? ' (con esclusione)' : '') : '') + '</small></div>' +
+        return '<div class="prs-gr"><div class="prs-gr-h"><div><strong>' + esc(g.nome) + '</strong><small>' + esc(catCorso(g.area).t) + ' · ' + g.allievi + (g.allievi === 1 ? ' allievo' : ' allievi') + (c.giorno != null ? ' · ' + esc(c.giornoNome) + (c.ora ? ' alle ' + esc(c.ora) : '') + ' · dal ' + esc(dataBreve(c.inizio)) + ' al ' + esc(dataBreve(c.fine)) + ' · limite ' + c.soglia + (c.soglia === 1 ? ' assenza' : ' assenze') + (c.esclusione ? ' (con esclusione)' : '') + (g.prossima ? ' · prossima lezione: ' + esc(dataBreve(g.prossima)) : '') : '') + '</small></div>' + (P.saved === g.id ? '<span class="dc-f ok">✓ Giorno salvato</span>' : '') +
           (g.daSegnare ? '<button type="button" class="mini prs-todo-f" data-act="prs-open" data-id="' + esc(g.id) + '" data-d="' + esc(g.ultimaDaSegnare) + '">' + g.daSegnare + ' da segnare</button>' : '') +
           (c.giorno != null ? '<button type="button" class="mini" data-act="prs-cfg" data-id="' + esc(g.id) + '">' + (aperto ? 'Chiudi' : 'Cambia giorno') + '</button>' : '') + '</div>' + (aperto ? prsCfgForm(g) : '') + '</div>';
       }).join('') + '</section>';
@@ -3114,6 +3118,7 @@ const NOTA = (function () {
     }).join('');
     return h + '</section>';
   }
+  function prsLun(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return ''; const dw = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay(); return prsSomma(iso, dw === 0 ? -6 : 1 - dw); }
   function prsSomma(iso, n) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return ''; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + n)); return d.toISOString().slice(0, 10); }
 
   /* ---------- notifiche sul telefono (OneSignal; motore: Notifiche.gs) ---------- */
@@ -4237,8 +4242,8 @@ const NOTA = (function () {
       const P = prsStato(), gid = form.dataset.id;
       P.err = ''; P.msg = 'Salvataggio…'; render();
       tcall('salvaGiornoGruppo', gid, { giorno: fe.giorno.value, ora: fe.ora.value, inizio: fe.inizio.value, fine: fe.fine.value })
-        .then(c => { P.msg = 'Giorno salvato: ' + c.giornoNome + (c.ora ? ' alle ' + c.ora : '') + ', fino al ' + dataBreve(c.fine) + '.'; P.cfgOpen[gid] = false; loadPrsDoc(true); })
-        .catch(e => { P.msg = ''; P.err = e.message; }).then(render);
+        .then(c => { P.msg = 'Giorno salvato: ' + c.giornoNome + (c.ora ? ' alle ' + c.ora : '') + ', dal ' + dataBreve(c.inizio) + ' al ' + dataBreve(c.fine) + '.'; P.saved = gid; P.cfgOpen[gid] = false; loadPrsDoc(true); })
+        .catch(e => { P.msg = ''; P.err = e.message; }).then(() => { render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     } else if (kind === 'prs-regole') {
       const P = prsStato(), gid = form.dataset.id;
       P.err = ''; P.msg = 'Salvataggio…'; render();
