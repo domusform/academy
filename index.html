@@ -2973,6 +2973,8 @@ const NOTA = (function () {
     s.onerror = () => { PUSH.err = 'init'; PUSH.loaded = false; if (isPortal()) render(); };
     document.head.appendChild(s);
     const appId = PUSH.appId;
+    clearTimeout(PUSH.timer);
+    PUSH.timer = setTimeout(() => { if (PUSH && !PUSH.os && !PUSH.err) { PUSH.err = 'init'; PUSH.errMsg = 'OneSignal non risponde.'; if (isPortal()) render(); } }, 20000);
     OneSignalDeferred.push(async function (OS) {
       try {
         await OS.init({ appId: appId, serviceWorkerPath: 'OneSignalSDKWorker.js', serviceWorkerParam: { scope: '/' }, notificationClickHandlerMatch: 'origin', notificationClickHandlerAction: 'navigate' });
@@ -2988,14 +2990,18 @@ const NOTA = (function () {
           toast((n.title ? n.title + ' — ' : '') + (n.body || ''));
           pushAggiorna();
         });
-        await pushLogin();
+        clearTimeout(PUSH.timer);
         if (isPortal()) render();
-      } catch (e) { PUSH.err = 'init'; if (isPortal()) render(); }
+        pushLogin().then(() => { if (isPortal()) render(); });
+      } catch (e) { clearTimeout(PUSH.timer); PUSH.err = 'init'; PUSH.errMsg = String((e && e.message) || e || '').slice(0, 200); try { console.warn('OneSignal init:', e); } catch (x) { } if (isPortal()) render(); }
     });
   }
   async function pushLogin() {
     if (!PUSH || !PUSH.os || !SESS) return;
-    try { if (PUSH.loginUid !== SESS.user.id) { await PUSH.os.login(SESS.user.id); PUSH.loginUid = SESS.user.id; } } catch (e) { }
+    if (PUSH.loginBusy || PUSH.loginUid === SESS.user.id) return;
+    const uid = SESS.user.id; PUSH.loginBusy = true;
+    try { await PUSH.os.login(uid); PUSH.loginUid = uid; } catch (e) { try { console.warn('OneSignal login:', e); } catch (x) { } }
+    PUSH.loginBusy = false;
   }
   function pushLogout() {
     try { if (PUSH && PUSH.os && PUSH.loginUid) PUSH.os.logout(); } catch (e) { }
@@ -3029,7 +3035,7 @@ const NOTA = (function () {
     } else if (PUSH.err === 'nosupport') {
       corpo = 'Questo browser non riceve avvisi. Su Android usa Chrome, su computer Chrome, Edge, Firefox o Safari.';
     } else if (PUSH.err) {
-      corpo = 'Gli avvisi non sono disponibili in questo momento. Riprova più tardi.';
+      corpo = 'Gli avvisi non sono disponibili in questo momento' + (PUSH.errMsg ? ' (' + esc(PUSH.errMsg) + ')' : '') + '. Riprova più tardi.';
     } else {
       corpo = 'Ricevi un avviso sul telefono anche ad app chiusa, ' + cosa + '.';
       btn = '<button type="button" class="btn" data-act="push-on" ' + (PUSH.busy || !PUSH.os ? 'disabled' : '') + '>' + (PUSH.busy ? 'Attivo…' : PUSH.os ? 'Attiva notifiche' : 'Preparo…') + '</button>';
@@ -3420,7 +3426,7 @@ const NOTA = (function () {
       fld('REST API Key', '<input name="key" type="password" autocomplete="new-password" placeholder="' + (q.hasKey ? '(già salvata: lascia vuoto per non cambiarla)' : 'incolla qui la chiave') + '" autocapitalize="none" spellcheck="false">') +
       (adm.pushMsg ? '<p class="alert ' + (adm.pushBad ? 'bad' : 'ok') + '" role="status">' + esc(adm.pushMsg) + '</p>' : '') +
       '<div class="row"><button class="btn" type="submit">Salva</button>' + (q.appId && q.hasKey ? '<button type="button" class="btn ghost" data-act="push-test">Invia una prova a me</button>' : '') + '</div></form>';
-    if (q.appId && q.hasKey) h += '<p class="note">Per la prova devi aver attivato gli avvisi su questo dispositivo: ' + (PUSH && PUSH.on ? '✅ attivi qui.' : PUSH && PUSH.os ? '<button type="button" class="btn ghost sm" data-act="push-on">Attiva notifiche qui</button>' : 'ricarica la pagina dopo aver salvato.') + '</p>';
+    if (q.appId && q.hasKey) h += '<p class="note">Per la prova devi aver attivato gli avvisi su questo dispositivo: ' + (PUSH && PUSH.on ? '✅ attivi qui.' : PUSH && PUSH.os ? '<button type="button" class="btn ghost sm" data-act="push-on">Attiva notifiche qui</button>' : PUSH && PUSH.err ? '⚠️ OneSignal non si è avviato' + (PUSH.errMsg ? ' (' + esc(PUSH.errMsg) + ')' : '') + '. <button type="button" class="btn ghost sm" data-act="push-retry">Riprova</button>' : 'preparo gli avvisi… (qualche secondo)') + '</p>';
     if (q.ultimo) h += '<p class="note">Ultimo avviso: ' + esc(fmtData(q.ultimo.data)) + ' · ' + esc(q.ultimo.titolo || '') + ' · ' + (q.ultimo.ok ? (q.ultimo.destinatari ? q.ultimo.destinatari + ' destinatari, di cui ' : '') + (q.ultimo.count || 0) + ' con le notifiche attive' : '⚠️ ' + esc(q.ultimo.msg || 'errore')) + '</p>';
     return h + '</section>';
   }
@@ -3745,6 +3751,7 @@ const NOTA = (function () {
       case 'showpw': { const on = el.checked; $$('input[type="password"],input[data-pw="1"]', el.closest('form')).forEach(i => { i.type = on ? 'text' : 'password'; i.dataset.pw = '1'; }); return; }
       case 'logout': expire('Sei uscito. A presto!'); pwOpen = false; lastPwd = ''; return;
       case 'push-on': pushAttiva(); return;
+      case 'push-retry': location.reload(); return;
       case 'push-no': try { localStorage.setItem(KEY_PUSHNO + SESS.user.id, '1'); } catch (e) { } render(); toast('Va bene. Puoi attivarle più tardi dal menu, alla voce «Notifiche».'); return;
       case 'push-menu': try { localStorage.removeItem(KEY_PUSHNO + SESS.user.id); } catch (e) { } if (PUSH && PUSH.on) toast('🔔 Le notifiche sono già attive su questo dispositivo.'); else go('portal'); return;
       case 'push-test': if (!adm) return; adm.pushMsg = 'Invio in corso…'; adm.pushBad = false; render(); tcall('provaNotifica').then(r => { adm.pushMsg = r; }).catch(e => { adm.pushMsg = e.message; adm.pushBad = true; }).then(() => { pushStato(); }); return;
