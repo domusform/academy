@@ -807,6 +807,7 @@ body.board-on { overflow: hidden; }
 .msg-top { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
 .side .msg-n { margin-left: 6px; vertical-align: 1px; }
 .msg-home { border-left: 5px solid var(--accent); }
+.push-home { border-left: 5px solid var(--accent); background: linear-gradient(90deg, var(--accent-soft), var(--surface) 70%); }
 .msg-home.new { border-left-color: var(--bad); background: linear-gradient(90deg, var(--bad-soft), var(--surface) 70%); }
 .msg-home-in { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .msg-home-in > div { flex: 1; min-width: 180px; } .msg-home h2 { margin: 0; font-size: 1.15rem; } .msg-home .note { margin: 2px 0 0; }
@@ -1266,6 +1267,7 @@ const NOTA = (function () {
     });
   }
   function expire(msg) {
+    pushLogout();
     pulisciCache(SESS && SESS.user); MSG = null; try { document.title = TITOLO0; } catch (e) { } DPG = null; COMP = null; DC = null; PEND_NEW = null; PRE_P = null; PRE_C = null;
     SESS = null; DATA = null; SEZ = null; PROG = {}; tries = {}; savedT = {}; adm = null; pg = null; PORTAL = null; MAT = null; editing = false; dirty = false; route = { v: 'portal', i: 0, tab: 'teoria' };
     login.msg = msg || 'La sessione è scaduta. Accedi di nuovo.'; login.busy = false;
@@ -2944,6 +2946,118 @@ const NOTA = (function () {
     return '<details class="card dc-det" data-det="prog"' + (DET_OPEN.prog ? ' open' : '') + '><summary><span class="dc-sum-t">Progressi degli allievi</span><span class="dc-sum-s">Percentuali di risposte esatte e allievi da seguire</span></summary>' + c + '</details>';
   }
 
+  /* ---------- notifiche sul telefono (OneSignal; motore: Notifiche.gs) ---------- */
+  let PUSH = null;              // { appId, os, on, perm, err, busy, off, uid }
+  let VAI = null;               // destinazione arrivata da un avviso (#vai=…)
+  const KEY_PUSHNO = 'dfa-push-no';
+  const pushIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const pushStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  function pushInit() {
+    if (!SESS) return;
+    const uid = SESS.user.id;
+    if (PUSH && PUSH.uid === uid && (PUSH.appId || PUSH.off)) { if (PUSH.os) pushLogin(); return; }
+    PUSH = PUSH || {}; PUSH.uid = uid;
+    tcall('infoNotifiche').then(r => {
+      if (!SESS || SESS.user.id !== uid) return;
+      PUSH.appId = (r && r.appId) || ''; PUSH.off = !PUSH.appId;
+      if (PUSH.appId) pushCarica();
+      if (isPortal()) render();
+    }).catch(() => { if (PUSH) PUSH.off = true; });
+  }
+  function pushCarica() {
+    if (PUSH.loaded) { if (PUSH.os) pushLogin(); return; }
+    if (!('serviceWorker' in navigator) || location.protocol !== 'https:') { PUSH.err = 'nosupport'; return; }
+    PUSH.loaded = true;
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    const s = document.createElement('script'); s.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js'; s.defer = true;
+    s.onerror = () => { PUSH.err = 'init'; PUSH.loaded = false; if (isPortal()) render(); };
+    document.head.appendChild(s);
+    const appId = PUSH.appId;
+    OneSignalDeferred.push(async function (OS) {
+      try {
+        await OS.init({ appId: appId, serviceWorkerPath: 'OneSignalSDKWorker.js', serviceWorkerParam: { scope: '/' }, notificationClickHandlerMatch: 'origin', notificationClickHandlerAction: 'navigate' });
+        PUSH.os = OS;
+        try { if (OS.Notifications.isPushSupported && !OS.Notifications.isPushSupported()) PUSH.err = 'nosupport'; } catch (e) { }
+        PUSH.on = !!(OS.User && OS.User.PushSubscription && OS.User.PushSubscription.optedIn);
+        OS.User.PushSubscription.addEventListener('change', ev => { PUSH.on = !!(ev.current && ev.current.optedIn); if (PUSH.on) pushLogin(); if (isPortal()) render(); });
+        // ad app aperta: niente doppione di sistema, solo l'avviso dentro la pagina e i dati aggiornati
+        OS.Notifications.addEventListener('foregroundWillDisplay', ev => {
+          if (document.hidden) return;
+          try { ev.preventDefault(); } catch (e) { }
+          const n = ev.notification || {};
+          toast((n.title ? n.title + ' — ' : '') + (n.body || ''));
+          pushAggiorna();
+        });
+        await pushLogin();
+        if (isPortal()) render();
+      } catch (e) { PUSH.err = 'init'; if (isPortal()) render(); }
+    });
+  }
+  async function pushLogin() {
+    if (!PUSH || !PUSH.os || !SESS) return;
+    try { if (PUSH.loginUid !== SESS.user.id) { await PUSH.os.login(SESS.user.id); PUSH.loginUid = SESS.user.id; } } catch (e) { }
+  }
+  function pushLogout() {
+    try { if (PUSH && PUSH.os && PUSH.loginUid) PUSH.os.logout(); } catch (e) { }
+    if (PUSH) { PUSH.loginUid = null; PUSH.uid = null; PUSH.appId = ''; PUSH.off = false; }
+  }
+  function pushAttiva() {
+    if (!PUSH || !PUSH.os) { toast('Un momento: sto preparando gli avvisi. Riprova tra qualche secondo.'); return; }
+    PUSH.busy = true; render();
+    const OS = PUSH.os;
+    Promise.resolve().then(() => OS.Notifications.requestPermission()).then(() => {
+      const ok = OS.Notifications.permission;
+      if (ok) return Promise.resolve(OS.User.PushSubscription.optIn ? OS.User.PushSubscription.optIn() : null).then(pushLogin).then(() => { PUSH.on = true; toast('🔔 Notifiche attive su questo dispositivo.'); });
+      toast('Gli avvisi sono bloccati: consentili nelle impostazioni del browser per questo sito, poi riprova.');
+    }).catch(() => toast('Non sono riuscito ad attivare gli avvisi. Riprova.')).then(() => { PUSH.busy = false; render(); });
+  }
+  /* dopo un avviso ad app aperta: aggiorna messaggi e compiti senza ricaricare */
+  function pushAggiorna() {
+    msgPoll(true);
+    if (!isPortal()) return;
+    if (route.v === 'portal') { if (isAll()) loadCompiti(); else if (isDoc()) loadDocCompiti(); }
+    else if (route.v === 'materiali' && MAT && MAT.gid) { loadMat(MAT.cart && MAT.cart.cartella ? MAT.cart.cartella.id : ''); loadAss(); }
+  }
+  function pushCard() {
+    if (!SESS || isSeg() || !PUSH || !PUSH.appId || PUSH.on) return '';
+    let no = false; try { no = localStorage.getItem(KEY_PUSHNO + SESS.user.id) === '1'; } catch (e) { }
+    if (no) return '';
+    const cosa = isDoc() ? 'quando un allievo ti scrive un messaggio' : 'quando il docente pubblica un assegno, una nota, carica spartiti o audio, o ti scrive un messaggio';
+    let corpo, btn = '';
+    if (pushIOS() && !pushStandalone()) {
+      corpo = 'Su iPhone e iPad gli avvisi funzionano solo con l\'app sulla schermata Home: in Safari tocca <strong>Condividi</strong> → <strong>Aggiungi alla schermata Home</strong>, poi apri «Didattica DF» da lì e premi «Attiva notifiche».';
+    } else if (PUSH.err === 'nosupport') {
+      corpo = 'Questo browser non riceve avvisi. Su Android usa Chrome, su computer Chrome, Edge, Firefox o Safari.';
+    } else if (PUSH.err) {
+      corpo = 'Gli avvisi non sono disponibili in questo momento. Riprova più tardi.';
+    } else {
+      corpo = 'Ricevi un avviso sul telefono anche ad app chiusa, ' + cosa + '.';
+      btn = '<button type="button" class="btn" data-act="push-on" ' + (PUSH.busy || !PUSH.os ? 'disabled' : '') + '>' + (PUSH.busy ? 'Attivo…' : PUSH.os ? 'Attiva notifiche' : 'Preparo…') + '</button>';
+    }
+    return '<section class="card push-home"><div class="msg-home-in"><span class="msg-bell" aria-hidden="true">🔔</span><div><h2>Attiva le notifiche</h2><p class="note">' + corpo + '</p></div>' + btn + '<button type="button" class="btn ghost sm" data-act="push-no">Non ora</button></div></section>';
+  }
+  /* destinazione dell'avviso toccato: #vai=compiti | g:<gruppo> | msg:<persona> */
+  function leggiVai() {
+    let h = ''; try { h = location.hash || ''; } catch (e) { }
+    const m = /^#vai=([^&]*)/.exec(h); if (!m) return null;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+    let v = ''; try { v = decodeURIComponent(m[1]); } catch (e) { v = ''; }
+    return /^(compiti|g:[\w-]{1,40}|msg:[\w-]{1,40})?$/.test(v) ? (v || 'portal') : null;
+  }
+  function vaiA(v, avvio) {
+    VAI = null;
+    if (!SESS || !v) return false;
+    if (/^msg:/.test(v) && !isSeg()) { msgStato().open = v.slice(4); if (avvio) { route = { v: 'messaggi', i: 0, tab: 'teoria' }; msgCarica(); } else go('messaggi'); return true; }
+    if (/^g:/.test(v)) {
+      MAT = MAT || { gid: '', cart: null, busy: false, err: '', msg: '', del: null };
+      const gid = v.slice(2); if (MAT.gid !== gid) { MAT.gid = gid; MAT.cart = null; ASS = null; }
+      if (avvio) route = { v: 'materiali', i: 0, tab: 'teoria' }; else go('materiali');
+      return true;
+    }
+    if (!avvio) go('portal');
+    return true;
+  }
+
   /* ---------- messaggi tra allievi e docenti (motore: Messaggi.gs) ---------- */
   let MSG = null;               // { n, conv, contatti, busy, off, at, open, sending, err, last, polled }
   const TITOLO0 = document.title;
@@ -2953,7 +3067,7 @@ const NOTA = (function () {
   const msgNome = id => { const c = MSG && ((MSG.conv || []).concat(MSG.contatti || [])).filter(x => x.id === id)[0]; return c ? c.nome : ''; };
   function msgNotifica(u) {
     try {
-      if (!('Notification' in window) || Notification.permission !== 'granted' || !u) return;
+      if (!('Notification' in window) || Notification.permission !== 'granted' || !u || (PUSH && PUSH.on)) return;
       if (!document.hidden && route.v === 'messaggi') return;
       const n = new Notification('Nuovo messaggio' + (u.da ? ' da ' + u.da : ''), { body: u.testo || '', icon: 'icona-192.png', tag: 'dfa-msg' });
       n.onclick = () => { try { window.focus(); } catch (e) { } n.close(); if (SESS) { msgStato().open = u.daId || null; go('messaggi'); } };
@@ -3099,7 +3213,8 @@ const NOTA = (function () {
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     invite: '<circle cx="9" cy="7" r="4"/><path d="M2 21v-1.5A5.5 5.5 0 0 1 7.5 14h3"/><path d="M18 14v7M14.5 17.5h7"/>',
     key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9M16 7l3 3M14 9l2 2"/>',
-    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'
   };
   const navIco = k => '<span class="pn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (NAV_ICO[k] || '') + '</svg></span>';
   const NAV_SEZ = { kids: ['K', 'kids'], basic: ['B', 'basic'], teoria: ['T', 'teoria'], armonia1: ['A1', 'arm'], armonia2: ['A2', 'arm'] };
@@ -3124,6 +3239,7 @@ const NOTA = (function () {
       if (isStaff()) it.push(navItem('p-progressi', 'Progressi allievi', 'chart'));
       if (msgOn()) it.push(msgB());
       if (PORTAL && PORTAL.grp && PORTAL.grp.length) it.push(navItem('materiali', isDoc() ? 'Gruppi, assegni e materiali' : 'Materiali', 'folder'));
+      if (PUSH && PUSH.appId) it.push('<button type="button" class="pn-i" data-act="push-menu">' + navIco('bell') + '<span class="pn-l">Notifiche</span>' + (PUSH.on ? '<span class="pn-c">attive</span>' : '') + '</button>');
       h += navGroup('', it);
     }
     const secs = (PORTAL && PORTAL.secs) || [];
@@ -3134,10 +3250,10 @@ const NOTA = (function () {
   function portalHome() {
     if (!isSeg()) {
       const doc = SESS.user.ruolo === 'docente';
-      if (doc) return pageHead('Domus Form Academy', 'Ciao ' + String(SESS.user.nome).split(' ')[0], 'I tuoi gruppi, gli assegni che hai pubblicato e il materiale didattico.') + waiting() + msgHomeCard() + (PORTAL && PORTAL.secs ? docGruppiCard() + docCompitiCard() + docMaterialeCard() + docProgressiCard() : '');
+      if (doc) return pageHead('Domus Form Academy', 'Ciao ' + String(SESS.user.nome).split(' ')[0], 'I tuoi gruppi, gli assegni che hai pubblicato e il materiale didattico.') + waiting() + msgHomeCard() + pushCard() + (PORTAL && PORTAL.secs ? docGruppiCard() + docCompitiCard() + docMaterialeCard() + docProgressiCard() : '');
       let h = pageHead('Domus Form Academy', 'Ciao ' + String(SESS.user.nome).split(' ')[0], doc ? 'Apri i materiali dei tuoi gruppi e le sezioni di teoria a tua disposizione.' : 'Qui trovi i compiti di tutti i tuoi corsi, le sezioni di studio e i materiali.');
       h += waiting();
-      if (!doc) h += MSG && MSG.n ? msgHomeCard() + compitiCard() : compitiCard() + msgHomeCard();
+      if (!doc) h += (MSG && MSG.n ? msgHomeCard() + compitiCard() : compitiCard() + msgHomeCard()) + pushCard();
       if (PORTAL && PORTAL.secs) {
         h += doc ? (PORTAL.secs.length ? '<section class="card"><h2>Teoria e armonia · supporto didattico</h2><p class="note">Materiale messo a disposizione dei docenti come supporto alla didattica: teoria, esercizi con soluzioni, note per il docente, giochi e schede. È in sola consultazione.</p><div class="sec-grid">' + PORTAL.secs.map(s => secCard(s)).join('') + '</div></section>' : '') + (PORTAL.grp && PORTAL.grp.length ? '' : (PORTAL.secs.length ? '' : '<p class="empty">Non hai ancora nessun gruppo assegnato. Scrivi alla segreteria.</p>')) : PORTAL.secs.length ? '<div class="sec-grid">' + PORTAL.secs.map(s => secCard(s)).join('') + '</div>' : '<p class="empty">Non hai ancora nessuna sezione abilitata. Scrivi alla segreteria.</p>';
         if (doc) h += dpCard();
@@ -3280,7 +3396,33 @@ const NOTA = (function () {
         fld('Indirizzo email per il recupero (lascia vuoto per usare l\'account Google dell\'app)', '<input name="email" type="email" value="' + esc(s.emailRecuperoPers ? s.emailRecupero : '') + '" placeholder="segreteria@domusform.it" autocapitalize="none" spellcheck="false">') +
         '<div class="row"><button class="btn" type="submit">Salva l\'indirizzo</button></div></form></section>';
     }
+    h += pushSegCard();
     return h;
+  }
+
+
+  /* segreteria: configurazione delle notifiche (OneSignal) */
+  function pushStato() {
+    if (!adm) return;
+    tcall('statoNotifiche').then(r => { adm.push = r; }).catch(e => { adm.push = { off: /Operazione non valida/.test(e.message), err: e.message }; }).then(() => { if (route.v === 'p-account') render(); });
+  }
+  function pushSegCard() {
+    const p = adm.push;
+    if (!p) { pushStato(); adm.push = { loading: true }; }
+    const q = adm.push || {};
+    let h = '<section class="card"><h2>🔔 Notifiche sul telefono</h2>';
+    if (q.loading) return h + '<p class="note">Caricamento…</p></section>';
+    if (q.off) return h + '<p class="note">Per attivarle serve il file <strong>Notifiche.gs</strong> nel motore Apps Script.</p></section>';
+    h += '<p class="note">Gli allievi ricevono un avviso quando il docente pubblica un assegno o una nota, carica materiale nel gruppo o scrive loro un messaggio; il docente quando un allievo gli scrive. Servono App ID e REST API Key di OneSignal (Settings → Keys &amp; IDs dell\'app «Didattica»).</p>' +
+      '<p><strong>Stato:</strong> ' + (q.appId && q.hasKey ? '✅ configurate' : '⚪ non configurate') + '</p>' +
+      '<form data-form="push" autocomplete="off">' +
+      fld('OneSignal App ID', '<input name="appid" value="' + esc(q.appId || '') + '" placeholder="es. 1a2b3c4d-…" autocapitalize="none" spellcheck="false">') +
+      fld('REST API Key', '<input name="key" type="password" autocomplete="new-password" placeholder="' + (q.hasKey ? '(già salvata: lascia vuoto per non cambiarla)' : 'incolla qui la chiave') + '" autocapitalize="none" spellcheck="false">') +
+      (adm.pushMsg ? '<p class="alert ' + (adm.pushBad ? 'bad' : 'ok') + '" role="status">' + esc(adm.pushMsg) + '</p>' : '') +
+      '<div class="row"><button class="btn" type="submit">Salva</button>' + (q.appId && q.hasKey ? '<button type="button" class="btn ghost" data-act="push-test">Invia una prova a me</button>' : '') + '</div></form>';
+    if (q.appId && q.hasKey) h += '<p class="note">Per la prova devi aver attivato gli avvisi su questo dispositivo: ' + (PUSH && PUSH.on ? '✅ attivi qui.' : PUSH && PUSH.os ? '<button type="button" class="btn ghost sm" data-act="push-on">Attiva notifiche qui</button>' : 'ricarica la pagina dopo aver salvato.') + '</p>';
+    if (q.ultimo) h += '<p class="note">Ultimo avviso: ' + esc(fmtData(q.ultimo.data)) + ' · ' + esc(q.ultimo.titolo || '') + ' · ' + (q.ultimo.ok ? (q.ultimo.destinatari ? q.ultimo.destinatari + ' destinatari, di cui ' : '') + (q.ultimo.count || 0) + ' con le notifiche attive' : '⚠️ ' + esc(q.ultimo.msg || 'errore')) + '</p>';
+    return h + '</section>';
   }
 
   /* ---------- materiali ---------- */
@@ -3447,7 +3589,16 @@ const NOTA = (function () {
       return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => ko(new Error('Non riesco a leggere il file.')); r.readAsDataURL(f); })
         .then(b64 => tcall('caricaMateriale', MAT.gid, cart, f.name, f.type || 'application/octet-stream', b64)).then(() => { n++; }).catch(e => { MAT.err = e.message; }).then(() => next(i + 1));
     };
-    next(0).then(() => { if (n) MAT.msg = n === 1 ? 'File caricato.' : n + ' file caricati.'; loadMat(cart); });
+    const gid = MAT.gid, primo = files[0] ? files[0].name : '';
+    next(0).then(() => {
+      if (n) {
+        MAT.msg = n === 1 ? 'File caricato.' : n + ' file caricati.';
+        tcall('notificaMateriali', gid, n, n === 1 ? (files.filter(f => f.size <= 15 * 1024 * 1024)[0] || {}).name || primo : primo).then(r => {
+          if (r && r.ok && r.count && MAT && MAT.gid === gid) { MAT.msg += ' Avviso inviato a ' + r.count + (r.count === 1 ? ' allievo.' : ' allievi.'); if (route.v === 'materiali') render(); }
+        }).catch(() => { });
+      }
+      loadMat(cart);
+    });
   }
 
   /* ---------- immagini e audio della teoria ---------- */
@@ -3593,6 +3744,10 @@ const NOTA = (function () {
     switch (act) {
       case 'showpw': { const on = el.checked; $$('input[type="password"],input[data-pw="1"]', el.closest('form')).forEach(i => { i.type = on ? 'text' : 'password'; i.dataset.pw = '1'; }); return; }
       case 'logout': expire('Sei uscito. A presto!'); pwOpen = false; lastPwd = ''; return;
+      case 'push-on': pushAttiva(); return;
+      case 'push-no': try { localStorage.setItem(KEY_PUSHNO + SESS.user.id, '1'); } catch (e) { } render(); toast('Va bene. Puoi attivarle più tardi dal menu, alla voce «Notifiche».'); return;
+      case 'push-menu': try { localStorage.removeItem(KEY_PUSHNO + SESS.user.id); } catch (e) { } if (PUSH && PUSH.on) toast('🔔 Le notifiche sono già attive su questo dispositivo.'); else go('portal'); return;
+      case 'push-test': if (!adm) return; adm.pushMsg = 'Invio in corso…'; adm.pushBad = false; render(); tcall('provaNotifica').then(r => { adm.pushMsg = r; }).catch(e => { adm.pushMsg = e.message; adm.pushBad = true; }).then(() => { pushStato(); }); return;
       case 'pw-open': pwOpen = true; pw = { msg: '', busy: false }; render(); return;
       case 'pw-cancel': pwOpen = false; render(); return;
       case 'reset-cancel': RESET = null; pw = { msg: '', busy: false }; render(); return;
@@ -3889,6 +4044,12 @@ const NOTA = (function () {
         salvaSess();
         pw = { msg: '', busy: false }; startCourse(); toast('Password cambiata. Benvenuto!');
       }).catch(e => { pw.busy = false; pw.msg = e.message; render(); });
+    } else if (kind === 'push') {
+      adm.pushMsg = 'Salvataggio…'; adm.pushBad = false; render();
+      tcall('salvaNotifiche', fe.appid.value.trim(), fe.key.value.trim()).then(r => {
+        adm.push = Object.assign({}, adm.push, r); adm.pushMsg = r.appId ? 'Impostazioni salvate. Ora attiva le notifiche su questo dispositivo e invia una prova.' : 'Notifiche disattivate.';
+        if (PUSH) { PUSH.uid = null; } pushInit();
+      }).catch(e => { adm.pushMsg = e.message; adm.pushBad = true; }).then(render);
     } else if (kind === 'emailrec') {
       adm.setMsg = ''; adm.setMsgBad = false;
       tcall('salvaEmailRecupero', fe.email.value.trim()).then(r => { adm.set.emailRecupero = r.email; adm.set.emailRecuperoPers = r.personalizzata; adm.setMsg = 'Indirizzo di recupero salvato.'; })
@@ -3906,7 +4067,9 @@ const NOTA = (function () {
   function startCourse() {
     DATA = null; SEZ = null; PORTAL = null; MAT = null; adm = null; pg = null; editing = false; dirty = false;
     route = { v: 'portal', i: 0, tab: 'teoria' };
+    const v = VAI || leggiVai(); if (v) vaiA(v, true);
     loadPortal();
+    pushInit();
   }
   function accessoDaLink() {
     let h = ''; try { h = location.hash || ''; } catch (e) { }
@@ -3960,7 +4123,10 @@ const NOTA = (function () {
       if (SESS.user.cambio) { pw = { msg: '', busy: false }; render(); } else startCourse();
     }).catch(() => { try { localStorage.removeItem(KEY_S); } catch (e) { } render(); });
   }
-  window.addEventListener('hashchange', () => { if (/^#(acc|reset)=/.test(location.hash)) location.reload(); });
+  window.addEventListener('hashchange', () => {
+    if (/^#(acc|reset)=/.test(location.hash)) { location.reload(); return; }
+    if (/^#vai=/.test(location.hash)) { const v = leggiVai(); if (!v) return; if (SESS && PORTAL) { vaiA(v, false); pushAggiorna(); } else VAI = v; }
+  });
   boot();
 })();
 
