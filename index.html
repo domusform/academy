@@ -582,6 +582,12 @@ details.dc-det .card { border: 0; box-shadow: none; padding: 0; margin: 0; backg
 /* ===== Teoria Musicale Kids: animazioni e lavagna ===== */
 .board-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 22px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 14px; background: var(--surface); }
 .board-bar span { color: var(--muted); font-size: .92rem; flex: 1 1 220px; }
+/* scarica la sezione: teoria completa ed esercizi, con frontespizio */
+.dl-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 26px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.dl-box h2 { font-size: 1.05rem; margin: 0; flex: 1 1 100%; }
+.dl-box .dl-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.dl-box p { margin: 0; color: var(--muted); font-size: .88rem; flex: 1 1 100%; }
+.n-dl { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 2px; }
 .kd { margin: 18px 0 8px; padding: 18px; border-radius: 22px; background: var(--surface); border: 2px solid var(--line); text-align: center; --k1: #E5484D; --k2: #F2872F; --k3: #2F9E50; --k4: #4B5BD6; }
 .kd * { min-width: 0; }
 .kd-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 14px 0 4px; }
@@ -2013,6 +2019,144 @@ const NOTA = (function () {
   }
 
 
+  /* ---------- scarica tutta la sezione: teoria completa / tutti gli esercizi, con frontespizio ---------- */
+  const DFA_CURATORE = 'M° Ciro Palella';
+  function dlBoxHTML() {
+    return '<section class="dl-box" aria-label="Scarica la sezione"><h2>📥 Scarica la sezione completa</h2><div class="dl-btns">' +
+      '<button type="button" class="btn" data-act="dlsez" data-w="teoria">📘 Tutta la parte teorica</button>' +
+      '<button type="button" class="btn" data-act="dlsez" data-w="esercizi">📝 Tutti gli esercizi</button>' +
+      (showT() ? '<button type="button" class="btn ghost" data-act="dlsez" data-w="esercizi" data-sol="1">🔑 Esercizi con soluzioni</button>' : '') +
+      '</div><p>Si apre il documento con il frontespizio della Domus Form Academy: premi «Salva in PDF» (scegli «Salva come PDF» come stampante) oppure stampalo.</p></section>';
+  }
+  function annoDid() { const d = new Date(), y = d.getFullYear(); return d.getMonth() >= 7 ? y + '/' + (y + 1) : (y - 1) + '/' + y; }
+  function capsPerLivello() {
+    return DATA.percorsi.map((p, pi) => ({ p: p, pi: pi, chs: DATA.capitoli.map((c, i) => [c, i]).filter(x => x[0].percorso === pi) })).filter(g => g.chs.length);
+  }
+  function coverHTML(sottotitolo, nota) {
+    const kd = isKids();
+    return '<section class="dfa-cover"><div class="dfa-cv-top">' + (window.DFA_LOGO ? '<img class="dfa-cv-logo" src="' + window.DFA_LOGO + '" alt="Domus Form">' : '') +
+      '<div class="dfa-cv-brand">Domus Form Academy</div><div class="dfa-cv-line"></div></div>' +
+      '<div class="dfa-cv-mid">' + (kd ? '<div class="dfa-cv-dm">' + domussino('ciao', 0, 'svg') + '</div>' : '<div class="dfa-cv-staff" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>') +
+      '<div class="dfa-cv-sez">' + esc(SEZ ? SEZ.nome : 'Teoria musicale') + '</div><div class="dfa-cv-sub">' + esc(sottotitolo) + '</div>' + (nota ? '<div class="dfa-cv-nota">' + esc(nota) + '</div>' : '') + '</div>' +
+      '<div class="dfa-cv-bot"><div class="dfa-cv-cura">a cura del</div><div class="dfa-cv-auth">' + esc(DFA_CURATORE) + '</div><div class="dfa-cv-year">Anno didattico ' + annoDid() + '</div></div></section>';
+  }
+  function tocHTML(pref) {
+    return '<section class="dfa-toc"><h2>Indice</h2>' + capsPerLivello().map(g => '<div class="dfa-toc-lv"><h3>' + esc(g.p.nome) + '</h3><ol>' +
+      g.chs.map(x => '<li><a href="#' + pref + (x[1] + 1) + '"><span class="dfa-toc-n">' + (x[1] + 1) + '</span>' + esc(x[0].titolo) + '</a></li>').join('') + '</ol></div>').join('') + '</section>';
+  }
+  /* stile comune del frontespizio e della barra «Salva in PDF» */
+  const DOC_CSS = '@page{size:A4;margin:14mm 14mm 16mm}' +
+    '.dfa-pbar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border-bottom:1px solid #ddd;padding:10px 0;margin-bottom:12px;font:14px/1.4 system-ui,sans-serif}.dfa-pbar button{font:inherit;font-weight:700;padding:9px 16px;border-radius:9px;border:2px solid #3446D6;background:#3446D6;color:#fff;cursor:pointer}.dfa-pbar span{color:#555;flex:1 1 260px}@media print{.dfa-pbar{display:none}}' +
+    '.dfa-cover{min-height:265mm;display:flex;flex-direction:column;justify-content:space-between;text-align:center;padding:10mm 6mm;break-after:page;page-break-after:always;border:3px double #3446D6;border-radius:6px;box-sizing:border-box;font-family:Georgia,"Times New Roman",serif;color:#171E3B}' +
+    '.dfa-cv-logo{max-height:34mm;max-width:70%;display:block;margin:0 auto 6mm}.dfa-cv-brand{font-size:30px;font-weight:700;letter-spacing:3px;text-transform:uppercase}.dfa-cv-line{width:60%;height:3px;background:#3446D6;margin:6mm auto 0}' +
+    '.dfa-cv-mid{display:flex;flex-direction:column;align-items:center;gap:5mm}.dfa-cv-sez{font-size:44px;font-weight:700;line-height:1.1}.dfa-cv-sub{font-size:22px;font-style:italic;color:#3446D6}.dfa-cv-nota{font:600 13px/1.4 system-ui,sans-serif;color:#B42E24;border:1.5px solid #B42E24;border-radius:6px;padding:4px 10px}' +
+    '.dfa-cv-staff{width:70%;display:grid;gap:7px;margin-bottom:6mm}.dfa-cv-staff span{display:block;height:2px;background:#6B7394}.dfa-cv-dm{width:46mm}' +
+    '.dfa-cv-cura{font-size:15px;font-style:italic;color:#566082}.dfa-cv-auth{font-size:28px;font-weight:700;margin:2mm 0 6mm}.dfa-cv-year{font:600 13px/1.4 system-ui,sans-serif;color:#566082;letter-spacing:.5px}' +
+    '.dfa-toc{break-after:page;page-break-after:always}.dfa-toc h2{font-size:26px;border-bottom:3px solid #3446D6;padding-bottom:6px}.dfa-toc h3{font-size:16px;margin:16px 0 6px;color:#3446D6}.dfa-toc ol{list-style:none;padding:0;margin:0;columns:2;column-gap:28px}.dfa-toc li{break-inside:avoid;padding:3px 0;border-bottom:1px dotted #bbb}.dfa-toc a{color:inherit;text-decoration:none}.dfa-toc-n{display:inline-block;min-width:26px;font-weight:800;color:#3446D6}' +
+    '.dfa-run{display:flex;justify-content:space-between;font:600 11px/1.3 system-ui,sans-serif;color:#666;border-bottom:1px solid #ccc;padding-bottom:4px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.4px}' +
+    '.dfa-chap{break-before:page;page-break-before:always}.dfa-chap:first-of-type{break-before:auto}';
+  const pbarHTML = cosa => '<div class="dfa-pbar"><button type="button" onclick="window.print()">⬇️ Salva in PDF / Stampa</button><span>Per scaricarlo scegli <b>«Salva come PDF»</b> come stampante. ' + cosa + '</span></div>';
+
+  function teoriaDoc() {
+    const css = $$('style').map(x => x.textContent).join('\n');
+    const kd = isKids(), sez = SEZ ? SEZ.nome : 'Teoria musicale';
+    const fix = 'html,body{background:#fff!important}body{margin:0;padding:18px 22px;max-width:900px;margin-inline:auto;color:#171E3B}' +
+      '.kd,.play,.aud audio,.dm-peek{display:none!important}*{animation:none!important;transition:none!important}' +
+      '.blk{break-inside:auto}.fig,.remember,.tbl-wrap,.syms,figure,.dm-say{break-inside:avoid;page-break-inside:avoid}h3{break-after:avoid;page-break-after:avoid}.ch-h{margin-bottom:14px}' +
+      '.aud{border:1px dashed #bbb;border-radius:10px;padding:6px 10px;font-size:.9rem;color:#566082}.gl{columns:2;column-gap:24px}.gl>div{break-inside:avoid;margin-bottom:8px}.gl dt{font-weight:800}.gl dd{margin:0 0 0 0}' +
+      '@media print{body{padding:0;max-width:none}.tbl-wrap{overflow:visible}}';
+    let body = coverHTML('Parte teorica') + tocHTML('cap-');
+    capsPerLivello().forEach(g => g.chs.forEach(x => {
+      const ch = x[0], i = x[1], lv = g.p;
+      let h = '<article class="dfa-chap" id="cap-' + (i + 1) + '"><div class="dfa-run"><span>Domus Form Academy · ' + esc(sez) + '</span><span>' + esc(lv.nome || '') + '</span></div>';
+      h += '<header class="ch-h ' + (LEVEL_CLASS[ch.percorso] || '') + '"><h1><span class="ch-no">' + (i + 1) + '</span>' + esc(ch.titolo) + '</h1>';
+      if (ch.obiettivi && ch.obiettivi.length) h += '<div class="obj"><strong>Alla fine saprai:</strong><ul>' + ch.obiettivi.map(o => '<li>' + esc(o) + '</li>').join('') + '</ul></div>';
+      h += '</header>';
+      if (kd && ch.dom) h += domSay(ch.dom, 'ciao');
+      h += ch.teoria.map(b => blockHTML(Object.assign({}, b, { anim: null, play: null }))).join('');
+      if (ch.ricorda && ch.ricorda.length) h += '<aside class="remember"><h3>Da ricordare</h3><ul>' + ch.ricorda.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul></aside>';
+      if (showT() && ch.docente) h += '<aside class="tnote"><h3>Nota per il docente</h3>' + md(ch.docente) + '</aside>';
+      body += h + '</article>';
+    }));
+    const g = DATA.glossario || [];
+    if (g.length) body += '<article class="dfa-chap" id="glossario"><div class="dfa-run"><span>Domus Form Academy · ' + esc(sez) + '</span><span>Glossario</span></div><header class="ch-h"><h1>Glossario</h1></header><dl class="gl">' + g.map(x => '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>').join('') + '</dl></article>';
+    // immagini della teoria: si usano quelle già caricate; gli audio si ascoltano nell'app
+    body = body.replace(/<img data-media="([^"]*)" src="[^"]*"/g, (m, n) => { const u = MEDIA[String(n).split('/').pop()]; return u ? '<img src="' + u + '"' : '<img style="display:none"'; })
+      .replace(/<audio[^>]*>[\s\S]*?<\/audio>/g, '<span> · ascolto disponibile nell\'app</span>');
+    return '<!doctype html><html lang="it" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Domus Form Academy - ' + esc(sez) + ' - Teoria</title><style>' + css + '\n' + DOC_CSS + fix + '</style></head><body' + (kd ? ' class="kids"' : '') + '>' + pbarHTML('Contiene frontespizio, indice, tutti i capitoli' + (g.length ? ' e il glossario' : '') + '.') + body + '</body></html>';
+  }
+
+  function eserciziDoc(withSol) {
+    const sez = SEZ ? SEZ.nome : 'Teoria musicale';
+    const css = 'body{font:15px/1.5 "Nunito",system-ui,sans-serif;color:#111;margin:0;padding:18px 22px;max-width:860px;margin-inline:auto;--staff:#444;background:#fff}@media print{body{padding:0;max-width:none}}' +
+      'h1{font-size:23px;margin:2px 0 4px}.ex-blk{margin:16px 0 6px;padding:6px 12px;background:#E6E9FC;border-left:5px solid #3446D6;border-radius:6px;font-weight:800;break-after:avoid;page-break-after:avoid}.ex-blk small{font-weight:600;color:#555;margin-left:8px}' +
+      '.e{display:flex;gap:12px;margin:0 0 16px;break-inside:avoid;page-break-inside:avoid}.n{flex:none;width:28px;height:28px;border:2px solid #3446D6;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px}.b{flex:1;min-width:0}.q p{margin:0 0 6px}.f{margin:6px 0}' +
+      '.o{list-style:none;padding:0;margin:6px 0;display:grid;gap:5px}.bx{display:inline-block;width:14px;height:14px;border:1.5px solid #333;border-radius:3px;vertical-align:-2px;margin-right:8px}.ln{border-bottom:1px solid #999;height:26px}' +
+      '.stf{display:block;color:#111;max-width:100%;height:auto}.sl,.lg{fill:var(--staff)}.hole{fill:#fff}.tie{fill:#111}.ts{font-family:Georgia,serif;font-weight:700}' +
+      '.meta{display:flex;gap:18px;margin:8px 0 12px;font-size:14px}.meta span{flex:1;border-bottom:1px solid #777;padding-bottom:2px;color:#555}' +
+      '.sols h1{font-size:24px;border-bottom:3px solid #B42E24;padding-bottom:6px}.sols h2{font-size:17px;margin:18px 0 4px;color:#3446D6}.sols h3{font-size:14px;margin:10px 0 4px}.sols ol{margin:0 0 6px;padding-left:24px}.sols li{margin:2px 0;break-inside:avoid}';
+    const domHTML = e => {
+      let h = '<div class="q">' + md(e.q) + '</div>';
+      if (e.staff) h += '<div class="f">' + staff(e.staff, 'Pentagramma') + '</div>';
+      if (e.tipo === 'scelta') h += '<ul class="o">' + (e.opz || []).map((o, j) => '<li><span class="bx"></span><b>' + 'ABCD'[j] + '</b> ' + esc(o) + '</li>').join('') + '</ul>';
+      else h += '<div class="ln"></div><div class="ln"></div><div class="ln"></div>';
+      return h;
+    };
+    const solHTML = ex => '<ol>' + ex.map(e => '<li>' + (e.tipo === 'scelta' && e.ok != null ? '<b>' + esc('ABCD'[e.ok]) + '.</b> ' : '') + esc(e.sol || '') + '</li>').join('') + '</ol>';
+    let body = coverHTML(withSol ? 'Esercizi con soluzioni' : 'Esercizi', withSol ? 'Copia riservata al docente' : '') + tocHTML('es-');
+    let sols = '';
+    capsPerLivello().forEach(g => g.chs.forEach(x => {
+      const ch = x[0], i = x[1];
+      let h = '<article class="dfa-chap" id="es-' + (i + 1) + '"><div class="dfa-run"><span>Domus Form Academy · ' + esc(sez) + '</span><span>Esercizi · Capitolo ' + (i + 1) + '</span></div><h1>' + (i + 1) + '. ' + esc(ch.titolo) + '</h1><div class="meta"><span>Nome:</span><span>Data:</span></div>';
+      let sh = '';
+      ['aula', 'casa'].forEach(tab => {
+        const nb = nBlk(ch, tab);
+        for (let b = 0; b < nb; b++) {
+          const rg = DPE() ? blkRange(ch, tab, b) : [0, ch[tab].length], ex = ch[tab].slice(rg[0], rg[1]);
+          if (!ex.length) continue;
+          const tit = DPE() ? 'Esercizio ' + esNum(ch, tab, b) + ' · ' + (tab === 'aula' ? 'in aula' : 'a casa') : (tab === 'aula' ? 'Esercizi in aula' : 'Esercizi a casa');
+          h += '<div class="ex-blk">' + tit + '<small>' + ex.length + ' domande</small></div>' + ex.map((e, k) => '<div class="e"><div class="n">' + (k + 1) + '</div><div class="b">' + domHTML(e) + '</div></div>').join('');
+          if (withSol) sh += '<h3>' + tit + '</h3>' + solHTML(ex);
+        }
+      });
+      if (withSol && sh) sols += '<h2>' + (i + 1) + '. ' + esc(ch.titolo) + '</h2>' + sh;
+      body += h + '</article>';
+    }));
+    if (withSol && sols) body += '<article class="dfa-chap sols" id="soluzioni"><div class="dfa-run"><span>Domus Form Academy · ' + esc(sez) + '</span><span>Soluzioni per il docente</span></div><h1>Soluzioni</h1>' + sols + '</article>';
+    return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Domus Form Academy - ' + esc(sez) + ' - Esercizi' + (withSol ? ' con soluzioni' : '') + '</title><style>' + DOC_CSS + css + '</style></head><body>' + pbarHTML('Contiene frontespizio, indice e tutti gli esercizi in aula e a casa di ogni capitolo' + (withSol ? ', con le soluzioni in fondo' : '') + '.') + body + '</body></html>';
+  }
+
+  function mediaTeoria() { // carica prima le immagini dei capitoli, così finiscono nel documento
+    const names = [];
+    DATA.capitoli.forEach(c => (c.teoria || []).forEach(b => { if (b.img && b.img.src) { const n = String(b.img.src).split('/').pop(); if (!MEDIA[n] && names.indexOf(n) < 0) names.push(n); } }));
+    return Promise.all(names.map(n => (MEDIA_BUSY[n] || (MEDIA_BUSY[n] = tcall('leggiMedia', n).then(r => {
+      const bin = atob(r.b64), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      MEDIA[n] = URL.createObjectURL(new Blob([bytes], { type: r.mime }));
+    }))).catch(() => { delete MEDIA_BUSY[n]; })));
+  }
+  function dlSezione(cosa, withSol) {
+    if (!DATA || !DATA.capitoli || !DATA.capitoli.length) { toast('Nessun capitolo da scaricare.'); return; }
+    if (withSol && !showT()) withSol = false;
+    const nome = 'DomusForm-Academy-' + String(SEZ ? SEZ.nome : 'Teoria').replace(/[^A-Za-z0-9À-ÿ]+/g, '-') + '-' + (cosa === 'teoria' ? 'Teoria' : 'Esercizi' + (withSol ? '-con-soluzioni' : ''));
+    // la finestra si apre subito (al clic), poi si riempie: così il browser non la blocca
+    let w = null;
+    try { w = window.open('', '_blank'); } catch (e) { w = null; }
+    if (w) { try { w.document.write('<!doctype html><meta charset="utf-8"><title>Preparo il documento…</title><p style="font:16px system-ui,sans-serif;padding:30px">Preparo il documento della Domus Form Academy…</p>'); } catch (e) { } }
+    toast('Preparo il documento…');
+    const fatto = html => {
+      if (w && !w.closed) { try { w.document.open(); w.document.write(html); w.document.close(); return; } catch (e) { try { w.close(); } catch (e2) { } } }
+      openHtml(html, nome + '.html');
+    };
+    const pronto = cosa === 'teoria' ? mediaTeoria() : Promise.resolve();
+    pronto.catch(() => { }).then(() => {
+      let html;
+      try { html = cosa === 'teoria' ? teoriaDoc() : eserciziDoc(withSol); } catch (e) { if (w) try { w.close(); } catch (e2) { } toast('Non riesco a preparare il documento.'); return; }
+      fatto(html);
+    });
+  }
+
+
   /* ---------- importa capitoli da un file .json (solo segreteria) ---------- */
   const normT = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^(il|lo|la|i|gli|le|l')\s*/, '').replace(/[^a-z0-9]+/g, ' ').trim();
   function impScegli() {
@@ -2205,6 +2349,7 @@ const NOTA = (function () {
       h += '</ol></div>';
     });
     h += go_('glossario') + ' class="n-home ' + (route.v === 'gloss' ? 'cur' : '') + '">Glossario</a>';
+    h += '<div class="n-sep">Scarica</div><div class="n-dl"><button type="button" class="btn ghost n-add" data-act="dlsez" data-w="teoria">📘 Tutta la teoria</button><button type="button" class="btn ghost n-add" data-act="dlsez" data-w="esercizi">📝 Tutti gli esercizi</button></div>';
     if (isStaff()) {
       h += '<div class="n-sep">Gestione</div>' + go_('progressi') + ' class="n-home ' + (route.v === 'progressi' ? 'cur' : '') + '">Progressi degli allievi</a>';
     }
@@ -2216,6 +2361,7 @@ const NOTA = (function () {
     const t = totals();
     let h = '<section class="hero"><p class="eyebrow">Domus Form Academy</p><h1>' + esc(SEZ ? SEZ.nome : 'Teoria musicale') + '</h1><p class="lead">' + t.cap + ' capitoli, ' + t.ex + ' esercizi da fare in aula e a casa. Studia la teoria, esercitati e stampa le schede.</p><div class="hero-staff" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>' + (isKids() ? domSay('Ciao! Sono **Domussino**, la casetta musicale della Domus. Ti accompagno in ogni lezione, in ogni esercizio e in ogni scheda: impariamo la musica giocando!', 'ciao', 'big') : '') + '</section>';
     if (SESS.user.ruolo === 'docente') h += TEACH_BANNER;
+    h += dlBoxHTML();
     h += '<div class="levels">';
     DATA.percorsi.forEach((p, pi) => {
       const chs = DATA.capitoli.map((c, i) => [c, i]).filter(x => x[0].percorso === pi);
@@ -3470,6 +3616,7 @@ const NOTA = (function () {
       case 'ts-redo': rifaiTest(el.dataset.t, el.dataset.b === '' ? null : +el.dataset.b); break;
       case 'ts-retry': riprovaTest(el.dataset.t, el.dataset.b === '' ? null : +el.dataset.b); break;
       case 'sch': { const i = +el.dataset.i; if (ch.schede && ch.schede[i]) openHtml(schedaDoc(ch, i, !!el.dataset.sol), 'DomusForm-Kids-Cap' + (route.i + 1) + '-Scheda' + (i + 1) + (el.dataset.sol ? '-Soluzioni' : '') + '.html'); break; }
+      case 'dlsez': dlSezione(el.dataset.w, !!el.dataset.sol); break;
       case 'dl': openSheet(ch, el.dataset.t, !!el.dataset.sol, el.dataset.b != null ? +el.dataset.b : null); break;
       case 'blk': if (ch) { blkSel[ch.id + '-' + el.dataset.t] = +el.dataset.b; render(); const pn = $('.tabs'); if (pn) pn.scrollIntoView({ block: 'start' }); } break;
       case 'board': boardOpen(DATA.capitoli[route.i], route.i + 1); break;
