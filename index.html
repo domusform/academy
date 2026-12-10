@@ -2213,6 +2213,18 @@ const NOTA = (function () {
   // file di correzione: modificano solo alcune parti di un capitolo esistente (domande, paragrafi, titolo, obiettivi, «Da ricordare», nota per il docente)
   const impPatch = c => !Array.isArray(c.teoria) && ['domande', 'paragrafi', 'inserisci', 'nuovoTitolo', 'obiettivi', 'ricorda', 'docente'].some(k => c[k] != null);
   const impPulisci = (o, base) => { const x = Object.assign({}, base || {}, o); delete x.se; delete x.dopo; Object.keys(x).forEach(k => { if (x[k] === null) delete x[k]; }); return x; };
+  function impRiassunto(c) { // descrizione di un file di correzione nella finestra di conferma
+    const d = c.domande || {}, nd = Object.keys(d.aula || {}).length + Object.keys(d.casa || {}).length;
+    const P = c.paragrafi || {}, np = Object.keys(P).filter(k => P[k]).length, nt = Object.keys(P).filter(k => P[k] === null).length, ni = (c.inserisci || []).length;
+    const v = [];
+    if (c.nuovoTitolo) v.push('nuovo titolo: «' + esc(c.nuovoTitolo) + '»');
+    if (ni) v.push(ni + (ni === 1 ? ' paragrafo nuovo' : ' paragrafi nuovi'));
+    if (np) v.push(np + (np === 1 ? ' paragrafo modificato' : ' paragrafi modificati'));
+    if (nt) v.push(nt + (nt === 1 ? ' paragrafo tolto' : ' paragrafi tolti'));
+    if (nd) v.push(nd + (nd === 1 ? ' domanda corretta' : ' domande corrette'));
+    if (c.obiettivi || c.ricorda || c.docente != null) v.push('obiettivi / «Da ricordare» / nota docente aggiornati');
+    return 'Correzione: ' + (v.join(' · ') || 'nessuna modifica') + '. Il resto del capitolo non cambia.';
+  }
   function impControlla(r) { // i paragrafi indicati con «se» devono avere ancora quel titolo
     const v = DATA.capitoli[r.ix], P = r.c.paragrafi || {};
     for (const n of Object.keys(P)) {
@@ -2254,7 +2266,7 @@ const NOTA = (function () {
     const lv = DATA.percorsi.map((p, i) => '<option value="' + i + '"' + (i === DATA.percorsi.length - 1 ? ' selected' : '') + '>' + esc(p.nome) + '</option>').join('');
     const o = document.createElement('div'); o.id = 'imp'; o.className = 'imp-ov';
     o.innerHTML = '<div class="imp-box" role="dialog" aria-modal="true" aria-label="Importa capitoli"><h2>Importa capitoli</h2><p class="note">Sezione: <strong>' + esc(SEZ.nome) + '</strong>. Scegli i capitoli da aggiungere. Quelli già presenti (stesso titolo) restano come sono, a meno che tu non li spunti: in quel caso vengono sostituiti dalla nuova versione.</p>' +
-      rows.map(r => '<label class="imp-row"><input type="checkbox" data-n="' + r.n + '"' + (r.ix < 0 || +r.c.sostituisci >= 1 ? ' checked' : '') + '><span><strong>' + esc((r.c.icona ? r.c.icona + ' ' : '') + r.c.titolo) + '</strong>' + (r.ix < 0 ? '<span class="imp-tag">nuovo</span>' : '<span class="imp-tag old">già presente (cap. ' + (r.ix + 1) + ')</span>') + '<small>' + r.c.teoria.length + ' paragrafi · ' + ((r.c.aula || []).length + (r.c.casa || []).length) + ' esercizi · ' + (r.c.giochi || []).length + ' giochi · ' + (r.c.schede || []).length + ' schede' + '</small><select class="imp-sel" data-imp-ix="' + r.n + '" aria-label="Dove inserire il capitolo" style="margin-top:6px;max-width:100%">' + capOpts(r.ix) + '</select></span></label>').join('') +
+      rows.map(r => '<label class="imp-row"><input type="checkbox" data-n="' + r.n + '"' + (r.ix < 0 || +r.c.sostituisci >= 1 ? ' checked' : '') + '><span><strong>' + esc((r.c.icona ? r.c.icona + ' ' : '') + r.c.titolo) + '</strong>' + (r.ix < 0 ? '<span class="imp-tag">nuovo</span>' : '<span class="imp-tag old">già presente (cap. ' + (r.ix + 1) + ')</span>') + '<small>' + (Array.isArray(r.c.teoria) ? r.c.teoria.length + ' paragrafi · ' + ((r.c.aula || []).length + (r.c.casa || []).length) + ' esercizi · ' + (r.c.giochi || []).length + ' giochi · ' + (r.c.schede || []).length + ' schede' : impRiassunto(r.c)) + '</small><select class="imp-sel" data-imp-ix="' + r.n + '" aria-label="Dove inserire il capitolo" style="margin-top:6px;max-width:100%">' + capOpts(r.ix) + '</select></span></label>').join('') +
       '<p style="margin:10px 0 0"><button type="button" class="btn ghost sm" data-imp="all">Seleziona tutti</button> <button type="button" class="btn ghost sm" data-imp="none">Nessuno</button></p>' +
       (rows.some(r => r.ix < 0 && !(r.c.percorso >= 0 && r.c.percorso < DATA.percorsi.length)) ? '<p style="margin:14px 0 0"><label>I capitoli nuovi vanno nel livello: <select data-imp="lv">' + lv + '</select></label></p>' : '') +
       '<div class="imp-acts"><button type="button" class="btn" data-imp="ok">Aggiungi e pubblica</button><button type="button" class="btn ghost" data-imp="no">Annulla</button><span class="ed-msg" data-imp="msg" aria-live="polite"></span></div></div>';
