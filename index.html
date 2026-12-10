@@ -2210,6 +2210,22 @@ const NOTA = (function () {
 
   /* ---------- importa capitoli da un file .json (solo segreteria) ---------- */
   const normT = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^(il|lo|la|i|gli|le|l')\s*/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  // file di correzione: modificano solo alcune parti di un capitolo esistente (domande, paragrafi, titolo, obiettivi, «Da ricordare», nota per il docente)
+  const impPatch = c => !Array.isArray(c.teoria) && ['domande', 'paragrafi', 'inserisci', 'nuovoTitolo', 'obiettivi', 'ricorda', 'docente'].some(k => c[k] != null);
+  const impPulisci = (o, base) => { const x = Object.assign({}, base || {}, o); delete x.se; delete x.dopo; Object.keys(x).forEach(k => { if (x[k] === null) delete x[k]; }); return x; };
+  function impControlla(r) { // i paragrafi indicati con «se» devono avere ancora quel titolo
+    const v = DATA.capitoli[r.ix], P = r.c.paragrafi || {};
+    for (const n of Object.keys(P)) {
+      const b = v.teoria[+n - 1], m = P[n];
+      if (!b) return 'Nel cap. ' + (r.ix + 1) + ' non c\'è il paragrafo ' + n + '.';
+      if (m && m.se && normT(b.h) !== normT(m.se)) return 'Nel cap. ' + (r.ix + 1) + ' il paragrafo ' + n + ' non è più «' + m.se + '» ma «' + b.h + '»: il file non va bene per questa versione del capitolo.';
+    }
+    for (const x of (Array.isArray(r.c.inserisci) ? r.c.inserisci : [])) { // «se» qui = titolo del paragrafo dopo cui inserire
+      const d = v.teoria[+x.dopo - 1];
+      if (x.se && (!d || normT(d.h) !== normT(x.se))) return 'Nel cap. ' + (r.ix + 1) + ' il paragrafo ' + x.dopo + ' non è più «' + x.se + '»: il file non va bene per questa versione del capitolo.';
+    }
+    return '';
+  }
   function impScegli() {
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
     inp.onchange = () => {
@@ -2218,7 +2234,7 @@ const NOTA = (function () {
       rd.onload = () => {
         let j; try { j = JSON.parse(String(rd.result || '')); } catch (e) { toast('Il file non è valido: serve il file .json dei capitoli.'); return; }
         const caps = Array.isArray(j) ? j : (j && Array.isArray(j.capitoli) ? j.capitoli : null);
-        if (!caps || !caps.length || !caps.every(c => c && c.titolo && Array.isArray(c.teoria))) { toast('Nel file non ci sono capitoli da importare.'); return; }
+        if (!caps || !caps.length || !caps.every(c => c && c.titolo && (Array.isArray(c.teoria) || impPatch(c)))) { toast('Nel file non ci sono capitoli da importare.'); return; }
         if (j.sezione && SEZ && j.sezione !== SEZ.id) { toast('Questo file è per la sezione «' + j.sezione + '»: apri quella sezione e riprova.'); return; }
         impApri(caps);
       };
@@ -2259,11 +2275,40 @@ const NOTA = (function () {
       const dup = scelti.filter(r => r.ix >= 0).map(r => r.ix);
       if (dup.length !== new Set(dup).size) { $('[data-imp=msg]', o).textContent = 'Due capitoli del file sostituiscono lo stesso capitolo: controlla le scelte.'; return; }
       if (!scelti.length) { $('[data-imp=msg]', o).textContent = 'Spunta almeno un capitolo.'; return; }
+      // file che correggono solo alcune domande (campo «domande»): devono sostituire un capitolo esistente
+      if (scelti.some(r => !Array.isArray(r.c.teoria) && r.ix < 0)) { $('[data-imp=msg]', o).textContent = 'Il file corregge solo alcune parti di un capitolo: scegli quale capitolo sostituisce.'; return; }
+      const errP = scelti.filter(r => !Array.isArray(r.c.teoria)).map(impControlla).filter(Boolean);
+      if (errP.length) { $('[data-imp=msg]', o).textContent = errP[0]; return; }
       const lvs = $('select[data-imp=lv]', o), prima = JSON.parse(JSON.stringify(DATA.capitoli)), lvn = lvs ? (+lvs.value || 0) : DATA.percorsi.length - 1;
       let nuovi = 0, sost = 0;
       // prima le sostituzioni (posizioni ancora valide), poi i capitoli nuovi
       scelti.slice().sort((x, y) => (x.ix < 0) - (y.ix < 0)).forEach(r => {
         const c = JSON.parse(JSON.stringify(r.c));
+        if (!Array.isArray(c.teoria)) {
+          // correzione parziale: { domande: { aula: { "1": {...} }, casa: { "16": {...} } } } — numero come nell'editor (da 1);
+          // i campi indicati sostituiscono quelli della domanda, gli altri restano com'erano
+          const v = DATA.capitoli[r.ix];
+          if (c.nuovoTitolo) v.titolo = String(c.nuovoTitolo);
+          if (Array.isArray(c.obiettivi)) v.obiettivi = c.obiettivi;
+          if (Array.isArray(c.ricorda)) v.ricorda = c.ricorda;
+          if (typeof c.docente === 'string') v.docente = c.docente;
+          if (c.paragrafi || Array.isArray(c.inserisci)) {
+            // paragrafi: { "N": {campi da cambiare} oppure null per toglierlo }; inserisci: [{ dopo: N, h, p, … }] (numeri come nell'editor, prima delle modifiche)
+            const P = c.paragrafi || {}, ins = Array.isArray(c.inserisci) ? c.inserisci : [], out = [];
+            ins.filter(x => +x.dopo === 0).forEach(x => out.push(impPulisci(x)));
+            v.teoria.forEach((b, i) => {
+              const m = P[String(i + 1)];
+              if (m !== null) out.push(m ? impPulisci(m, b) : b);
+              ins.filter(x => +x.dopo === i + 1).forEach(x => out.push(impPulisci(x)));
+            });
+            v.teoria = out;
+          }
+          ['aula', 'casa'].forEach(tab => {
+            const m = (c.domande || {})[tab] || {};
+            Object.keys(m).forEach(n => { const k = +n - 1; if (k >= 0 && k < v[tab].length && m[n] && typeof m[n] === 'object') v[tab][k] = impPulisci(m[n], v[tab][k]); });
+          });
+          sost++; return;
+        }
         c.aula = c.aula || []; c.casa = c.casa || []; c.ricorda = c.ricorda || []; c.obiettivi = c.obiettivi || [];
         if (r.ix >= 0) { const v = DATA.capitoli[r.ix]; c.id = v.id; c.percorso = v.percorso; DATA.capitoli[r.ix] = c; sost++; }
         else {
