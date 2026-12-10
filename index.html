@@ -158,6 +158,11 @@ main { min-width: 0; outline: none; }
 .fig figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .stf { display: block; color: var(--ink); }
 .stf .sl, .stf .lg { fill: var(--staff); }
+.stf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px 16px; align-items: end; }
+.stf-cell { margin: 0; text-align: center; }
+.stf-cell .stf { margin-inline: auto; }
+.stf-cell figcaption { font-size: .9em; margin-top: 4px; }
+.bd-body .stf-grid .stf { max-height: 22vh; }
 .stf .hole { fill: var(--fig); }
 .stf .tie { fill: currentColor; }
 .stf .ts { font-family: var(--f-display); font-weight: 800; fill: currentColor; }
@@ -895,11 +900,15 @@ const NOTA = (function () {
   const LET = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
   const W = { w: 1150, h: 820, q: 600, e: 440, s: 380 };
   const NAMES = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
+  /* chiavi: t violino, b basso, c1 soprano, c2 mezzosoprano, c3 contralto, c4 tenore, f3 baritono
+     bottom = nota (in passi) sulla 1ª riga; ln = riga su cui è disegnata la chiave */
+  const CLEF = { t: { bottom: 30, g: 'gclef' }, b: { bottom: 18, g: 'fclef', ln: 4 }, f3: { bottom: 20, g: 'fclef', ln: 3 },
+    c1: { bottom: 28, g: 'cclef', ln: 1 }, c2: { bottom: 26, g: 'cclef', ln: 2 }, c3: { bottom: 24, g: 'cclef', ln: 3 }, c4: { bottom: 22, g: 'cclef', ln: 4 } };
 
   function parse(str) {
     const toks = String(str || '').trim().split(/\s+/).filter(Boolean);
     let i = 0, clef = 't';
-    if (toks[0] === 't' || toks[0] === 'b') { clef = toks[0]; i = 1; }
+    if (CLEF[toks[0]]) { clef = toks[0]; i = 1; }
     const o = { clef, ts: null, key: null, nostem: false, items: [], tups: [] };
     let tup = null; // gruppo irregolare aperto: {3 ... }  ({3:2 ... } indica anche quante note normali sostituisce)
     for (; i < toks.length; i++) {
@@ -950,17 +959,20 @@ const NOTA = (function () {
   function render(str, opts) {
     opts = opts || {};
     const P = parse(str);
-    const bottom = P.clef === 't' ? 30 : 18, top = bottom + 8, mid = bottom + 4;
+    const CK = CLEF[P.clef] || CLEF.t;
+    const bottom = CK.bottom, top = bottom + 8, mid = bottom + 4;
     const Y = s => YB - (s - bottom) * S / 2;
     const parts = [], beams = [];
     let x = 70, minY = -450, maxY = 1450;
     const staffLines = [];
     // chiave
-    parts.push(P.clef === 't' ? glyph('gclef', x, YB) : glyph('fclef', x, YB + FDY));
-    x += P.clef === 't' ? 800 : 880;
+    if (CK.g === 'gclef') parts.push(glyph('gclef', x, YB));
+    else if (CK.g === 'fclef') parts.push(glyph('fclef', x, YB + FDY - (CK.ln - 4) * S));
+    else { const gb = GL.cclef.b, cy = YB - (CK.ln - 1) * S; parts.push(glyph('cclef', x, cy + (gb[1] + gb[3]) / 2)); maxY = Math.max(maxY, cy + (gb[3] - gb[1]) / 2 + 60); minY = Math.min(minY, cy - (gb[3] - gb[1]) / 2 - 60); }
+    x += CK.g === 'gclef' ? 800 : 880;
     // armatura
     if (P.key) {
-      const base = P.clef === 't' ? 0 : -14;
+      const base = P.clef === 't' ? 0 : P.clef === 'b' ? -14 : 7 * Math.round((bottom - 30) / 7);
       const order = P.key.k === '#' ? [38, 35, 39, 36, 33, 37, 34] : [34, 37, 33, 36, 32, 35, 31];
       for (let k = 0; k < P.key.n; k++) {
         parts.push(glyph(P.key.k === '#' ? 'sharp' : 'flat', x, Y(order[k] + base) + 132));
@@ -1317,7 +1329,15 @@ const NOTA = (function () {
       return '<p>' + lines.join('<br>') + '</p>';
     }).join('');
   }
-  const staff = (str, label) => NOTA.render(str, { label });
+  /* più pentagrammi affiancati: separati da //, ognuno con didascalia facoltativa dopo = (es. "t C5:w = Violino: Do5 // c1 A4:w = Soprano: La4") */
+  const staff = (str, label) => {
+    const segs = String(str || '').split('//').map(x => x.trim()).filter(Boolean);
+    if (segs.length < 2 && String(str || '').indexOf('=') < 0) return NOTA.render(str, { label });
+    return '<div class="stf-grid">' + segs.map(sg => {
+      const k = sg.indexOf('='), st = k < 0 ? sg : sg.slice(0, k).trim(), lb = k < 0 ? '' : sg.slice(k + 1).trim();
+      return `<figure class="stf-cell">${NOTA.render(st, { label: lb || label })}${lb ? `<figcaption>${esc(lb)}</figcaption>` : ''}</figure>`;
+    }).join('') + '</div>';
+  };
   function glyphIcon(key, h) {
     const g = GL[key]; if (!g) return '';
     const b = g.b, pad = 30;
@@ -2026,7 +2046,7 @@ const NOTA = (function () {
       'h1{font-size:22px;margin:4px 0 0}.meta{display:flex;gap:18px;margin:14px 0 18px;font-size:14px}.meta span{flex:1;border-bottom:1px solid #777;padding-bottom:2px;color:#555}' +
       '.e{display:flex;gap:12px;margin:0 0 18px;break-inside:avoid}.n{flex:none;width:28px;height:28px;border:2px solid #3446D6;border-radius:50%;display:grid;place-items:center;font-weight:800}.b{flex:1;min-width:0}.q p{margin:0 0 6px}.f{margin:6px 0}' +
       '.o{list-style:none;padding:0;margin:6px 0;display:grid;gap:6px}.bx{display:inline-block;width:14px;height:14px;border:1.5px solid #333;border-radius:3px;vertical-align:-2px;margin-right:8px}.ln{border-bottom:1px solid #999;height:26px}' +
-      '.stf{display:block;color:#111}.sl,.lg{fill:var(--staff)}.hole{fill:#fff}.tie{fill:#111}.ts{font-family:Georgia,serif;font-weight:700}' +
+      '.stf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stf-cell{margin:0;text-align:center}.stf-cell figcaption{font-size:12px}.stf{display:block;color:#111}.sl,.lg{fill:var(--staff)}.hole{fill:#fff}.tie{fill:#111}.ts{font-family:Georgia,serif;font-weight:700}' +
       '.sols{margin-top:28px;padding-top:12px;border-top:2px dashed #999;break-before:page}.sols h2{font-size:17px}footer{margin-top:24px;font-size:11px;color:#666;border-top:1px solid #ccc;padding-top:6px}' +
       '.pbar{position:sticky;top:0;background:#fff;padding:8px 0;margin-bottom:8px}.pbar button{font:inherit;font-weight:700;padding:8px 14px;border-radius:8px;border:2px solid #3446D6;background:#3446D6;color:#fff;cursor:pointer}@media print{.pbar{display:none}}' +
       '</style></head><body><div class="pbar"><button onclick="window.print()">Stampa la scheda</button></div><header><div class="brand"' + (isKids() ? ' style="display:flex;align-items:center;gap:10px"><div style="width:58px;flex:none">' + domussino('spiega', 0, 'svg') + '</div><div' : '') + '>Domus Form Academy<small>' + esc(SEZ ? SEZ.nome : 'Teoria musicale') + '</small></div>' + (isKids() ? '</div>' : '') + '<div style="text-align:right"><div style="font-size:12px;color:#555">Capitolo ' + idx + ' · ' + esc(title) + '</div></div></header><h1>' + esc(ch.titolo) + '</h1><div class="meta"><span>Nome:</span><span>Sezione: ' + esc(SEZ ? SEZ.nome : '') + '</span><span>Data:</span></div>' + body + sol + '<footer>Domus Form Academy · ' + esc(SEZ ? SEZ.nome : 'Teoria musicale') + ' · ' + esc(ch.titolo) + '</footer></body></html>';
@@ -2482,7 +2502,7 @@ const NOTA = (function () {
       h += '<div class="ed-card"><div class="ed-card-h"><strong>Paragrafo ' + (i + 1) + '</strong><span><button type="button" class="mini" data-act="b-up" data-i="' + i + '" aria-label="Sposta su">↑</button><button type="button" class="mini" data-act="b-down" data-i="' + i + '" aria-label="Sposta giù">↓</button><button type="button" class="mini bad" data-act="b-del" data-i="' + i + '">' + (pendingDelete === 'b' + i ? 'Conferma' : 'Elimina') + '</button></span></div>';
       h += fld('Titolo', '<input type="text" data-ed="b.h" data-i="' + i + '" value="' + esc(b.h) + '">');
       h += fld('Testo (usa **parola** per il grassetto, «- » per gli elenchi)', '<textarea rows="5" data-ed="b.p" data-i="' + i + '">' + esc(b.p || '') + '</textarea>');
-      h += fld('Pentagramma (facoltativo)', '<input type="text" data-ed="b.staff" data-i="' + i + '" value="' + esc(b.staff || '') + '" placeholder="t 4/4 C4:q D4:q E4:h ||   ·   terzina: {3 C5:e D5:e E5:e }">');
+      h += fld('Pentagramma (facoltativo)', '<input type="text" data-ed="b.staff" data-i="' + i + '" value="' + esc(b.staff || '') + '" placeholder="t 4/4 C4:q D4:q E4:h ||   ·   terzina: {3 C5:e D5:e E5:e }   ·   chiavi: t b c1 c2 c3 c4 f3   ·   affiancati: t C5:w = Violino // b E3:w = Basso">');
       h += fld('Didascalia del pentagramma', '<input type="text" data-ed="b.cap" data-i="' + i + '" value="' + esc(b.cap || '') + '">');
       h += '<div class="ed-prev">' + (b.staff ? staff(b.staff, 'Anteprima') : '') + '</div></div>';
     });
