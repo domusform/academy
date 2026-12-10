@@ -341,6 +341,11 @@ tbody tr:last-child > * { border-bottom: 0; }
 .btn-play.on{background:var(--ink)}.btn-play:focus-visible{outline:3px solid #3B4BDB;outline-offset:2px}
 .cl .refn{fill:var(--accent)}
 .imgf img{display:block;width:100%;height:auto;background:#fff;border-radius:8px}
+.imgf img[data-zoom]{cursor:zoom-in}
+.zoom-ov{position:fixed;inset:0;z-index:9999;background:rgba(10,12,28,.9);display:flex;align-items:center;justify-content:center;padding:2vh 2vw;cursor:zoom-out}
+.zoom-ov img{max-width:96vw;max-height:92vh;width:auto;height:auto;background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.zoom-x{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1E2340;font-size:22px;cursor:pointer}
+.zoom-h{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#C9CDE3;font-size:14px;margin:0}
 .aud{margin:12px 0;padding:12px 14px;background:var(--fig);border:1px solid var(--line);border-radius:12px}.aud-t{font-weight:700;margin-bottom:8px}.aud audio{width:100%}
 
 /* Accesso, gestione utenze e progressi */
@@ -780,6 +785,8 @@ body.board-on { overflow: hidden; }
   .bd-body .blk.dbl > :not(h3):not(p):not(ul):not(ol) { grid-column: 2; grid-row: 2 / span 12; margin-top: 0; }
 }
 .bd-sub { font-size: .8em; color: var(--muted); max-width: 30em; margin: 0 auto; }
+.bd-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 26px auto 0; max-width: 46em; }
+.bd-pick .btn { font-size: clamp(1rem, 1.8vw, 1.35rem); padding: .7em 1.1em; }
 .bd-ex .bd-q { font-weight: 700; font-size: 1.15em; }
 .bd-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 14px; margin: 18px 0; }
 .bd-opt { display: flex; align-items: center; gap: 14px; text-align: left; font: inherit; font-size: .9em; padding: 14px 18px; border: 3px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); cursor: pointer; }
@@ -1620,7 +1627,13 @@ const NOTA = (function () {
     if (b.play) w += 260;
     return w;
   }
-  function boardSlides(ch) {
+  function boardSlides(ch, ex) {
+    if (ex) { // un solo esercizio: le sue domande e poi la schermata finale, senza passare all'esercizio successivo
+      const r = blkRange(ch, ex.tab, ex.b), es = [{ x: r[1] - r[0], tab: ex.tab, b: ex.b }];
+      for (let i = r[0]; i < r[1]; i++) es.push({ e: ch[ex.tab][i], i: i, n: ch[ex.tab].length, tab: ex.tab, b: ex.b, k: i - r[0], m: r[1] - r[0] });
+      es.push({ fine: 1, tab: ex.tab, b: ex.b });
+      return es;
+    }
     const s = [{ t: 1 }];
     const BUDGET = 1600, MAXB = 3;
     let cur = [], w = 0;
@@ -1632,17 +1645,29 @@ const NOTA = (function () {
     });
     flush();
     if (ch.ricorda && ch.ricorda.length) s.push({ r: ch.ricorda });
-    if (ch.aula && ch.aula.length) { s.push({ x: ch.aula.length }); ch.aula.forEach((e, i) => s.push({ e: e, i: i, n: ch.aula.length })); }
+    // alla fine della teoria si sceglie quale esercizio proiettare (ognuno si ferma alla sua ultima domanda)
+    if ((ch.aula && ch.aula.length) || (ch.casa && ch.casa.length)) s.push({ scegli: 1 });
     return s;
   }
   function boardEx(s) {
     const e = s.e;
-    const lab = DPE() ? 'Esercizio ' + (Math.floor(s.i / DPE()) + 1) + ' · domanda ' + (s.i % DPE() + 1) + ' di ' + Math.min(DPE(), s.n - Math.floor(s.i / DPE()) * DPE()) + ' · in aula' : 'Esercizio ' + (s.i + 1) + ' di ' + s.n + ' · in aula';
+    const dv = s.tab === 'casa' ? 'a casa' : 'in aula';
+    const lab = s.m ? 'Esercizio ' + esNum(BD.ch, s.tab, s.b) + ' · domanda ' + (s.k + 1) + ' di ' + s.m + ' · ' + dv : 'Esercizio ' + (s.i + 1) + ' di ' + s.n + ' · ' + dv;
     let h = '<div class="bd-ex"><p class="bd-no">' + lab + '</p><div class="bd-q">' + md(e.q) + '</div>';
     if (e.staff) h += '<figure class="fig">' + staff(e.staff, 'Pentagramma dell\'esercizio ' + (s.i + 1)) + '</figure>';
     if (e.tipo === 'scelta') h += '<div class="bd-opts">' + e.opz.map((o, j) => '<button type="button" class="bd-opt" data-bd="opt" data-j="' + j + '"><span class="opt-l">' + ('ABCD'[j] || (j + 1)) + '</span><span>' + esc(o) + '</span></button>').join('') + '</div>';
     if (isKids()) h += '<div class="bd-dmx">' + domSay('Qual è la risposta giusta? Pensiamoci insieme!', 'pensa', 'sm') + '</div>';
     h += '<p class="bd-why" hidden></p><div class="bd-solbar"><button type="button" class="btn ghost" data-bd="sol">👁 Mostra la soluzione (S)</button></div><div class="bd-sol" hidden>' + (e.tipo === 'scelta' ? '<p><strong>Risposta: ' + esc('ABCD'[e.ok] || '') + '.</strong></p>' : '') + md(e.sol || '') + '</div></div>';
+    return h;
+  }
+  function boardScegli(s) { // fine della teoria o fine di un esercizio: pulsanti per proiettare un esercizio
+    const ch = BD.ch, btn = (tab, b) => { const r = blkRange(ch, tab, b); return '<button type="button" class="btn' + (s.fine && s.tab === tab && s.b === b ? ' ghost' : '') + '" data-bd="ex" data-t="' + tab + '" data-b="' + b + '">Esercizio ' + esNum(ch, tab, b) + ' · ' + (tab === 'casa' ? 'a casa' : 'in aula') + ' (' + (r[1] - r[0]) + ' domande)</button>'; };
+    let h = '<div class="bd-title">';
+    if (s.fine) h += '<p class="bd-no">Capitolo ' + BD.no + '</p><h1>Fine dell\'esercizio ' + esNum(ch, s.tab, s.b) + '</h1><p class="bd-sub">Le ' + (blkRange(ch, s.tab, s.b)[1] - blkRange(ch, s.tab, s.b)[0]) + ' domande sono finite. Puoi chiudere la lavagna o proiettare un altro esercizio.</p>';
+    else h += '<p class="bd-no">Capitolo ' + BD.no + '</p><h1>Esercizi</h1><p class="bd-sub">Scegli l\'esercizio da proiettare: la lavagna si ferma alla sua ultima domanda.</p>';
+    h += '<div class="bd-pick">';
+    ['aula', 'casa'].forEach(tab => { if (ch[tab] && ch[tab].length) for (let b = 0; b < nBlk(ch, tab); b++) h += btn(tab, b); });
+    h += '</div>' + (s.fine ? '<p style="margin-top:18px"><button type="button" class="btn ghost" data-bd="close">Chiudi la lavagna (Esc)</button></p>' : '') + '</div>';
     return h;
   }
   function boardSol() {
@@ -1665,8 +1690,10 @@ const NOTA = (function () {
     const o = document.getElementById('board'), s = BD.slides[BD.i], n = BD.slides.length; let h;
     if (s.t) h = '<div class="bd-title"><p class="bd-no">Capitolo ' + BD.no + '</p><h1>' + esc(BD.ch.titolo) + '</h1>' + (BD.ch.obiettivi && BD.ch.obiettivi.length ? '<ul>' + BD.ch.obiettivi.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') + (isKids() ? domSay(BD.ch.dom || 'Ciao bambini! Oggi scopriamo insieme **' + BD.ch.titolo + '**. Pronti?', 'ciao', 'big') : '') + '</div>';
     else if (s.r) h = '<div class="bd-rem">' + (isKids() ? domSay('Ripetiamo insieme le cose più importanti!', 'leggi', 'sm') : '') + '<h2>⭐ Da ricordare</h2><ul>' + s.r.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
+    else if (s.x && s.tab) h = '<div class="bd-title"><p class="bd-no">Capitolo ' + BD.no + ' · ' + esc(BD.ch.titolo) + '</p><h1>Esercizio ' + esNum(BD.ch, s.tab, s.b) + ' · ' + (s.tab === 'casa' ? 'a casa' : 'in aula') + '</h1><p class="bd-sub">' + s.x + ' domande da fare insieme. Tocca una risposta; premi S per mostrare la soluzione.</p></div>';
     else if (s.x) h = '<div class="bd-title"><p class="bd-no">Capitolo ' + BD.no + '</p><h1>Esercizi in aula</h1><p class="bd-sub">' + (DPE() ? Math.ceil(s.x / DPE()) + ' esercizi (' + s.x + ' domande)' : s.x + (s.x === 1 ? ' esercizio' : ' esercizi')) + ' da fare insieme. Tocca una risposta; premi S per mostrare la soluzione.</p>' + (isKids() ? domSay('Pronti? Adesso si gioca con le domande!', 'festa', 'big') : '') + '</div>';
     else if (s.e) h = boardEx(s);
+    else if (s.scegli || s.fine) h = boardScegli(s);
     else if (s.bs.length > 1) h = '<div class="bd-multi n' + s.bs.length + '">' + s.bs.map(blockHTML).join('') + '</div>';
     else h = blockHTML(s.bs[0]);
     const body = o.querySelector('.bd-body'); body.innerHTML = h; body.scrollTop = 0;
@@ -1682,13 +1709,14 @@ const NOTA = (function () {
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { }
     if (KBEAT) { clearInterval(KBEAT.id); KBEAT = null; }
   }
-  function boardOpen(ch, no) {
-    boardClose(); BD = { ch, no, i: 0, slides: boardSlides(ch) };
+  function boardOpen(ch, no, ex) {
+    boardClose(); BD = { ch, no, i: 0, slides: boardSlides(ch, ex), ex: ex || null };
     const o = document.createElement('div'); o.id = 'board'; o.className = 'board' + (SEZ && SEZ.id === 'kids' ? ' kids' : ''); o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Modalità lavagna');
     let z = 1; try { z = parseFloat(localStorage.getItem('dfa-bz')) || 1; } catch (e) { z = 1; } BD.z = Math.max(.7, Math.min(1.8, z)); o.style.setProperty('--bz', BD.z);
     o.innerHTML = '<div class="bd-prog"><i></i></div><div class="bd-top"><span class="bd-t">' + esc(ch.titolo) + '</span><span class="bd-tools"><button type="button" class="btn ghost sm" data-bd="zm" aria-label="Riduci i caratteri" title="Caratteri più piccoli (−)">A−</button><button type="button" class="btn ghost sm" data-bd="zp" aria-label="Ingrandisci i caratteri" title="Caratteri più grandi (+)">A+</button><button type="button" class="btn ghost sm" data-bd="full" title="Schermo intero (F)">⛶ Schermo intero</button><button type="button" class="btn ghost sm" data-bd="close">✕ Chiudi</button></span></div><div class="bd-body"></div><div class="bd-nav"><button type="button" class="btn" data-bd="prev">◀ Indietro</button><span class="bd-n"></span><button type="button" class="btn" data-bd="next">Avanti ▶</button></div>';
     o.addEventListener('click', e => {
       const x = e.target.closest('[data-bd]'); if (!x) return; const k = x.getAttribute('data-bd');
+      if (k === 'ex') { boardOpen(BD.ch, BD.no, { tab: x.getAttribute('data-t'), b: +x.getAttribute('data-b') }); return; }
       if (k === 'close') boardClose(); else if (k === 'zm') boardZoom(-.1); else if (k === 'zp') boardZoom(.1); else if (k === 'full') boardFull(); else if (k === 'sol') boardSol();
       else if (k === 'opt') { const s = BD.slides[BD.i]; if (s.e) { const j = +x.getAttribute('data-j'); x.classList.remove('right', 'wrong'); x.classList.add(j === s.e.ok ? 'right' : 'wrong'); const dx = o.querySelector('.bd-dmx'); if (dx) dx.innerHTML = j === s.e.ok ? domSay(dmPick(DM_OK, BD.i + '-' + j) + ' 🎉', 'bravo', 'sm pop') : domSay(dmPick(DM_NO, BD.i + '-' + j) + ' Riproviamo!', 'pensa', 'sm pop'); const w = o.querySelector('.bd-why'); if (w) { w.textContent = j === s.e.ok ? '' : ((s.e.perche || [])[j] || ''); w.hidden = !w.textContent; } } }
       else if (k === 'prev' && BD.i > 0) { BD.i--; boardShow(); } else if (k === 'next' && BD.i < BD.slides.length - 1) { BD.i++; boardShow(); }
@@ -1793,7 +1821,8 @@ const NOTA = (function () {
     if (b.clefs) h += clefsFig();
     if (b.evo) h += evoFig(b.evo);
     if (b.play) h += playUI(b.play, b.bpm);
-    if (b.img && b.img.src) h += `<figure class="fig imgf"><img data-media="${esc(b.img.src)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="${esc(b.img.alt || b.h)}" loading="lazy">${b.img.cap ? `<figcaption>${esc(b.img.cap)}</figcaption>` : ''}</figure>`;
+    if (b.img && b.img.src && isUrlImg(b.img.src)) h += `<figure class="fig imgf"><img src="${esc(absUrl(b.img.src))}" data-zoom="1" title="Clic per ingrandire" alt="${esc(b.img.alt || b.h)}" loading="lazy">${b.img.cap ? `<figcaption>${esc(b.img.cap)}</figcaption>` : ''}</figure>`;
+    else if (b.img && b.img.src) h += `<figure class="fig imgf"><img data-zoom="1" title="Clic per ingrandire" data-media="${esc(b.img.src)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="${esc(b.img.alt || b.h)}" loading="lazy">${b.img.cap ? `<figcaption>${esc(b.img.cap)}</figcaption>` : ''}</figure>`;
     if (b.audio && b.audio.src) h += `<div class="aud"><div class="aud-t">🎧 ${esc(b.audio.label || 'Ascolta')}</div><audio controls preload="none" data-media="${esc(b.audio.src)}">Il tuo browser non supporta l'audio.</audio></div>`;
     if (b.sym) h += '<ul class="syms">' + b.sym.map(s => `<li>${glyphIcon(s[0], 52)}<span>${esc(s[1])}</span></li>`).join('') + '</ul>';
     if (b.tab && b.tab.length) {
@@ -2179,7 +2208,7 @@ const NOTA = (function () {
 
   function mediaTeoria() { // carica prima le immagini dei capitoli, così finiscono nel documento
     const names = [];
-    DATA.capitoli.forEach(c => (c.teoria || []).forEach(b => { if (b.img && b.img.src) { const n = String(b.img.src).split('/').pop(); if (!MEDIA[n] && names.indexOf(n) < 0) names.push(n); } }));
+    DATA.capitoli.forEach(c => (c.teoria || []).forEach(b => { if (b.img && b.img.src && !isUrlImg(b.img.src)) { const n = String(b.img.src).split('/').pop(); if (!MEDIA[n] && names.indexOf(n) < 0) names.push(n); } }));
     return Promise.all(names.map(n => (MEDIA_BUSY[n] || (MEDIA_BUSY[n] = tcall('leggiMedia', n).then(r => {
       const bin = atob(r.b64), bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -2500,7 +2529,7 @@ const NOTA = (function () {
     if (SESS.user.ruolo === 'docente') h += TEACH_BANNER;
     h += '<div class="tabs" role="tablist">' + tb('teoria', 'Teoria') + tb('aula', 'In aula', DPE() ? 'Es. ' + esNum(ch, 'aula', 0) + (nBlk(ch, 'aula') > 1 ? '–' + esNum(ch, 'aula', nBlk(ch, 'aula') - 1) : '') : ch.aula.length) + tb('casa', 'A casa', DPE() ? 'Es. ' + esNum(ch, 'casa', 0) + (nBlk(ch, 'casa') > 1 ? '–' + esNum(ch, 'casa', nBlk(ch, 'casa') - 1) : '') : ch.casa.length) + (showT() && ch.giochi && ch.giochi.length ? tb('giochi', 'Giochi', ch.giochi.length) : '') + (showT() && ch.schede && ch.schede.length ? tb('schede', 'Schede', ch.schede.length) : '') + '</div><div class="panel">';
     if (route.tab === 'teoria') {
-      if (showT()) h += '<div class="board-bar"><button type="button" class="btn" data-act="board">🖥️ Modalità lavagna (proiezione)</button><span>Versione per schermo grande o proiettore: teoria ed esercizi in aula a tutto schermo, un passaggio alla volta, con caratteri regolabili. Frecce ← → per scorrere.</span></div>';
+      if (showT()) h += '<div class="board-bar"><button type="button" class="btn" data-act="board">🖥️ Modalità lavagna (proiezione)</button><span>Versione per schermo grande o proiettore: teoria a tutto schermo, un passaggio alla volta, con caratteri regolabili; alla fine scegli quale esercizio proiettare (si ferma alla sua ultima domanda). Frecce ← → per scorrere.</span></div>';
       if (isKids()) h += domSay(ch.dom || 'Ciao! Oggi scopriamo insieme **' + ch.titolo + '**. Sei pronto? Si parte!', 'ciao', 'big');
       h += ch.teoria.map(blockHTML).join('');
       if (ch.ricorda && ch.ricorda.length) h += '<aside class="remember">' + (isKids() ? domSay('Ecco le cose più importanti. Ripetile con me!', 'leggi', 'sm') : '') + '<h3>Da ricordare</h3><ul>' + ch.ricorda.map(r => '<li>' + esc(r) + '</li>').join('') + '</ul></aside>';
@@ -2520,14 +2549,14 @@ const NOTA = (function () {
           return '<button type="button" class="blk-tab' + (q === b ? ' on' : '') + '" aria-pressed="' + (q === b) + '" data-act="blk" data-t="' + tab + '" data-b="' + q + '">Esercizio ' + esNum(ch, tab, q) + (isAll() ? '<small>' + dn + '/' + (r[1] - r[0]) + '</small>' : '<small>' + (r[1] - r[0]) + ' domande</small>') + '</button>';
         }).join('') + '</div>';
         h += '<div class="ex-h"><div><h2>Esercizio ' + esNum(ch, tab, b) + ' · ' + (tab === 'aula' ? 'in aula' : 'a casa') + '</h2><p>' + (rg[1] - rg[0]) + ' domande. ' + dove + '</p></div>';
-        h += '<div class="ex-dl"><button type="button" class="btn" data-act="dl" data-t="' + tab + '" data-b="' + b + '">Scheda da stampare</button>' + (showT() ? '<button type="button" class="btn ghost" data-act="dl" data-t="' + tab + '" data-b="' + b + '" data-sol="1">Scheda con soluzioni</button>' : '') + '</div></div>';
+        h += '<div class="ex-dl"><button type="button" class="btn" data-act="dl" data-t="' + tab + '" data-b="' + b + '">Scheda da stampare</button>' + (showT() ? '<button type="button" class="btn ghost" data-act="dl" data-t="' + tab + '" data-b="' + b + '" data-sol="1">Scheda con soluzioni</button><button type="button" class="btn ghost" data-act="board" data-t="' + tab + '" data-b="' + b + '">🖥️ Proietta alla lavagna</button>' : '') + '</div></div>';
         h += testRisultato(ch, tab, b);
         for (let ii = rg[0]; ii < rg[1]; ii++) h += exHTML(ch, tab, ch[tab][ii], ii);
         h += testBar(ch, tab, b) + testRisultato(ch, tab, b);
         if (b < nb - 1) h += '<div class="t-bar"><button type="button" class="btn" data-act="blk" data-t="' + tab + '" data-b="' + (b + 1) + '">Vai all\'esercizio ' + esNum(ch, tab, b + 1) + ' →</button></div>';
       } else {
         h += '<div class="ex-h"><div><h2>' + (tab === 'aula' ? 'Esercizi in aula' : 'Esercizi a casa') + '</h2><p>' + dove + '</p></div>';
-        h += '<div class="ex-dl"><button type="button" class="btn" data-act="dl" data-t="' + tab + '">Scheda da stampare</button>' + (showT() ? '<button type="button" class="btn ghost" data-act="dl" data-t="' + tab + '" data-sol="1">Scheda con soluzioni</button>' : '') + '</div></div>';
+        h += '<div class="ex-dl"><button type="button" class="btn" data-act="dl" data-t="' + tab + '">Scheda da stampare</button>' + (showT() ? '<button type="button" class="btn ghost" data-act="dl" data-t="' + tab + '" data-sol="1">Scheda con soluzioni</button><button type="button" class="btn ghost" data-act="board" data-t="' + tab + '" data-b="0">🖥️ Proietta alla lavagna</button>' : '') + '</div></div>';
         if (!ch[tab].length) h += '<p class="empty">Nessun esercizio in questa sezione.</p>';
         if (ch[tab].length) h += testRisultato(ch, tab, null);
         h += ch[tab].map((e, i) => exHTML(ch, tab, e, i)).join('');
@@ -3863,6 +3892,21 @@ const NOTA = (function () {
   }
 
   /* ---------- immagini e audio della teoria ---------- */
+  // un'immagine può essere un file dell'archivio (nome) oppure un indirizzo: ./file.png (sul sito) o https://…
+  const isUrlImg = src => /^(https?:)?\/\//i.test(String(src)) || /^\.\//.test(String(src));
+  const absUrl = src => { try { return new URL(String(src), location.href).href; } catch (e) { return String(src); } };
+  /* immagine ingrandita: clic su un'immagine della teoria, clic o Esc per chiudere */
+  function zoomImg(img) {
+    const old = document.getElementById('zoom'); if (old) old.remove();
+    if (!img || !img.src || /^data:image\/gif/.test(img.src)) return;
+    const o = document.createElement('div'); o.id = 'zoom'; o.className = 'zoom-ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Immagine ingrandita');
+    o.innerHTML = '<img src="' + esc(img.src) + '" alt="' + esc(img.alt || '') + '"><button type="button" class="zoom-x" aria-label="Chiudi">✕</button><p class="zoom-h">Clic o Esc per chiudere</p>';
+    o.addEventListener('click', () => o.remove());
+    document.body.appendChild(o);
+    o.querySelector('.zoom-x').focus();
+  }
+  document.addEventListener('click', e => { const im = e.target.closest && e.target.closest('img[data-zoom]'); if (im) { e.preventDefault(); e.stopPropagation(); zoomImg(im); } }, true);
+  document.addEventListener('keydown', e => { const z = document.getElementById('zoom'); if (z && e.key === 'Escape') { z.remove(); e.stopImmediatePropagation(); } }, true);
   const MEDIA = {}, MEDIA_BUSY = {};
   function loadMedia() {
     $$('[data-media]').forEach(el => {
@@ -4045,7 +4089,7 @@ const NOTA = (function () {
       case 'dlsez': dlSezione(el.dataset.w, !!el.dataset.sol); break;
       case 'dl': openSheet(ch, el.dataset.t, !!el.dataset.sol, el.dataset.b != null ? +el.dataset.b : null); break;
       case 'blk': if (ch) { blkSel[ch.id + '-' + el.dataset.t] = +el.dataset.b; render(); const pn = $('.tabs'); if (pn) pn.scrollIntoView({ block: 'start' }); } break;
-      case 'board': boardOpen(DATA.capitoli[route.i], route.i + 1); break;
+      case 'board': boardOpen(DATA.capitoli[route.i], route.i + 1, el.dataset.t ? { tab: el.dataset.t, b: +el.dataset.b || 0 } : null); break;
       case 'edit': editing = true; saveMsg = ''; render(); window.scrollTo({ top: 0 }); break;
       case 'done-edit': editing = false; render(); window.scrollTo({ top: 0 }); break;
       case 'save': save(); break;
