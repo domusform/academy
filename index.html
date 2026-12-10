@@ -1011,6 +1011,8 @@ const NOTA = (function () {
       } else if (it.t === 'rest') {
         it.x = x + 150; x += W[it.d] + dw(it.dot);
       } else if (it.t === 'bar') {
+        const pv = items[idx - 1]; // croma o semicroma isolata prima della stanghetta: spazio per la coda
+        if (pv && pv.t === 'note' && (pv.d === 'e' || pv.d === 's')) x += 200;
         x += (it.k === ':|' ? 30 : 60);
         it.x = x;
         x += (it.k === '||' || it.k === ':|' ? 140 : it.k === '|:' ? 190 : 120);
