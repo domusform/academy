@@ -286,6 +286,9 @@ tbody tr:last-child > * { border-bottom: 0; }
 .pnav .pn-sz.basic { background: var(--l1-soft); color: var(--l1); }
 .pnav .pn-sz.teoria { background: var(--l2-soft); color: var(--l2); }
 .pnav .pn-sz.arm { background: var(--l3-soft); color: var(--l3); }
+.pnav .pn-sz.ear { background: #E3EDFF; color: #1F4FB0; }
+.sec-card.ear-card { border-color: #9DB8F0; background: linear-gradient(135deg, rgba(36,99,209,.08), transparent 60%), var(--fig); }
+.sec-card.ear-card .btn { justify-self: start; text-decoration: none; }
 .pnav .pn-go { flex: none; color: var(--muted); font-size: 18px; line-height: 1; opacity: 0; transition: opacity .12s, transform .12s; }
 .pnav .pn-i:hover .pn-go { opacity: 1; transform: translateX(2px); }
 :root[data-theme="dark"] .pnav .pn-sz.kids { background: #4A3A0A; color: #F5CB3C; }
@@ -2993,6 +2996,12 @@ const NOTA = (function () {
       '</tbody></table></div>';
     return h;
   }
+  /* ---------- Ear Training (app separata ear-training.html, per tutti gli utenti) ---------- */
+  const earUrl = () => 'ear-training.html' + (SESS && SESS.user ? '?u=' + encodeURIComponent(SESS.user.id || SESS.user.utente || '') : '');
+  function earCard() {
+    return '<article class="sec-card ear-card"><h3>Ear Training</h3><p>Allenamento dell\'orecchio: intervalli, accordi, scale e modi, ascolto tonale, tonalità, dettato melodico e ritmico, orecchio assoluto e percorso per sassofonisti.</p><p class="sec-n">9 aree · livelli da Base a Esperto · progressi salvati su questo dispositivo</p><a class="btn" href="' + esc(earUrl()) + '">Apri Ear Training</a></article>';
+  }
+  function earSection(title) { return '<section class="card"><h2>' + esc(title) + '</h2><div class="sec-grid">' + earCard() + '</div></section>'; }
   function secCard(s, extra) {
     return '<article class="sec-card">' + (s.id === 'kids' ? '<span class="sec-dm">' + domussino('ciao', 0) + '</span>' : '') + '<h3>' + esc(s.nome) + '</h3><p>' + esc(s.desc) + '</p><p class="sec-n">' + s.capitoli + ' capitoli · ' + s.esercizi + ' esercizi' + (extra || '') + '</p><button type="button" class="btn" data-act="open-sez" data-s="' + esc(s.id) + '">Apri lezioni e materiali</button></article>';
   }
@@ -3535,19 +3544,21 @@ const NOTA = (function () {
       h += navGroup('', it);
     }
     const secs = (PORTAL && PORTAL.secs) || [];
-    if (secs.length) h += navGroup('Sezioni di studio', secs.map(s => { const z = NAV_SEZ[s.id] || [String(s.nome || '?').charAt(0), 'arm']; return '<button type="button" class="pn-i" data-act="open-sez" data-s="' + esc(s.id) + '"><span class="pn-ic pn-sz ' + z[1] + '" aria-hidden="true">' + esc(z[0]) + '</span><span class="pn-l">' + esc(s.nome) + '</span><span class="pn-go" aria-hidden="true">›</span></button>'; }));
+    const earNav = '<a class="pn-i" href="' + esc(earUrl()) + '"><span class="pn-ic pn-sz ear" aria-hidden="true">ET</span><span class="pn-l">Ear Training</span><span class="pn-go" aria-hidden="true">›</span></a>';
+    h += navGroup('Sezioni di studio', (isSeg() ? [] : secs).map(s => { const z = NAV_SEZ[s.id] || [String(s.nome || '?').charAt(0), 'arm']; return '<button type="button" class="pn-i" data-act="open-sez" data-s="' + esc(s.id) + '"><span class="pn-ic pn-sz ' + z[1] + '" aria-hidden="true">' + esc(z[0]) + '</span><span class="pn-l">' + esc(s.nome) + '</span><span class="pn-go" aria-hidden="true">›</span></button>'; }).concat([earNav]));
     return h + '</nav>';
   }
 
   function portalHome() {
     if (!isSeg()) {
       const doc = SESS.user.ruolo === 'docente';
-      if (doc) return pageHead('Domus Form Academy', 'Ciao ' + String(SESS.user.nome).split(' ')[0], 'I tuoi gruppi, gli assegni che hai pubblicato e il materiale didattico.') + waiting() + msgHomeCard() + prsDocCard() + pushCard() + (PORTAL && PORTAL.secs ? docGruppiCard() + docCompitiCard() + docMaterialeCard() + docProgressiCard() : '');
+      if (doc) return pageHead('Domus Form Academy', 'Ciao ' + String(SESS.user.nome).split(' ')[0], 'I tuoi gruppi, gli assegni che hai pubblicato e il materiale didattico.') + waiting() + msgHomeCard() + prsDocCard() + pushCard() + (PORTAL && PORTAL.secs ? docGruppiCard() + docCompitiCard() + docMaterialeCard() + earSection('Ear Training') + docProgressiCard() : '');
       let h = pageHead('Domus Form Academy', 'Ciao ' + String(SESS.user.nome).split(' ')[0], doc ? 'Apri i materiali dei tuoi gruppi e le sezioni di teoria a tua disposizione.' : 'Qui trovi i compiti di tutti i tuoi corsi, le sezioni di studio e i materiali.');
       h += waiting();
       if (!doc) h += (MSG && MSG.n ? msgHomeCard() + compitiCard() : compitiCard() + msgHomeCard()) + prsAllCard() + pushCard();
       if (PORTAL && PORTAL.secs) {
         h += doc ? (PORTAL.secs.length ? '<section class="card"><h2>Teoria e armonia · supporto didattico</h2><p class="note">Materiale messo a disposizione dei docenti come supporto alla didattica: teoria, esercizi con soluzioni, note per il docente, giochi e schede. È in sola consultazione.</p><div class="sec-grid">' + PORTAL.secs.map(s => secCard(s)).join('') + '</div></section>' : '') + (PORTAL.grp && PORTAL.grp.length ? '' : (PORTAL.secs.length ? '' : '<p class="empty">Non hai ancora nessun gruppo assegnato. Scrivi alla segreteria.</p>')) : PORTAL.secs.length ? '<div class="sec-grid">' + PORTAL.secs.map(s => secCard(s)).join('') + '</div>' : '<p class="empty">Non hai ancora nessuna sezione abilitata. Scrivi alla segreteria.</p>';
+        if (!doc) h += earSection('Allena l\'orecchio');
         if (doc) h += dpCard();
         const solf = (PORTAL.grp || []).filter(g => g.area === AREA_SOLF).sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
         if (solf.length && (doc || !(COMP && COMP.gruppi && !COMP.off))) h += '<section class="card"><h2>' + (solf.length === 1 ? 'La tua classe' : 'Le tue classi') + ' di Teoria e solfeggio</h2><p>' + (doc ? 'Pubblica assegni e note per tutta la classe o per i singoli allievi.' : 'Qui trovi gli assegni e le note del tuo insegnante.') + '</p><div class="cl-grid">' + solf.map(g => '<button type="button" class="cl-btn" data-act="cl-open" data-id="' + esc(g.id) + '"><strong>' + esc(g.nome) + '</strong><span>' + (doc ? 'Assegni e note' : 'Apri assegni e note') + '</span></button>').join('') + '</div></section>';
@@ -3561,7 +3572,7 @@ const NOTA = (function () {
     if (!d) return h;
     h += '<div class="stat-grid"><div class="stat"><b>' + d.allievi + '</b><span>Allievi</span></div><div class="stat"><b>' + d.docenti + '</b><span>Docenti</span></div><div class="stat"><b>' + d.segreteria + '</b><span>Segreteria</span></div><div class="stat' + (d.sospesi ? ' warn' : '') + '"><b>' + d.sospesi + '</b><span>Sospesi</span></div></div>';
     h += dpCard();
-    h += '<section class="card"><h2>Teoria e Armonia</h2><p>Sezioni di studio con teoria, esempi ed esercizi in aula e a casa. Si abilitano per ogni allievo; ai docenti si possono mettere a disposizione come supporto didattico (sola consultazione).</p><div class="sec-grid">' + d.sezioni.map(s => secCard(s, ' · ' + s.allievi + ' allievi')).join('') + '</div></section>';
+    h += '<section class="card"><h2>Teoria e Armonia</h2><p>Sezioni di studio con teoria, esempi ed esercizi in aula e a casa. Si abilitano per ogni allievo; ai docenti si possono mettere a disposizione come supporto didattico (sola consultazione).</p><div class="sec-grid">' + d.sezioni.map(s => secCard(s, ' · ' + s.allievi + ' allievi')).join('') + earCard() + '</div></section>';
     h += '<div class="tile-grid">' + [['p-solfeggio', 'Classi di Teoria e solfeggio', 'Crea le classi, scegli allievi e docenti'], ['p-allievi', 'Allievi', 'Elenco, sezioni e gruppi di ognuno'], ['p-elenco-doc', 'Docenti', 'Elenco, credenziali e sospensione'], ['p-account', 'Account e inviti', 'Crea un accesso e invia le credenziali su WhatsApp'], ['p-docenti', 'Assegnazioni dei docenti', 'Sezioni e gruppi di ogni docente'], ['p-recupero', 'Recupero password', 'Nuova password provvisoria'], ['p-corsi', 'Corsi e sezioni', 'Sezioni di studio e gruppi'], ['p-archivio', 'Archivio Google Drive', 'Cartelle dei materiali']].map(t => go_(t[0]) + ' class="tile"><strong>' + t[1] + '</strong><span>' + t[2] + '</span></a>').join('') + '</div>';
     return h;
   }
