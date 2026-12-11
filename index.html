@@ -496,7 +496,7 @@ a.mini { display: inline-flex; align-items: center; text-decoration: none; }
 .cp-solf .cp-cat { background: #2f7d4f; } .cp-str .cp-cat { background: #3b47d6; } .cp-band .cp-cat { background: #b4561c; } .cp-rec .cp-cat { background: #8a3fb0; }
 .cp-it { border-top: 1px dashed var(--line); padding-top: 8px; }
 .cp-it.done { opacity: .7; }
-.cp-nota { background: #fffbea; border: 1px solid #f3e3a1; border-radius: 10px; padding: 8px 10px; }
+.cp-nota { background: color-mix(in srgb, #f5cb3c 13%, var(--surface)); color: var(--ink); border: 1px solid color-mix(in srgb, #f5cb3c 40%, var(--line)); border-radius: 10px; padding: 8px 10px; }
 .cp-chk { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
 .cp-chk input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
 .cp-chk span { display: grid; } .cp-chk .chi-tag { justify-self: start; } .cp-chk small { color: var(--muted); font-size: 12px; }
@@ -513,7 +513,8 @@ a.mini { display: inline-flex; align-items: center; text-decoration: none; }
 .dg-btn[hidden], .dg-area[hidden] { display: none; }
 .dg-btn:hover, .dg-btn:focus-visible { border-color: var(--accent, #3b47d6); }
 .dg-btn span { font-size: 12.5px; color: var(--muted); }
-.dg-btn.da { background: #fff8ec; }
+.dg-btn.da { background: color-mix(in srgb, #f2a33a 14%, var(--surface)); }
+.dg-btn strong { color: var(--ink); }
 .dg-da { justify-self: start; font-style: normal; font-size: 11px; font-weight: 800; color: #9a5300; background: #ffe7c2; border-radius: 6px; padding: 1px 6px; }
 .dc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .dc-row { width: 100%; display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center; text-align: left; border: 1px solid var(--line); border-left: 6px solid #8a94a6; border-radius: 10px; padding: 8px 12px; background: var(--surface); cursor: pointer; font: inherit; color: inherit; }
@@ -523,6 +524,17 @@ a.mini { display: inline-flex; align-items: center; text-decoration: none; }
 .dc-m { display: grid; min-width: 0; } .dc-m small { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dc-f { font-size: 13px; font-weight: 800; border-radius: 6px; padding: 2px 8px; background: var(--line); }
 .dc-f.ok { background: #dff3e6; color: #1d6b3c; }
+/* ultimi assegni raggruppati per allievo / gruppo */
+.dcg { border: 1px solid var(--line); border-left: 6px solid #8a94a6; border-radius: 10px; background: var(--surface); overflow: hidden; }
+.dcg.cp-solf { border-left-color: #2f7d4f; } .dcg.cp-str { border-left-color: #3b47d6; } .dcg.cp-band { border-left-color: #b4561c; } .dcg.cp-rec { border-left-color: #8a3fb0; }
+.dcg-h { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; text-align: left; border: 0; background: none; padding: 9px 12px 6px; cursor: pointer; font: inherit; color: var(--ink); }
+.dcg-h strong { font-size: 1.02rem; } .dcg-h small { color: var(--muted); font-size: 12.5px; }
+.dcg-l { list-style: none; margin: 0; padding: 0 0 4px; }
+.dcg-r { width: 100%; display: grid; grid-template-columns: 78px 1fr auto; gap: 8px; align-items: center; text-align: left; border: 0; border-top: 1px dashed var(--line); background: none; padding: 6px 12px; cursor: pointer; font: inherit; color: var(--ink); }
+.dcg-r:hover, .dcg-h:hover, .dcg-r:focus-visible, .dcg-h:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.dcg-r .dc-d { font-size: 12.5px; } .dcg-t { min-width: 0; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; } .dcg-t small { display: block; color: var(--muted); font-size: 12.5px; }
+.dcg-more { padding: 4px 12px 6px; font-size: 12.5px; color: var(--muted); }
+@media (max-width: 520px) { .dcg-r { grid-template-columns: 1fr auto; } .dcg-r .dc-d { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .dc-row { grid-template-columns: 1fr auto; } .dc-d { grid-column: 1 / -1; } }
 .dg-area { display: grid; gap: 8px; margin-top: 6px; }
 .dg-t { margin: 4px 0 0; font-size: 14px; }
@@ -940,9 +952,9 @@ const NOTA = (function () {
       const notes = [];
       let ok = true;
       pitch.split('+').forEach(p => {
-        const pm = p.match(/^([A-G])([#b]?)(\d)$/);
+        const pm = p.match(/^([A-G])(##|x|bb|[#b])?(\d)$/); // x o ## = doppio diesis, bb = doppio bemolle
         if (!pm) { ok = false; return; }
-        notes.push({ l: pm[1], acc: pm[2], oct: +pm[3], step: (+pm[3]) * 7 + LET[pm[1]] });
+        notes.push({ l: pm[1], acc: pm[2] === 'x' ? '##' : (pm[2] || ''), oct: +pm[3], step: (+pm[3]) * 7 + LET[pm[1]] });
       });
       if (!ok || !notes.length) continue;
       const fl = dm[2] || '';
@@ -1007,9 +1019,18 @@ const NOTA = (function () {
         it.lo = lo; it.hi = hi;
         const avg = (lo + hi) / 2;
         it.up = avg < mid;
-        const accN = it.notes.some(n => n.acc) ? 340 : 0;
+        // alterazioni negli accordi: colonne diverse se sono troppo vicine (dall'alto verso il basso)
+        const cols = [];
+        it.notes.filter(n => n.acc).sort((a, b) => b.step - a.step).forEach(n => {
+          const w = n.acc === 'bb' ? 160 : 0;
+          let c = 0; while (cols[c] && cols[c].some(o => Math.abs(o.step - n.step) < 6)) c++;
+          (cols[c] = cols[c] || []).push(n);
+          n.ax = -(c ? cols.slice(0, c).reduce((t, cl) => t + (cl.some(o => o.acc === 'bb') ? 440 : 280), 0) : 0) - w;
+        });
+        const accN = it.notes.some(n => n.acc) ? 340 - Math.min(0, ...it.notes.filter(n => n.acc).map(n => n.ax)) : 0;
         it.x = x + accN + 150;
-        x += W[it.d] + accN + dw(it.dot);
+        const sec = it.notes.some(a => it.notes.some(b => b.step - a.step === 1));
+        x += W[it.d] + accN + dw(it.dot) + (sec ? 340 : 0) + (it.tie && (it.d === 'e' || it.d === 's') ? 240 : 0); // spazio per la legatura sulle note brevi
         live.push(it);
       } else if (it.t === 'rest') {
         it.x = x + 150; x += W[it.d] + dw(it.dot);
@@ -1035,9 +1056,8 @@ const NOTA = (function () {
       let run = [];
       const flush = () => {
         if (run.length > 1) {
-          const size = run[0].d === 's' ? 4 : 2;
-          for (let a = 0; a < run.length; a += size) {
-            const g = run.slice(a, a + size);
+          { // il gruppo è già un solo movimento
+            const g = run.slice();
             if (g.length > 1) {
               const avg = g.reduce((s, n) => s + (n.lo + n.hi) / 2, 0) / g.length;
               const up = avg < mid;
@@ -1080,11 +1100,26 @@ const NOTA = (function () {
         });
         close();
       } else {
+        // tempi semplici: crome e semicrome si uniscono dentro lo stesso movimento (semiminima; nei x/8 semplici tutta la battuta)
+        const U = { w: 16, h: 8, q: 4, e: 2, s: 1 };
+        const len = it => U[it.d] * (it.dot === 1 ? 1.5 : it.dot === 2 ? 1.75 : it.dot === 3 ? 1.875 : 1);
+        const beat = P.ts && +P.ts[1] === 8 ? Math.max(2, +P.ts[0] * 2) : 4;
+        let pos = 0, key = null;
         items.forEach(it => {
-          if (it.tup) flush();
-          else if (it.t === 'note' && (it.d === 'e' || it.d === 's')) run.push(it);
-          else if (it.t === 'sl') { /* le legature non interrompono */ }
-          else flush();
+          if (it.t === 'bar') { flush(); key = null; pos = 0; return; }
+          if (it.t === 'sl') return; // le legature non interrompono
+          if (it.tup) {
+            flush(); key = null;
+            const g = it.tup;
+            if (g.items[0] === it) { const nn = g.nn || ({ 2: 3, 4: 3, 3: 2, 5: 4, 6: 4, 7: 4, 9: 8 }[g.n] || g.n); pos += g.items.reduce((a, q) => a + len(q), 0) * nn / g.n; }
+            return;
+          }
+          if (it.t === 'note' && (it.d === 'e' || it.d === 's')) {
+            const k = Math.floor(pos / beat + 1e-9);
+            if (key !== null && k !== key) flush();
+            key = k; run.push(it);
+          } else { flush(); key = null; }
+          pos += len(it);
         });
         flush();
       }
@@ -1137,8 +1172,15 @@ const NOTA = (function () {
         // teste e alterazioni
         it.notes.forEach(n => {
           const y = Y(n.step);
-          parts.push(head(xx, y, it.d, P.nostem));
-          if (n.acc) parts.push(glyph(n.acc === '#' ? 'sharp' : 'flat', xx - 400, y + 132));
+          // seconda nell'accordo (note vicine): la testa più acuta si sposta a lato, così non si sovrappongono
+          const ss = it.notes.map(o => o.step).sort((a, b) => a - b); let sh = false, prev = null;
+          for (const st of ss) { const s2 = prev !== null && st - prev === 1 && !sh; if (st === n.step) { sh = s2; break; } sh = s2; prev = st; }
+          parts.push(head(xx + (sh ? (it.d === 'w' ? 340 : 290) : 0), y, it.d, P.nostem));
+          if (sh) { const lw2 = it.d === 'w' ? 330 : 230; if (n.step < bottom - 1 || n.step > top + 1) { if (n.step % 2 === bottom % 2) parts.push(`<rect class="lg" x="${xx - lw2}" y="${y - 8}" width="${2 * lw2 + 340}" height="16"/>`); } }
+          const ax = n.ax || 0;
+          if (n.acc === '##') parts.push(`<path transform="translate(${f(xx - 330 + ax)} ${f(y)})" d="M-95 -95h70l25 25 25 -25h70v70l-25 25 25 25v70h-70l-25 -25 -25 25h-70v-70l25 -25 -25 -25z"/>`);
+          else if (n.acc === 'bb') { parts.push(glyph('flat', xx - 400 + ax, y + 132)); parts.push(glyph('flat', xx - 240 + ax, y + 132)); }
+          else if (n.acc) parts.push(glyph(n.acc === '#' ? 'sharp' : 'flat', xx - 400 + ax, y + 132));
         });
         if (it.dot) {
           const onLine = ((it.notes[it.notes.length - 1].step - bottom) % 2 + 2) % 2 === 0;
@@ -1172,10 +1214,18 @@ const NOTA = (function () {
       });
       const x1 = sx(g[0]), x2 = sx(g[g.length - 1]) + 18, th = 110;
       g.bY = bY; g.bx1 = x1; g.bx2 = x2;
-      const lines = g.every(n => n.d === 's') ? 2 : 1;
-      for (let k = 0; k < lines; k++) {
-        const dy = up ? k * 175 : -k * 175 - th;
-        parts.push(`<rect x="${x1}" y="${bY + (up ? 0 : 0) + dy + (up ? 0 : th * 0)}" width="${x2 - x1}" height="${th}"/>`);
+      // trave principale su tutto il gruppo
+      parts.push(`<rect x="${x1}" y="${up ? bY : bY - th}" width="${x2 - x1}" height="${th}"/>`);
+      // seconda trave solo sulle semicrome: unisce quelle vicine; una semicroma da sola ha un tratto corto
+      // (verso destra se è la prima del gruppo, altrimenti verso sinistra: croma col punto + semicroma)
+      const y2 = up ? bY + 175 : bY - 175 - th, stub = 230;
+      for (let a = 0; a < g.length; a++) {
+        if (g[a].d !== 's') continue;
+        let z = a; while (z + 1 < g.length && g[z + 1].d === 's') z++;
+        if (z > a) parts.push(`<rect x="${sx(g[a])}" y="${y2}" width="${sx(g[z]) + 18 - sx(g[a])}" height="${th}"/>`);
+        else if (a === 0) parts.push(`<rect x="${sx(g[a])}" y="${y2}" width="${stub}" height="${th}"/>`);
+        else parts.push(`<rect x="${sx(g[a]) + 18 - stub}" y="${y2}" width="${stub}" height="${th}"/>`);
+        a = z;
       }
     });
     // gruppi irregolari: numero (e parentesi quadra se le note non sono unite da una trave)
@@ -3074,11 +3124,19 @@ const NOTA = (function () {
     tutti.sort((p, q) => q.k.localeCompare(p.k) || p.i - q.i || p.g.nome.localeCompare(q.g.nome, 'it'));
     const sett = tutti.filter(t => giorniDa(t.a.data) <= 7).length;
     h += '<p class="note">' + (sett ? sett + (sett === 1 ? ' assegno' : ' assegni') + ' negli ultimi 7 giorni.' : 'Nessun assegno negli ultimi 7 giorni.') + ' Per vedere tutto il dettaglio apri il gruppo.</p>';
-    h += '<ul class="dc-list">' + tutti.slice(0, DCMAX).map(t => {
-      const a = t.a, cat = catCorso(t.g.area), n = (a.fattiNomi || []).length, tot = a.iscritti || 0;
-      return '<li><button type="button" class="dc-row cp-' + cat.c + '" data-act="cl-open" data-id="' + esc(t.g.id) + '"><span class="dc-d">' + esc(dataBreve(a.data)) + '</span><span class="dc-m"><strong>' + esc(t.g.nome) + '</strong><small>' + esc(a.titolo || 'Assegno') + (a.destinatariNomi && a.destinatariNomi.length ? ' · solo per ' + esc(a.destinatariNomi.join(', ')) : '') + '</small></span><span class="dc-f' + (tot && n >= tot ? ' ok' : '') + '" title="' + esc(n ? 'Fatto da: ' + a.fattiNomi.join(', ') : 'Nessuno ha ancora segnato «Fatto»') + '">✓ ' + n + (tot ? '/' + tot : '') + '</span></button></li>';
+    // un blocco per allievo (corsi individuali) o per gruppo, con i suoi assegni dal più recente
+    const blocchi = [], perG = {};
+    tutti.forEach(t => { let o = perG[t.g.id]; if (!o) { o = perG[t.g.id] = { g: t.g, items: [] }; blocchi.push(o); } o.items.push(t); });
+    const MAXR = 3;
+    h += '<ul class="dc-list">' + blocchi.slice(0, DCMAX).map(o => {
+      const cat = catCorso(o.g.area), id = esc(o.g.id), nA = o.items.length;
+      const righe = o.items.slice(0, MAXR).map(t => {
+        const a = t.a, n = (a.fattiNomi || []).length, tot = a.iscritti || 0;
+        return '<li><button type="button" class="dcg-r" data-act="cl-open" data-id="' + id + '"><span class="dc-d">' + esc(dataBreve(a.data)) + '</span><span class="dcg-t">' + esc(a.titolo || 'Assegno') + (a.destinatariNomi && a.destinatariNomi.length ? '<small>solo per ' + esc(a.destinatariNomi.join(', ')) + '</small>' : '') + '</span><span class="dc-f' + (tot && n >= tot ? ' ok' : '') + '" title="' + esc(n ? 'Fatto da: ' + a.fattiNomi.join(', ') : 'Nessuno ha ancora segnato «Fatto»') + '">✓ ' + n + (tot ? '/' + tot : '') + '</span></button></li>';
+      }).join('');
+      return '<li class="dcg cp-' + cat.c + '"><button type="button" class="dcg-h" data-act="cl-open" data-id="' + id + '"><strong>' + esc(o.g.nome) + '</strong><small>' + nA + (nA === 1 ? ' assegno' : ' assegni') + '</small></button><ul class="dcg-l">' + righe + (nA > MAXR ? '<li class="dcg-more">e altri ' + (nA - MAXR) + ': apri per vederli tutti</li>' : '') + '</ul></li>';
     }).join('') + '</ul>';
-    if (tutti.length > DCMAX) h += '<div class="row"><button type="button" class="btn ghost sm" data-act="dc-more">Mostra altri assegni</button></div>';
+    if (blocchi.length > DCMAX) h += '<div class="row"><button type="button" class="btn ghost sm" data-act="dc-more">Mostra altri</button></div>';
     return h + '</section>';
   }
   function docMaterialeCard() {
