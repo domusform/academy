@@ -897,6 +897,33 @@ body.board-on { overflow: hidden; }
 .msg-form { display: flex; gap: 10px; align-items: flex-end; padding: 12px 16px; border-top: 1px solid var(--line); }
 .msg-form textarea { flex: 1; resize: vertical; min-height: 60px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
 .msg-conv > .note { padding: 12px 16px; margin: 0; }
+.msg-tools { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 14px 6px; }
+.msg-tools .btn.cur { background: var(--accent-soft); }
+.msg-search { padding: 6px 14px 10px; border-bottom: 1px solid var(--line); }
+.msg-search input { width: 100%; font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.msg-av.dir { background: var(--ink); color: var(--surface); font-size: 18px; } .msg-av.doc { background: var(--bad); color: #fff; }
+.msg-it.dir { background: linear-gradient(90deg, var(--accent-soft), transparent 80%); }
+.msg-it.dir.cur { background: var(--accent-soft); }
+.msg-tag { font-style: normal; font-weight: 600; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 0 5px; margin-left: 4px; }
+.msg-nb { padding: 14px 16px; overflow-y: auto; max-height: 75vh; display: flex; flex-direction: column; gap: 12px; }
+.msg-nb > * { flex: none; }
+.msg-fs { border: 0; padding: 0; margin: 0; } .msg-fs legend { font-weight: 700; margin-bottom: 6px; }
+.msg-tipi { display: flex; flex-wrap: wrap; gap: 6px; }
+.msg-tipo { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 20px; cursor: pointer; font-size: 14px; background: var(--surface); }
+.msg-tipo.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.msg-tipo input { accent-color: var(--accent); } .msg-tipo em { font-style: normal; color: var(--muted); font-weight: 400; }
+.msg-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; } .msg-row .fld { margin: 0; flex: 1; min-width: 180px; } .msg-row.sm { gap: 6px; }
+.msg-row .chk { display: inline-flex; align-items: center; gap: 6px; padding-bottom: 8px; }
+.msg-pick { max-height: 280px; min-height: 120px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; padding: 4px 0; background: var(--surface); }
+.msg-pick .chk { display: flex; align-items: flex-start; gap: 8px; padding: 6px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.msg-pick .chk:last-child { border-bottom: 0; } .msg-pick small { color: var(--muted); }
+.msg-dest { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--accent-soft); font-size: 14px; } .msg-dest.vuoto { background: var(--fig); color: var(--muted); }
+.msg-nuovo textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 110px; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); margin-bottom: 8px; }
+.msg-b.inv.mio { background: linear-gradient(135deg, var(--accent), var(--accent) 70%, var(--ink) 300%); }
+.msg-inv { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface); }
+.msg-inv p { margin: 0 0 6px; } .msg-inv-h { font-size: 13px; color: var(--muted); } .msg-inv-t { white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg-inv-r { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; } .msg-inv summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+.msg-inv .pill { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 10px; background: var(--fig); } .msg-inv .pill.ok { background: var(--accent-soft); }
 @media (max-width: 760px) {
   .msg-top-t { display: none; }
   .msg-box { grid-template-columns: 1fr; min-height: 0; }
@@ -3403,7 +3430,7 @@ const NOTA = (function () {
   function vaiA(v, avvio) {
     VAI = null;
     if (!SESS || !v) return false;
-    if (/^msg:/.test(v) && !isSeg()) { msgStato().open = v.slice(4); if (avvio) { route = { v: 'messaggi', i: 0, tab: 'teoria' }; msgCarica(); } else go('messaggi'); return true; }
+    if (/^msg:/.test(v)) { msgStato().open = v.slice(4); if (avvio) { route = { v: 'messaggi', i: 0, tab: 'teoria' }; msgCarica(); } else go('messaggi'); return true; }
     if (/^g:/.test(v)) {
       MAT = MAT || { gid: '', cart: null, busy: false, err: '', msg: '', del: null };
       const gid = v.slice(2); if (MAT.gid !== gid) { MAT.gid = gid; MAT.cart = null; ASS = null; }
@@ -3415,13 +3442,15 @@ const NOTA = (function () {
     return true;
   }
 
-  /* ---------- messaggi tra allievi e docenti (motore: Messaggi.gs) ---------- */
-  let MSG = null;               // { n, conv, contatti, busy, off, at, open, sending, err, last, polled }
+  /* ---------- messaggi tra allievi, docenti e Direzione (motore: Messaggi.gs v2) ---------- */
+  let MSG = null;               // { n, conv, contatti, gruppi, invii, busy, off, at, open, sending, err, last, polled, q, nuovo }
   const TITOLO0 = document.title;
-  const msgOn = () => !!SESS && (isAll() || isDoc()) && !(MSG && MSG.off);
-  function msgStato() { MSG = MSG || { n: 0, conv: null, contatti: null, busy: false, off: false, at: 0, open: null, sending: false, err: '', last: '', polled: 0, notifAsked: false }; return MSG; }
+  const MSG_DIR = 'direzione', MSG_NEW = '__nuovo', MSG_INV = '__invii';
+  const msgOn = () => !!SESS && !(MSG && MSG.off);
+  function msgStato() { MSG = MSG || { n: 0, conv: null, contatti: null, gruppi: [], invii: [], invMap: {}, busy: false, off: false, at: 0, open: null, sending: false, err: '', last: '', polled: 0, notifAsked: false, q: '', nuovo: null }; return MSG; }
   function msgTitolo() { try { document.title = (MSG && MSG.n ? '(' + MSG.n + ') ' : '') + TITOLO0; } catch (e) { } }
-  const msgNome = id => { const c = MSG && ((MSG.conv || []).concat(MSG.contatti || [])).filter(x => x.id === id)[0]; return c ? c.nome : ''; };
+  const msgNome = id => { if (id === MSG_DIR) return 'Direzione'; const c = MSG && ((MSG.conv || []).concat(MSG.contatti || [])).filter(x => x.id === id)[0]; return c ? c.nome : ''; };
+  const msgTxt = m => m.testo != null ? m.testo : ((MSG && MSG.invMap[m.inv]) || {}).testo || '';
   function msgNotifica(u) {
     try {
       if (!('Notification' in window) || Notification.permission !== 'granted' || !u || (PUSH && PUSH.on)) return;
@@ -3449,7 +3478,7 @@ const NOTA = (function () {
         if (route.v === 'messaggi') { MSG.polledOnce = true; msgCarica(true); return; }
       }
       MSG.polledOnce = true;
-      if (MSG.n !== prima && isPortal()) msgRender(); else msgBadge();
+      if (MSG.n !== prima && isPortal() && route.v !== 'messaggi') msgRender(); else msgBadge();
     }).catch(e => { if (MSG && /Operazione non valida|I messaggi sono tra/.test(e.message)) { MSG.off = true; if (isPortal()) render(); } })
       .then(() => { if (MSG) MSG.pollBusy = false; });
   }
@@ -3468,10 +3497,14 @@ const NOTA = (function () {
     const uid = SESS.user.id;
     tcall('elencoMessaggi').then(r => {
       if (!SESS || SESS.user.id !== uid || !MSG) return;
-      MSG.conv = r.conv || []; MSG.contatti = r.contatti || []; MSG.n = r.nonLetti || 0; MSG.at = Date.now(); MSG.polled = Date.now(); MSG.polledOnce = true;
+      MSG.conv = r.conv || []; MSG.contatti = r.contatti || []; MSG.gruppi = r.gruppi || []; MSG.invii = r.invii || [];
+      MSG.invMap = {}; MSG.invii.forEach(v => { MSG.invMap[v.id] = v; });
+      MSG.n = r.nonLetti || 0; MSG.at = Date.now(); MSG.polled = Date.now(); MSG.polledOnce = true;
       let ult = null; MSG.conv.forEach(c => c.msgs.forEach(m => { if (!m.mio && !m.letto && (!ult || String(m.data) > String(ult.data))) ult = m; }));
       if (ult) MSG.last = ult.id;
       msgTitolo();
+      // aperto da un avviso con un mittente che non è un contatto (es. una persona della segreteria): va alla Direzione
+      if (MSG.open && MSG.open !== MSG_NEW && MSG.open !== MSG_INV && !msgLista(true).some(c => c.id === MSG.open)) MSG.open = msgLista(true).some(c => c.id === MSG_DIR) ? MSG_DIR : null;
       if (MSG.open) msgSegnaLetti(MSG.open);
     }).catch(e => { if (!MSG) return; if (/Operazione non valida/.test(e.message)) MSG.off = true; else MSG.err = e.message; })
       .then(() => { if (!MSG) return; MSG.busy = false; if (isPortal()) msgRender(); });
@@ -3481,23 +3514,41 @@ const NOTA = (function () {
     if (!c || !c.nonLetti) return;
     const n = c.nonLetti;
     c.msgs.forEach(m => { if (!m.mio && !m.letto) m.letto = new Date().toISOString(); });
-    c.nonLetti = 0; MSG.n = Math.max(0, MSG.n - n); msgTitolo();
+    c.nonLetti = 0; MSG.n = Math.max(0, MSG.n - n); msgTitolo(); msgBadge();
     tcall('leggiConversazione', id).catch(() => { });
   }
   /* ridisegna senza perdere il testo che si sta scrivendo */
   function msgRender() {
-    const a = document.activeElement, f = a && a.id === 'msg-txt';
-    const pos = f ? a.selectionStart : 0;
-    render(); msgScrollGiu();
-    if (f) { const t = $('#msg-txt'); if (t) { t.focus(); try { t.selectionStart = t.selectionEnd = Math.min(pos, t.value.length); } catch (e) { } } }
+    const a = document.activeElement, id = a && a.id;
+    const keep = id === 'msg-txt' || id === 'msg-new-txt' || id === 'msg-q' || id === 'msg-nq';
+    const pos = keep ? a.selectionStart : 0;
+    const th = $('#msg-th'), giu = !th || th.scrollTop + th.clientHeight >= th.scrollHeight - 30;
+    const lst = $('.msg-list'), lsTop = lst ? lst.scrollTop : 0;
+    const pk = $('.msg-pick'), pkTop = pk ? pk.scrollTop : 0;
+    render();
+    if (giu) msgScrollGiu();
+    const l2 = $('.msg-list'); if (l2) l2.scrollTop = lsTop;
+    const p2 = $('.msg-pick'); if (p2) p2.scrollTop = pkTop;
+    if (keep) { const t = $('#' + id); if (t) { t.focus(); try { t.selectionStart = t.selectionEnd = Math.min(pos, t.value.length); } catch (e) { } } }
   }
   function msgScrollGiu() { const b = $('#msg-th'); if (b) b.scrollTop = b.scrollHeight; }
-  /* elenco conversazioni: per l'allievo compaiono sempre tutti i suoi docenti */
-  function msgLista() {
-    const M = MSG, out = (M.conv || []).slice();
-    (M.contatti || []).forEach(c => { if (!out.some(x => x.id === c.id) && (isAll() || c.id === M.open)) out.push({ id: c.id, nome: c.nome, msgs: [], nonLetti: 0, ultimo: '' }); });
-    out.forEach(c => { const k = (M.contatti || []).filter(x => x.id === c.id)[0]; c.gruppi = k ? k.gruppi : []; c.puo = !!k; });
-    return out;
+  /* elenco conversazioni. tutte=true: anche quelle nascoste (invii multipli senza risposta) */
+  function msgLista(tutte) {
+    const M = MSG, out = (M.conv || []).slice(), seg = isSeg();
+    (M.contatti || []).forEach(c => {
+      if (out.some(x => x.id === c.id)) return;
+      if (isAll() || c.id === MSG_DIR || c.id === M.open) out.push({ id: c.id, nome: c.nome, msgs: [], nonLetti: 0, ultimo: '' });
+    });
+    out.forEach(c => { const k = (M.contatti || []).filter(x => x.id === c.id)[0]; c.gruppi = k ? k.gruppi : []; c.ruolo = k ? k.ruolo : ''; c.puo = !!k; });
+    // la Direzione sempre in cima per allievi e docenti
+    out.sort((a, b) => (b.id === MSG_DIR) - (a.id === MSG_DIR));
+    if (tutte) return out;
+    const q = String(M.q || '').trim().toLowerCase();
+    return out.filter(c => {
+      if (q) return (String(c.nome) + ' ' + (c.gruppi || []).join(' ')).toLowerCase().indexOf(q) >= 0;
+      if (seg || isDoc()) return c.id === MSG_DIR || c.id === M.open || c.nonLetti || !c.msgs.length && !seg || !c.msgs.every(m => m.mio && m.inv);
+      return true;
+    }).filter(c => c.msgs.length || !seg || c.id === M.open);
   }
   const msgOra = iso => {
     const d = new Date(iso); if (isNaN(d)) return '';
@@ -3507,53 +3558,128 @@ const NOTA = (function () {
     if (d.toDateString() === ieri.toDateString()) return 'ieri ' + hm;
     return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }) + ' ' + hm;
   };
+  const MSG_RUOLO = { allievo: 'Allievo', docente: 'Docente', direzione: 'Segreteria' };
+  /* ---- nuovo messaggio a una o più persone (segreteria e docenti) ---- */
+  function msgNuovo() {
+    const M = msgStato();
+    M.nuovo = M.nuovo || { tipo: isSeg() ? 'allievi' : 'tutti', gid: '', gAll: true, gDoc: isSeg(), ruolo: '', nq: '', scelti: {}, testo: '', conf: false };
+    return M.nuovo;
+  }
+  /* destinatari scelti nel modulo (id) */
+  function msgDest() {
+    const M = MSG, N = msgNuovo(), cs = (M.contatti || []).filter(c => c.id !== MSG_DIR);
+    let l = [];
+    if (N.tipo === 'allievi') l = cs.filter(c => c.ruolo === 'allievo');
+    else if (N.tipo === 'docenti') l = cs.filter(c => c.ruolo === 'docente');
+    else if (N.tipo === 'tutti') l = cs;
+    else if (N.tipo === 'gruppo') l = N.gid ? cs.filter(c => (c.gids || []).indexOf(N.gid) >= 0 && (isDoc() || (c.ruolo === 'allievo' ? N.gAll : N.gDoc))) : [];
+    else if (N.tipo === 'scelti') l = cs.filter(c => N.scelti[c.id]);
+    return l;
+  }
+  function msgNuovoView() {
+    const M = MSG, N = msgNuovo(), seg = isSeg(), cs = (M.contatti || []).filter(c => c.id !== MSG_DIR);
+    const nAll = cs.filter(c => c.ruolo === 'allievo').length, nDoc = cs.filter(c => c.ruolo === 'docente').length;
+    const opz = seg ? [['allievi', 'Tutti gli allievi', nAll], ['docenti', 'Tutti i docenti', nDoc], ['tutti', 'Tutti (allievi e docenti)', cs.length], ['gruppo', 'Un gruppo o una classe', ''], ['scelti', 'Scelgo io le persone', '']]
+      : [['tutti', 'Tutti i miei allievi', cs.length], ['gruppo', 'Gli allievi di un gruppo', ''], ['scelti', 'Scelgo io gli allievi', '']];
+    const dest = msgDest();
+    let h = '<div class="msg-conv msg-nuovo"><header class="msg-ch"><button type="button" class="mini msg-back" data-act="msg-back">← Tutte</button><div><strong>✏️ Nuovo messaggio</strong><small>' + (seg ? 'Scrivi come «Direzione»: ognuno lo riceve nella sua chat e può risponderti.' : 'Ogni allievo lo riceve nella sua chat con te e può risponderti.') + '</small></div></header><div class="msg-nb">';
+    h += '<fieldset class="msg-fs"><legend>A chi scrivi</legend><div class="msg-tipi">' + opz.map(o => '<label class="msg-tipo' + (N.tipo === o[0] ? ' on' : '') + '"><input type="radio" name="msg-tipo" data-mn="tipo" value="' + o[0] + '"' + (N.tipo === o[0] ? ' checked' : '') + '><span>' + esc(o[1]) + (o[2] !== '' ? ' <em>(' + o[2] + ')</em>' : '') + '</span></label>').join('') + '</div></fieldset>';
+    if (N.tipo === 'gruppo') {
+      const gr = M.gruppi || [];
+      h += '<div class="msg-row"><label class="fld sm"><span>Gruppo o classe</span><select data-mn="gid"><option value="">Scegli…</option>' + perArea(gr).map(a => '<optgroup label="' + esc(a.area) + '">' + a.items.map(g => '<option value="' + esc(g.id) + '"' + (N.gid === g.id ? ' selected' : '') + '>' + esc(g.nome) + '</option>').join('') + '</optgroup>').join('') + '</select></label>';
+      if (seg) h += '<label class="chk"><input type="checkbox" data-mn="gAll"' + (N.gAll ? ' checked' : '') + '> Allievi</label><label class="chk"><input type="checkbox" data-mn="gDoc"' + (N.gDoc ? ' checked' : '') + '> Docenti</label>';
+      h += '</div>';
+      if (!gr.length) h += '<p class="note">Non hai gruppi.</p>';
+    }
+    if (N.tipo === 'scelti') {
+      const q = String(N.nq || '').trim().toLowerCase();
+      const vis = cs.filter(c => (!N.ruolo || c.ruolo === N.ruolo) && (!q || (c.nome + ' ' + (c.gruppi || []).join(' ')).toLowerCase().indexOf(q) >= 0));
+      const nSc = Object.keys(N.scelti).filter(k => N.scelti[k]).length;
+      h += '<div class="msg-row"><label class="fld sm"><span>Cerca</span><input id="msg-nq" type="search" data-mn="nq" value="' + esc(N.nq) + '" placeholder="Nome o gruppo"></label>' + (seg ? '<label class="fld sm"><span>Mostra</span><select data-mn="ruolo"><option value="">Allievi e docenti</option><option value="allievo"' + (N.ruolo === 'allievo' ? ' selected' : '') + '>Solo allievi</option><option value="docente"' + (N.ruolo === 'docente' ? ' selected' : '') + '>Solo docenti</option></select></label>' : '') + '</div>';
+      h += '<div class="msg-row sm"><button type="button" class="mini" data-act="msg-pick-all">Seleziona i ' + vis.length + ' mostrati</button><button type="button" class="mini" data-act="msg-pick-none"' + (nSc ? '' : ' disabled') + '>Togli tutti (' + nSc + ')</button></div>';
+      h += '<div class="msg-pick">' + (vis.length ? vis.map(c => '<label class="chk"><input type="checkbox" data-mn="p" value="' + esc(c.id) + '"' + (N.scelti[c.id] ? ' checked' : '') + '> <span><strong>' + esc(c.nome) + '</strong> <small>' + (seg ? esc(MSG_RUOLO[c.ruolo] || '') + ((c.gruppi || []).length ? ' · ' : '') : '') + esc((c.gruppi || []).join(', ')) + '</small></span></label>').join('') : '<p class="note">Nessuno.</p>') + '</div>';
+    }
+    const n = dest.length;
+    h += '<p class="msg-dest' + (n ? '' : ' vuoto') + '">' + (n ? '👥 <strong>' + n + (n === 1 ? ' destinatario' : ' destinatari') + '</strong>' + (n <= 6 ? ': ' + dest.map(c => esc(c.nome)).join(', ') : '') : 'Nessun destinatario scelto.') + '</p>';
+    h += '<form data-form="msg-multi"><label class="sr" for="msg-new-txt">Testo del messaggio</label><textarea id="msg-new-txt" name="testo" rows="5" maxlength="2000" placeholder="Scrivi il messaggio…" required>' + esc(N.testo) + '</textarea>';
+    if (N.conf && n) h += '<p class="alert warn" role="alert">Stai per inviare il messaggio a <strong>' + n + ' persone</strong>. Confermi?</p><div class="row"><button class="btn" type="submit"' + (M.sending ? ' disabled' : '') + '>' + (M.sending ? 'Invio…' : 'Sì, invia a ' + n) + '</button><button type="button" class="btn ghost" data-act="msg-conf-no">Annulla</button></div>';
+    else h += '<div class="row"><button class="btn" type="submit"' + (n && !M.sending ? '' : ' disabled') + '>' + (M.sending ? 'Invio…' : n > 1 ? 'Invia a ' + n + ' persone' : 'Invia') + '</button></div>';
+    h += '</form></div></div>';
+    return h;
+  }
+  /* riepilogo degli invii a più persone */
+  function msgInviiView() {
+    const M = MSG, l = M.invii || [];
+    let h = '<div class="msg-conv"><header class="msg-ch"><button type="button" class="mini msg-back" data-act="msg-back">← Tutte</button><div><strong>📣 Invii a più persone</strong><small>Chi ha letto il messaggio. Le risposte arrivano nelle singole chat.</small></div></header><div class="msg-nb">';
+    if (!l.length) h += '<p class="note">Non hai ancora inviato messaggi a più persone.</p>';
+    h += l.map(v => {
+      const chi = (M.conv || []).filter(c => c.msgs.some(m => m.inv === v.id));
+      const non = chi.filter(c => c.msgs.some(m => m.inv === v.id && !m.letto)).map(c => c.nome).sort((a, b) => a.localeCompare(b, 'it'));
+      const risp = chi.filter(c => c.msgs.some(m => !m.mio && String(m.data) > String(v.data)));
+      return '<article class="msg-inv"><p class="msg-inv-h"><strong>' + esc(msgOra(v.data)) + '</strong> · ' + v.n + (v.n === 1 ? ' destinatario' : ' destinatari') + (v.autore && isSeg() ? ' · da ' + esc(v.autore) : '') + '</p><p class="msg-inv-t">' + esc(v.testo) + '</p><p class="msg-inv-s"><span class="pill ok">✓✓ letto da ' + v.letti + ' su ' + v.n + '</span>' + (risp.length ? ' <span class="pill">💬 ' + risp.length + (risp.length === 1 ? ' risposta' : ' risposte') + '</span>' : '') + '</p>' +
+        (risp.length ? '<div class="msg-inv-r">' + risp.map(c => '<button type="button" class="mini" data-act="msg-open" data-id="' + esc(c.id) + '">' + esc(c.nome) + '</button>').join('') + '</div>' : '') +
+        (non.length ? '<details><summary>Non ancora letto (' + non.length + ')</summary><p class="note">' + non.map(esc).join(', ') + '</p></details>' : '') + '</article>';
+    }).join('');
+    return h + '</div></div>';
+  }
   function msgView() {
-    const M = msgStato(), all = isAll();
-    let h = pageHead('Domus Form Academy', 'Messaggi', all ? 'Scrivi ai tuoi docenti: ricevono una notifica nell\'app e ti rispondono qui.' : 'I messaggi dei tuoi allievi. Il numero rosso in alto ti avvisa quando ne arriva uno nuovo.');
+    const M = msgStato(), all = isAll(), seg = isSeg();
+    const lead = all ? 'Scrivi ai tuoi docenti o alla Direzione: ricevono un avviso e ti rispondono qui.'
+      : seg ? 'La casella della Direzione: la vedono tutte le utenze di segreteria. Scrivi a un allievo, a un docente, a un gruppo o a tutti.'
+        : 'Scrivi ai tuoi allievi (anche a un gruppo intero) o alla Direzione. Il numero rosso in alto ti avvisa quando arriva un messaggio.';
+    let h = pageHead(seg ? 'Segreteria · Direzione' : 'Domus Form Academy', 'Messaggi', lead);
     if (M.off) return h + '<p class="empty">I messaggi non sono ancora attivi. Chiedi alla segreteria.</p>';
     if (M.err) h += '<p class="alert bad" role="alert">' + esc(M.err) + '</p>';
     if (!M.conv) return h + '<p class="empty">Carico i messaggi…</p>';
     if (!all && 'Notification' in window && Notification.permission === 'default') h += '<p class="msg-notif">🔔 Vuoi un avviso sul computer o sul telefono quando arriva un messaggio mentre l\'app è aperta? <button type="button" class="mini" data-act="msg-notif">Attiva gli avvisi</button></p>';
     const lista = msgLista();
-    const aperta = M.open && lista.filter(c => c.id === M.open)[0];
+    const speciale = M.open === MSG_NEW || M.open === MSG_INV;
+    const aperta = !speciale && M.open && msgLista(true).filter(c => c.id === M.open)[0];
+    const multi = !all && (M.contatti || []).some(c => c.id !== MSG_DIR);
     // elenco
-    let L = '<div class="msg-list' + (aperta ? ' has-open' : '') + '">';
-    if (!lista.length) L += '<p class="empty">' + (all ? 'Non hai ancora docenti collegati ai tuoi corsi. Scrivi alla segreteria.' : 'Nessun messaggio per ora. Quando un allievo ti scrive, lo trovi qui.') + '</p>';
+    let L = '<div class="msg-list' + (aperta || speciale ? ' has-open' : '') + '">';
+    if (multi) L += '<div class="msg-tools"><button type="button" class="btn sm' + (M.open === MSG_NEW ? '' : '') + '" data-act="msg-new">✏️ Nuovo messaggio</button>' + ((M.invii || []).length ? '<button type="button" class="btn ghost sm' + (M.open === MSG_INV ? ' cur' : '') + '" data-act="msg-invii">📣 Invii (' + M.invii.length + ')</button>' : '') + '</div>';
+    if (!all) L += '<div class="msg-search"><label class="sr" for="msg-q">Cerca una conversazione</label><input id="msg-q" type="search" data-mq="1" value="' + esc(M.q || '') + '" placeholder="🔍 Cerca ' + (seg ? 'allievo, docente o gruppo' : 'allievo o gruppo') + '"></div>';
+    if (!lista.length) L += '<p class="empty">' + (M.q ? 'Nessuna conversazione trovata.' + (seg || isDoc() ? ' Per scrivere a una persona nuova usa «Nuovo messaggio».' : '') : all ? 'Non hai ancora docenti collegati ai tuoi corsi. Scrivi alla segreteria.' : seg ? 'Nessun messaggio per ora. Quando un allievo o un docente scrive alla Direzione, lo trovi qui.' : 'Nessun messaggio per ora. Quando un allievo ti scrive, lo trovi qui.') + '</p>';
     L += lista.map(c => {
-      const ult = c.msgs[c.msgs.length - 1];
-      return '<button type="button" class="msg-it' + (aperta && aperta.id === c.id ? ' cur' : '') + (c.nonLetti ? ' new' : '') + '" data-act="msg-open" data-id="' + esc(c.id) + '"><span class="msg-av" aria-hidden="true">' + esc(String(c.nome).charAt(0).toUpperCase()) + '</span><span class="msg-it-m"><strong>' + esc(c.nome) + '</strong><small>' + (ult ? (ult.mio ? 'Tu: ' : '') + esc(ult.testo.slice(0, 70)) : esc(c.gruppi.join(', ') || 'Nessun messaggio')) + '</small></span><span class="msg-it-r">' + (ult ? '<small>' + esc(msgOra(ult.data)) + '</small>' : '') + (c.nonLetti ? '<b class="msg-n">' + c.nonLetti + '</b>' : '') + '</span></button>';
+      const ult = c.msgs[c.msgs.length - 1], dir = c.id === MSG_DIR;
+      const sotto = ult ? (ult.mio ? 'Tu: ' : '') + esc(msgTxt(ult).slice(0, 70)) : esc(dir ? 'Segreteria Domus Form' : (c.gruppi || []).join(', ') || 'Nessun messaggio');
+      return '<button type="button" class="msg-it' + (aperta && aperta.id === c.id ? ' cur' : '') + (c.nonLetti ? ' new' : '') + (dir ? ' dir' : '') + '" data-act="msg-open" data-id="' + esc(c.id) + '"><span class="msg-av' + (dir ? ' dir' : c.ruolo === 'docente' && seg ? ' doc' : '') + '" aria-hidden="true">' + (dir ? '🏛' : esc(String(c.nome).charAt(0).toUpperCase())) + '</span><span class="msg-it-m"><strong>' + esc(c.nome) + (seg && c.ruolo === 'docente' ? ' <em class="msg-tag">docente</em>' : '') + '</strong><small>' + sotto + '</small></span><span class="msg-it-r">' + (ult ? '<small>' + esc(msgOra(ult.data)) + '</small>' : '') + (c.nonLetti ? '<b class="msg-n">' + c.nonLetti + '</b>' : '') + '</span></button>';
     }).join('');
-    if (!all && (M.contatti || []).length) {
-      L += '<form class="msg-new" data-form="msg-nuovo"><label class="fld sm"><span>Scrivi a un allievo</span><select name="a"><option value="">Scegli…</option>' + M.contatti.map(c => '<option value="' + esc(c.id) + '">' + esc(c.nome) + ' · ' + esc(c.gruppi.join(', ')) + '</option>').join('') + '</select></label><button class="btn ghost sm" type="submit">Apri</button></form>';
-    }
     L += '</div>';
-    // conversazione
+    // pannello di destra
     let T = '';
-    if (aperta) {
-      T = '<div class="msg-conv"><header class="msg-ch"><button type="button" class="mini msg-back" data-act="msg-back">← Tutte</button><div><strong>' + esc(aperta.nome) + '</strong>' + (aperta.gruppi.length ? '<small>' + esc(aperta.gruppi.join(' · ')) + '</small>' : '') + '</div></header><div class="msg-th" id="msg-th">';
-      if (!aperta.msgs.length) T += '<p class="note msg-vuota">' + (all ? 'Scrivi il tuo primo messaggio a ' + esc(aperta.nome) + '.' : 'Nessun messaggio con ' + esc(aperta.nome) + '.') + '</p>';
+    if (M.open === MSG_NEW && multi) T = msgNuovoView();
+    else if (M.open === MSG_INV && multi) T = msgInviiView();
+    else if (aperta) {
+      const dir = aperta.id === MSG_DIR;
+      const sub = dir ? (seg ? '' : 'Segreteria Domus Form · ti risponde la segreteria') : (seg ? (MSG_RUOLO[aperta.ruolo] || '') + ((aperta.gruppi || []).length ? ' · ' : '') : '') + (aperta.gruppi || []).join(' · ');
+      T = '<div class="msg-conv"><header class="msg-ch"><button type="button" class="mini msg-back" data-act="msg-back">← Tutte</button><div><strong>' + esc(aperta.nome) + '</strong>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div></header><div class="msg-th" id="msg-th">';
+      if (!aperta.msgs.length) T += '<p class="note msg-vuota">' + (dir ? 'Scrivi qui alla Direzione: risponde la segreteria.' : 'Scrivi il tuo primo messaggio a ' + esc(aperta.nome) + '.') + '</p>';
       let giorno = '';
       aperta.msgs.forEach(m => {
         const d = new Date(m.data), g = isNaN(d) ? '' : d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
         if (g && g !== giorno) { giorno = g; T += '<p class="msg-day">' + esc(g) + '</p>'; }
-        T += '<div class="msg-b ' + (m.mio ? 'mio' : 'suo') + '"><p>' + esc(m.testo) + '</p><small>' + esc(isNaN(d) ? '' : d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })) + (m.mio ? (m.letto ? ' · ✓✓ letto' : ' · ✓ inviato') : '') + '</small></div>';
+        const info = (m.inv && m.mio ? '📣 a più persone · ' : '') + (m.autore ? m.autore + ' · ' : '');
+        T += '<div class="msg-b ' + (m.mio ? 'mio' : 'suo') + (m.inv ? ' inv' : '') + '"><p>' + esc(msgTxt(m)) + '</p><small>' + esc(info + (isNaN(d) ? '' : d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }))) + (m.mio ? (m.letto ? ' · ✓✓ letto' : ' · ✓ inviato') : '') + '</small></div>';
       });
       T += '</div>';
-      if (aperta.puo) T += '<form class="msg-form" data-form="msg-send" data-id="' + esc(aperta.id) + '"><label class="sr" for="msg-txt">Messaggio per ' + esc(aperta.nome) + '</label><textarea id="msg-txt" name="testo" rows="3" maxlength="2000" placeholder="Scrivi un messaggio a ' + esc(aperta.nome) + '…" required>' + esc(M.bozza && M.bozza[aperta.id] || '') + '</textarea><button class="btn" type="submit"' + (M.sending ? ' disabled' : '') + '>' + (M.sending ? 'Invio…' : 'Invia') + '</button></form>';
-      else T += '<p class="note">Non puoi più scrivere a questa persona (non avete più corsi in comune).</p>';
+      if (aperta.puo) T += '<form class="msg-form" data-form="msg-send" data-id="' + esc(aperta.id) + '"><label class="sr" for="msg-txt">Messaggio per ' + esc(aperta.nome) + '</label><textarea id="msg-txt" name="testo" rows="3" maxlength="2000" placeholder="Scrivi un messaggio a ' + esc(dir ? 'Direzione' : aperta.nome) + '…" required>' + esc(M.bozza && M.bozza[aperta.id] || '') + '</textarea><button class="btn" type="submit"' + (M.sending ? ' disabled' : '') + '>' + (M.sending ? 'Invio…' : 'Invia') + '</button></form>';
+      else T += '<p class="note">Non puoi più scrivere a questa persona' + (seg ? ' (non è più attiva).' : ' (non avete più corsi in comune).') + '</p>';
       T += '</div>';
-    } else if (lista.length) T = '<div class="msg-conv msg-ph"><p class="note">' + (all ? 'Scegli il docente a cui vuoi scrivere.' : 'Scegli una conversazione.') + '</p></div>';
-    return h + '<section class="card msg-box' + (aperta ? ' open' : '') + '">' + L + T + '</section>' + (M.busy ? '<p class="sync-note" role="status">Aggiorno i messaggi…</p>' : '');
+    } else T = '<div class="msg-conv msg-ph"><p class="note">' + (all ? 'Scegli il docente o la Direzione a cui vuoi scrivere.' : multi ? 'Scegli una conversazione oppure premi «✏️ Nuovo messaggio» per scrivere a una o più persone.' : 'Scegli una conversazione.') + '</p></div>';
+    return h + '<section class="card msg-box' + (aperta || speciale ? ' open' : '') + '">' + L + T + '</section>' + (M.busy ? '<p class="sync-note" role="status">Aggiorno i messaggi…</p>' : '');
   }
   /* riquadro nella pagina iniziale */
   function msgHomeCard() {
     if (!msgOn()) return '';
     const M = msgStato(), n = M.n;
+    if (isSeg()) return '<section class="card msg-home' + (n ? ' new' : '') + '"><div class="msg-home-in"><span class="msg-bell" aria-hidden="true">✉️</span><div><h2>' + (n ? (n === 1 ? 'Un messaggio nuovo per la Direzione' : n + ' messaggi nuovi per la Direzione') : 'Messaggi') + '</h2><p class="note">' + (n ? 'Da allievi o docenti. Apri i messaggi per leggerli e rispondere.' : 'Scrivi a un allievo, a un docente, a un gruppo o a tutti.') + '</p></div>' + go_('messaggi') + ' class="btn">' + (n ? 'Leggi' : 'Apri i messaggi') + '</a></div></section>';
     if (isDoc()) {
       if (!n) return '';
-      return '<section class="card msg-home new"><div class="msg-home-in"><span class="msg-bell" aria-hidden="true">✉️</span><div><h2>' + (n === 1 ? 'Hai un messaggio nuovo' : 'Hai ' + n + ' messaggi nuovi') + '</h2><p class="note">Dai tuoi allievi.</p></div>' + go_('messaggi') + ' class="btn">Leggi</a></div></section>';
+      return '<section class="card msg-home new"><div class="msg-home-in"><span class="msg-bell" aria-hidden="true">✉️</span><div><h2>' + (n === 1 ? 'Hai un messaggio nuovo' : 'Hai ' + n + ' messaggi nuovi') + '</h2><p class="note">Dai tuoi allievi o dalla Direzione.</p></div>' + go_('messaggi') + ' class="btn">Leggi</a></div></section>';
     }
-    return '<section class="card msg-home' + (n ? ' new' : '') + '"><div class="msg-home-in"><span class="msg-bell" aria-hidden="true">✉️</span><div><h2>' + (n ? (n === 1 ? 'Un docente ti ha risposto' : n + ' messaggi nuovi dai tuoi docenti') : 'Hai una domanda?') + '</h2><p class="note">' + (n ? 'Apri i messaggi per leggerli.' : 'Scrivi un messaggio al tuo docente: lo riceve nell\'app.') + '</p></div>' + go_('messaggi') + ' class="btn">' + (n ? 'Leggi' : 'Scrivi al docente') + '</a></div></section>';
+    return '<section class="card msg-home' + (n ? ' new' : '') + '"><div class="msg-home-in"><span class="msg-bell" aria-hidden="true">✉️</span><div><h2>' + (n ? (n === 1 ? 'Hai un messaggio nuovo' : n + ' messaggi nuovi') : 'Hai una domanda?') + '</h2><p class="note">' + (n ? 'Dai tuoi docenti o dalla Direzione: apri i messaggi per leggerli.' : 'Scrivi al tuo docente o alla Direzione: ricevono il messaggio nell\'app.') + '</p></div>' + go_('messaggi') + ' class="btn">' + (n ? 'Leggi' : 'Scrivi un messaggio') + '</a></div></section>';
   }
   const msgTopBtn = () => msgOn() ? '<a href="#messaggi" data-go="messaggi" class="btn ghost sm msg-top" aria-label="Messaggi">✉️ <span class="msg-top-t">Messaggi</span><b class="msg-n" data-msg-n' + (MSG && MSG.n ? '' : ' hidden') + '>' + (MSG && MSG.n ? MSG.n : '') + '</b></a>' : '';
 
@@ -3588,7 +3714,7 @@ const NOTA = (function () {
     const msgB = () => msgOn() ? navItem('messaggi', 'Messaggi', 'mail', '<b class="msg-n" data-msg-n' + (MSG && MSG.n ? '>' + MSG.n : ' hidden>') + '</b>') : '';
     if (isSeg()) {
       const d = (PORTAL && PORTAL.dash) || {};
-      h += navGroup('', [navItem('portal', 'Dashboard', 'home'), navItem('p-progressi', 'Progressi allievi', 'chart')]);
+      h += navGroup('', [navItem('portal', 'Dashboard', 'home'), msgB(), navItem('p-progressi', 'Progressi allievi', 'chart')]);
       h += navGroup('Didattica', [navItem('p-solfeggio', 'Classi di solfeggio', 'note'), navItem('presenze', 'Presenze', 'cal'), navItem('p-corsi', 'Corsi e sezioni', 'book'), navItem('materiali', 'Materiali', 'folder'), navItem('p-archivio', 'Archivio Google Drive', 'drive')]);
       h += navGroup('Allievi e docenti', [navItem('p-allievi', 'Allievi', 'cap', navCount(d.allievi)), navItem('p-elenco-doc', 'Docenti', 'teach', navCount(d.docenti)), navItem('p-docenti', 'Assegnazioni dei docenti', 'link')]);
       h += navGroup('Accessi', [navItem('p-account', 'Account e inviti', 'invite'), navItem('p-recupero', 'Recupero password', 'key')]);
@@ -3626,7 +3752,7 @@ const NOTA = (function () {
     }
     const d = PORTAL && PORTAL.dash;
     let h = pageHead('Segreteria · Domus Form Academy', 'Dashboard', 'Allievi, docenti, sezioni di studio e archivio materiali in un unico posto.');
-    h += waiting();
+    h += waiting() + msgHomeCard();
     if (!d) return h;
     h += '<div class="stat-grid"><div class="stat"><b>' + d.allievi + '</b><span>Allievi</span></div><div class="stat"><b>' + d.docenti + '</b><span>Docenti</span></div><div class="stat"><b>' + d.segreteria + '</b><span>Segreteria</span></div><div class="stat' + (d.sospesi ? ' warn' : '') + '"><b>' + d.sospesi + '</b><span>Sospesi</span></div></div>';
     h += dpCard();
@@ -4197,6 +4323,15 @@ const NOTA = (function () {
       }
       case 'msg-open': { const M = msgStato(); M.open = el.dataset.id; msgSegnaLetti(M.open); render(); msgScrollGiu(); const t = $('#msg-txt'); if (t && window.innerWidth > 800) t.focus(); return; }
       case 'msg-back': msgStato().open = null; render(); return;
+      case 'msg-new': { const M = msgStato(); M.open = MSG_NEW; msgNuovo().conf = false; render(); window.innerWidth <= 800 && window.scrollTo({ top: 0 }); return; }
+      case 'msg-invii': msgStato().open = MSG_INV; render(); return;
+      case 'msg-conf-no': if (MSG && MSG.nuovo) { MSG.nuovo.conf = false; msgRender(); } return;
+      case 'msg-pick-all': case 'msg-pick-none': {
+        const N = msgNuovo(), q = String(N.nq || '').trim().toLowerCase();
+        if (act === 'msg-pick-none') N.scelti = {};
+        else (MSG.contatti || []).filter(c => c.id !== MSG_DIR && (!N.ruolo || c.ruolo === N.ruolo) && (!q || (c.nome + ' ' + (c.gruppi || []).join(' ')).toLowerCase().indexOf(q) >= 0)).forEach(c => { N.scelti[c.id] = true; });
+        N.conf = false; msgRender(); return;
+      }
       case 'msg-notif': try { Notification.requestPermission().then(p => { if (p === 'granted') toast('Avvisi attivati.'); render(); }); } catch (e) { } return;
       case 'cp-letta': {
         const g = COMP && COMP.gruppi.filter(x => x.id === el.dataset.g)[0], n = g && g.note.filter(x => x.id === el.dataset.id)[0]; if (!n) return;
@@ -4259,6 +4394,14 @@ const NOTA = (function () {
   });
   function go_noguard(h) { leaveArmed = true; go(h); }
   app.addEventListener('change', ev => {
+    const k = ev.target && ev.target.dataset && ev.target.dataset.mn;
+    if (k && k !== 'nq') {
+      const N = msgNuovo(), t = ev.target;
+      if (k === 'p') N.scelti[t.value] = t.checked; else if (t.type === 'checkbox') N[k] = t.checked; else N[k] = t.value;
+      N.conf = false; msgRender(); return;
+    }
+  });
+  app.addEventListener('change', ev => {
     const el = ev.target;
     if (el.dataset.act === 'mark') {
       const d = el.dataset, v = el.checked;
@@ -4315,7 +4458,11 @@ const NOTA = (function () {
     const b = $('.ch-prog'); if (b) b.innerHTML = bar(st.done, st.total) + '<span>' + st.done + ' di ' + st.total + ' esercizi completati</span>';
   }
   app.addEventListener('input', ev => {
-    const t = ev.target; if (!t || t.id !== 'msg-txt' || !t.form) return;
+    const t = ev.target; if (!t) return;
+    if (t.id === 'msg-q') { msgStato().q = t.value; msgRender(); return; }
+    if (t.id === 'msg-new-txt') { msgNuovo().testo = t.value; return; }
+    if (t.id === 'msg-nq') { msgNuovo().nq = t.value; msgRender(); return; }
+    if (t.id !== 'msg-txt' || !t.form) return;
     const M = msgStato(); M.bozza = M.bozza || {}; M.bozza[t.form.dataset.id] = t.value;
   });
   app.addEventListener('submit', ev => {
@@ -4332,6 +4479,37 @@ const NOTA = (function () {
         delete M.bozza[id];
         toast('Messaggio inviato.');
       }).catch(e => toast(e.message)).then(() => { M.sending = false; if (route.v === 'messaggi') { render(); msgScrollGiu(); } });
+      return;
+    }
+    if (kind === 'msg-multi') {
+      const M = msgStato(), N = msgNuovo(), testo = fe.testo.value.trim(), dest = msgDest();
+      N.testo = fe.testo.value;
+      if (!testo) { toast('Scrivi il messaggio.'); return; }
+      if (!dest.length || M.sending) return;
+      if (dest.length === 1) { // una sola persona: va nella chat normale
+        const id = dest[0].id; M.sending = true; msgRender();
+        tcall('inviaMessaggio', id, testo).then(m => {
+          let c = (M.conv || []).filter(x => x.id === id)[0];
+          if (!c) { c = { id: id, nome: msgNome(id), msgs: [], nonLetti: 0 }; M.conv = [c].concat(M.conv || []); }
+          c.msgs.push(m); c.ultimo = m.data; M.conv.sort((p, q) => String(q.ultimo || '').localeCompare(String(p.ultimo || '')));
+          M.nuovo = null; M.open = id; toast('Messaggio inviato.');
+        }).catch(e => toast(e.message)).then(() => { M.sending = false; if (route.v === 'messaggi') { render(); msgScrollGiu(); } });
+        return;
+      }
+      if (dest.length > 10 && !N.conf) { N.conf = true; msgRender(); return; }
+      M.sending = true; msgRender();
+      tcall('inviaMessaggioMultiplo', dest.map(c => c.id), testo).then(r => {
+        const v = { id: r.invio, data: r.data, testo: r.testo, n: r.n, letti: 0, autore: '' };
+        M.invii = [v].concat(M.invii || []); M.invMap[v.id] = v;
+        (r.msgs || []).forEach(m => {
+          let c = (M.conv || []).filter(x => x.id === m.a)[0];
+          if (!c) { c = { id: m.a, nome: msgNome(m.a), msgs: [], nonLetti: 0 }; M.conv = [c].concat(M.conv || []); }
+          c.msgs.push({ id: m.id, mio: true, data: m.data, letto: '', inv: m.inv }); c.ultimo = m.data;
+        });
+        M.conv.sort((p, q) => String(q.ultimo || '').localeCompare(String(p.ultimo || '')));
+        M.nuovo = null; M.open = MSG_INV;
+        toast('Messaggio inviato a ' + r.n + ' persone' + (r.avvisati ? '' : '') + '.');
+      }).catch(e => { N.conf = false; toast(e.message); }).then(() => { M.sending = false; if (route.v === 'messaggi') render(); });
       return;
     }
     if (kind === 'msg-nuovo') { const id = fe.a.value; if (!id) return; msgStato().open = id; render(); msgScrollGiu(); const t = $('#msg-txt'); if (t) t.focus(); return; }
