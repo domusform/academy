@@ -380,6 +380,10 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .card h2 { font-family: var(--f-display); font-size: 1.35rem; }
 .nu-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .adm-bar { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+.cerca-nu { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 8px; }
+.cerca-nu .adm-bar { flex: 1 1 260px; }
+.cerca-nu .adm-bar .fld { flex: 1 1 auto; }
+.cerca-nu > .btn { flex: 0 0 auto; }
 .fld.sm { min-width: 160px; }
 .u-list, .pg-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .u-row { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--fig); display: grid; gap: 10px; min-width: 0; }
@@ -3925,6 +3929,13 @@ const NOTA = (function () {
     return '<section class="cred" aria-live="polite"><h2>' + esc(c.titolo) + '</h2><p class="cred-who">' + esc(u.nome) + ' · ' + esc(RUOLI[u.ruolo] || '') + ' · ' + esc(telVista(u.telefono)) + '</p><dl class="cred-dl"><div><dt>Nome utente</dt><dd>' + esc(u.utente) + '</dd></div><div><dt>Password provvisoria</dt><dd class="pw">' + esc(c.password) + '</dd></div></dl><p class="note">La password viene mostrata solo adesso e non è salvata da nessuna parte. Alla prima entrata la persona sceglierà la sua.</p><div class="row">' + (waOk(c.whatsapp) ? '<a class="btn wa" href="' + esc(c.whatsapp) + '" target="_blank" rel="noopener">Invia su WhatsApp</a>' : '') + '<button type="button" class="btn ghost" data-act="copymsg">Copia il messaggio</button><button type="button" class="btn ghost" data-act="credclose">Ho finito</button></div><details><summary>Anteprima del messaggio</summary><pre class="msg-prev">' + esc(c.messaggio) + '</pre></details></section>';
   }
   const searchBar = (ruoli) => '<div class="adm-bar"><label class="fld sm"><span>Cerca</span><input type="search" data-adm="q" value="' + esc(adm.q) + '" placeholder="Nome o nome utente"></label>' + (ruoli ? '<label class="fld sm"><span>Ruolo</span><select data-adm="ruolo"><option value="">Tutti</option>' + Object.keys(RUOLI).map(r => '<option value="' + r + '" ' + (adm.ruolo === r ? 'selected' : '') + '>' + RUOLI[r] + '</option>').join('') + '</select></label>' : '') + '</div>';
+  const CERCA_MIN = 2, CERCA_MAX = 25;
+  function cercaRisultati(list, opz) {
+    if (adm.q.trim().length < CERCA_MIN) return '<p class="empty">Scrivi almeno ' + CERCA_MIN + ' lettere del nome o del nome utente per trovare ' + (opz && opz.chi || 'la persona') + '.</p>';
+    if (!list.length) return '<p class="empty">Nessun risultato per «' + esc(adm.q.trim()) + '».</p>';
+    const extra = list.length > CERCA_MAX ? '<p class="note">Mostro i primi ' + CERCA_MAX + ' risultati su ' + list.length + ': scrivi qualche lettera in più per restringere.</p>' : '';
+    return '<ul class="u-list">' + list.slice(0, CERCA_MAX).map(u => userRow(u, opz && opz.row)).join('') + '</ul>' + extra;
+  }
   function filtraUtenti(ruoloFisso) {
     const q = adm.q.trim().toLowerCase();
     return (adm.users || []).filter(u => (ruoloFisso ? u.ruolo === ruoloFisso : (!adm.ruolo || u.ruolo === adm.ruolo)) && (!q || (u.nome + ' ' + u.utente).toLowerCase().includes(q)));
@@ -3933,20 +3944,20 @@ const NOTA = (function () {
     let h = pageHead('Segreteria', 'Allievi', 'Sezioni di studio e gruppi di ogni allievo. Per aggiungerne uno nuovo usa «Account e inviti».') + credCard() + waiting();
     if (!adm.users) return h;
     const list = filtraUtenti('allievo');
-    h += '<section class="card">' + searchBar(false) + (list.length ? '<ul class="u-list">' + list.map(u => userRow(u)).join('') + '</ul>' : '<p class="empty">Nessun allievo trovato.</p>') + '<div class="row">' + go_('p-account') + ' class="btn ghost">+ Nuovo allievo</a></div></section>';
+    h += '<section class="card"><div class="cerca-nu">' + searchBar(false) + '<button type="button" class="btn" data-act="nu-open" data-ruolo="allievo">+ Nuovo allievo</button></div>' + cercaRisultati(list, { chi: 'l\'allievo' }) + '</section>';
     return h;
   }
   function elencoDocentiView() {
     let h = pageHead('Segreteria', 'Docenti', 'Elenco dei docenti: modifica, nuove credenziali, sospendi. I gruppi di ogni docente si scelgono in «Assegnazioni dei docenti».') + credCard() + waiting();
     if (!adm.users) return h;
     const list = filtraUtenti('docente');
-    return h + '<section class="card">' + searchBar(false) + (list.length ? '<ul class="u-list">' + list.map(u => userRow(u)).join('') + '</ul>' : '<p class="empty">Nessun docente inserito. Creane uno da «Account e inviti».</p>') + '<div class="row">' + go_('p-account') + ' class="btn ghost">+ Nuovo docente</a>' + go_('p-docenti') + ' class="btn ghost">Assegnazioni dei docenti</a></div></section>';
+    return h + '<section class="card">' + searchBar(false) + (list.length ? '<ul class="u-list">' + list.map(u => userRow(u)).join('') + '</ul>' : '<p class="empty">Nessun docente inserito. Creane uno da «Account e inviti».</p>') + '<div class="row">' + '<button type="button" class="btn ghost" data-act="nu-open" data-ruolo="docente">+ Nuovo docente</button>' + go_('p-docenti') + ' class="btn ghost">Assegnazioni dei docenti</a></div></section>';
   }
   function recuperoView() {
     let h = pageHead('Segreteria', 'Recupero password', 'Cerca la persona e genera una nuova password provvisoria: l\'app prepara il messaggio WhatsApp. La vecchia password smette di funzionare.') + credCard() + waiting();
     if (!adm.users) return h;
     const list = filtraUtenti('');
-    return h + '<section class="card">' + searchBar(true) + (list.length ? '<ul class="u-list">' + list.map(u => userRow(u, { soloCred: true })).join('') + '</ul>' : '<p class="empty">Nessuna utenza trovata.</p>') + '</section>';
+    return h + '<section class="card">' + searchBar(true) + cercaRisultati(list, { row: { soloCred: true } }) + '</section>';
   }
   function docentiView() {
     let h = pageHead('Segreteria', 'Assegnazioni dei docenti', 'Scegli i gruppi di materiali e le sezioni di teoria a cui può accedere ogni docente. Le sezioni di teoria sono materiale messo a disposizione dei docenti come supporto didattico, in sola consultazione.') + waiting();
@@ -3977,15 +3988,21 @@ const NOTA = (function () {
   }
   function accountView() {
     const f = adm.f;
-    let h = pageHead('Segreteria', 'Account e inviti', 'Crea l\'accesso per un allievo o un docente: scegli sezioni e gruppi, poi invia le credenziali con un tocco su WhatsApp.') + credCard() + waiting();
-    h += '<form class="card nu" data-form="nuova" autocomplete="off"><h2>Nuovo account</h2><div class="nu-grid">' +
+    let h = pageHead('Segreteria', 'Account e inviti', 'Cerca un allievo o un docente per modificarlo, mandargli nuove credenziali o sospenderlo; oppure crea un nuovo account.') + credCard() + waiting();
+    const apri = adm.nuOpen || adm.formBusy || !!adm.formErr;
+    h += '<section class="card"><div class="cerca-nu"><div class="adm-bar"><label class="fld sm"><span>Cerca allievo o docente</span><input type="search" data-adm="q" value="' + esc(adm.q) + '" placeholder="Nome, cognome o nome utente"></label></div>' +
+      (apri ? '' : '<button type="button" class="btn" data-act="nu-open">+ Nuovo account</button>') + '</div>' +
+      (adm.users ? (adm.q.trim() ? cercaRisultati(filtraUtenti('').filter(u => u.ruolo !== 'segreteria')) : '') : '') + '</section>';
+    if (apri) h += '<form class="card nu" data-form="nuova" autocomplete="off"><h2>Nuovo account</h2><div class="nu-grid">' +
       fld('Nome e cognome', '<input name="nome" value="' + esc(f.nome) + '" required maxlength="60" placeholder="Giulia Bianchi">') +
       fld('Nome utente', '<input name="utente" value="' + esc(f.utente) + '" required maxlength="30" autocapitalize="none" spellcheck="false" placeholder="giulia.bianchi">') +
       fld('Telefono WhatsApp', '<input name="telefono" value="' + esc(f.telefono) + '" required inputmode="tel" placeholder="333 123 4567">') +
       fld('Ruolo', '<select name="ruolo">' + Object.keys(RUOLI).map(r => '<option value="' + r + '" ' + (f.ruolo === r ? 'selected' : '') + '>' + RUOLI[r] + '</option>').join('') + '</select>') + '</div>' +
       (f.ruolo === 'allievo' ? checks('sezioni', SEZ_LIST, f.sezioni, 'Sezioni di studio abilitate') + checks('gruppi', adm.grp || [], f.gruppi, 'Gruppi e corsi (materiali)') + '<fieldset class="chk-set"><legend>Lezioni individuali</legend><label class="chk"><input type="checkbox" name="indiv" ' + (f.indiv ? 'checked' : '') + '> Crea la cartella personale dell\'allievo per i materiali delle lezioni singole</label>' + (f.indiv ? indivCampi(f.strumento, f.indDoc) + '<p class="note">L\'app crea il gruppo con il nome dell\'allievo nell\'area «Corsi individuali» e lo assegna a lui e ai docenti scelti. Gli altri allievi non lo vedono.</p>' : '') + '</fieldset>' : f.ruolo === 'docente' ? checks('sezioni', SEZ_LIST, f.sezioni, 'Sezioni di teoria a disposizione del docente (solo consultazione)') + checks('gruppi', adm.grp || [], f.gruppi, 'Gruppi e corsi (materiali)') : '<p class="note">La segreteria vede tutte le sezioni e tutti i gruppi.</p>') +
-      (adm.formErr ? '<p class="alert bad" role="alert">' + esc(adm.formErr) + '</p>' : '') + '<div class="row"><button class="btn" type="submit" ' + (adm.formBusy ? 'disabled' : '') + '>' + (adm.formBusy ? 'Creo l\'account…' : 'Crea account e genera link') + '</button></div></form>';
+      (adm.formErr ? '<p class="alert bad" role="alert">' + esc(adm.formErr) + '</p>' : '') + '<div class="row"><button class="btn" type="submit" ' + (adm.formBusy ? 'disabled' : '') + '>' + (adm.formBusy ? 'Creo l\'account…' : 'Crea account e genera link') + '</button>' + (adm.formBusy ? '' : '<button type="button" class="btn ghost" data-act="nu-close">Annulla</button>') + '</div></form>';
     const s = adm.set;
+    h += '<div class="row"><button type="button" class="btn ghost" data-act="set-toggle" aria-expanded="' + (adm.setOpen ? 'true' : 'false') + '">' + (adm.setOpen ? 'Chiudi le impostazioni' : 'Impostazioni: messaggio WhatsApp, recupero password, notifiche') + '</button></div>';
+    if (!adm.setOpen) return h;
     if (s) {
       h += '<section class="card"><h2>Messaggio WhatsApp</h2><form data-form="modello"><p class="note">Puoi usare {nome}, {utente}, {password} e {link}. Servono almeno {utente} e {password}.</p>' +
         fld('Testo del messaggio', '<textarea name="modello" rows="9">' + esc(s.modello) + '</textarea>') +
@@ -4317,7 +4334,7 @@ const NOTA = (function () {
     pendingDelete = null; saveMsg = '';
     if (PORTAL_ROUTES.indexOf(h) >= 0 && (h === 'portal' || h === 'materiali' || isSeg() || (h === 'p-progressi' && isStaff()) || (h === 'messaggi' && !isSeg()) || (h === 'presenze' && isStaff()))) {
       editing = false; dirty = false; route = { v: h, i: 0, tab: 'teoria' };
-      if (adm) { adm.cred = null; adm.editId = null; adm.confirm = null; adm.gEdit = null; adm.gMsg = ''; adm.q = ''; }
+      if (adm) { adm.cred = null; adm.editId = null; adm.confirm = null; adm.gEdit = null; adm.gMsg = ''; adm.q = ''; adm.nuOpen = false; }
       document.body.classList.remove('idx-open'); window.scrollTo({ top: 0 });
       const caricato = PORTAL && PORTAL.secs && (!isSeg() || adm.users);
       if (h === 'messaggi') msgCarica();
@@ -4484,6 +4501,15 @@ const NOTA = (function () {
       case 'gcancel': adm.gEdit = null; render(); return;
       case 'copymsg': if (adm && adm.cred) copyText(adm.cred.messaggio); break;
       case 'credclose': adm.cred = null; render(); break;
+      case 'nu-open': {
+        const r = el.dataset.ruolo;
+        if (route.v !== 'p-account') go('p-account');
+        adm.nuOpen = true; adm.formErr = ''; if (r) adm.f.ruolo = r; render();
+        const n = $('form[data-form="nuova"] input[name="nome"]'); if (n) { n.scrollIntoView({ block: 'center' }); n.focus(); }
+        break;
+      }
+      case 'nu-close': adm.nuOpen = false; adm.formErr = ''; render(); break;
+      case 'set-toggle': adm.setOpen = !adm.setOpen; render(); break;
       case 'uedit': adm.editId = el.dataset.id; render(); break;
       case 'ucancel': adm.editId = null; render(); break;
       case 'indiv-open': adm.indId = adm.indId === el.dataset.id ? null : el.dataset.id; render(); break;
@@ -4656,7 +4682,7 @@ const NOTA = (function () {
       tcall('nuovaUtenza', Object.assign({}, adm.f, { individuale: adm.f.indiv && adm.f.ruolo === 'allievo' ? { strumento: adm.f.strumento, docenti: adm.f.indDoc } : null })).then(r => {
         if (r.avviso) toast(r.avviso); else if (r.gruppoIndividuale) toast('Creata la cartella individuale «' + r.gruppoIndividuale + '».');
         adm.cred = { user: r.user, password: r.password, messaggio: r.messaggio, whatsapp: r.whatsapp, titolo: 'Credenziali pronte' };
-        adm.f = { nome: '', utente: '', telefono: '', ruolo: adm.f.ruolo, sezioni: [], gruppi: [], indiv: false, strumento: '', indDoc: [] }; adm.uTouched = false;
+        adm.f = { nome: '', utente: '', telefono: '', ruolo: adm.f.ruolo, sezioni: [], gruppi: [], indiv: false, strumento: '', indDoc: [] }; adm.uTouched = false; adm.nuOpen = false;
         return refreshSeg();
       }).catch(e => { adm.formErr = e.message; }).then(() => { adm.formBusy = false; render(); if (adm.cred) window.scrollTo({ top: 0 }); });
     } else if (kind === 'indiv') {
