@@ -384,6 +384,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .cerca-nu .adm-bar { flex: 1 1 260px; }
 .cerca-nu .adm-bar .fld { flex: 1 1 auto; }
 .cerca-nu > .btn { flex: 0 0 auto; }
+.dp-bar .dp-q { flex: 2 1 260px; }
 .fld.sm { min-width: 160px; }
 .u-list, .pg-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .u-row { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--fig); display: grid; gap: 10px; min-width: 0; }
@@ -2869,7 +2870,7 @@ const NOTA = (function () {
   const SEZ_LIST = [{ id: 'kids', nome: 'Teoria Musicale Kids' }, { id: 'basic', nome: 'Teoria Musicale Basic' }, { id: 'teoria', nome: 'Teoria Musicale' }, { id: 'armonia1', nome: 'Armonia 1' }, { id: 'armonia2', nome: 'Armonia 2' }];
   const sezNome = id => (SEZ_LIST.filter(s => s.id === id)[0] || {}).nome || id;
   const gNome = id => ((adm && adm.grp || PORTAL && PORTAL.grp || []).filter(g => g.id === id)[0] || {}).nome || id;
-  const PAGES_SEG = [['portal', 'Dashboard'], ['p-progressi', 'Progressi allievi'], ['p-solfeggio', 'Classi di solfeggio'], ['p-allievi', 'Allievi'], ['p-elenco-doc', 'Docenti'], ['p-corsi', 'Corsi e sezioni'], ['p-recupero', 'Recupero password'], ['p-archivio', 'Archivio Google Drive'], ['p-account', 'Account e inviti'], ['p-docenti', 'Assegnazioni dei docenti'], ['materiali', 'Materiali']];
+  const PAGES_SEG = [['portal', 'Dashboard'], ['p-account', 'Account e inviti'], ['p-solfeggio', 'Classi di solfeggio'], ['p-allievi', 'Allievi'], ['p-elenco-doc', 'Docenti'], ['p-corsi', 'Corsi e sezioni'], ['p-recupero', 'Recupero password'], ['p-archivio', 'Archivio Google Drive'], ['p-progressi', 'Progressi allievi'], ['p-docenti', 'Assegnazioni dei docenti'], ['materiali', 'Materiali']];
   const PORTAL_ROUTES = PAGES_SEG.map(p => p[0]).concat(['messaggi', 'presenze']);
   const isPortal = () => PORTAL_ROUTES.indexOf(route.v) >= 0;
   let PORTAL = null, MAT = null;
@@ -3141,8 +3142,7 @@ const NOTA = (function () {
     let h = pageHead(isSeg() ? 'Segreteria' : 'Per i docenti', 'Progressi degli allievi', 'Tutte le sezioni di studio in un unico elenco. «Dettaglio» apre i capitoli e gli esercizi dell\'allievo nella sezione.') + waiting();
     const secs = dpSezioni();
     if (!secs) return h;
-    h += '<div class="adm-bar dp-bar"><label class="fld sm"><span>Sezione</span><select data-dpf="s"><option value="">Tutte</option>' + secs.map(x => '<option value="' + esc(x.id) + '"' + (DPF.s === x.id ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select></label>' +
-      '<label class="fld sm"><span>Cerca</span><input type="search" data-dpf="q" value="' + esc(DPF.q) + '" placeholder="Nome dell\'allievo"></label>' +
+    h += '<div class="adm-bar dp-bar"><label class="fld sm dp-q"><span>Cerca</span><input type="search" data-dpf="q" value="' + esc(DPF.q) + '" placeholder="Nome dell\'allievo"></label><label class="fld sm"><span>Sezione</span><select data-dpf="s"><option value="">Tutte</option>' + secs.map(x => '<option value="' + esc(x.id) + '"' + (DPF.s === x.id ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select></label>' +
       '<label class="fld sm"><span>Ordina per</span><select data-dpf="ord">' + [['seguire', 'Da seguire prima'], ['nome', 'Nome'], ['comp', 'Completamento (più indietro prima)'], ['acc', 'Esatte (più basse prima)'], ['quando', 'Ultima attività']].map(o => '<option value="' + o[0] + '"' + (DPF.ord === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label>' +
       '<div class="dp-act">' + dpStato() + '</div></div>';
     if (!DPG || (!DPG.at && DPG.busy)) return h + '<p class="empty">Carico i progressi…</p>';
@@ -3150,6 +3150,7 @@ const NOTA = (function () {
     const errs = d.sum.filter(o => o.err);
     if (errs.length) h += '<p class="alert bad" role="alert">' + errs.map(o => esc(o.nome) + ': ' + esc(o.err)).join(' · ') + '</p>';
     const q = DPF.q.trim().toLowerCase();
+    if (q.length < CERCA_MIN) return h + '<p class="empty">Scrivi almeno ' + CERCA_MIN + ' lettere del nome per vedere i progressi dell\'allievo.</p>';
     let L = d.righe.filter(x => (!DPF.s || x.sez.id === DPF.s) && (!q || String(x.r.nome).toLowerCase().includes(q)));
     const nm = (a, b) => String(a.r.nome).localeCompare(String(b.r.nome), 'it');
     const sorters = {
@@ -3831,10 +3832,10 @@ const NOTA = (function () {
     const msgB = () => msgOn() ? navItem('messaggi', 'Messaggi', 'mail', '<b class="msg-n" data-msg-n' + (MSG && MSG.n ? '>' + MSG.n : ' hidden>') + '</b>') : '';
     if (isSeg()) {
       const d = (PORTAL && PORTAL.dash) || {};
-      h += navGroup('', [navItem('portal', 'Dashboard', 'home'), msgB(), navItem('p-progressi', 'Progressi allievi', 'chart')]);
+      h += navGroup('', [navItem('portal', 'Dashboard', 'home'), msgB(), navItem('p-account', 'Account e inviti', 'invite')]);
       h += navGroup('Didattica', [navItem('p-solfeggio', 'Classi di solfeggio', 'note'), navItem('presenze', 'Presenze', 'cal'), navItem('p-corsi', 'Corsi e sezioni', 'book'), navItem('materiali', 'Materiali', 'folder'), navItem('p-archivio', 'Archivio Google Drive', 'drive')]);
       h += navGroup('Allievi e docenti', [navItem('p-allievi', 'Allievi', 'cap', navCount(d.allievi)), navItem('p-elenco-doc', 'Docenti', 'teach', navCount(d.docenti)), navItem('p-docenti', 'Assegnazioni dei docenti', 'link')]);
-      h += navGroup('Accessi', [navItem('p-account', 'Account e inviti', 'invite'), navItem('p-recupero', 'Recupero password', 'key')]);
+      h += navGroup('Progressi e accessi', [navItem('p-progressi', 'Progressi allievi', 'chart'), navItem('p-recupero', 'Recupero password', 'key')]);
     } else {
       const it = [navItem('portal', isDoc() ? 'Home' : 'Le mie sezioni', 'home')];
       if (isStaff()) it.push(navItem('p-progressi', 'Progressi allievi', 'chart'));
@@ -3872,9 +3873,9 @@ const NOTA = (function () {
     h += waiting() + msgHomeCard();
     if (!d) return h;
     h += '<div class="stat-grid"><div class="stat"><b>' + d.allievi + '</b><span>Allievi</span></div><div class="stat"><b>' + d.docenti + '</b><span>Docenti</span></div><div class="stat"><b>' + d.segreteria + '</b><span>Segreteria</span></div><div class="stat' + (d.sospesi ? ' warn' : '') + '"><b>' + d.sospesi + '</b><span>Sospesi</span></div></div>';
-    h += dpCard();
+    h += '<div class="tile-grid">' + [['p-account', 'Account e inviti', 'Crea un accesso e invia le credenziali su WhatsApp'], ['p-solfeggio', 'Classi di Teoria e solfeggio', 'Crea le classi, scegli allievi e docenti'], ['p-allievi', 'Allievi', 'Elenco, sezioni e gruppi di ognuno'], ['p-elenco-doc', 'Docenti', 'Elenco, credenziali e sospensione'], ['p-docenti', 'Assegnazioni dei docenti', 'Sezioni e gruppi di ogni docente'], ['p-recupero', 'Recupero password', 'Nuova password provvisoria'], ['p-corsi', 'Corsi e sezioni', 'Sezioni di studio e gruppi'], ['p-archivio', 'Archivio Google Drive', 'Cartelle dei materiali']].map(t => go_(t[0]) + ' class="tile"><strong>' + t[1] + '</strong><span>' + t[2] + '</span></a>').join('') + '</div>';
     h += '<section class="card"><h2>Teoria e Armonia</h2><p>Sezioni di studio con teoria, esempi ed esercizi in aula e a casa. Si abilitano per ogni allievo; ai docenti si possono mettere a disposizione come supporto didattico (sola consultazione).</p><div class="sec-grid">' + d.sezioni.map(s => secCard(s, ' · ' + s.allievi + ' allievi')).join('') + earCard() + '</div></section>';
-    h += '<div class="tile-grid">' + [['p-solfeggio', 'Classi di Teoria e solfeggio', 'Crea le classi, scegli allievi e docenti'], ['p-allievi', 'Allievi', 'Elenco, sezioni e gruppi di ognuno'], ['p-elenco-doc', 'Docenti', 'Elenco, credenziali e sospensione'], ['p-account', 'Account e inviti', 'Crea un accesso e invia le credenziali su WhatsApp'], ['p-docenti', 'Assegnazioni dei docenti', 'Sezioni e gruppi di ogni docente'], ['p-recupero', 'Recupero password', 'Nuova password provvisoria'], ['p-corsi', 'Corsi e sezioni', 'Sezioni di studio e gruppi'], ['p-archivio', 'Archivio Google Drive', 'Cartelle dei materiali']].map(t => go_(t[0]) + ' class="tile"><strong>' + t[1] + '</strong><span>' + t[2] + '</span></a>').join('') + '</div>';
+    h += dpCard();
     return h;
   }
 
@@ -3951,7 +3952,7 @@ const NOTA = (function () {
     let h = pageHead('Segreteria', 'Docenti', 'Elenco dei docenti: modifica, nuove credenziali, sospendi. I gruppi di ogni docente si scelgono in «Assegnazioni dei docenti».') + credCard() + waiting();
     if (!adm.users) return h;
     const list = filtraUtenti('docente');
-    return h + '<section class="card">' + searchBar(false) + (list.length ? '<ul class="u-list">' + list.map(u => userRow(u)).join('') + '</ul>' : '<p class="empty">Nessun docente inserito. Creane uno da «Account e inviti».</p>') + '<div class="row">' + '<button type="button" class="btn ghost" data-act="nu-open" data-ruolo="docente">+ Nuovo docente</button>' + go_('p-docenti') + ' class="btn ghost">Assegnazioni dei docenti</a></div></section>';
+    return h + '<section class="card"><div class="cerca-nu">' + searchBar(false) + '<button type="button" class="btn" data-act="nu-open" data-ruolo="docente">+ Nuovo docente</button></div>' + cercaRisultati(list, { chi: 'il docente' }) + '<div class="row">' + go_('p-docenti') + ' class="btn ghost">Assegnazioni dei docenti</a></div></section>';
   }
   function recuperoView() {
     let h = pageHead('Segreteria', 'Recupero password', 'Cerca la persona e genera una nuova password provvisoria: l\'app prepara il messaggio WhatsApp. La vecchia password smette di funzionare.') + credCard() + waiting();
