@@ -154,6 +154,7 @@ button,select,input{font:inherit}
       <button class="b" id="next" type="button">Successivo ›</button>
       <button class="b" id="rnd" type="button">Battuta casuale</button>
       <button class="b sing-only acc-b" id="accB" type="button" aria-pressed="false">🎹 Accompagnamento: no</button>
+      <button class="b setb2" id="setB2" type="button">⚙️ Impostazioni</button>
     </div>
     </div>
 
@@ -194,8 +195,18 @@ details ol{padding-left:18px;margin:6px 0}
 .areas button b{font-family:Sora,Inter,sans-serif;font-size:15px}.areas button span{font-size:11px;color:var(--mut);overflow-wrap:anywhere;line-height:1.2}
 .areas button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.areas button[aria-pressed=true] span{color:#e3f3fd}
 .cal{background:var(--card);border-radius:10px;padding:10px 12px;font-size:14px}
+.setb{width:100%;min-height:48px;font-size:16px}.sing .pad{visibility:hidden}.setb2{min-width:52px}
+.setd{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100vw);max-width:100vw;background:var(--bg);color:var(--ink);box-shadow:-20px 0 50px #0008;display:none;flex-direction:column}
+.setd[open]{display:flex;animation:setin .22s ease-out}@keyframes setin{from{transform:translateX(40px);opacity:.4}}
+.setd::backdrop{background:#0b0d16b3}
+.setd-h{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg)}
+.setd-h h2{font-size:20px}.setx{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:18px;cursor:pointer;color:var(--ink)}
+.setd-b{overflow-y:auto;padding:16px 18px 30px;display:grid;gap:20px}
+.setd-b h3{font-size:16px;margin-bottom:8px}
+.mtl{height:12px;border-radius:99px;background:var(--card);overflow:hidden;border:1px solid var(--line)}.mtl i{display:block;height:100%;width:0;background:#9aa0b8;transition:width .08s}
 </style>
-  <aside class="side" aria-label="Impostazioni">
+  <aside class="side" aria-label="Esercizi">
+    <button class="b setb" id="setB" type="button">⚙️ Impostazioni</button>
     <div class="stats">
       <div><b id="sPts">0</b><span>punti</span></div>
       <div><b id="sStr">0</b><span>serie</span></div>
@@ -207,17 +218,6 @@ details ol{padding-left:18px;margin:6px 0}
       <h3>Tempo</h3>
       <div class="row"><button class="sm" id="bm" type="button" aria-label="Meno 5 BPM">−5</button><span class="bpm" id="bpmV">80 BPM</span><button class="sm" id="bp" type="button" aria-label="Più 5 BPM">+5</button></div>
       <input type="range" id="bpm" min="40" max="180" step="1" value="80" aria-label="BPM">
-    </div>
-
-    <div class="rit-only">
-      <h3>Precisione ritmica</h3>
-      <div class="seg" id="tol"><button type="button" data-v="0">Larga</button><button type="button" data-v="1">Media</button><button type="button" data-v="2">Stretta</button></div>
-      <p class="hint" id="tolTxt"></p>
-    </div>
-    <div class="sing-only-b">
-      <h3>Tolleranza intonazione</h3>
-      <div class="seg" id="itol"><button type="button" data-v="0">Principiante</button><button type="button" data-v="1">Intermedio</button><button type="button" data-v="2">Esperto</button></div>
-      <p class="hint" id="itolTxt"></p>
     </div>
 
     <div>
@@ -233,64 +233,6 @@ details ol{padding-left:18px;margin:6px 0}
       <div class="list" id="list"></div>
     </div>
 
-    <div>
-      <h3>Opzioni</h3>
-      <label class="chk"><input type="checkbox" id="oMet" checked>Metronomo anche durante la risposta</label>
-      <label class="chk eco-only"><input type="checkbox" id="oGap" checked>Battuta di attesa tra ascolto e risposta</label>
-      <label class="chk eco-only"><input type="checkbox" id="oRead">Lettura a prima vista (senza ascolto)</label>
-      <label class="chk sing-only"><input type="checkbox" id="oChord" checked>Accordo della tonalità prima della nota di partenza</label>
-      <label class="chk sing-only"><input type="checkbox" id="lowVoice">Nota di riferimento un'ottava sotto (voci maschili)</label>
-      <p class="hint sing-only-b" id="micTxt">Il microfono si attiva al primo Inizia. Per una lettura precisa usate le cuffie per il metronomo, così il microfono sente solo la voce.</p>
-      <label class="chk rit-only"><input type="checkbox" id="oSnd">Suono dei colpi del pad anche dal computer</label>
-      <div class="row"><label for="vM" class="hint" style="margin:0">Volume metronomo</label><input type="range" id="vM" min="0" max="1" step=".05" value=".6"></div>
-      <div class="row"><label for="vR" class="hint" style="margin:0">Volume suoni (ritmo e voce del software)</label><input type="range" id="vR" min="0" max="1" step=".05" value=".8"></div>
-    </div>
-
-    <div>
-      <h3>Pad e ritardo</h3>
-      <div class="row"><select id="padMode" aria-label="Quali pad contano"><option value="any">Conta qualsiasi pad</option><option value="one">Conta solo il pad scelto</option></select><button class="sm" id="learn" type="button">Scegli pad</button></div>
-      <p class="hint" id="midiLog">Ultimo colpo: nessuno</p>
-      <div class="cal" style="margin-top:10px">
-        <div class="row"><span style="flex:1">Correzione ritardo: <b id="calV">0 ms</b></span><button class="sm" id="calB" type="button">Calibra</button><button class="sm" id="calR" type="button">Azzera</button></div>
-        <p class="hint" id="calTxt">Calibra una volta per ogni computer e ogni volta che cambi casse o colleghi la lavagna: suona 16 click, colpisci il pad insieme a ciascuno.</p>
-        <p class="hint" id="latTxt">Ritardo dell'uscita audio: si misura al primo Inizia.</p>
-      </div>
-    </div>
-
-    <details>
-      <summary>Come collegare l'Alesis SamplePad Pro</summary>
-      <ol>
-        <li>Collega il SamplePad Pro al computer con il cavo USB: viene visto come dispositivo MIDI, senza driver.</li>
-        <li>Apri questa pagina in Chrome o Edge (Safari non supporta il MIDI) e consenti l'accesso ai dispositivi MIDI se richiesto.</li>
-        <li>Il pallino in alto diventa verde quando l'Alesis è riconosciuto. Se non succede, premi Ricollega.</li>
-        <li>Per non sentire il suono in ritardo, ascolta il metronomo dal computer e il pad dalle sue cuffie o casse.</li>
-        <li>Fai la calibrazione: compensa il ritardo di audio e USB del computer.</li>
-        <li>Con la lavagna interattiva: collega prima la lavagna, poi imposta l'uscita audio del Mac sulle sue casse o su cuffie (Impostazioni di Sistema &gt; Suono &gt; Uscita) e solo dopo apri il gioco. L'audio mandato alla lavagna, via cavo o con Bytello Share, arriva in ritardo e sballa metronomo e valutazione.</li>
-      </ol>
-      <p>Senza pad puoi provare con la barra spaziatrice o cliccando il pad rotondo.</p>
-    </details>
-    <details>
-      <summary>Solfeggio cantato: come si usa</summary>
-      <ol>
-        <li>Apri il gioco dall'indirizzo del server in Chrome e consenti il microfono quando viene chiesto.</li>
-        <li>Il software suona l'accordo della tonalità e la nota di partenza, poi una battuta di metronomo: al battere successivo si canta tutto il solfeggio.</li>
-        <li>Meglio il metronomo in cuffia e un microfono vicino all'allievo: così il microfono sente solo la voce.</li>
-        <li>Le voci maschili possono cantare un'ottava sotto: l'intonazione viene valutata a meno dell'ottava.</li>
-        <li>Alla fine la linea blu sul pentagramma mostra cosa è stato cantato davvero.</li>
-        <li>Polifonia a due voci: il software canta la voce in grigio, l'allievo la sua. Prima di iniziare l'app controlla se il microfono sente le casse; durante l'esercizio filtra le frequenze della voce del software. Con le cuffie la valutazione resta comunque la più affidabile.</li>
-      </ol>
-    </details>
-    <details id="dxHelp">
-      <summary>Esercizi del docente: formati e modalità</summary>
-      <ol>
-        <li><b>File MuseScore (.mscz) o MusicXML (.musicxml, .mxl)</b>: l'esercizio diventa interattivo come quelli già presenti. Il software disegna lo spartito, suona la battuta d'attacco e valuta nota per nota: tempo dei colpi sul pad nel solfeggio ritmico, intonazione e attacchi nel solfeggio cantato. Nella polifonia il software canta la voce scelta dal docente e l'allievo canta l'altra.</li>
-        <li><b>File PDF</b>: lettura guidata. Lo spartito resta a schermo, il software dà la battuta d'attacco e il metronomo per il numero di battute indicato dal docente; nel canto suona prima l'accordo e la nota di partenza e registra la voce per riascoltarla. Il software non legge le note di un PDF, quindi <b>non c'è valutazione automatica</b>.</li>
-        <li>Da MuseScore si carica direttamente il file <b>.mscz</b>. Si legge un rigo alla volta: nella polifonia servono almeno due voci (due righi, due parti o voce 1 e voce 2 nello stesso rigo). Ritornelli e da capo non vengono ripetuti: scrivete l'esercizio per esteso.</li>
-        <li>Tempi semplici e composti (2/4, 3/4, 4/4, 2/2, 3/8, 6/8, 9/8, 12/8), anacrusi, legature di valore, terzine e altri gruppi irregolari, chiave di violino e di basso. Nei tempi composti il metronomo batte la semiminima puntata.</li>
-        <li>Ogni esercizio caricato è visibile a tutti gli allievi e i docenti abilitati a Domus Form Ear. Può eliminarlo chi l'ha caricato o la segreteria.</li>
-      </ol>
-    </details>
-    <button class="sm" id="reset" type="button">Azzera punteggi</button>
     <p class="hint" style="text-align:center;margin:0">Domus Form Ear · Domus Form Academy, Volla</p>
   </aside>
 </main>
@@ -344,6 +286,86 @@ details ol{padding-left:18px;margin:6px 0}
 </style>
 <div class="gate" id="gate" hidden><div class="gate-b"><img class="logo" alt="" id="gateLogo"><h2 id="gateT">Controllo l'accesso…</h2><p id="gateP">Un attimo: verifico che l'area Domus Form Ear sia abilitata per il tuo account.</p><a class="b main" href="./" id="gateA" hidden>← Torna alla Domus Form Academy</a></div></div>
 
+<dialog class="setd" id="setD" aria-labelledby="setT">
+  <div class="setd-h"><h2 id="setT">⚙️ Impostazioni</h2><button type="button" class="setx" id="setX" aria-label="Chiudi le impostazioni">✕</button></div>
+  <div class="setd-b">
+    <div class="sing-only-b mt">
+      <h3>Prova il microfono</h3>
+      <p class="hint">Canta una nota lunga: se la barra diventa verde e compare il nome della nota, il microfono funziona.</p>
+      <div class="mtl"><i id="mtBar"></i></div>
+      <div class="row" style="margin-top:8px"><button class="sm" id="mtB" type="button">🎤 Prova il microfono</button><span class="hint" id="mtOut" style="margin:0"></span></div>
+    </div>
+    <div class="rit-only">
+      <h3>Precisione ritmica</h3>
+      <div class="seg" id="tol"><button type="button" data-v="0">Larga</button><button type="button" data-v="1">Media</button><button type="button" data-v="2">Stretta</button></div>
+      <p class="hint" id="tolTxt"></p>
+    </div>
+    <div class="sing-only-b">
+      <h3>Tolleranza intonazione</h3>
+      <div class="seg" id="itol"><button type="button" data-v="0">Principiante</button><button type="button" data-v="1">Intermedio</button><button type="button" data-v="2">Esperto</button></div>
+      <p class="hint" id="itolTxt"></p>
+    </div>
+
+    <div>
+      <h3>Opzioni</h3>
+      <label class="chk"><input type="checkbox" id="oMet" checked>Metronomo anche durante la risposta</label>
+      <label class="chk eco-only"><input type="checkbox" id="oGap" checked>Battuta di attesa tra ascolto e risposta</label>
+      <label class="chk eco-only"><input type="checkbox" id="oRead">Lettura a prima vista (senza ascolto)</label>
+      <label class="chk sing-only"><input type="checkbox" id="oChord" checked>Accordo della tonalità prima della nota di partenza</label>
+      <label class="chk sing-only"><input type="checkbox" id="lowVoice">Nota di riferimento un'ottava sotto (voci maschili)</label>
+      <p class="hint sing-only-b" id="micTxt">Il microfono si attiva al primo Inizia. Per una lettura precisa usate le cuffie per il metronomo, così il microfono sente solo la voce.</p>
+      <label class="chk rit-only"><input type="checkbox" id="oSnd">Suono dei colpi del pad anche dal computer</label>
+      <div class="row"><label for="vM" class="hint" style="margin:0">Volume metronomo</label><input type="range" id="vM" min="0" max="1" step=".05" value=".6"></div>
+      <div class="row"><label for="vR" class="hint" style="margin:0">Volume suoni (ritmo e voce del software)</label><input type="range" id="vR" min="0" max="1" step=".05" value=".8"></div>
+    </div>
+
+    <div class="rit-only">
+      <h3>Pad e ritardo</h3>
+      <div class="row"><select id="padMode" aria-label="Quali pad contano"><option value="any">Conta qualsiasi pad</option><option value="one">Conta solo il pad scelto</option></select><button class="sm" id="learn" type="button">Scegli pad</button></div>
+      <p class="hint" id="midiLog">Ultimo colpo: nessuno</p>
+      <div class="cal" style="margin-top:10px">
+        <div class="row"><span style="flex:1">Correzione ritardo: <b id="calV">0 ms</b></span><button class="sm" id="calB" type="button">Calibra</button><button class="sm" id="calR" type="button">Azzera</button></div>
+        <p class="hint" id="calTxt">Calibra una volta per ogni computer e ogni volta che cambi casse o colleghi la lavagna: suona 16 click, colpisci il pad insieme a ciascuno.</p>
+        <p class="hint" id="latTxt">Ritardo dell'uscita audio: si misura al primo Inizia.</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>Come collegare l'Alesis SamplePad Pro</summary>
+      <ol>
+        <li>Collega il SamplePad Pro al computer con il cavo USB: viene visto come dispositivo MIDI, senza driver.</li>
+        <li>Apri questa pagina in Chrome o Edge (Safari non supporta il MIDI) e consenti l'accesso ai dispositivi MIDI se richiesto.</li>
+        <li>Il pallino in alto diventa verde quando l'Alesis è riconosciuto. Se non succede, premi Ricollega.</li>
+        <li>Per non sentire il suono in ritardo, ascolta il metronomo dal computer e il pad dalle sue cuffie o casse.</li>
+        <li>Fai la calibrazione: compensa il ritardo di audio e USB del computer.</li>
+        <li>Con la lavagna interattiva: collega prima la lavagna, poi imposta l'uscita audio del Mac sulle sue casse o su cuffie (Impostazioni di Sistema &gt; Suono &gt; Uscita) e solo dopo apri il gioco. L'audio mandato alla lavagna, via cavo o con Bytello Share, arriva in ritardo e sballa metronomo e valutazione.</li>
+      </ol>
+      <p>Senza pad puoi provare con la barra spaziatrice o cliccando il pad rotondo.</p>
+    </details>
+    <details>
+      <summary>Solfeggio cantato: come si usa</summary>
+      <ol>
+        <li>Apri il gioco dall'indirizzo del server in Chrome e consenti il microfono quando viene chiesto.</li>
+        <li>Il software suona l'accordo della tonalità e la nota di partenza, poi una battuta di metronomo: al battere successivo si canta tutto il solfeggio.</li>
+        <li>Meglio il metronomo in cuffia e un microfono vicino all'allievo: così il microfono sente solo la voce.</li>
+        <li>Le voci maschili possono cantare un'ottava sotto: l'intonazione viene valutata a meno dell'ottava.</li>
+        <li>Alla fine la linea blu sul pentagramma mostra cosa è stato cantato davvero.</li>
+        <li>Polifonia a due voci: il software canta la voce in grigio, l'allievo la sua. Prima di iniziare l'app controlla se il microfono sente le casse; durante l'esercizio filtra le frequenze della voce del software. Con le cuffie la valutazione resta comunque la più affidabile.</li>
+      </ol>
+    </details>
+    <details id="dxHelp">
+      <summary>Esercizi del docente: formati e modalità</summary>
+      <ol>
+        <li><b>File MuseScore (.mscz) o MusicXML (.musicxml, .mxl)</b>: l'esercizio diventa interattivo come quelli già presenti. Il software disegna lo spartito, suona la battuta d'attacco e valuta nota per nota: tempo dei colpi sul pad nel solfeggio ritmico, intonazione e attacchi nel solfeggio cantato. Nella polifonia il software canta la voce scelta dal docente e l'allievo canta l'altra.</li>
+        <li><b>File PDF</b>: lettura guidata. Lo spartito resta a schermo, il software dà la battuta d'attacco e il metronomo per il numero di battute indicato dal docente; nel canto suona prima l'accordo e la nota di partenza e registra la voce per riascoltarla. Il software non legge le note di un PDF, quindi <b>non c'è valutazione automatica</b>.</li>
+        <li>Da MuseScore si carica direttamente il file <b>.mscz</b>. Si legge un rigo alla volta: nella polifonia servono almeno due voci (due righi, due parti o voce 1 e voce 2 nello stesso rigo). Ritornelli e da capo non vengono ripetuti: scrivete l'esercizio per esteso.</li>
+        <li>Tempi semplici e composti (2/4, 3/4, 4/4, 2/2, 3/8, 6/8, 9/8, 12/8), anacrusi, legature di valore, terzine e altri gruppi irregolari, chiave di violino e di basso. Nei tempi composti il metronomo batte la semiminima puntata.</li>
+        <li>Ogni esercizio caricato è visibile a tutti gli allievi e i docenti abilitati a Domus Form Ear. Può eliminarlo chi l'ha caricato o la segreteria.</li>
+      </ol>
+    </details>
+    <button class="sm" id="reset" type="button">Azzera punteggi</button>
+  </div>
+</dialog>
 <dialog class="dxd" id="dxDlg" aria-labelledby="dxDlgT">
   <form method="dialog" id="dxForm" novalidate>
     <h2 id="dxDlgT">Carica un esercizio</h2>
@@ -511,7 +533,10 @@ const dotted=nv=>near(nv,.75)||near(nv,1.5)||near(nv,.375)||near(nv,3);
 
 /* ---------- Notazione (rigo a una linea) ---------- */
 let NW=900,NU=(900-104-26-34)/4;const NY=100,NL=104,NR=26,ST=44;
-const ZL=[1,1.25,1.5,1.75,2,2.5],zoomNow=()=>ZL.includes(+cfg.zoom)?+cfg.zoom:1.5;
+const ZL=[1,1.25,1.5,1.75,2,2.25,2.5,3],zoomNow=()=>ZL.includes(+cfg.zm)?+cfg.zm:1.75;
+/* larghezza del disegno in unità: con zoom Z una riga del pentagramma (10 unità) misura circa 9·Z pixel sullo schermo */
+const notaW=()=>{const el=$('#nota');return Math.max(260,(el&&el.clientWidth)||800)};
+function layoutW(minW,maxPer,barW,L){const want=notaW()/(.9*zoomNow());const W=Math.round(Math.min(2400,Math.max(minW,want)));const per=Math.max(1,Math.min(maxPer,Math.floor((W-L-14)/barW)));return {W,per}}
 const NX=t=>NL+t*NU+6;
 const INK='#15161d';
 function tieSVG(ev,X,blen,yOf,upOf){
@@ -587,7 +612,7 @@ function metroClicks(MT,t0,ps,spb,nodes,o){
   return B;
 }
 function drawNotation(ev){
-  const ne=ev.length;NW=Math.round(900/Math.min(zoomNow(),ne>10?1.15:ne>6?1.45:2));NU=(NW-NL-NR-34)/4;
+  const ne=ev.length;NW=Math.round(Math.min(1600,Math.max(164+ne*34,notaW()/(.9*zoomNow()))));NU=(NW-NL-NR-34)/4;
   let s=`<svg viewBox="0 0 ${NW} 160" role="img" aria-label="Battuta da ripetere">`;
   s+=`<line x1="14" x2="${NW-NR}" y1="${NY}" y2="${NY}" stroke="${INK}" stroke-width="1.6"/>`;
   s+=clefSVG(22,NY)+tsSVG(70,NY);
@@ -613,8 +638,8 @@ function restSVG(x,d,Y){
 let SG=null;
 function drawScore(barsCells,MT){
   MT=MT||meterOf({bars:barsCells});
-  const nb=barsCells.length,mx=Math.max(...barsCells.map(c=>parseBar(c).length)),Z=Math.min(zoomNow(),mx>20?1.1:mx>12?1.3:mx>8?1.7:9),narrow=($('#nota').clientWidth||900)<560,per=Math.max(1,Math.round((mx>12?1:(mx>6||narrow)?2:4)/Z)),rows=Math.ceil(nb/per);
-  const W=Math.round(1000/Z),RH=124,top=78,R=14;
+  const nb=barsCells.length,mx=Math.max(...barsCells.map(c=>parseBar(c).length)),barW=Math.max(120,mx*30+40),LY=layoutW(104+14+barW,4,barW,104),per=LY.per,rows=Math.ceil(nb/per);
+  const W=LY.W,RH=124,top=78,R=14;
   const geo={per,rows,RH,top,Y:r=>top+r*RH,bx:[],bw:[],X:[],MT,W};
   let s=`<svg viewBox="0 0 ${W} ${top+(rows-1)*RH+56}" role="img" aria-label="Esercizio di ${nb} battute">`;
   let off=0;
@@ -643,7 +668,7 @@ function markNotes(map){document.querySelectorAll('#nota .n').forEach(g=>{g.clas
 /* ---------- Stato ---------- */
 const TOL=[{n:'Facile',ok:90,lim:170},{n:'Media',ok:60,lim:120},{n:'Difficile',ok:35,lim:75}];
 let st=store.get('stats',{pts:0,str:0,pas:0,tries:0,best:{}});
-let cfg=Object.assign({bpm:80,tol:0,lv:1,cur:0,calib:0,padMode:'any',pad:null,vM:.6,vR:.8,oMet:true,oGap:true,oRead:false,oLoop:true,oSnd:false,mode:'eco',curL:0,curS:0,curP:0,itol:0,oChord:true,lowVoice:false,zoom:1.5,oAcc:false},store.get('cfg',{}));
+let cfg=Object.assign({bpm:80,tol:0,lv:1,cur:0,calib:0,padMode:'any',pad:null,vM:.6,vR:.8,oMet:true,oGap:true,oRead:false,oLoop:true,oSnd:false,mode:'eco',curL:0,curS:0,curP:0,itol:0,oChord:true,lowVoice:false,zm:1.75,oAcc:false},store.get('cfg',{}));
 if(!(cfg.lv>=1&&cfg.lv<=3))cfg.lv=1;if(cfg.lv>3)cfg.lv=3;
 let cur=EX[cfg.cur]&&EX[cfg.cur].lv===cfg.lv?EX[cfg.cur]:EX.find(x=>x.lv===cfg.lv),rndCells=null;cfg.cur=EX.indexOf(cur);
 if(!LONG[cfg.curL]||LONG[cfg.curL].lv!==cfg.lv)cfg.curL=LONG.findIndex(x=>x.lv===cfg.lv);
@@ -652,11 +677,12 @@ const saveCfg=()=>store.set('cfg',cfg),saveSt=()=>store.set('stats',st);
 /* ---------- Audio ---------- */
 let ctx=null,noise=null;
 let audioDirty=false;
-try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener('devicechange',()=>{audioDirty=true;hpOK=false;$('#latTxt').textContent='Uscita audio cambiata: il metronomo si riallinea al prossimo Inizia.'})}catch(e){}
+let micT=0;
+try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener('devicechange',()=>{if(Date.now()-micT<5000||(mic&&mic.st&&mic.st.active&&/iPhone|iPad|iPod/.test(navigator.userAgent)))return;audioDirty=true;hpOK=false;$('#latTxt').textContent='Uscita audio cambiata: il metronomo si riallinea al prossimo Inizia.'})}catch(e){}
 function ensureAudio(){
   if(ctx&&audioDirty&&!run&&!cal){try{ctx.close()}catch(e){}ctx=null}
   if(!ctx){audioDirty=false;
-    ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+    const AC=window.AudioContext||window.webkitAudioContext;try{ctx=new AC(wantRate?{latencyHint:'interactive',sampleRate:wantRate}:{latencyHint:'interactive'})}catch(e){ctx=new AC()}
     noise=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   }
   if(ctx.state!=='running'){try{ctx.resume()}catch(e){}}
@@ -1084,15 +1110,53 @@ function tone(t,midi,dur,vol,list){
 
 /* microfono e riconoscimento dell'altezza (NSDF, finestra 2048 campioni sottocampionata) */
 let mic=null;
+let wantRate=0;
+function micNodes(st){
+  const src=ctx.createMediaStreamSource(st),an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;src.connect(an);
+  /* Safari elabora i nodi solo se arrivano all'uscita: collego l'analizzatore a un volume zero */
+  const z=ctx.createGain();z.gain.value=0;an.connect(z);z.connect(ctx.destination);
+  mic={st,an,src,z,buf:new Float32Array(2048),ctx};
+}
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 async function ensureMic(){
-  if(mic&&mic.ctx===ctx)return true;
+  const live=mic&&mic.st.active&&mic.st.getAudioTracks().some(t=>t.readyState==='live');
+  if(live){ // stesso microfono già concesso: niente nuova richiesta di permesso
+    if(mic.ctx!==ctx)micNodes(mic.st);
+    if(ctx.state!=='running'){try{await ctx.resume()}catch(e){}}
+    return ctx.state==='running'||!IOS;
+  }
   if(mic){try{mic.st.getTracks().forEach(t=>t.stop())}catch(e){}mic=null}
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setPhase('Microfono','Questo browser non dà accesso al microfono: usa Chrome sul computer dell\'aula, dall\'indirizzo del server.',-1);return false}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){setPhase('Microfono',IOS?'Su iPhone apri la pagina in Safari (non dentro WhatsApp o altre app) e consenti il microfono.':'Questo browser non dà accesso al microfono: usa Chrome o Safari aggiornati.',-1);return false}
   try{
-    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    const src=ctx.createMediaStreamSource(st),an=ctx.createAnalyser();an.fftSize=2048;src.connect(an);
-    mic={st,an,buf:new Float32Array(2048),ctx};$('#micTxt').textContent='Microfono attivo.';return true;
-  }catch(e){setPhase('Microfono','Accesso al microfono negato o bloccato qui. Apri il gioco dall\'indirizzo del server in Chrome e consenti il microfono.',-1);$('#micTxt').textContent='Microfono non disponibile.';return false}
+    micT=Date.now();
+    const st=await navigator.mediaDevices.getUserMedia({audio:IOS?{echoCancellation:false,noiseSuppression:false,autoGainControl:true}:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    micT=Date.now();
+    /* su iPhone il contesto audio si sospende quando si apre il microfono: lo riattivo */
+    if(ctx.state!=='running'){try{await ctx.resume()}catch(e){}}
+    /* iPhone: se il microfono lavora a una frequenza diversa dal contesto audio, il contesto va rifatto (al prossimo tocco) */
+    let tr=0;try{tr=st.getAudioTracks()[0].getSettings().sampleRate||0}catch(e){}
+    micNodes(st);
+    $('#micTxt').textContent='Microfono attivo.';
+    if(IOS&&tr&&Math.abs(tr-ctx.sampleRate)>1){wantRate=tr;audioDirty=true;setPhase('Microfono pronto','Tocca di nuovo Inizia per cominciare.',-1);return false}
+    if(ctx.state!=='running'){setPhase('Microfono pronto',IOS?'Tocca di nuovo Inizia: su iPhone l\'audio riparte con il secondo tocco.':'Premi di nuovo Inizia.',-1);return false}
+    return true;
+  }catch(e){
+    const nf=e&&e.name==='NotFoundError';
+    setPhase('Microfono',nf?'Nessun microfono trovato.':IOS?'Microfono bloccato. Su iPhone: Impostazioni › Safari › Microfono › Consenti, poi ricarica la pagina.':'Accesso al microfono negato o bloccato. Consenti il microfono dal lucchetto nella barra degli indirizzi e ricarica.',-1);
+    $('#micTxt').textContent='Microfono non disponibile.';return false}
+}
+/* prova del microfono: livello e nota sentita, per 15 secondi */
+let micTestT=0;
+async function micTest(){
+  const out=$('#mtOut'),bar=$('#mtBar');ensureAudio();
+  if(!(await ensureMic())){out.textContent='Microfono non attivo: tocca di nuovo «Prova il microfono».';return}
+  cancelAnimationFrame(micTestT);const t0=performance.now();let heardN=0;
+  const step=()=>{
+    if(run||performance.now()-t0>15000){out.textContent=heardN?`Fatto: il microfono funziona (${heardN} letture di voce).`:'Non ho sentito voce: avvicina il telefono o alza la voce, poi riprova.';bar.style.width='0';return}
+    const d=detectPitch(null),lv=Math.min(1,d.rms*12);bar.style.width=Math.round(lv*100)+'%';bar.style.background=d.f>0&&d.c>.75?'var(--ok)':'#9aa0b8';
+    if(d.f>0&&d.c>.75){heardN++;out.textContent='Sento: '+midiName(hz2m(d.f))+' ('+Math.round(d.f)+' Hz)'}else out.textContent=d.rms<.004?'Silenzio… canta una nota lunga («aaa»)':'Sento rumore ma non una nota chiara…';
+    micTestT=requestAnimationFrame(step)};
+  step();
 }
 const DS=new Float32Array(1024),NSD=new Float32Array(320);
 /* filtro elimina-banda: toglie dal microfono le frequenze della voce del software */
@@ -1107,7 +1171,7 @@ function detectPitch(notches){
   mic.an.getFloatTimeDomainData(mic.buf);let b=mic.buf,rms=0,st=0;DN=1024;
   if(notches&&notches.length){NB.set(mic.buf);notches.forEach(f=>{notch(NB,f,ctx.sampleRate);notch(NB,f,ctx.sampleRate)});b=NB;st=512;DN=768}
   for(let i=0;i<DN;i++){const v=(b[st+2*i]+b[st+2*i+1])*.5;DS[i]=v;rms+=v*v}
-  rms=Math.sqrt(rms/DN);if(rms<.008)return {rms,f:0,c:0};
+  rms=Math.sqrt(rms/DN);if(rms<.004)return {rms,f:0,c:0};
   const sr=ctx.sampleRate/2,minL=Math.max(2,Math.floor(sr/1050)),maxL=Math.min(318,Math.floor(sr/70));
   for(let L=1;L<=maxL+1;L++){let ac=0,m=0;for(let i=0;i<DN-L;i++){const a=DS[i],c=DS[i+L];ac+=a*c;m+=a*a+c*c}NSD[L]=m?2*ac/m:0}
   let L=1;while(L<=maxL&&NSD[L]>0)L++;L=Math.max(L,minL);
@@ -1184,10 +1248,10 @@ function melNotesSVG(ev,pit,X,Yc,off,o){
   return s;
 }
 function drawMelody(M){
-  const A=M.acc,MT=meterOf(M),nb=M.bars.length,mx=Math.max(...M.bars.map(c=>parseBar(c).length),...(A?A.bars.map(c=>parseBar(c).length):[0])),Z=Math.min(zoomNow(),mx>20?1.1:mx>12?1.3:mx>8?1.7:9),narrow=($('#nota').clientWidth||900)<560,per=Math.max(1,Math.round((mx>12?1:(mx>6||narrow)?2:4)/Z)),rows=Math.ceil(nb/per);
+  const A=M.acc,MT=meterOf(M),nb=M.bars.length,mx=Math.max(...M.bars.map(c=>parseBar(c).length),...(A?A.bars.map(c=>parseBar(c).length):[0])),ksW0=Math.abs(M.fifths||0)*10+(M.fifths?6:0),barW=Math.max(130,mx*34+50),LY=layoutW(108+ksW0+14+barW,4,barW,108+ksW0),per=LY.per,rows=Math.ceil(nb/per);
   const HM=accOn(M)?harmonize(M):null;$('#accB').hidden=!!A;
   const fifths=M.fifths||0,ksW=Math.abs(fifths)*10+(fifths?6:0),midM=CLEFMID[M.clef||'G'],midA=A?CLEFMID[A.clef||'G']:34,shM=CLEFSH[M.clef]||0,shA=A?CLEFSH[A.clef]||0:0;
-  const GAP=A?130:0,CH=HM?26:0,W=Math.round(1000/Z),RH=150+GAP+CH,top=92+GAP+CH,R=14;
+  const GAP=A?130:0,CH=HM?26:0,W=LY.W,RH=150+GAP+CH,top=92+GAP+CH,R=14;
   const geo={per,rows,RH,top,Y:r=>top+r*RH,X:[],yI:(r,i)=>top+r*RH-(i+shM-midM)*5,mel:true,up:56+GAP,MT,W};
   let s=`<svg viewBox="0 0 ${W} ${top+(rows-1)*RH+78}" role="img" aria-label="Solfeggio cantato di ${nb} battute">`,off=0;
   for(let r=0;r<rows;r++){
@@ -2041,10 +2105,17 @@ document.querySelectorAll('#tol button').forEach(b=>b.onclick=()=>setTol(+b.data
 ['vM','vR'].forEach(k=>{const el=$('#'+k);el.value=cfg[k];el.oninput=()=>{cfg[k]=+el.value;saveCfg()}});
 $('#padMode').value=cfg.padMode;$('#padMode').onchange=e=>{cfg.padMode=e.target.value;saveCfg()};
 $('#learn').onclick=()=>{learning=!learning;padLabel()};
+const setD=$('#setD');
+function openSet(){if(run)stopRound();try{setD.showModal()}catch(e){setD.setAttribute('open','')}}
+function closeSet(){cancelAnimationFrame(micTestT);try{setD.close()}catch(e){setD.removeAttribute('open')}}
+$('#setB').onclick=openSet;$('#setB2').onclick=openSet;$('#setX').onclick=closeSet;
+setD.addEventListener('click',e=>{if(e.target===setD)closeSet()});
+setD.addEventListener('close',()=>{cancelAnimationFrame(micTestT);if(!run)showEx()});
+$('#mtB').onclick=micTest;
 function accLabel(){const b=$('#accB');b.setAttribute('aria-pressed',cfg.oAcc?'true':'false');b.textContent='🎹 Accompagnamento: '+(cfg.oAcc?'sì':'no');b.title=cfg.oAcc?'Il software accompagna il solfeggio con accordi ricavati dalle note':'Solfeggio senza accompagnamento'}
 $('#accB').onclick=()=>{if(run)return;cfg.oAcc=!cfg.oAcc;saveCfg();accLabel();showEx()};accLabel();
 function zoomLabel(){$('#zVal').textContent=Math.round(zoomNow()*100)+'%';$('#zOut').disabled=zoomNow()<=ZL[0];$('#zIn').disabled=zoomNow()>=ZL[ZL.length-1]}
-function setZoom(d){const i=Math.max(0,Math.min(ZL.length-1,ZL.indexOf(zoomNow())+d));cfg.zoom=ZL[i];saveCfg();zoomLabel();if(!run)showEx()}
+function setZoom(d){const i=Math.max(0,Math.min(ZL.length-1,ZL.indexOf(zoomNow())+d));cfg.zm=ZL[i];saveCfg();zoomLabel();if(!run)showEx()}
 $('#zOut').onclick=()=>setZoom(-1);$('#zIn').onclick=()=>setZoom(1);zoomLabel();
 $('#fsB').onclick=()=>{const g=$('#gioco');try{if(document.fullscreenElement)document.exitFullscreen();else(g.requestFullscreen||g.webkitRequestFullscreen).call(g)}catch(e){}};
 document.addEventListener('fullscreenchange',()=>{$('#fsB').textContent=document.fullscreenElement?'✕ Esci':'⛶ Schermo intero';setTimeout(()=>{if(!run)showEx()},120)});
@@ -2076,7 +2147,7 @@ function setMode(m){
 }
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 document.querySelectorAll('#secs button').forEach(b=>b.onclick=()=>setMode(cfg['last'+b.dataset.s]||(b.dataset.s==='c'?'sing':'eco')));
-let rT=0;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(!run&&cfg.mode!=='eco'&&$('#res').hidden)showEx()},250)});
+let rT=0,lastW=0;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{const w=notaW();if(Math.abs(w-lastW)<8)return;lastW=w;if(!run&&$('#res').hidden)showEx()},250)});
 document.querySelector('.sheet-h').addEventListener('click',e=>{const b=e.target.closest('.tbpm');if(b)setBpm(+b.dataset.t)});
 $('#calV').textContent=cfg.calib+' ms';
 areaUI();setBpm(cfg.bpm);setTol(cfg.tol);setITol(cfg.itol);showStats();padLabel();setMode(['long','sing','poly','dr','dc'].includes(cfg.mode)?cfg.mode:'eco');initMIDI();
