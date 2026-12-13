@@ -80,6 +80,7 @@ button,select,input{font:inherit}
 .b:disabled{opacity:.45;cursor:default}
 .res{margin-top:20px;background:var(--stage2);border-radius:14px;padding:16px}
 .res[hidden]{display:none}
+.resb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.resb:empty{display:none}.resb .b{min-width:150px}.resb .b[disabled]{opacity:.45;cursor:not-allowed}.resb small{flex-basis:100%;color:#b9bdd0;font-size:13px}
 .verdict{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:baseline}
 .verdict h3{font-size:26px}.verdict .sc{font-family:Sora;font-size:40px;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -155,6 +156,7 @@ button,select,input{font:inherit}
       <div class="chips" id="vChips"></div>
       <div id="tl"></div>
       <p class="tip" id="vTip"></p>
+      <div class="resb" id="resB"></div>
     </div>
   </section>
 
@@ -230,7 +232,6 @@ details ol{padding-left:18px;margin:6px 0}
       <label class="chk"><input type="checkbox" id="oMet" checked>Metronomo anche durante la risposta</label>
       <label class="chk eco-only"><input type="checkbox" id="oGap" checked>Battuta di attesa tra ascolto e risposta</label>
       <label class="chk eco-only"><input type="checkbox" id="oRead">Lettura a prima vista (senza ascolto)</label>
-      <label class="chk eco-only"><input type="checkbox" id="oLoop" checked>Modalità gioco: se è corretto passa al successivo, se no si ripete</label>
       <label class="chk sing-only"><input type="checkbox" id="oChord" checked>Accordo della tonalità prima della nota di partenza</label>
       <label class="chk sing-only"><input type="checkbox" id="lowVoice">Nota di riferimento un'ottava sotto (voci maschili)</label>
       <p class="hint sing-only-b" id="micTxt">Il microfono si attiva al primo Inizia. Per una lettura precisa usate le cuffie per il metronomo, così il microfono sente solo la voce.</p>
@@ -810,10 +811,7 @@ function finish(){
   $('#go').disabled=false;$('#stop').disabled=true;$('#again').disabled=false;
   setPhase(v.pass?'Bravo!':'Riprova',v.pass?'Battuta ripetuta a tempo.':'Guarda il grafico qui sotto.',-1,v.pass);
   run=null;
-  if(cfg.oLoop){
-    $('#stop').disabled=false;
-    autoT=setTimeout(()=>{if(v.pass)step(1,true);startRound()},v.pass?2200:3000);
-  }
+  resBtns(v.pass);
 }
 const fmt=d=>(d>0?'+':'')+Math.round(d*1000)+' ms';
 function showResult(v,R){
@@ -834,13 +832,29 @@ function showResult(v,R){
   drawTimeline(v,R);
   let tip='';
   if(!R.hits.length)tip='Il software non ha ricevuto colpi durante la risposta. Controlla il pallino del dispositivo in alto, oppure usa la barra spaziatrice per provare.';
-  else if(v.pass)tip=cfg.oLoop?'Si passa alla battuta successiva…':'Ottimo. Premi Successivo o alza i BPM.';
+  else if(v.pass)tip='Ottimo! Premi «Avanti» per la battuta successiva, oppure ripeti e alza i BPM.';
   else if(v.extra.length)tip='Hai suonato colpi in più: conta le pause e lascia respirare le note lunghe.';
   else if(c('miss'))tip='Alcune note mancano: riascolta e segui la testina rossa sulla battuta.';
   else if(Math.abs(ms)>=25)tip=ms>0?'Arrivi tutto un po\' tardi: anticipa il colpo, ascolta il click.':'Corri un po\': aspetta il click prima di colpire.';
   else tip='Ci sei quasi: concentrati sulle note colorate di rosso o giallo.';
-  $('#vTip').textContent=tip+(cfg.oLoop&&!v.pass&&R.hits.length?' Si ripete tra poco…':'');
+  $('#vTip').textContent=tip;
 }
+/* pulsanti sotto i risultati: Ripeti sempre, Avanti solo se superato */
+let resPass=false;
+function resBtns(pass,noEval){
+  resPass=!!pass;const b=$('#resB');
+  b.innerHTML='<button type="button" class="b" id="resRip">↻ Ripeti l\'esercizio</button>'+
+    '<button type="button" class="b main" id="resAv"'+(pass?'':' disabled title="Supera l\'esercizio per andare avanti"')+'>Avanti ›</button>'+
+    '<small>'+(noEval?'Premi Invio per passare al successivo.':pass?'Superato: premi Invio o «Avanti» per il successivo.':'Non ancora superato: ripeti l\'esercizio (Invio) per sbloccare «Avanti».')+'</small>';
+  $('#resRip').onclick=resRipeti;$('#resAv').onclick=resAvanti;
+  setTimeout(()=>{try{const r=$('#res').getBoundingClientRect();if(r.top>innerHeight-140)$('#res').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}},80);
+}
+function resRipeti(){$('#resB').innerHTML='';$('#go').click()}
+function resAvanti(){if(!resPass)return;$('#resB').innerHTML='';step(1,true);setTimeout(()=>$('#go').click(),60)}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||run||$('#res').hidden||!$('#resB').children.length||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;
+  e.preventDefault();resPass?resAvanti():resRipeti();
+});
 function drawTimeline(v,R){
   const W=900,L=96,Rr=20,U=(W-L-Rr)/4.6,X=b=>L+(Math.max(-.3,Math.min(4.3,b))+.3)*U,y1=52,y2=122;
   const col={ok:'#2fd08f',near:'#f2b632',bad:'#ff4d6a',miss:'#ff4d6a',extra:'#9aa0b8'};
@@ -940,6 +954,7 @@ function finishLong(){
   else if(pass)tip=bad.length?`Bravo! Ripassa ancora le battute ${bad.join(', ')}, poi alza il tempo di 5 BPM.`:'Perfetto: alza il tempo di 5 BPM o passa allo studio successivo.';
   else tip=`Ripassa le battute ${bad.slice(0,8).join(', ')}${bad.length>8?'…':''}: prova anche in modalità Eco o abbassa il tempo a ${Math.max(40,cfg.bpm-10)} BPM.`;
   $('#vTip').textContent=tip;
+  resBtns(pass);
 }
 
 /* ---------- Solfeggio cantato ---------- */
@@ -1336,6 +1351,7 @@ function finishSing(){
   const vv=F.filter(f=>f.m!=null||f.acc).length;
   if(R.M.acc&&vv&&R.accIgn/vv>.2)tip+=' Attenzione: il microfono ha sentito spesso la voce del software (l\'ho ignorata). Usa le cuffie per una valutazione affidabile.';
   $('#vTip').textContent=tip;
+  resBtns(pass);
 }
 function drawTrace(R){
   const g=$('#trace');if(!g||!SG||!SG.mel)return;let out='',pts=[],last=null;
@@ -1638,7 +1654,7 @@ function dxDel(id){
   DX.delAsk=null;
   dxApi('earElimina',id).then(()=>{DX.list=DX.list.filter(x=>x.id!==id);if(DX.cur&&DX.cur.e.id===id){if(DX.cur.pdf)URL.revokeObjectURL(DX.cur.pdf);DX.cur=null}renderList();showEx()}).catch(er=>{DX.err='';alertRes(er.message)});
 }
-function alertRes(m){$('#res').hidden=false;$('#vTitle').textContent='Attenzione';$('#vTitle').style.color='#ffb4a6';$('#vScore').textContent='';$('#vChips').innerHTML='';$('#tl').innerHTML='';$('#vTip').textContent=m}
+function alertRes(m){$('#resB').innerHTML='';$('#res').hidden=false;$('#vTitle').textContent='Attenzione';$('#vTitle').style.color='#ffb4a6';$('#vScore').textContent='';$('#vChips').innerHTML='';$('#tl').innerHTML='';$('#vTip').textContent=m}
 async function dxOpen(id){
   const e=(DX.list||[]).find(x=>x.id===id);if(!e)return;
   stopRound(true);
@@ -1753,6 +1769,7 @@ function finishPdf(){
     $('#tl').innerHTML='<div class="bgrid">'+B.map((n,i)=>`<div class="bt"><span>Battuta ${i+1}</span><b>${n}</b></div>`).join('')+'</div>';
     $('#vTip').textContent=R.hits.length?'Qui sopra i colpi ricevuti in ogni battuta: confrontali con le note dello spartito. Per la valutazione nota per nota il docente può caricare lo stesso esercizio come file MuseScore.':'Il software non ha ricevuto colpi. Controlla il pallino del dispositivo in alto o usa la barra spaziatrice.';
   }
+  resBtns(true,true);
 }
 
 /* --- modulo di caricamento (docenti abilitati e segreteria) --- */
@@ -1915,7 +1932,7 @@ $('#rnd').onclick=()=>{if(isS()){rndSing=cfg.mode==='poly'?randomPoly(+cfg.lv):r
 $('#bpm').oninput=e=>setBpm(+e.target.value);
 $('#bm').onclick=()=>setBpm(cfg.bpm-5);$('#bp').onclick=()=>setBpm(cfg.bpm+5);
 document.querySelectorAll('#tol button').forEach(b=>b.onclick=()=>setTol(+b.dataset.v));
-['oMet','oGap','oRead','oLoop','oSnd','oChord','lowVoice'].forEach(k=>{const el=$('#'+k);el.checked=!!cfg[k];el.onchange=()=>{cfg[k]=el.checked;saveCfg()}});
+['oMet','oGap','oRead','oSnd','oChord','lowVoice'].forEach(k=>{const el=$('#'+k);el.checked=!!cfg[k];el.onchange=()=>{cfg[k]=el.checked;saveCfg()}});
 ['vM','vR'].forEach(k=>{const el=$('#'+k);el.value=cfg[k];el.oninput=()=>{cfg[k]=+el.value;saveCfg()}});
 $('#padMode').value=cfg.padMode;$('#padMode').onchange=e=>{cfg.padMode=e.target.value;saveCfg()};
 $('#learn').onclick=()=>{learning=!learning;padLabel()};
