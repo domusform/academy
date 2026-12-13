@@ -51,14 +51,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .back:hover{color:var(--ink)}
 .home-acad{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;margin:4px 0 14px;padding:0 14px;border-radius:10px;background:var(--ink);color:var(--pn);font-weight:700;font-size:14px;text-decoration:none}.home-acad:hover{opacity:.88}
 .home-acad.sm{margin:0 0 0 auto;min-height:38px;padding:0 12px}
+.dfe-l{display:flex;align-items:center;justify-content:center;min-height:40px;margin:-6px 0 14px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}.dfe-l:hover{border-color:var(--ac)}
+.gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:24px}.gate[hidden]{display:none}.gate-b{max-width:460px;text-align:center;display:grid;gap:12px;justify-items:center}.gate-b h2{font-size:24px;margin:0}.gate-b p{color:var(--mu);margin:0}.gate-b .logo{display:none}.gate-b .b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--pn);font-weight:700;text-decoration:none}
 .mtop{display:none;align-items:center;gap:10px;min-height:54px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:20}
 .mtop button{width:40px;height:40px;border-radius:10px;border:1px solid var(--ln);display:grid;place-items:center}
 .view{max-width:1040px;margin:0 auto;padding:40px 32px 70px}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;z-index:50;width:290px;transform:translateX(-100%);transition:transform .2s}.side.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}.mtop{display:flex}.view{padding:24px 16px 56px}}
 </style>
 <aside class="side" id="side" aria-label="Navigazione">
-  <div class="brand"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="currentColor"/><path d="M9 12h16M9 16h16M9 20h16M9 24h16" stroke="var(--pn)" stroke-opacity=".4" stroke-width="1.2"/><ellipse cx="14" cy="22" rx="3.4" ry="2.6" fill="var(--pn)" transform="rotate(-20 14 22)"/><path d="M17 22V9l6 2" stroke="var(--pn)" stroke-width="1.8" fill="none"/></svg><div><b>Ear Training</b><small>Domus Form Academy</small></div></div>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="currentColor"/><path d="M9 12h16M9 16h16M9 20h16M9 24h16" stroke="var(--pn)" stroke-opacity=".4" stroke-width="1.2"/><ellipse cx="14" cy="22" rx="3.4" ry="2.6" fill="var(--pn)" transform="rotate(-20 14 22)"/><path d="M17 22V9l6 2" stroke="var(--pn)" stroke-width="1.8" fill="none"/></svg><div><b>Ear Training</b><small>Domus Form Ear · La palestra del tuo orecchio</small></div></div>
   <a class="home-acad" href="./">← Torna alla Domus Form Academy</a>
+  <a class="dfe-l" id="toDFE" href="domus-form-ear.html">Solfeggio ritmico e cantato ›</a>
   <nav class="nav"><button data-go="home">Home</button><button data-go="stats">Statistiche</button><button data-go="set">Impostazioni</button></nav>
   <div class="mh">Mappa dei percorsi</div>
   <div id="tree"></div>
@@ -241,6 +244,41 @@ input[type=range]{width:200px;accent-color:var(--ink)}
 </div>
 <div id="toast" hidden style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--pn);padding:10px 16px;border-radius:10px;font-weight:500;font-size:14px;z-index:70"></div>
 
+<div class="gate" id="gate" hidden><div class="gate-b"><img class="logo" alt="" id="gateLogo"><h2 id="gateT">Controllo l'accesso…</h2><p id="gateP"></p><a class="b" href="./" id="gateA" hidden>← Torna alla Domus Form Academy</a></div></div>
+<script>
+/* Accesso all'area Domus Form Ear: solo per chi è abilitato dalla segreteria nella Domus Form Academy */
+window.DFE=(function(){
+  const EXEC=(window.DFA_EXEC_URL&&/^https:\/\/script\.google\.com\//.test(window.DFA_EXEC_URL))?window.DFA_EXEC_URL:'https://script.google.com/macros/s/AKfycbydv0K9dp-st9UFi2AfGNmdiKqtQl_le8_D4xjghuPO2alcsZ3DNenhBa4G4qGJu4_O/exec';
+  let tok=null,usr=null;
+  try{tok=localStorage.getItem('dfa-teoria-sessione');usr=JSON.parse(localStorage.getItem('dfa-teoria-utente')||'null')}catch(e){}
+  const uid=usr&&usr.id?String(usr.id).replace(/[^\w.@-]/g,'').slice(0,80):((new URLSearchParams(location.search).get('u')||'').replace(/[^\w.@-]/g,'').slice(0,80));
+  const api=(fn,...args)=>{
+    if(window.DFE_MOCK)return window.DFE_MOCK(fn,[tok].concat(args));
+    return fetch(EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:[tok].concat(args)}),redirect:'follow'})
+      .then(r=>r.json(),()=>{throw new Error('Connessione non riuscita. Controlla la rete e riprova.')})
+      .then(j=>{if(!j||!j.ok)throw new Error(String(j&&j.e||'Errore').replace(/^(Error|Exception):\s*/i,''));return j.r});
+  };
+  const ck='dfa-ear-'+(usr&&usr.id||'');
+  const D={tok,usr,uid,api,stato:null};
+  const gate=(t,p,link)=>{const g=document.getElementById('gate');if(!g)return;if(t==null){g.hidden=true;return}
+    document.getElementById('gateT').textContent=t;document.getElementById('gateP').textContent=p;document.getElementById('gateA').hidden=!link;g.hidden=false;
+    const lg=document.getElementById('gateLogo'),src=document.querySelector('header .logo');if(lg&&src&&!lg.src)lg.src=src.src};
+  D.check=function(){
+    if(!tok||!usr){gate('Accedi alla Domus Form Academy','Domus Form Ear si apre dalla Domus Form Academy, dopo aver fatto l\'accesso con il tuo account.',true);return}
+    let c=null;try{c=JSON.parse(localStorage.getItem(ck)||'null')}catch(e){}
+    const blocca=()=>gate('Area non abilitata','L\'area Domus Form Ear non è ancora abilitata per il tuo account. Chiedi alla segreteria di attivarla.',true);
+    if(c&&c.on===false&&!c.off)blocca();else if(!c)gate('Controllo l\'accesso…','Un attimo: verifico che l\'area Domus Form Ear sia abilitata per il tuo account.',false);
+    api('earStato').then(r=>{D.stato=r;try{localStorage.setItem(ck,JSON.stringify({on:!!r.on,puo:!!r.puo,at:Date.now()}))}catch(e){}if(r.on)gate(null);else blocca()})
+      .catch(e=>{
+        if(/Operazione non valida/.test(e.message)){try{localStorage.setItem(ck,JSON.stringify({on:true,off:true,at:Date.now()}))}catch(er){}gate(null);return} // motore senza Ear.gs: come prima, aperto a tutti
+        if(/Sessione/.test(e.message)){gate('Sessione scaduta','Accedi di nuovo alla Domus Form Academy e riapri Domus Form Ear.',true);return}
+        if(c&&c.on)gate(null);else gate('Connessione non riuscita','Non riesco a verificare l\'abilitazione: controlla la rete e ricarica la pagina.',true);
+      });
+  };
+  return D;
+})();
+document.addEventListener('DOMContentLoaded',()=>{DFE.check();const a=document.getElementById('toDFE');if(a&&DFE.uid)a.href='domus-form-ear.html?u='+encodeURIComponent(DFE.uid)});
+</script>
 <script>
 {
 /* ---------- dati ---------- */
