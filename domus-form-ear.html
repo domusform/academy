@@ -96,6 +96,7 @@ button,select,input{font:inherit}
 .dock{position:sticky;bottom:0;z-index:5;background:var(--stage);padding:4px 0 14px;box-shadow:0 -14px 22px -14px #000a}
 .dock .phase{margin:12px 0}
 @media(max-width:600px),(max-height:620px){.dock{position:static;box-shadow:none}}
+#secs[hidden]{display:none!important}
 .secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
 .secs button{text-align:left;min-height:64px;padding:10px 16px;border-radius:14px;border:1px solid #4a4e66;background:var(--stage2);color:#dfe2ef;cursor:pointer;display:grid;gap:2px}
 .secs button b{font-family:Sora,Inter,sans-serif;font-size:18px;color:#fff}.secs button span{font-size:13px;color:#b9bdd0}
@@ -107,7 +108,7 @@ button,select,input{font:inherit}
 .modes button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #4a4e66;background:transparent;color:#dfe2ef;font-weight:600;cursor:pointer}
 .modes button[aria-selected=true]{background:#fff;color:var(--stage);border-color:#fff}
 .modes button:focus-visible{outline:3px solid #9fd5f5;outline-offset:2px}
-.long #nota,.sing #nota{max-height:max(260px,calc(100vh - 360px));overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:821px) and (min-height:621px){.long #nota,.sing #nota{max-height:max(260px,calc(100vh - 360px));overflow-y:auto}}
 #gioco:fullscreen #nota{max-height:max(260px,calc(100vh - 250px))}
 .accv .n{color:#7d8299}.bk{fill:transparent;transition:fill .15s}.bk.cur{fill:#148fd822}.bk.ok{fill:#22b67c1f}.bk.ko{fill:#e5395a24}
 .bgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
@@ -944,8 +945,9 @@ function loopLong(){
   requestAnimationFrame(loopLong);
 }
 /* scorrimento continuo: la riga che si suona resta in alto, le successive sono già visibili */
+let userScrollT=0;['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,e=>{if(e.target&&e.target.closest&&e.target.closest('#pad'))return;if(ev!=='keydown'||/Arrow|Page|Home|End/.test(e.key))userScrollT=Date.now()},{passive:true}));
 function autoScroll(pos){
-  const box=$('#nota'),svg=box.querySelector('svg');if(!svg||box.scrollHeight<=box.clientHeight+2)return;
+  const box=$('#nota'),svg=box.querySelector('svg');if(!svg||box.scrollHeight<=box.clientHeight+2||Date.now()-userScrollT<4000)return;
   const MT=SG.MT||meterOf({bars:Array(run.nb).fill(0)}),k=svg.clientWidth/(SG.W||1000),row=Math.floor(barAt(MT,Math.min(pos,MT.tot-1e-6))/SG.per),b0=row*SG.per,b1=Math.min(MT.nb,b0+SG.per),rs=MT.off[b0],f=(pos-rs)/((b1<MT.nb?MT.off[b1]:MT.tot)-rs);
   const y=(row+Math.max(0,(f-.88)/.12))*SG.RH*k,target=Math.max(0,y);
   box.scrollTop+=(target-box.scrollTop)*.15;
@@ -2150,7 +2152,12 @@ document.querySelectorAll('#secs button').forEach(b=>b.onclick=()=>setMode(cfg['
 let rT=0,lastW=0;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{const w=notaW();if(Math.abs(w-lastW)<8)return;lastW=w;if(!run&&$('#res').hidden)showEx()},250)});
 document.querySelector('.sheet-h').addEventListener('click',e=>{const b=e.target.closest('.tbpm');if(b)setBpm(+b.dataset.t)});
 $('#calV').textContent=cfg.calib+' ms';
-areaUI();setBpm(cfg.bpm);setTol(cfg.tol);setITol(cfg.itol);showStats();padLabel();setMode(['long','sing','poly','dr','dc'].includes(cfg.mode)?cfg.mode:'eco');initMIDI();
+/* Drum Ear (?ear=drum: solo sezione ritmica) e Voice Ear (?ear=voice: solo canto e polifonia) */
+const EARM=(()=>{try{return new URLSearchParams(location.search).get('ear')||''}catch(e){return ''}})();
+const EARL={drum:['Drum Ear','Solfeggio ritmico','Leggi e suona a tempo sul pad o sulla tastiera: battute in eco, esercizi da 16 battute ed esercizi del docente.','r'],voice:['Voice Ear','Solfeggio cantato e polifonia','Canta al microfono: solfeggi, polifonia a due voci ed esercizi del docente, con valutazione di intonazione e tempo.','c']}[EARM];
+if(EARL){document.title=EARL[0]+' · Domus Form Ear';const h=document.querySelector('.brand h1'),tg=document.querySelector('.brand .tagline'),pp=document.querySelector('.brand .btxt p');if(h)h.textContent=EARL[0];if(tg)tg.textContent=EARL[1];if(pp)pp.textContent=EARL[2];$('#secs').hidden=true;
+ const keep=EARL[3],m0=['long','sing','poly','dr','dc','eco'].includes(cfg.mode)&&((['sing','poly','dc'].includes(cfg.mode)?'c':'r')===keep)?cfg.mode:(cfg['last'+keep]||(keep==='c'?'sing':'eco'));cfg.mode=m0}
+areaUI();setBpm(cfg.bpm);setTol(cfg.tol);setITol(cfg.itol);showStats();padLabel();setMode(['long','sing','poly','dr','dc'].includes(cfg.mode)?cfg.mode:'eco');if(!EARL||EARL[3]==='r')initMIDI();
 }
 </script>
 </body>

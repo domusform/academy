@@ -607,10 +607,11 @@ function showKb(on){$('kbw').hidden=!on;$('kbt').textContent=on?'Nascondi tastie
 
 /* ---------- navigazione ---------- */
 const VIEWS=['home','area','det','ex','res','stats','set','jdm'];let view='home',openA=null,curArea=null;
-function go(v){if(v!=='jdm'&&typeof jdStop==='function')jdStop();view=v;VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);$('side').classList.remove('open');
+const SAXM=(()=>{try{return new URLSearchParams(location.search).get('ear')==='sax'}catch(e){return false}})();
+function go(v){if(v!=='jdm'&&typeof jdStop==='function')jdStop();if(SAXM&&v==='home'){area('sax');return}view=v;VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);$('side').classList.remove('open');
  if(v==='home')home();if(v==='stats')stats();if(v==='set')sets();tree();window.scrollTo(0,0)}
 function tree(){const cur=view==='det'&&dt?dt.e.id:(view==='ex'||view==='res')&&ses&&!ses.mix?ses.e.id:null;
- $('tree').innerHTML=CATS.map(c=>{const pr=catProg(c),op=openA===c.id;
+ $('tree').innerHTML=CATS.filter(c=>!SAXM||c.id==='sax').map(c=>{const pr=catProg(c),op=openA===c.id;
   return `<div class="ta ${op?'op':''}"><button class="tah" data-ta="${c.id}" aria-expanded="${op}"><i style="background:${c.c}"></i><span>${c.name}</span><em>${pr.p}/${pr.t}</em></button>${op?`<div class="tex">${c.ex.map(e=>`<button class="tx ${cur===e.id?'cur':''}" data-open="${e.id}"><span>${e.name}</span>${dots(e)}</button>`).join('')}${c.id==='sax'?`<button class="tx ${view==='jdm'?'cur':''}" data-jdm="1"><span>🥁 Jazz Drum Metronome</span></button>`:''}</div>`:''}</div>`}).join('');
  document.querySelectorAll('.nav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===view))}
 
@@ -771,7 +772,7 @@ document.addEventListener('keydown',ev=>{if($('v-ex').hidden||!ses||ev.target.ta
 /* collegamento diretto: #int-asc-2 apre l'esercizio al livello 2 */
 function route(){if(location.hash==='#jazz-drum'){jdView();return}const m=location.hash.slice(1).match(/^([a-z]+-[a-z0-9]+)-(\d)$/);if(m&&EX[m[1]])detail(m[1],Math.min(+m[2]-1,EX[m[1]].lv.length-1))}
 /* ================= JAZZ DRUM METRONOME (percorso Sassofono) ================= */
-const JD_DEF={bpm:100,sty:'four',sw:66,cnt:true,m_ride:.85,m_hat:.7,m_kick:.9,m_sn:.55,comp:1,hum:60,vol:.9,tr:false,trStep:5,trBars:8,trMax:220};
+const JD_DEF={bpm:100,sty:'four',sw:66,cnt:true,m_ride:.85,m_hat:.7,m_kick:.9,m_sn:.55,m_sw:.35,comp:1,hum:60,vol:.9,tr:false,trStep:5,trBars:8,trMax:220};
 const JD_STY=[
  {id:'four',n:'Jazz Four',d:'Cassa in 4, ride swing, charleston 2 e 4',ts:4,bpm:100},
  {id:'swing',n:'Swing',d:'Ride e charleston, cassa piuma',ts:4,bpm:140},
@@ -785,13 +786,13 @@ let JD={buf:{},last:{},ok:false,on:false,next:0,beat:0,bar:0,tmr:0,raf:0,bus:nul
 const jdName=b=>b<70?'Ballad':b<110?'Slow swing':b<160?'Medium':b<220?'Medium up':b<280?'Up tempo':'Burnin\'';
 function jdAudio(){
  const c=ac();
- if(!JD.bus||JD.bus.context!==c){JD.bus=c.createGain();JD.bus.connect(master)}
- JD.bus.gain.value=jdS().vol*.9;return c}
+ if(!JD.bus||JD.bus.context!==c){JD.bus=c.createGain();const lim=c.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=6;lim.ratio.value=4;lim.attack.value=.004;lim.release.value=.12;JD.bus.connect(lim);lim.connect(c.destination)}
+ JD.bus.gain.value=jdS().vol*.9*(S.set.vol!=null?Math.max(.3,S.set.vol/.8):1);return c}
 /* ----- batteria jazz registrata dal vero -----
-   Campioni: Virtuosity Drums (Versilian Studios / Karoryfer, CC0) e, per le spazzole, Swirly Drums (Karoryfer, CC0).
+   Campioni: Virtuosity Drums (Versilian Studios / Karoryfer, CC0) e, per le spazzole, Big Rusty Drums (Karoryfer, CC0).
    Tutti i colpi sono in un unico file «jazz-drums.mp3» accanto a questa pagina; JD_MAN indica dove inizia ciascuno. */
-const JD_MAN={"rideS0":[0.3,2.5985],"rideS1":[3.1985,2.5986],"rideS2":[6.0971,2.5983],"rideS3":[8.9954,2.5983],"ride0":[11.8937,2.7985],"ride1":[14.9922,2.7987],"ride2":[18.0908,2.7987],"ride3":[21.1895,2.7986],"ride4":[24.2881,2.7985],"ride5":[27.3866,2.7983],"ride6":[30.485,2.7984],"ride7":[33.5834,2.7981],"chickS0":[36.6815,0.4072],"chickS1":[37.3886,0.4023],"chickS2":[38.091,0.4012],"chickS3":[38.7922,0.4018],"chick0":[39.494,0.4578],"chick1":[40.2518,0.4575],"chick2":[41.0094,0.4786],"chick3":[41.788,0.4575],"kickS0":[42.5454,0.7973],"kickS1":[43.6428,0.7973],"kickS2":[44.74,0.7972],"kickS3":[45.8372,0.7975],"kick0":[46.9347,0.9475],"kick1":[48.1822,0.9472],"kick2":[49.4294,0.9481],"kick3":[50.6776,0.9471],"ghost0":[51.9246,0.4984],"ghost1":[52.7231,0.4978],"snare0":[53.5209,0.5971],"acc0":[54.418,0.6973],"rim0":[55.4153,0.4474],"rim1":[56.1627,0.4483],"rim2":[56.911,0.4487],"hhc0":[57.6597,0.3983],"hhc1":[58.3579,0.3975],"hhc2":[59.0554,0.3977],"hhc3":[59.7531,0.3974],"btapS0":[60.4505,0.6],"btapS1":[61.3505,0.6],"btap0":[62.2505,0.6],"btap1":[63.1505,0.6],"sweep0":[64.0505,1.7],"sweep1":[66.0505,1.7],"sweep2":[68.0505,1.7],"sweep3":[70.0505,1.7]};
-const JD_PART={ride:'ride',rideS:'ride',hhc:'ride',chick:'hat',chickS:'hat',kick:'kick',kickS:'kick',ghost:'sn',snare:'sn',acc:'sn',rim:'sn',btap:'sn',btapS:'sn',sweep:'sn'};
+const JD_MAN={"rideS0":[0.3,2.7985],"rideS1":[3.3985,2.7986],"rideS2":[6.4971,2.7983],"rideS3":[9.5954,2.7983],"ride0":[12.6937,2.9985],"ride1":[15.9922,2.9987],"ride2":[19.2909,2.9987],"ride3":[22.5896,2.9986],"ride4":[25.8882,2.9985],"ride5":[29.1867,2.9984],"ride6":[32.4851,2.9984],"ride7":[35.7835,2.9981],"chickS0":[39.0816,0.4068],"chickS1":[39.7884,0.4055],"chickS2":[40.4939,0.4014],"chickS3":[41.1953,0.4066],"chick0":[41.9019,0.4575],"chick1":[42.6594,0.4575],"chick2":[43.4169,0.4577],"chick3":[44.1746,0.4575],"kickS0":[44.9321,0.7975],"kickS1":[46.0296,0.7974],"kickS2":[47.127,0.7975],"kickS3":[48.2245,0.7976],"kick0":[49.3221,0.9479],"kick1":[50.57,0.9475],"kick2":[51.8175,0.9485],"kick3":[53.066,0.9475],"ghost0":[54.3135,0.4968],"ghost1":[55.1103,0.4962],"snare0":[55.9065,0.5954],"acc0":[56.8019,0.6956],"rim0":[57.7975,0.4456],"rim1":[58.5431,0.4465],"rim2":[59.2896,0.4467],"hhc0":[60.0363,0.3976],"hhc1":[60.7339,0.3975],"hhc2":[61.4314,0.3977],"hhc3":[62.1291,0.3974],"btapS0":[62.8265,0.8],"btapS1":[63.9265,0.8],"btapS2":[65.0265,0.8],"btapS3":[66.1265,0.8],"btapS4":[67.2265,0.8],"btapS5":[68.3265,0.8],"btapS6":[69.4265,0.8],"btapS7":[70.5265,0.8],"btap0":[71.6265,0.8],"btap1":[72.7265,0.8],"btap2":[73.8265,0.8],"btap3":[74.9265,0.8],"btap4":[76.0265,0.7998],"btap5":[77.1263,0.8],"btap6":[78.2263,0.8],"btap7":[79.3263,0.8],"sweep0":[80.4263,3.2],"sweep1":[83.9263,3.2],"sweep2":[87.4263,3.2],"sweep3":[90.9263,3.2]};
+const JD_PART={ride:'ride',rideS:'ride',hhc:'ride',chick:'hat',chickS:'hat',kick:'kick',kickS:'kick',ghost:'sn',snare:'sn',acc:'sn',rim:'sn',btap:'sn',btapS:'sn',sweep:'sw'};
 let JD_LOAD=null;
 function jdDecode(c,ab){return new Promise((res,rej)=>{try{const p=c.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)}catch(e){rej(e)}})}
 function jdLoad(c){
@@ -815,13 +816,16 @@ function jdHit(name,t,g,opt){
  let k=vs[Math.floor(Math.random()*vs.length)];if(vs.length>1&&JD.last[name]===k)k=vs[(vs.indexOf(k)+1)%vs.length];JD.last[name]=k;
  src.buffer=JD.buf[k];const tt=Math.max(ctx.currentTime,t+(Math.random()+Math.random()-1)*.006*hu);
  const gv=g*pg*(1+(Math.random()-.5)*.16*hu);gn.gain.setValueAtTime(gv,tt);
- if(opt&&opt.dur){gn.gain.setValueAtTime(0,tt);gn.gain.linearRampToValueAtTime(gv,tt+opt.dur*.18);gn.gain.setValueAtTime(gv,tt+opt.dur*.7);gn.gain.linearRampToValueAtTime(0,tt+opt.dur*1.02);
-  if(src.buffer.duration<opt.dur)src.playbackRate.value=Math.max(.6,src.buffer.duration/opt.dur)}
- src.connect(gn);gn.connect(JD.bus);src.start(tt);if(opt&&opt.dur)src.stop(tt+opt.dur*1.05+.02);
+ let off=0;
+ if(opt&&opt.dur){const D=opt.dur*1.25;gn.gain.setValueAtTime(0,tt);gn.gain.linearRampToValueAtTime(gv,tt+D*.4);gn.gain.linearRampToValueAtTime(gv*.85,tt+D*.6);gn.gain.linearRampToValueAtTime(0,tt+D);
+  if(src.buffer.duration>D+.1)off=Math.random()*(src.buffer.duration-D-.1);else src.playbackRate.value=Math.max(.7,src.buffer.duration/D)}
+ if(name==='btap'||name==='btapS'){const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4800;lp.Q.value=.5;src.connect(lp);lp.connect(gn)}
+ else if(name==='sweep'){const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;lp.Q.value=.5;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=350;src.connect(hp);hp.connect(lp);lp.connect(gn)}else src.connect(gn);
+ gn.connect(JD.bus);src.start(tt,off);if(opt&&opt.dur)src.stop(tt+opt.dur*1.25+.05);
  return src}
 const jdRide=(t,acc)=>jdHit('ride',t,acc?1:.9),jdLet=t=>jdHit('rideS',t,.95),jdHat=(t,v)=>jdHit(v<.9?'chickS':'chick',t,Math.max(v||1,.9)),
  jdKick=(t,v)=>jdHit(v>=.7?'kick':'kickS',t,v>=.7?v:Math.min(1,v*1.6)),jdTap=(t,v)=>jdHit(v<.8?'btapS':'btap',t,1),jdRim=t=>jdHit('rim',t,1),jdHatC=(t,v)=>jdHit('hhc',t,v);
-const jdSweep=(t,dur)=>jdHit('sweep',t,.9,{dur});
+const jdSweep=(t,dur)=>jdHit('sweep',t,.32,{dur});
 /* comping del rullante: colpi leggeri sulle terzine, mai sul 2 e sul 4 */
 function jdComp(t,spb,r,ts,bar){const lv=jdS().comp;if(!lv)return;
  for(let b=0;b<ts;b++){
@@ -838,8 +842,9 @@ function jdBar(t,spb,sty,bar){
   const kv=sty==='four'?1:sty==='up'?.35:.45;for(let b=0;b<4;b++)jdKick(B(b),kv*(b%2?.96:1));
   jdComp(t,spb,r,4,bar);
  }else if(sty==='brush'){
-  jdSweep(B(0),spb*2);jdSweep(B(2),spb*2);jdTap(B(1),1);jdTap(B(3),1);jdTap(L(1),.5);jdTap(L(3),.5);
-  jdHat(B(1),.8);jdHat(B(3),.8);jdKick(B(0),.45);jdKick(B(2),.4);
+  jdSweep(B(0),spb*2);jdSweep(B(2),spb*2);
+  jdHit('btapS',B(0),.5);jdHit('btapS',B(1),.78);jdHit('btapS',L(1),.4);jdHit('btapS',B(2),.5);jdHit('btapS',B(3),.78);jdHit('btapS',L(3),.4);
+  jdHat(B(1),.6);jdHat(B(3),.6);jdKick(B(0),.32);jdKick(B(2),.28);
  }else if(sty==='two'){
   jdHat(B(1),1);jdHat(B(3),1);
  }else if(sty==='waltz'){
@@ -901,7 +906,7 @@ function jdView(){
  <div><div class="jd-beats" id="jd-beats">${Array.from({length:ts},(_,i)=>`<i class="${(ts===4&&i%2)||(ts===3&&i===1)?'hh':''}">${i+1}</i>`).join('')}</div><p class="jd-st" id="jd-st">Fermo · spazio = Play/Stop, frecce = ±1 BPM (con Maiusc ±5)</p></div>
  <div class="jd-card"><h3>Stile</h3><div class="jd-sty">${JD_STY.map(s=>`<button data-js="${s.id}" aria-pressed="${o.sty===s.id}"><b>${s.n}</b><small>${s.d}</small></button>`).join('')}</div></div>
  <div class="jd-card"><h3>Mixer</h3>
-  <div class="jd-mx">${[['ride',o.sty==='bossa'?'Charleston':'Ride'],['hat','Charleston 2-4'],['kick','Cassa'],['sn',o.sty==='bossa'?'Rim click':o.sty==='brush'?'Spazzole':'Rullante']].map(([k,n])=>`<label><span>${n}</span><input type="range" min="0" max="1.5" step="0.05" value="${o['m_'+k]}" data-jm="${k}" aria-label="Volume ${n}"><b>${Math.round(o['m_'+k]*100)}</b></label>`).join('')}</div>
+  <div class="jd-mx">${[['ride',o.sty==='bossa'?'Charleston':'Ride'],['hat','Charleston 2-4'],['kick','Cassa'],['sn',o.sty==='bossa'?'Rim click':o.sty==='brush'?'Colpi di spazzola':'Rullante'],...(o.sty==='brush'?[['sw','Giro della spazzola']]:[])].map(([k,n])=>`<label><span>${n}</span><input type="range" min="0" max="1.5" step="0.05" value="${o['m_'+k]}" data-jm="${k}" aria-label="Volume ${n}"><b>${Math.round(o['m_'+k]*100)}</b></label>`).join('')}</div>
   <div class="jd-line"><span>Comping del rullante</span><select id="jd-comp">${[['0','Spento'],['1','Leggero'],['2','Vivace']].map(([v,n])=>`<option value="${v}" ${+v===o.comp?'selected':''}>${n}</option>`).join('')}</select>
    <span>Tocco umano</span><input type="range" id="jd-hum" min="0" max="100" step="5" value="${o.hum}" aria-label="Tocco umano"><span class="jd-hint">0 = perfettamente regolare</span></div>
   <div class="jd-line"><span>Swing</span><input type="range" id="jd-sw" min="50" max="75" step="1" value="${o.sw}" aria-label="Swing" ${o.sty==='bossa'||o.sty==='two'?'disabled':''}><b id="jd-swv">${o.sw}%</b><span class="jd-hint">50% = ottavi dritti · 66% = terzina · 75% = puntato</span></div>
@@ -938,6 +943,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&JD.on&&/iP
 
 window.addEventListener('hashchange',route);
 window.DomusEarTraining={version:3,exercises:Object.keys(EX),progress:()=>JSON.parse(JSON.stringify(S)),open:(id,l)=>detail(id,(l||1)-1)};
+if(SAXM){document.title='Sax Ear · Domus Form Ear';document.querySelectorAll('.brand b, .mtop b').forEach(b=>{if(/Ear Training/.test(b.textContent))b.textContent='Sax Ear'});const mh=document.querySelector('.mh');if(mh)mh.textContent='Sax Ear';const a=document.getElementById('toDFE');if(a)a.hidden=true}
 go('home');route();
 }
 </script>

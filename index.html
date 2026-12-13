@@ -293,6 +293,14 @@ tbody tr:last-child > * { border-bottom: 0; }
 .pnav .pn-sz.ear { background: #E3EDFF; color: #1F4FB0; }
 .sec-card.ear-card { border-color: #9DB8F0; background: linear-gradient(135deg, rgba(36,99,209,.08), transparent 60%), var(--fig); }
 .sec-card.ear-card .btn { justify-self: start; text-decoration: none; }
+.ear-area .sec-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+details.cp-dg { padding: 0; }
+details.cp-dg > summary.cp-h { cursor: pointer; list-style: none; position: relative; padding: 10px 40px 10px 12px; flex-wrap: wrap; }
+details.cp-dg > summary::-webkit-details-marker { display: none; }
+details.cp-dg > summary::after { content: "▾"; position: absolute; right: 12px; top: 8px; font-size: 20px; transition: transform .2s; }
+details.cp-dg[open] > summary::after { transform: rotate(180deg); }
+details.cp-dg > .cp-body { padding: 0 12px 10px; }
+.cp-tutto { font-style: normal; font-size: 11px; font-weight: 800; color: #1d6b3c; background: #dff3e6; border-radius: 6px; padding: 1px 6px; }
 .ear-area { border-color: #9DB8F0; background: linear-gradient(160deg, rgba(36,99,209,.07), transparent 45%), var(--surface); }
 .ear-h { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
 .ear-h h2 { margin: 0; }
@@ -567,7 +575,13 @@ a.mini { display: inline-flex; align-items: center; text-decoration: none; }
 .dcg-more { padding: 4px 12px 6px; font-size: 12.5px; color: var(--muted); }
 @media (max-width: 520px) { .dcg-r { grid-template-columns: 1fr auto; } .dcg-r .dc-d { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .dc-row { grid-template-columns: 1fr auto; } .dc-d { grid-column: 1 / -1; } }
-.dg-area { display: grid; gap: 8px; margin-top: 6px; }
+.dg-area { display: block; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.dg-area > summary.dg-t { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 11px 40px 11px 14px; margin: 0; font-size: 15px; position: relative; }
+.dg-area > summary::-webkit-details-marker { display: none; }
+.dg-area > summary::after { content: "▾"; position: absolute; right: 14px; top: 8px; font-size: 20px; transition: transform .2s; }
+.dg-area[open] > summary::after { transform: rotate(180deg); }
+.dg-area[open] > summary { border-bottom: 1px solid var(--line); }
+.dg-area > .dg-grid { padding: 10px 12px 12px; }
 .dg-t { margin: 4px 0 0; font-size: 14px; }
 .dg-area .dg-btn { border-left: 6px solid #8a94a6; }
 .dg-area.cp-band .dg-btn { border-left-color: #b4561c; } .dg-area.cp-solf .dg-btn { border-left-color: #2f7d4f; } .dg-area.cp-str .dg-btn { border-left-color: #3b47d6; } .dg-area.cp-rec .dg-btn { border-left-color: #8a3fb0; }
@@ -3061,7 +3075,9 @@ const NOTA = (function () {
     h += ord.map(g => {
       const cat = catCorso(g.area), aperti = g.assegni.filter(a => !a.fatto), fatti = g.assegni.filter(a => a.fatto), nuove = g.note.filter(n => !n.letta), lette = g.note.filter(n => n.letta);
       const prof = g.assegni.concat(g.note).map(x => x.autore).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
-      let x = '<article class="cp-g cp-' + cat.c + '"><header class="cp-h"><span class="cp-cat">' + esc(cat.t) + '</span><strong>' + esc(g.nome) + '</strong>' + (prof.length ? '<small>' + esc(prof.join(', ')) + '</small>' : '') + '<button type="button" class="mini" data-act="cl-open" data-id="' + esc(g.id) + '">Apri il corso</button></header>';
+      const kD = 'cp-' + g.id, nF = aperti.length, nN = nuove.length;
+      const badge = (nF ? '<em class="dg-da">' + nF + ' da fare</em>' : '') + (nN ? '<em class="dg-da">' + nN + (nN === 1 ? ' nota nuova' : ' note nuove') + '</em>' : '') + (!nF && !nN ? '<em class="cp-tutto">✓ tutto fatto</em>' : '');
+      let x = '<details class="cp-g cp-dg cp-' + cat.c + '" data-det="' + esc(kD) + '"' + (DET_OPEN[kD] ? ' open' : '') + '><summary class="cp-h"><span class="cp-cat">' + esc(cat.t) + '</span><strong>' + esc(g.nome) + '</strong>' + (prof.length ? '<small>' + esc(prof.join(', ')) + '</small>' : '') + badge + '</summary><div class="cp-body"><div class="row"><button type="button" class="mini" data-act="cl-open" data-id="' + esc(g.id) + '">Apri il corso</button></div>';
       nuove.forEach(n => { x += '<div class="cp-it cp-nota"><p class="as-meta">📝 Nota · ' + esc(fmtData(n.creato)) + (n.perTe ? ' · <span class="chi-tag">Per te</span>' : '') + '</p><p class="nt-t">' + esc(n.testo) + '</p><button type="button" class="mini" data-act="cp-letta" data-g="' + esc(g.id) + '" data-id="' + esc(n.id) + '">Ho letto</button></div>'; });
       aperti.forEach(a => {
         x += '<div class="cp-it"><label class="cp-chk"><input type="checkbox" data-act="cp-fatto" data-g="' + esc(g.id) + '" data-id="' + esc(a.id) + '"><span><strong>' + esc(a.titolo || 'Assegno') + '</strong>' + (a.perTe ? ' <em class="chi-tag">Solo per te</em>' : '') + '<small>Lezione di ' + esc(dataIt(a.data)) + '</small></span></label>';
@@ -3073,7 +3089,7 @@ const NOTA = (function () {
       if (fatti.length || lette.length) x += '<details class="cp-old"><summary>Già fatti e note lette (' + (fatti.length + lette.length) + ')</summary>' +
         fatti.map(a => '<div class="cp-it done"><label class="cp-chk"><input type="checkbox" checked data-act="cp-fatto" data-g="' + esc(g.id) + '" data-id="' + esc(a.id) + '"><span><strong>' + esc(a.titolo || 'Assegno') + '</strong><small>Lezione di ' + esc(dataIt(a.data)) + '</small></span></label></div>').join('') +
         lette.map(n => '<div class="cp-it done"><p class="as-meta">📝 ' + esc(fmtData(n.creato)) + '</p><p class="nt-t">' + esc(n.testo) + '</p></div>').join('') + '</details>';
-      return x + '</article>';
+      return x + '</div></details>';
     }).join('');
     return h + '</section>';
   }
@@ -3199,6 +3215,13 @@ const NOTA = (function () {
   const earUid = () => SESS && SESS.user ? encodeURIComponent(SESS.user.id || SESS.user.utente || '') : '';
   const earUrl = () => 'ear-training.html' + (earUid() ? '?u=' + earUid() : '');
   const dfeUrl = () => 'domus-form-ear.html' + (earUid() ? '?u=' + earUid() : '');
+  const earQ = (file, ear) => file + '?' + (earUid() ? 'u=' + earUid() + '&' : '') + 'ear=' + ear;
+  /* i quattro ingressi dell'area: Ear Training, Drum Ear (ritmo), Voice Ear (canto e polifonia), Sax Ear (percorso sassofono) */
+  const EAR_APPS = () => [
+    ['ET', 'Ear Training', 'Allenamento dell\'orecchio: intervalli, accordi, scale e modi, ascolto tonale, tonalità, dettato melodico e ritmico, orecchio assoluto.', '9 aree · livelli da Base a Esperto', earUrl()],
+    ['DR', 'Drum Ear', 'Solfeggio ritmico sul pad o sulla tastiera: battute in eco, esercizi da 16 battute ed esercizi del docente, con valutazione del tempo.', 'Pad USB-MIDI o barra spaziatrice', earQ('domus-form-ear.html', 'drum')],
+    ['VO', 'Voice Ear', 'Solfeggio cantato e polifonia a due voci al microfono, con accompagnamento facoltativo e valutazione di intonazione e tempo.', 'Microfono e cuffie', earQ('domus-form-ear.html', 'voice')],
+    ['SX', 'Sax Ear', 'Il percorso per sassofonisti: trasposizione, dettato trasposto, intonazione, arpeggi e il Jazz Drum Metronome per suonare a tempo.', 'Soprano, contralto, tenore, baritono', earQ('ear-training.html', 'sax')]];
   let EAR = null; // { on, puo, n, ids (solo segreteria), off (motore senza Ear.gs), at, busy }
   const earKey = () => 'dfa-ear-' + (SESS && SESS.user ? SESS.user.id : '');
   function earCache() { if (EAR || !SESS) return; try { const c = JSON.parse(localStorage.getItem(earKey()) || 'null'); if (c) EAR = { on: !!c.on, puo: !!c.puo, off: !!c.off, n: c.n || 0, ids: c.ids || null, at: 0 }; } catch (e) { } }
@@ -3226,10 +3249,9 @@ const NOTA = (function () {
   const earGestibile = () => isSeg() && !!EAR && !EAR.off && !!EAR.ids;
   function earCards() {
     const n = EAR && EAR.n ? ' · ' + EAR.n + (EAR.n === 1 ? ' esercizio' : ' esercizi') + ' dei docenti' : '';
-    return '<article class="sec-card ear-card"><h3>Ear Training</h3><p>Allenamento dell\'orecchio: intervalli, accordi, scale e modi, ascolto tonale, tonalità, dettato melodico e ritmico, orecchio assoluto e percorso per sassofonisti.</p><p class="sec-n">9 aree · livelli da Base a Esperto · progressi salvati su questo dispositivo</p><a class="btn" href="' + esc(earUrl()) + '">Apri Ear Training</a></article>' +
-      '<article class="sec-card ear-card dfe-card"><h3>Solfeggio ritmico e cantato</h3><p>Sezione ritmica sul pad o sulla tastiera (battute in eco ed esercizi da 16 battute) e sezione canto al microfono (solfeggi e polifonia a due voci), con valutazione di tempo e intonazione nota per nota. In più, gli esercizi caricati dai docenti.</p><p class="sec-n">Pad USB-MIDI o barra spaziatrice · microfono e cuffie' + esc(n) + '</p>' +
-      (EAR && EAR.puo && !isSeg() ? '<p class="note">Puoi caricare i tuoi esercizi (MuseScore, MusicXML o PDF) da «Esercizi del docente».</p>' : '') +
-      '<a class="btn" href="' + esc(dfeUrl()) + '">Apri solfeggio ritmico e cantato</a></article>';
+    return EAR_APPS().map((x, i) => '<article class="sec-card ear-card' + (i ? ' dfe-card' : '') + '"><h3>' + esc(x[1]) + '</h3><p>' + esc(x[2]) + '</p><p class="sec-n">' + esc(x[3] + (i === 1 || i === 2 ? n : '')) + '</p>' +
+      (i === 1 && EAR && EAR.puo && !isSeg() ? '<p class="note">Puoi caricare i tuoi esercizi (MuseScore, MusicXML o PDF) da «Esercizi del docente».</p>' : '') +
+      '<a class="btn" href="' + esc(x[4]) + '">Apri ' + esc(x[1]) + '</a></article>').join('');
   }
   function earSection(extra) {
     return '<section class="card ear-area" aria-labelledby="ear-h"><header class="ear-h"><span class="ear-ic" aria-hidden="true">' + earIco() + '</span><div><h2 id="ear-h">' + EAR_NOME + '</h2><p class="ear-sub">' + EAR_SUB + '</p></div></header>' + (extra || '') + '<div class="sec-grid">' + earCards() + '</div></section>';
@@ -3298,7 +3320,7 @@ const NOTA = (function () {
   /* ---------- home del docente: gruppi (prima le band), assegni pubblicati, materiale didattico ---------- */
   const isDoc = () => !!SESS && SESS.user.ruolo === 'docente';
   let DC = null, PEND_NEW = null; const DET_OPEN = {};
-  document.addEventListener('input', e => { const t = e.target; if (!t || !t.matches || !t.matches('input[data-dgq]')) return; DGQ = t.value.trim(); const q = DGQ.toLowerCase(); let n = 0; $$('.dg-btn[data-n]').forEach(b => { const ok = !q || b.dataset.n.indexOf(q) >= 0; b.hidden = !ok; if (ok) n++; }); $$('.dg-area').forEach(ar => { ar.hidden = !$$('.dg-btn[data-n]', ar).some(b => !b.hidden); }); const z = $('#dg-none'); if (z) z.hidden = n > 0; }, true);
+  document.addEventListener('input', e => { const t = e.target; if (!t || !t.matches || !t.matches('input[data-dgq]')) return; DGQ = t.value.trim(); const q = DGQ.toLowerCase(); let n = 0; $$('.dg-btn[data-n]').forEach(b => { const ok = !q || b.dataset.n.indexOf(q) >= 0; b.hidden = !ok; if (ok) n++; }); $$('.dg-area').forEach(ar => { ar.hidden = !$$('.dg-btn[data-n]', ar).some(b => !b.hidden); if (q && !ar.hidden) ar.open = true; }); const z = $('#dg-none'); if (z) z.hidden = n > 0; }, true);
   document.addEventListener('toggle', e => { const d = e.target; if (d && d.dataset && d.dataset.det) DET_OPEN[d.dataset.det] = d.open; }, true);
   const dcKey = () => 'dfa-dc-' + (SESS && SESS.user ? SESS.user.id : '');
   const DOC_ORD = ['Band', 'Teoria e solfeggio', 'Corsi individuali', 'Recitazione'];
@@ -3340,26 +3362,46 @@ const NOTA = (function () {
     h += aree.map(o => {
       const cat = catCorso(o.a === AREA_VUOTA ? '' : o.a);
       const tit = o.a === AREA_SOLF ? 'Classi di Teoria e solfeggio' : o.a;
-      return '<div class="dg-area cp-' + cat.c + '"><h3 class="dg-t"><span class="cp-cat">' + esc(tit) + '</span> <small>' + o.items.length + '</small></h3><div class="dg-grid">' + o.items.map(x => {
+      const kDet = 'dga-' + o.a, nDaA = DC ? o.items.filter(x => daAssegnare(DC.g[x.id])).length : 0, apri = DET_OPEN[kDet] || (DGQ && o.items.some(x => x.nome.toLowerCase().indexOf(DGQ.toLowerCase()) >= 0));
+      return '<details class="dg-area cp-' + cat.c + '" data-det="' + esc(kDet) + '"' + (apri ? ' open' : '') + '><summary class="dg-t"><span class="cp-cat">' + esc(tit) + '</span> <small>' + o.items.length + (o.items.length === 1 ? ' gruppo' : ' gruppi') + '</small>' + (nDaA ? ' <em class="dg-da">' + nDaA + ' da assegnare</em>' : '') + '</summary><div class="dg-grid">' + o.items.map(x => {
         const d = DC && DC.g[x.id], ult = d && d.assegni[0];
         const riga = !d ? 'Assegni, note e materiali' : ult ? 'Ultimo: ' + dataBreve(ult.data) + ' · fatto ' + (ult.fattiNomi || []).length + (ult.iscritti ? '/' + ult.iscritti : '') : 'Nessun assegno';
         const da = daAssegnare(d);
         const nasc = DGQ && x.nome.toLowerCase().indexOf(DGQ.toLowerCase()) < 0;
         return '<button type="button" class="dg-btn' + (da ? ' da' : '') + '" data-act="cl-open" data-id="' + esc(x.id) + '" data-n="' + esc(x.nome.toLowerCase()) + '"' + (nasc ? ' hidden' : '') + '><strong>' + esc(x.nome) + '</strong><span>' + esc(riga) + (d && d.nNote ? ' · ' + d.nNote + ' note' : '') + '</span>' + (da ? '<em class="dg-da">Da assegnare</em>' : '') + '</button>';
-      }).join('') + '</div></div>';
+      }).join('') + '</div></details>';
     }).join('');
     return h + '<p class="empty" id="dg-none" hidden>Nessun gruppo trovato.</p></section>';
+  }
+  /* gruppi dell'allievo, divisi per area in riquadri che si aprono (come per i docenti) */
+  function allGruppiCard() {
+    const g = ((PORTAL && PORTAL.grp) || []).slice().sort((a, b) => docOrd(a.area) - docOrd(b.area) || a.nome.localeCompare(b.nome, 'it'));
+    const aree = [];
+    g.forEach(x => { const a = x.area || AREA_VUOTA; let o = aree.filter(y => y.a === a)[0]; if (!o) { o = { a: a, items: [] }; aree.push(o); } o.items.push(x); });
+    const cg = {}; ((COMP && COMP.gruppi) || []).forEach(c => { cg[c.id] = c; });
+    let h = '<section class="card"><div class="dp-h"><h2>I tuoi gruppi <small class="dg-n">(' + g.length + ')</small></h2></div><p class="note">Apri un gruppo per vedere spartiti, basi, documenti, assegni e note.</p>';
+    h += aree.map(o => {
+      const cat = catCorso(o.a === AREA_VUOTA ? '' : o.a), tit = o.a === AREA_SOLF ? 'Classi di Teoria e solfeggio' : o.a, kDet = 'aga-' + o.a;
+      const nF = o.items.reduce((t, x) => t + (cg[x.id] ? cg[x.id].assegni.filter(a => !a.fatto).length : 0), 0);
+      return '<details class="dg-area cp-' + cat.c + '" data-det="' + esc(kDet) + '"' + (DET_OPEN[kDet] ? ' open' : '') + '><summary class="dg-t"><span class="cp-cat">' + esc(tit) + '</span> <small>' + o.items.length + (o.items.length === 1 ? ' gruppo' : ' gruppi') + '</small>' + (nF ? ' <em class="dg-da">' + nF + ' da fare</em>' : '') + '</summary><div class="dg-grid">' + o.items.map(x => {
+        const c = cg[x.id], f = c ? c.assegni.filter(a => !a.fatto).length : 0;
+        return '<button type="button" class="dg-btn' + (f ? ' da' : '') + '" data-act="cl-open" data-id="' + esc(x.id) + '"><strong>' + esc(x.nome) + '</strong><span>' + (f ? f + (f === 1 ? ' compito da fare' : ' compiti da fare') : 'Materiali, assegni e note') + '</span></button>';
+      }).join('') + '</div></details>';
+    }).join('');
+    return h + '<div class="row" style="margin-top:12px">' + go_('materiali') + ' class="btn ghost">Tutti i materiali</a></div></section>';
   }
   function docCompitiCard() {
     const g = (PORTAL && PORTAL.grp) || [];
     if (!g.length) return '';
-    let h = '<section class="card" id="compiti-doc"><div class="dp-h"><h2>Ultimi assegni pubblicati</h2>' + (DC && DC.busy ? '<span class="cp-sum">Aggiorno…</span>' : '') + '</div>';
-    if (!DC || (!Object.keys(DC.g).length && DC.busy)) return h + '<p class="empty">Carico gli assegni dei tuoi gruppi…</p></section>';
+    const apriA = DET_OPEN.ass, testa = sub => '<details class="card dc-det" id="compiti-doc" data-det="ass"' + (apriA ? ' open' : '') + '><summary><span class="dc-sum-t">Ultimi assegni pubblicati</span><span class="dc-sum-s">' + sub + (DC && DC.busy ? ' · aggiorno…' : '') + '</span></summary>';
+    let h = '';
+    if (!DC || (!Object.keys(DC.g).length && DC.busy)) return testa('Carico gli assegni dei tuoi gruppi…') + '<p class="empty">Carico gli assegni dei tuoi gruppi…</p></details>';
     const tutti = [];
     g.forEach(x => { const d = DC.g[x.id]; if (d) d.assegni.forEach((a, i) => tutti.push({ a: a, g: x, k: isoDi(a.data), i: i })); });
-    if (!tutti.length) return h + '<p class="note">Non hai ancora pubblicato assegni. Apri un gruppo qui sopra e premi «+ Nuovo assegno».</p></section>';
+    if (!tutti.length) return testa('Nessun assegno pubblicato') + '<p class="note">Non hai ancora pubblicato assegni. Apri un gruppo qui sopra e premi «+ Nuovo assegno».</p></details>';
     tutti.sort((p, q) => q.k.localeCompare(p.k) || p.i - q.i || p.g.nome.localeCompare(q.g.nome, 'it'));
-    const sett = tutti.filter(t => giorniDa(t.a.data) <= 7).length;
+    const sett = tutti.filter(t => giorniDa(t.a.data) <= 7).length, nGr = new Set(tutti.map(t => t.g.id)).size;
+    h = testa((sett ? sett + (sett === 1 ? ' assegno' : ' assegni') + ' negli ultimi 7 giorni' : 'Nessun assegno negli ultimi 7 giorni') + ' · ' + nGr + (nGr === 1 ? ' gruppo' : ' gruppi'));
     h += '<p class="note">' + (sett ? sett + (sett === 1 ? ' assegno' : ' assegni') + ' negli ultimi 7 giorni.' : 'Nessun assegno negli ultimi 7 giorni.') + ' Per vedere tutto il dettaglio apri il gruppo.</p>';
     // un blocco per allievo (corsi individuali) o per gruppo, con i suoi assegni dal più recente
     const blocchi = [], perG = {};
@@ -3374,7 +3416,7 @@ const NOTA = (function () {
       return '<li class="dcg cp-' + cat.c + '"><button type="button" class="dcg-h" data-act="cl-open" data-id="' + id + '"><strong>' + esc(o.g.nome) + '</strong><small>' + nA + (nA === 1 ? ' assegno' : ' assegni') + '</small></button><ul class="dcg-l">' + righe + (nA > MAXR ? '<li class="dcg-more">e altri ' + (nA - MAXR) + ': apri per vederli tutti</li>' : '') + '</ul></li>';
     }).join('') + '</ul>';
     if (blocchi.length > DCMAX) h += '<div class="row"><button type="button" class="btn ghost sm" data-act="dc-more">Mostra altri</button></div>';
-    return h + '</section>';
+    return h + '</details>';
   }
   function docMaterialeCard() {
     const secs = (PORTAL && PORTAL.secs) || [];
@@ -3961,10 +4003,9 @@ const NOTA = (function () {
       h += navGroup('', it);
     }
     const secs = (PORTAL && PORTAL.secs) || [];
-    const earNav = '<a class="pn-i" href="' + esc(earUrl()) + '"><span class="pn-ic pn-sz ear" aria-hidden="true">ET</span><span class="pn-l">Ear Training</span><span class="pn-go" aria-hidden="true">›</span></a>';
-    const dfeNav = '<a class="pn-i" href="' + esc(dfeUrl()) + '"><span class="pn-ic pn-sz ear" aria-hidden="true">RC</span><span class="pn-l">Solfeggio ritmico e cantato</span><span class="pn-go" aria-hidden="true">›</span></a>';
+    const earNavs = EAR_APPS().map(x => '<a class="pn-i" href="' + esc(x[4]) + '"><span class="pn-ic pn-sz ear" aria-hidden="true">' + x[0] + '</span><span class="pn-l">' + esc(x[1]) + '</span><span class="pn-go" aria-hidden="true">›</span></a>');
     if (!isSeg() && secs.length) h += navGroup('Teoria musicale', secs.map(s => { const z = NAV_SEZ[s.id] || [String(s.nome || '?').charAt(0), 'arm']; return '<button type="button" class="pn-i" data-act="open-sez" data-s="' + esc(s.id) + '"><span class="pn-ic pn-sz ' + z[1] + '" aria-hidden="true">' + esc(z[0]) + '</span><span class="pn-l">' + esc(s.nome) + '</span><span class="pn-go" aria-hidden="true">›</span></button>'; }));
-    if (earVis()) h += navGroup(EAR_NOME, [earNav, dfeNav]);
+    if (earVis()) h += navGroup(EAR_NOME, earNavs);
     return h + '</nav>';
   }
 
@@ -3980,8 +4021,9 @@ const NOTA = (function () {
         if (!doc && earVis()) h += earSection();
         if (doc) h += dpCard();
         const solf = (PORTAL.grp || []).filter(g => g.area === AREA_SOLF).sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
-        if (solf.length && (doc || !(COMP && COMP.gruppi && !COMP.off))) h += '<section class="card"><h2>' + (solf.length === 1 ? 'La tua classe' : 'Le tue classi') + ' di Teoria e solfeggio</h2><p>' + (doc ? 'Pubblica assegni e note per tutta la classe o per i singoli allievi.' : 'Qui trovi gli assegni e le note del tuo insegnante.') + '</p><div class="cl-grid">' + solf.map(g => '<button type="button" class="cl-btn" data-act="cl-open" data-id="' + esc(g.id) + '"><strong>' + esc(g.nome) + '</strong><span>' + (doc ? 'Assegni e note' : 'Apri assegni e note') + '</span></button>').join('') + '</div></section>';
-        if (PORTAL.grp && PORTAL.grp.length) h += '<section class="card"><h2>Materiali</h2><p>Spartiti, basi, documenti e assegni delle lezioni dei tuoi gruppi: ' + PORTAL.grp.map(g => esc(g.nome)).join(', ') + '.</p><div class="row">' + go_('materiali') + ' class="btn">Apri i materiali</a></div></section>';
+        if (!doc && PORTAL.grp && PORTAL.grp.length) h += allGruppiCard();
+        else if (solf.length && (doc || !(COMP && COMP.gruppi && !COMP.off))) h += '<section class="card"><h2>' + (solf.length === 1 ? 'La tua classe' : 'Le tue classi') + ' di Teoria e solfeggio</h2><p>' + (doc ? 'Pubblica assegni e note per tutta la classe o per i singoli allievi.' : 'Qui trovi gli assegni e le note del tuo insegnante.') + '</p><div class="cl-grid">' + solf.map(g => '<button type="button" class="cl-btn" data-act="cl-open" data-id="' + esc(g.id) + '"><strong>' + esc(g.nome) + '</strong><span>' + (doc ? 'Assegni e note' : 'Apri assegni e note') + '</span></button>').join('') + '</div></section>';
+        if (doc && PORTAL.grp && PORTAL.grp.length) h += '<section class="card"><h2>Materiali</h2><p>Spartiti, basi, documenti e assegni delle lezioni dei tuoi gruppi: ' + PORTAL.grp.map(g => esc(g.nome)).join(', ') + '.</p><div class="row">' + go_('materiali') + ' class="btn">Apri i materiali</a></div></section>';
       }
       return h;
     }
