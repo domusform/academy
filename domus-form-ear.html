@@ -295,6 +295,7 @@ details ol{padding-left:18px;margin:6px 0}
       <p class="hint">Canta una nota lunga: se la barra diventa verde e compare il nome della nota, il microfono funziona.</p>
       <div class="mtl"><i id="mtBar"></i></div>
       <div class="row" style="margin-top:8px"><button class="sm" id="mtB" type="button">🎤 Prova il microfono</button><span class="hint" id="mtOut" style="margin:0"></span></div>
+      <p class="hint" id="mtInfo" style="margin:6px 0 0"></p>
     </div>
     <div class="rit-only">
       <h3>Precisione ritmica</h3>
@@ -1152,11 +1153,14 @@ let micTestT=0;
 async function micTest(){
   const out=$('#mtOut'),bar=$('#mtBar');ensureAudio();
   if(!(await ensureMic())){out.textContent='Microfono non attivo: tocca di nuovo «Prova il microfono».';return}
-  cancelAnimationFrame(micTestT);const t0=performance.now();let heardN=0;
+  cancelAnimationFrame(micTestT);const t0=performance.now();let heardN=0,win=[];
+  let info='';try{const tr=mic.st.getAudioTracks()[0],g=tr.getSettings?tr.getSettings():{};info=(tr.label?tr.label+' · ':'')+Math.round((g.sampleRate||ctx.sampleRate)/1000)+' kHz · filtro eco '+(g.echoCancellation?'sì':'no')+' · filtro rumore '+(g.noiseSuppression?'sì':'no')+' · volume automatico '+(g.autoGainControl?'sì':'no')}catch(e){}
+  $('#mtInfo').textContent=info?'Microfono: '+info:'';
   const step=()=>{
     if(run||performance.now()-t0>15000){out.textContent=heardN?`Fatto: il microfono funziona (${heardN} letture di voce).`:'Non ho sentito voce: avvicina il telefono o alza la voce, poi riprova.';bar.style.width='0';return}
-    const d=detectPitch(null),lv=Math.min(1,d.rms*12);bar.style.width=Math.round(lv*100)+'%';bar.style.background=d.f>0&&d.c>.75?'var(--ok)':'#9aa0b8';
-    if(d.f>0&&d.c>.75){heardN++;out.textContent='Sento: '+midiName(hz2m(d.f))+' ('+Math.round(d.f)+' Hz)'}else out.textContent=d.rms<.004?'Silenzio… canta una nota lunga («aaa»)':'Sento rumore ma non una nota chiara…';
+    const d=detectPitch(null),lv=Math.min(1,d.rms*12),ok=d.f>0&&d.c>VOICE_C;bar.style.width=Math.round(lv*100)+'%';bar.style.background=ok?'var(--ok)':'#9aa0b8';
+    if(d.rms>=.0018){win.push(ok?1:0);if(win.length>90)win.shift()}const st=win.length>20?Math.round(win.reduce((a,b)=>a+b,0)/win.length*100):null;
+    if(ok){heardN++;out.textContent='Sento: '+midiName(hz2m(d.f))+' ('+Math.round(d.f)+' Hz)'+(st!=null?' · nota tenuta riconosciuta '+st+'% del tempo':'')}else out.textContent=d.rms<.0018?'Silenzio… canta una nota lunga («aaa»)':'Sento rumore ma non una nota chiara…'+(st!=null?' · nota riconosciuta '+st+'% del tempo':'');
     micTestT=requestAnimationFrame(step)};
   step();
 }
@@ -1173,18 +1177,19 @@ function detectPitch(notches){
   mic.an.getFloatTimeDomainData(mic.buf);let b=mic.buf,rms=0,st=0;DN=1024;
   if(notches&&notches.length){NB.set(mic.buf);notches.forEach(f=>{notch(NB,f,ctx.sampleRate);notch(NB,f,ctx.sampleRate)});b=NB;st=512;DN=768}
   for(let i=0;i<DN;i++){const v=(b[st+2*i]+b[st+2*i+1])*.5;DS[i]=v;rms+=v*v}
-  rms=Math.sqrt(rms/DN);if(rms<.004)return {rms,f:0,c:0};
+  rms=Math.sqrt(rms/DN);if(rms<.0018)return {rms,f:0,c:0};
   const sr=ctx.sampleRate/2,minL=Math.max(2,Math.floor(sr/1050)),maxL=Math.min(318,Math.floor(sr/70));
   for(let L=1;L<=maxL+1;L++){let ac=0,m=0;for(let i=0;i<DN-L;i++){const a=DS[i],c=DS[i+L];ac+=a*c;m+=a*a+c*c}NSD[L]=m?2*ac/m:0}
   let L=1;while(L<=maxL&&NSD[L]>0)L++;L=Math.max(L,minL);
   let mx=0;for(let k=L;k<=maxL;k++)if(NSD[k]>mx)mx=NSD[k];
-  if(mx<.55)return {rms,f:0,c:mx};
+  if(mx<.45)return {rms,f:0,c:mx};
   let P=-1;for(let k=L;k<=maxL;k++){if(NSD[k]>=.86*mx&&NSD[k]>=NSD[k-1]&&NSD[k]>=NSD[k+1]){P=k;break}}
   if(P<0)return {rms,f:0,c:mx};
   const a=NSD[P-1],y=NSD[P],c=NSD[P+1],den=a-2*y+c,sh=den?.5*(a-c)/den:0;
   return {rms,f:sr/(P+sh),c:y};
 }
 const hz2m=f=>69+12*Math.log2(f/440);
+const VOICE_C=.62; // somiglianza minima per considerare «voce» un frammento (prima .75: troppo severo con i microfoni di iPad/cuffie)
 
 const wrap=c=>((c+600)%1200+1200)%1200-600;   // differenza in cent, a meno dell'ottava
 const STEP=[0,.5,1,1.5,2,3,3.5,4,4.5,5,5.5,6,7];
@@ -1433,7 +1438,7 @@ function loopSing(){
         for(let h=1;h<=5;h++){const fh=fa*h;if(![ft,2*ft,4*ft].some(x=>Math.abs(fh/x-1)<.03))nf.push(fh)}});
     }
     const d=detectPitch(nf);
-    const fr={t:ctx.currentTime-lat,m:d.f>0&&d.c>.75?hz2m(d.f):null,c:d.c,rms:d.rms};
+    const fr={t:ctx.currentTime-lat,m:d.f>0&&d.c>VOICE_C?hz2m(d.f):null,c:d.c,rms:d.rms};
     if(fr.m!=null&&R.accN.length){
       const pos=(fr.t-R.ps)/R.spb,tn=R.notes.filter(n=>n.t<=pos+1e-6).pop()||R.notes[0],ac=R.accN.filter(a=>fr.t>=a.s&&fr.t<=a.e);
       const dT=Math.abs(wrap(100*(fr.m-tn.P.midi))),accLike=ac.some(a=>Math.abs(wrap(100*(fr.m-a.midi)))<=40)&&dT>40;
@@ -1467,9 +1472,10 @@ function finishSing(){
   R.notes.forEach((n,i)=>{
     const s=R.ps+n.t*spb,d=n.d*spb,w0=s+Math.min(.12,d*.3),w1=s+d*.9;
     const fr=F.filter(f=>f.t>=w0&&f.t<=w1),vo=fr.filter(f=>f.m!=null);
-    let pc='miss',cents=null;
-    if(fr.length&&vo.length>=Math.max(2,fr.length*T.v)){
-      const cs=vo.map(f=>wrap(100*(f.m-n.P.midi))).sort((a,b)=>a-b);cents=cs[Math.floor(cs.length/2)];
+    let pc='miss',cents=null,use=vo;
+    if(!(fr.length&&vo.length>=Math.max(2,fr.length*T.v))){const all=F.filter(f=>f.t>=s-.02&&f.t<=s+d+.06&&f.m!=null);use=all.length>=2?all:[]}
+    if(use.length){
+      const cs=use.map(f=>wrap(100*(f.m-n.P.midi))).sort((a,b)=>a-b);cents=cs[Math.floor(cs.length/2)];
       const a=Math.abs(cents);pc=a<=T.c[0]?'ok':a<=T.c[1]?'near':'bad';
     }
     let tc=null,dt=null;const prev=R.notes[i-1],prevEnd=prev?R.ps+(prev.t+prev.d)*spb:-1;
@@ -1502,6 +1508,7 @@ function finishSing(){
   setPhase(pass?'Bravo!':'Riprova',`Intonazione ${intn}% · tempo ${tempo}%`,-1,pass);
   run=null;
   const voiced=F.filter(f=>f.m!=null).length;
+  const inNote=F.filter(f=>R.notes.some(n=>{const s=R.ps+n.t*spb;return f.t>=s+.05&&f.t<=s+n.d*spb*.9})),heardPct=inNote.length?Math.round(inNote.filter(f=>f.m!=null).length/inNote.length*100):0;
   $('#res').hidden=false;
   const W_=R.M.acc?'Esercizio':'Solfeggio';$('#vTitle').textContent=!voiced?'Nessuna voce ricevuta':pass?W_+' superato':W_+' da ripassare';
   $('#vTitle').style.color=pass?'var(--ok)':'#ffb4a6';$('#vScore').textContent=score+'%';
@@ -1513,10 +1520,11 @@ function finishSing(){
     `<span class="chip" style="color:#ff8fa5"><b>${cnt('bad')}</b> stonate</span>`,`<span class="chip" style="color:#ff8fa5"><b>${cnt('miss')}</b> non cantate su ${res.length}</span>`,
     `<span class="chip">Tendenza <b>${Math.abs(avg)<8?'intonata':avg<0?'calante '+(-avg)+' cent':'crescente '+avg+' cent'}</b></span>`,
     `<span class="chip">Attacchi <b>${Math.abs(mdt)<25?'puntuali':mdt<0?'in anticipo '+(-mdt)+' ms':'in ritardo '+mdt+' ms'}</b></span>`,
-    `<span class="chip"><b>${good}/${R.nb}</b> battute corrette</span>`].join('');
+    `<span class="chip"><b>${good}/${R.nb}</b> battute corrette</span>`,`<span class="chip">Voce sentita <b>${heardPct}%</b> del tempo</span>`].join('');
   $('#tl').innerHTML='<div class="bgrid">'+B.map((b,i)=>`<div class="bt ${b.good?'g':b.score>=60?'m':'k'}"><span>Battuta ${i+1}</span><b>${b.score}%</b></div>`).join('')+'</div>';
   const bad=B.map((b,i)=>b.good?null:i+1).filter(Boolean);let tip;
   if(!voiced)tip='Il microfono non ha sentito la voce. Controlla che il microfono giusto sia attivo e che il browser abbia il permesso.';
+  else if(heardPct<45)tip=`Il microfono ti ha sentito solo per il ${heardPct}% del tempo: il voto non è affidabile. Se usi cuffie Bluetooth con microfono, il tablet registra dal loro microfono (qualità telefonica): prova con cuffie a filo o con cuffie senza microfono, e apri Impostazioni › Prova il microfono.`;
   else if(pass)tip=bad.length?`Bene! Ripassa ancora le battute ${bad.join(', ')}.`:'Ottimo: intonazione e tempo sono a posto. Prova il canto successivo.';
   else tip=`La linea blu sul pentagramma mostra cosa hai cantato. Ripassa le battute ${bad.slice(0,8).join(', ')}${bad.length>8?'…':''}`+(avg<-15?': tendi a calare, sostieni il fiato.':avg>15?': tendi a crescere, rilassa la voce.':'.');
   const vv=F.filter(f=>f.m!=null||f.acc).length;
