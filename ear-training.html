@@ -797,7 +797,10 @@ let JD_LOAD=null;
 function jdDecode(c,ab){return new Promise((res,rej)=>{try{const p=c.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)}catch(e){rej(e)}})}
 function jdLoad(c){
  if(JD_LOAD)return JD_LOAD;
- JD_LOAD=fetch('jazz-drums.mp3',{cache:'force-cache'}).then(r=>{if(!r.ok)throw new Error('file');return r.arrayBuffer()}).then(ab=>jdDecode(c,ab)).then(sp=>{
+ /* nome con versione: così il browser non riusa una vecchia risposta «file non trovato» rimasta in memoria */
+ const JD_URL='jazz-drums.mp3?v=20261213b';
+ const get=m=>fetch(JD_URL,{cache:m}).then(r=>{if(!r.ok)throw new Error('manca:'+r.status);return r.arrayBuffer()});
+ JD_LOAD=get('default').catch(()=>get('reload')).then(ab=>jdDecode(c,ab).catch(e=>{throw new Error('decodifica')})).then(sp=>{
   const sr=sp.sampleRate,ch=sp.numberOfChannels,L=sp.getChannelData(0);
   Object.entries(JD_MAN).forEach(([k,[st,du]])=>{
    /* l'MP3 può spostare tutto di qualche centesimo: cerco l'attacco vero vicino al punto previsto */
@@ -883,7 +886,7 @@ function jdDraw(){
 async function jdStart(){
  const c=jdAudio();
  if(!JD.ok){const st=$('jd-st'),g=$('jd-go');if(st)st.textContent='Carico i suoni della batteria…';if(g)g.disabled=true;
-  try{await jdLoad(c)}catch(e){if(st)st.textContent='Non trovo i suoni della batteria (file «jazz-drums.mp3» accanto a questa pagina): controlla di averlo caricato e ricarica.';if(g)g.disabled=false;return}
+  try{await jdLoad(c)}catch(e){console.warn('Jazz drum:',e);if(st)st.textContent=/decodifica/.test(e&&e.message)?'Il browser non riesce a leggere i suoni della batteria: aggiorna il browser o prova con Chrome/Safari aggiornati, poi premi di nuovo Play.':'Non riesco a scaricare i suoni della batteria (file «jazz-drums.mp3»): controlla la connessione e premi di nuovo Play.';if(g)g.disabled=false;return}
   if(g)g.disabled=false;if(view!=='jdm')return}
  if(c.state!=='running'){try{await c.resume()}catch(e){}}
  const o=jdS(),ts=jdTs();JD.on=true;JD.bar=0;JD.vis=[];
