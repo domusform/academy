@@ -240,6 +240,45 @@ input[type=range]{width:200px;accent-color:var(--ink)}
 <div class="hh"><h1>Impostazioni</h1><p>Preferenze e progressi restano salvati in questo browser.</p></div>
 <div class="sets" id="sets"></div>
 </section>
+<!-- JAZZ DRUM METRONOME -->
+<section id="v-jdm" class="view" hidden>
+<style>
+.jd{display:grid;gap:18px;max-width:880px}
+.jd-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:22px 24px}
+.jd-bpm{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.jd-bpm b{font-size:clamp(56px,9vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.jd-bpm span{font-size:18px;color:var(--mu);font-weight:600}
+.jd-bpm em{font-style:normal;font-size:14px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,#a8741a 16%,transparent);color:light-dark(#7a520f,#e2b766)}
+.jd-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.jd-row .btn{min-width:56px;padding:0 12px}
+.jd-sl{width:100%!important;margin-top:14px;accent-color:#a8741a;height:28px}
+.jd-go{width:132px;height:132px;border-radius:50%;background:#a8741a;color:#fff;font-size:20px;font-weight:700;display:grid;place-items:center;box-shadow:0 10px 30px #a8741a55;transition:transform .08s}
+.jd-go:active{transform:scale(.96)}.jd-go[aria-pressed=true]{background:var(--ink);color:var(--pn);box-shadow:none}
+.jd-beats{display:flex;gap:12px;justify-content:center;padding:14px 0 4px}
+.jd-beats i{width:clamp(34px,7vw,54px);height:clamp(34px,7vw,54px);border-radius:50%;border:2px solid var(--ln);background:var(--pn2);transition:background .06s,transform .06s;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--mu)}
+.jd-beats i.on{background:#a8741a;border-color:#a8741a;color:#fff;transform:scale(1.12)}
+.jd-beats i.hh{border-color:#a8741a}
+.jd-st{text-align:center;color:var(--mu);font-size:14px;min-height:22px;font-variant-numeric:tabular-nums}
+.jd-card{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:18px 20px;display:grid;gap:14px}
+.jd-card h3{font-size:13px;font-weight:600;color:var(--mu)}
+.jd-sty{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.jd-sty button{padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--pn2);display:grid;gap:2px}
+.jd-sty button b{font-weight:600;font-size:14.5px}.jd-sty button small{font-size:12.5px;color:var(--mu)}
+.jd-sty button[aria-pressed=true]{border-color:#a8741a;background:color-mix(in srgb,#a8741a 14%,var(--pn));box-shadow:inset 0 0 0 1px #a8741a}
+.jd-chk{display:flex;gap:8px;flex-wrap:wrap}
+.jd-chk label{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--ln);border-radius:10px;font-size:14px;cursor:pointer;background:var(--pn2)}
+.jd-chk input{accent-color:#a8741a;width:18px;height:18px}
+.jd-line{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+.jd-line input[type=range]{width:200px;accent-color:#a8741a}
+.jd-line select{min-height:38px;border-radius:9px;border:1px solid var(--ln);background:var(--pn2);color:var(--ink);padding:0 8px;font:inherit}
+.jd-hint{font-size:13px;color:var(--mu);margin:0}
+@media(max-width:640px){.jd-top{grid-template-columns:1fr;justify-items:center;text-align:center}.jd-row{justify-content:center}.jd-bpm{justify-content:center}}
+</style>
+<button class="bk" data-area="sax">← Sassofono</button>
+<header class="dh"><h1>Jazz Drum Metronome</h1><p>Una batteria jazz che suona a tempo con te: ride in swing, charleston su 2 e 4, cassa leggera. Scegli lo stile e la velocità e suonaci sopra con il sax.</p></header>
+<div class="jd" id="jd"></div>
+</section>
+
 </div>
 </div>
 <div id="toast" hidden style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--pn);padding:10px 16px;border-radius:10px;font-weight:500;font-size:14px;z-index:70"></div>
@@ -564,12 +603,12 @@ function hl(ms){$('kb').querySelectorAll('.hl').forEach(k=>k.classList.remove('h
 function showKb(on){$('kbw').hidden=!on;$('kbt').textContent=on?'Nascondi tastiera':'Mostra tastiera';if(on){const w=$('kbw'),k=$('kb').querySelector('[data-m="60"]');if(k)w.scrollLeft=k.offsetLeft-w.clientWidth/2+120}}
 
 /* ---------- navigazione ---------- */
-const VIEWS=['home','area','det','ex','res','stats','set'];let view='home',openA=null,curArea=null;
-function go(v){view=v;VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);$('side').classList.remove('open');
+const VIEWS=['home','area','det','ex','res','stats','set','jdm'];let view='home',openA=null,curArea=null;
+function go(v){if(v!=='jdm'&&typeof jdStop==='function')jdStop();view=v;VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);$('side').classList.remove('open');
  if(v==='home')home();if(v==='stats')stats();if(v==='set')sets();tree();window.scrollTo(0,0)}
 function tree(){const cur=view==='det'&&dt?dt.e.id:(view==='ex'||view==='res')&&ses&&!ses.mix?ses.e.id:null;
  $('tree').innerHTML=CATS.map(c=>{const pr=catProg(c),op=openA===c.id;
-  return `<div class="ta ${op?'op':''}"><button class="tah" data-ta="${c.id}" aria-expanded="${op}"><i style="background:${c.c}"></i><span>${c.name}</span><em>${pr.p}/${pr.t}</em></button>${op?`<div class="tex">${c.ex.map(e=>`<button class="tx ${cur===e.id?'cur':''}" data-open="${e.id}"><span>${e.name}</span>${dots(e)}</button>`).join('')}</div>`:''}</div>`}).join('');
+  return `<div class="ta ${op?'op':''}"><button class="tah" data-ta="${c.id}" aria-expanded="${op}"><i style="background:${c.c}"></i><span>${c.name}</span><em>${pr.p}/${pr.t}</em></button>${op?`<div class="tex">${c.ex.map(e=>`<button class="tx ${cur===e.id?'cur':''}" data-open="${e.id}"><span>${e.name}</span>${dots(e)}</button>`).join('')}${c.id==='sax'?`<button class="tx ${view==='jdm'?'cur':''}" data-jdm="1"><span>🥁 Jazz Drum Metronome</span></button>`:''}</div>`:''}</div>`}).join('');
  document.querySelectorAll('.nav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===view))}
 
 /* ---------- home ---------- */
@@ -587,7 +626,7 @@ function home(){const n=S.days[today()]||0;let tot=0,pass=0;CATS.forEach(c=>{con
 /* ---------- area ---------- */
 function area(id){const c=CATS.find(x=>x.id===id);if(!c)return;curArea=id;openA=id;go('area');
  $('area').innerHTML=`<button class="bk" data-go="home">← Home</button><header class="ah" style="--c:${c.c}"><span class="ic">${ico(c.id)}</span><div><h1>${c.name}</h1><p>${c.d}</p></div></header>
- <div class="list">${c.ex.map(e=>{const bs=e.lv.map((_,i)=>best(e,i)).filter(x=>x!=null);return `<button class="row" data-open="${e.id}"><div><b>${e.name}</b><span class="t">${e.d}</span></div>${dots(e)}<span class="bs">${e.lv.filter((_,i)=>(best(e,i)||0)>=PASS).length}/${e.lv.length}</span></button>`}).join('')}</div>`}
+ <div class="list">${c.ex.map(e=>{const bs=e.lv.map((_,i)=>best(e,i)).filter(x=>x!=null);return `<button class="row" data-open="${e.id}"><div><b>${e.name}</b><span class="t">${e.d}</span></div>${dots(e)}<span class="bs">${e.lv.filter((_,i)=>(best(e,i)||0)>=PASS).length}/${e.lv.length}</span></button>`}).join('')}${c.id==='sax'?`<button class="row" data-jdm="1"><div><b>🥁 Jazz Drum Metronome</b><span class="t">Batteria jazz a tempo per suonare: swing, spazzole, 2 e 4, jazz waltz, bossa nova; velocità regolabile.</span></div><span></span><span class="bs">▶</span></button>`:''}</div>`}
 
 /* ---------- dettaglio ---------- */
 let dt=null;
@@ -705,6 +744,7 @@ $('sets').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if
 /* ---------- eventi ---------- */
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g){go(g.dataset.go);return}
  const t=ev.target.closest('[data-ta]');if(t){const id=t.dataset.ta;if(openA===id&&view==='area'&&curArea===id){openA=null;tree()}else area(id);return}
+ const jm=ev.target.closest('[data-jdm]');if(jm){jdView();return}
  const a=ev.target.closest('[data-area]');if(a){area(a.dataset.area);return}
  const o=ev.target.closest('[data-open]');if(o&&!o.disabled)detail(o.dataset.open,o.dataset.l!=null?+o.dataset.l:null)});
 $('menu').onclick=()=>$('side').classList.toggle('open');
@@ -726,7 +766,145 @@ document.addEventListener('keydown',ev=>{if($('v-ex').hidden||!ses||ev.target.ta
  else if(/^[1-9]$/.test(ev.key)){const b=document.querySelectorAll('.opt')[+ev.key-1];if(b)answer(b.dataset.k)}});
 
 /* collegamento diretto: #int-asc-2 apre l'esercizio al livello 2 */
-function route(){const m=location.hash.slice(1).match(/^([a-z]+-[a-z0-9]+)-(\d)$/);if(m&&EX[m[1]])detail(m[1],Math.min(+m[2]-1,EX[m[1]].lv.length-1))}
+function route(){if(location.hash==='#jazz-drum'){jdView();return}const m=location.hash.slice(1).match(/^([a-z]+-[a-z0-9]+)-(\d)$/);if(m&&EX[m[1]])detail(m[1],Math.min(+m[2]-1,EX[m[1]].lv.length-1))}
+/* ================= JAZZ DRUM METRONOME (percorso Sassofono) ================= */
+const JD_DEF={bpm:120,sty:'swing',sw:66,cnt:true,ride:true,hat:true,kick:true,sn:true,vol:.9,tr:false,trStep:5,trBars:8,trMax:220};
+const JD_STY=[
+ {id:'swing',n:'Swing',d:'Ride «ding, ding-a» · charleston 2 e 4',ts:4,bpm:140},
+ {id:'brush',n:'Spazzole',d:'Ballad e medium: spazzole e charleston',ts:4,bpm:72},
+ {id:'two',n:'Solo 2 e 4',d:'Solo charleston sui tempi deboli',ts:4,bpm:120},
+ {id:'waltz',n:'Jazz waltz',d:'Swing in 3/4',ts:3,bpm:150},
+ {id:'bossa',n:'Bossa nova',d:'Ottavi dritti, rim click',ts:4,bpm:130},
+ {id:'up',n:'Up tempo',d:'Ride veloce, cassa leggera',ts:4,bpm:240}];
+const jdS=()=>{S.set.jdm={...JD_DEF,...(S.set.jdm||{})};return S.set.jdm};
+let JD={on:false,next:0,beat:0,bar:0,tmr:0,raf:0,bus:null,noise:null,vis:[],t0:0,cntLeft:0,taps:[]};
+const jdName=b=>b<70?'Ballad':b<110?'Slow swing':b<160?'Medium':b<220?'Medium up':b<280?'Up tempo':'Burnin\'';
+function jdAudio(){
+ const c=ac();
+ if(!JD.bus||JD.bus.context!==c){JD.bus=c.createGain();JD.bus.connect(master);
+  const len=c.sampleRate*1.5,b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;JD.noise=b}
+ JD.bus.gain.value=jdS().vol*1.15;return c}
+/* ----- strumenti sintetizzati ----- */
+const CYM=[263,400,421,474,587,845];
+function jdMetal(t,hp,bp,dec,vol){const c=ctx,g=c.createGain(),f1=c.createBiquadFilter(),f2=c.createBiquadFilter();
+ f1.type='bandpass';f1.frequency.value=bp;f1.Q.value=.7;f2.type='highpass';f2.frequency.value=hp;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+dec);
+ CYM.forEach(f=>{const o=c.createOscillator();o.type='square';o.frequency.value=f*1.42;o.connect(f1);o.start(t);o.stop(t+dec+.05)});
+ f1.connect(f2);f2.connect(g);g.connect(JD.bus)}
+function jdNoise(t,type,f,q,dec,vol,att){const c=ctx,s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();
+ s.buffer=JD.noise;fl.type=type;fl.frequency.value=f;fl.Q.value=q;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(att||.002));g.gain.exponentialRampToValueAtTime(.0001,t+dec);
+ s.connect(fl);fl.connect(g);g.connect(JD.bus);s.start(t,Math.random()*.5);s.stop(t+dec+.05);return fl}
+function jdRide(t,acc){jdMetal(t,5200,7600,1.25,acc?.30:.22);jdNoise(t,'bandpass',9500,1.2,.05,acc?.09:.06);
+ const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=3150;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(acc?.035:.025,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.7);o.connect(g);g.connect(JD.bus);o.start(t);o.stop(t+.75)}
+function jdHat(t,v){jdMetal(t,7800,9800,.07,.24*(v||1));jdNoise(t,'bandpass',1100,1.5,.035,.07*(v||1))}
+function jdHatC(t,v){jdMetal(t,8500,10500,.045,.13*(v||1))}
+function jdKick(t,v){const c=ctx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(115,t);o.frequency.exponentialRampToValueAtTime(48,t+.09);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9*v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.32);o.connect(g);g.connect(JD.bus);o.start(t);o.stop(t+.35)}
+function jdTap(t,v){jdNoise(t,'bandpass',2600,.8,.13,.32*v);jdNoise(t,'lowpass',420,1,.06,.12*v)}
+function jdRim(t){jdNoise(t,'bandpass',1900,5,.035,.5);const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=520;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.04);o.connect(g);g.connect(JD.bus);o.start(t);o.stop(t+.05)}
+function jdSweep(t,dur,v){const fl=jdNoise(t,'bandpass',3200,.6,dur,.10*v,dur*.45);try{fl.frequency.setValueAtTime(2400,t);fl.frequency.linearRampToValueAtTime(4600,t+dur*.5);fl.frequency.linearRampToValueAtTime(2600,t+dur)}catch(e){}}
+/* ----- una battuta di batteria a partire da t ----- */
+function jdBar(t,spb,sty,bar){
+ const o=jdS(),r=sty==='bossa'?.5:Math.max(.5,Math.min(.75,o.sw/100)),L=b=>t+(b+r)*spb,B=b=>t+b*spb;
+ if(sty==='swing'||sty==='up'){
+  if(o.ride){jdRide(B(0));jdRide(B(1),1);jdRide(L(1));jdRide(B(2));jdRide(B(3),1);jdRide(L(3))}
+  if(o.hat){jdHat(B(1));jdHat(B(3))}
+  if(o.kick)for(let b=0;b<4;b++)jdKick(B(b),sty==='up'?.16:.22);
+  if(o.sn&&sty==='swing'&&bar%4===3)jdTap(L(3),.45);
+ }else if(sty==='brush'){
+  if(o.sn){jdSweep(B(0),spb*2,1);jdSweep(B(2),spb*2,1);jdTap(B(1),.7);jdTap(B(3),.7);jdTap(L(1),.35);jdTap(L(3),.35)}
+  if(o.ride&&!o.sn){jdRide(B(0));jdRide(B(1),1);jdRide(L(1));jdRide(B(2));jdRide(B(3),1);jdRide(L(3))}
+  if(o.hat){jdHat(B(1),.8);jdHat(B(3),.8)}
+  if(o.kick){jdKick(B(0),.2);jdKick(B(2),.16)}
+ }else if(sty==='two'){
+  jdHat(B(1),1.15);jdHat(B(3),1.15);
+ }else if(sty==='waltz'){
+  if(o.ride){jdRide(B(0),1);jdRide(B(1));jdRide(L(1));jdRide(B(2))}
+  if(o.hat){jdHat(B(1));jdHat(B(2),.8)}
+  if(o.kick)jdKick(B(0),.24);
+  if(o.sn&&bar%2===1)jdTap(L(2),.4);
+ }else if(sty==='bossa'){
+  if(o.ride)for(let i=0;i<8;i++)jdHatC(t+i*spb/2,i%2?.7:1);
+  if(o.sn)(bar%2===0?[0,1.5,3]:[1,2.5]).forEach(b=>jdRim(B(b)));
+  if(o.kick)[[0,.5],[1.5,.3],[2,.5],[3.5,.3]].forEach(([b,v])=>jdKick(B(b),v));
+  if(o.hat){jdHat(B(1),.6);jdHat(B(3),.6)}
+ }
+}
+function jdTs(){return (JD_STY.find(x=>x.id===jdS().sty)||JD_STY[0]).ts}
+/* ----- motore: programma le battute con anticipo ----- */
+function jdTick(){
+ const c=ctx;if(!JD.on||!c)return;const o=jdS(),ts=jdTs();
+ while(JD.next<c.currentTime+.25){
+  const spb=60/o.bpm;
+  if(JD.cntLeft>0){ // conteggio jazz: «1 . 2 .  1 2 3 4» sul charleston
+   const k=JD.cntTot-JD.cntLeft,cnt=ts===3?[1,0,1,1,2,3]:[1,0,1,0,1,2,3,4];
+   if(cnt[k])jdHat(JD.next,1.2);JD.vis.push({t:JD.next,b:k%ts,cnt:cnt[k]||''});
+   JD.next+=spb;JD.cntLeft--;continue}
+  jdBar(JD.next,spb,o.sty,JD.bar);
+  for(let b=0;b<ts;b++)JD.vis.push({t:JD.next+b*spb,b,bar:JD.bar});
+  JD.next+=ts*spb;JD.bar++;
+  if(o.tr&&JD.bar%o.trBars===0&&o.bpm<o.trMax){o.bpm=Math.min(o.trMax,o.bpm+o.trStep);save();JD.vis.push({t:JD.next,bpm:o.bpm})}
+ }
+}
+function jdDraw(){
+ if(!JD.on)return;const now=ctx.currentTime;let cur=null;
+ while(JD.vis.length&&JD.vis[0].t<=now){const v=JD.vis.shift();if(v.bpm){jdBpmUI();continue}cur=v}
+ if(cur){const ls=document.querySelectorAll('#jd-beats i');ls.forEach((e,i)=>{e.classList.toggle('on',i===cur.b);e.textContent=cur.cnt!==undefined?(i===cur.b?cur.cnt:''):(i+1)});
+  const el=Math.max(0,now-JD.t0),mm=Math.floor(el/60),ss=Math.floor(el%60);
+  $('jd-st').textContent=cur.cnt!==undefined?'Conteggio…':`Battuta ${cur.bar+1} · ${mm}:${String(ss).padStart(2,'0')}`+(jdS().tr?` · aumenta di ${jdS().trStep} ogni ${jdS().trBars} battute fino a ${jdS().trMax}`:'')}
+ JD.raf=requestAnimationFrame(jdDraw)}
+function jdStart(){
+ const c=jdAudio(),o=jdS(),ts=jdTs();JD.on=true;JD.bar=0;JD.vis=[];
+ JD.next=c.currentTime+.12;JD.cntTot=JD.cntLeft=o.cnt&&o.sty!=='two'?(ts===3?6:8):0;
+ JD.t0=JD.next+JD.cntLeft*60/o.bpm;
+ jdTick();clearInterval(JD.tmr);JD.tmr=setInterval(jdTick,25);cancelAnimationFrame(JD.raf);JD.raf=requestAnimationFrame(jdDraw);jdGoUI()}
+function jdStop(){if(!JD.on)return;JD.on=false;clearInterval(JD.tmr);cancelAnimationFrame(JD.raf);
+ if(JD.bus){const g=JD.bus;try{g.gain.setTargetAtTime(0,ctx.currentTime,.03)}catch(e){}JD.bus=null;setTimeout(()=>{try{g.disconnect()}catch(e){}},400)}
+ JD.vis=[];document.querySelectorAll('#jd-beats i').forEach((e,i)=>{e.classList.remove('on');e.textContent=i+1});const st=$('jd-st');if(st)st.textContent='Fermo';jdGoUI()}
+function jdGoUI(){const b=$('jd-go');if(b){b.setAttribute('aria-pressed',JD.on);b.textContent=JD.on?'Stop':'Play'}}
+function jdSetBpm(v){const o=jdS();o.bpm=Math.max(40,Math.min(320,Math.round(v)));save();jdBpmUI()}
+function jdBpmUI(){const o=jdS();if(!$('jd-bpm'))return;$('jd-bpm').textContent=o.bpm;$('jd-nm').textContent=jdName(o.bpm);$('jd-sl').value=o.bpm}
+function jdView(){
+ go('jdm');openA='sax';const o=jdS(),ts=jdTs();try{history.replaceState(null,'','#jazz-drum')}catch(e){}
+ $('jd').innerHTML=`<div class="jd-top"><div>
+  <div class="jd-bpm"><b id="jd-bpm">${o.bpm}</b><span>BPM</span><em id="jd-nm">${jdName(o.bpm)}</em></div>
+  <input class="jd-sl" id="jd-sl" type="range" min="40" max="320" step="1" value="${o.bpm}" aria-label="Velocità in BPM">
+  <div class="jd-row"><button class="btn" data-jb="-5">−5</button><button class="btn" data-jb="-1">−1</button><button class="btn" data-jb="1">+1</button><button class="btn" data-jb="5">+5</button><button class="btn" id="jd-tap" title="Batti 4 volte a tempo">Tap</button></div>
+ </div><button class="jd-go" id="jd-go" aria-pressed="false">Play</button></div>
+ <div><div class="jd-beats" id="jd-beats">${Array.from({length:ts},(_,i)=>`<i class="${(ts===4&&i%2)||(ts===3&&i===1)?'hh':''}">${i+1}</i>`).join('')}</div><p class="jd-st" id="jd-st">Fermo · spazio = Play/Stop, frecce = ±1 BPM (con Maiusc ±5)</p></div>
+ <div class="jd-card"><h3>Stile</h3><div class="jd-sty">${JD_STY.map(s=>`<button data-js="${s.id}" aria-pressed="${o.sty===s.id}"><b>${s.n}</b><small>${s.d}</small></button>`).join('')}</div></div>
+ <div class="jd-card"><h3>Suono</h3>
+  <div class="jd-chk">${[['ride',o.sty==='bossa'?'Charleston a ottavi':'Piatto ride'],['hat','Charleston su 2 e 4'],['kick','Cassa'],['sn',o.sty==='bossa'?'Rim click':o.sty==='brush'?'Spazzole':'Rullante']].map(([k,n])=>`<label><input type="checkbox" data-jk="${k}" ${o[k]?'checked':''}>${n}</label>`).join('')}<label><input type="checkbox" data-jk="cnt" ${o.cnt?'checked':''}>Conteggio iniziale</label></div>
+  <div class="jd-line"><span>Swing</span><input type="range" id="jd-sw" min="50" max="75" step="1" value="${o.sw}" aria-label="Swing" ${o.sty==='bossa'||o.sty==='two'?'disabled':''}><b id="jd-swv">${o.sw}%</b><span class="jd-hint">50% = ottavi dritti · 66% = terzina · 75% = puntato</span></div>
+  <div class="jd-line"><span>Volume</span><input type="range" id="jd-vol" min="0" max="1.5" step="0.05" value="${o.vol}" aria-label="Volume batteria"></div>
+ </div>
+ <div class="jd-card"><h3>Allenamento della velocità</h3>
+  <div class="jd-line"><label class="jd-chk" style="display:contents"><label><input type="checkbox" data-jk="tr" ${o.tr?'checked':''}>Aumenta da solo</label></label>
+   <span>di</span><select id="jd-ts">${[1,2,4,5,8,10].map(v=>`<option ${v===o.trStep?'selected':''}>${v}</option>`).join('')}</select><span>BPM ogni</span>
+   <select id="jd-tb">${[2,4,8,12,16,32].map(v=>`<option ${v===o.trBars?'selected':''}>${v}</option>`).join('')}</select><span>battute, fino a</span>
+   <select id="jd-tm">${[100,120,140,160,180,200,220,240,260,280,300,320].map(v=>`<option ${v===o.trMax?'selected':''}>${v}</option>`).join('')}</select><span>BPM</span></div>
+  <p class="jd-hint">Parti lento, suona la frase finché è pulita, e lascia che la batteria acceleri un po' alla volta.</p>
+ </div>`;
+ jdGoUI()}
+$('jd')&&$('jd').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.id==='jd-go'){JD.on?jdStop():jdStart()}
+ else if(b.dataset.jb)jdSetBpm(jdS().bpm+(+b.dataset.jb));
+ else if(b.id==='jd-tap'){const n=performance.now();JD.taps=JD.taps.filter(x=>n-x<2500);JD.taps.push(n);if(JD.taps.length>=2){const d=(JD.taps[JD.taps.length-1]-JD.taps[0])/(JD.taps.length-1);jdSetBpm(60000/d)}}
+ else if(b.dataset.js){const o=jdS(),was=JD.on,s=JD_STY.find(x=>x.id===b.dataset.js);if(was)jdStop();o.sty=s.id;if(s.id==='brush'&&o.bpm>140)o.bpm=s.bpm;if(s.id==='up'&&o.bpm<200)o.bpm=s.bpm;save();jdView();if(was)jdStart()}});
+$('jd')&&$('jd').addEventListener('input',ev=>{const t=ev.target,o=jdS();
+ if(t.id==='jd-sl')jdSetBpm(+t.value);
+ else if(t.id==='jd-sw'){o.sw=+t.value;$('jd-swv').textContent=o.sw+'%';save()}
+ else if(t.id==='jd-vol'){o.vol=+t.value;if(JD.bus)JD.bus.gain.value=o.vol*1.15;save()}});
+$('jd')&&$('jd').addEventListener('change',ev=>{const t=ev.target,o=jdS();
+ if(t.dataset.jk){o[t.dataset.jk]=t.checked;save()}
+ else if(t.id==='jd-ts'){o.trStep=+t.value;save()}else if(t.id==='jd-tb'){o.trBars=+t.value;save()}else if(t.id==='jd-tm'){o.trMax=+t.value;save()}});
+document.addEventListener('keydown',ev=>{if(view!=='jdm'||/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)&&ev.target.type!=='range')return;
+ if(ev.code==='Space'){ev.preventDefault();JD.on?jdStop():jdStart()}
+ else if(ev.key==='ArrowUp'||ev.key==='ArrowRight'){ev.preventDefault();jdSetBpm(jdS().bpm+(ev.shiftKey?5:1))}
+ else if(ev.key==='ArrowDown'||ev.key==='ArrowLeft'){ev.preventDefault();jdSetBpm(jdS().bpm-(ev.shiftKey?5:1))}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&JD.on&&/iPhone|iPad|Android/.test(navigator.userAgent))jdStop()});
+
 window.addEventListener('hashchange',route);
 window.DomusEarTraining={version:3,exercises:Object.keys(EX),progress:()=>JSON.parse(JSON.stringify(S)),open:(id,l)=>detail(id,(l||1)-1)};
 go('home');route();
