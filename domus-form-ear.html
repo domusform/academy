@@ -234,7 +234,7 @@ details ol{padding-left:18px;margin:6px 0}
       <label class="chk sing-only"><input type="checkbox" id="oChord" checked>Accordo della tonalità prima della nota di partenza</label>
       <label class="chk sing-only"><input type="checkbox" id="lowVoice">Nota di riferimento un'ottava sotto (voci maschili)</label>
       <p class="hint sing-only-b" id="micTxt">Il microfono si attiva al primo Inizia. Per una lettura precisa usate le cuffie per il metronomo, così il microfono sente solo la voce.</p>
-      <label class="chk eco-only"><input type="checkbox" id="oSnd">Suono dei colpi anche dal computer</label>
+      <label class="chk rit-only"><input type="checkbox" id="oSnd">Suono dei colpi del pad anche dal computer</label>
       <div class="row"><label for="vM" class="hint" style="margin:0">Volume metronomo</label><input type="range" id="vM" min="0" max="1" step=".05" value=".6"></div>
       <div class="row"><label for="vR" class="hint" style="margin:0">Volume suoni (ritmo e voce del software)</label><input type="range" id="vR" min="0" max="1" step=".05" value=".8"></div>
     </div>
@@ -650,8 +650,14 @@ function ensureAudio(){
     ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
     noise=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   }
-  if(ctx.state==='suspended')ctx.resume();
+  if(ctx.state!=='running'){try{ctx.resume()}catch(e){}}
   setTimeout(showLat,300);
+  setTimeout(audioCheck,700);
+}
+function audioCheck(){
+  if(!ctx)return;const el=$('#latTxt');
+  if(ctx.state!=='running'){el.textContent='Audio bloccato dal browser: premi Ferma e poi di nuovo Inizia (se non basta, ricarica la pagina).';el.style.color='var(--bad)';try{ctx.resume()}catch(e){}return}
+  if(cfg.vM<=0.05){el.textContent='Il volume del metronomo è a zero: alzalo in Opzioni › Volume metronomo.';el.style.color='var(--bad)'}
 }
 function env(t,peak,dec){const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(peak,.0002),t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+dec);g.connect(ctx.destination);return g}
 function click(t,acc,list,k){
@@ -697,17 +703,17 @@ function onMidi(e){
   $('#midiLog').textContent=`Ultimo colpo: nota ${n} · velocità ${v} · canale ${(s&15)+1}`;
   if(learning){learning=false;cfg.pad=n;cfg.padMode='one';$('#padMode').value='one';saveCfg();padLabel();return}
   if(cfg.padMode==='one'&&cfg.pad!=null&&n!==cfg.pad)return;
-  hit(e.timeStamp,v);
+  if(!ctx)ensureAudio();hit(e.timeStamp,v,'midi');
 }
 function padLabel(){$('#learn').textContent=learning?'Colpisci un pad…':cfg.pad!=null?`Pad: nota ${cfg.pad}`:'Scegli pad'}
 
 /* ---------- Colpi ---------- */
 let flashT=0,run=null,cal=null;
-function hit(perfT,vel){
+function hit(perfT,vel,src){
   const p=$('#pad');p.classList.add('hit');clearTimeout(flashT);flashT=setTimeout(()=>p.classList.remove('hit'),90);
   if(!ctx)return;
   const raw=perfToCtx(perfT);
-  if(cfg.oSnd)tok(ctx.currentTime,null,1.5);
+  if(src!=='midi'||cfg.oSnd)tok(ctx.currentTime,null,1.5);
   if(cal){cal.hits.push(raw);return}
   if(!run||run.done)return;
   const c=raw-cfg.calib/1000;
