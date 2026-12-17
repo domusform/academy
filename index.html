@@ -11,8 +11,8 @@
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-title" content="Didattica DF">
 <meta name="application-name" content="Didattica DF">
-<meta name="theme-color" content="#0f7a5f">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Nunito:wght@400;600;700;800&display=swap">
+<meta name="theme-color" content="#14171C">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Montserrat:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 /* Layout: barra in alto, indice dei capitoli a sinistra (a scomparsa su telefono), contenuto a destra. */
 :root {
@@ -993,6 +993,100 @@ body.board-on { overflow: hidden; }
   .msg-th { max-height: 60vh; }
   .msg-b { max-width: 88%; }
 }
+
+/* ===== Domus Form Academy: colori e caratteri dal logo (nero e azzurro), in aggiunta allo stile originale ===== */
+:root { --bg: #F3F5F8; --surface: #FFFFFF; --fig: #F8FAFC; --ink: #14171C; --muted: #566170; --line: #DDE3EA; --accent: #0B69B4; --accent-ink: #FFFFFF; --accent-soft: #E1EFFA; --nero: #14171C; --azzurro: #0B69B4; --giallo: #7A5200; --giallo-soft: #FFF0CC;
+  --f-display: "Montserrat", "Segoe UI", system-ui, sans-serif; --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0E1116; --surface: #171B22; --fig: #1C2129; --ink: #EEF1F5; --muted: #A0ABB9; --line: #2B323D; --accent: #62B6F0; --accent-ink: #07131D; --accent-soft: #14324A; --nero: #232A35; --azzurro: #0B5D9E; --giallo: #F3C969; --giallo-soft: #3D3012; }
+}
+:root[data-theme="dark"] { --bg: #0E1116; --surface: #171B22; --fig: #1C2129; --ink: #EEF1F5; --muted: #A0ABB9; --line: #2B323D; --accent: #62B6F0; --accent-ink: #07131D; --accent-soft: #14324A; --nero: #232A35; --azzurro: #0B5D9E; --giallo: #F3C969; --giallo-soft: #3D3012; }
+/* La sezione per i bambini tiene i suoi caratteri. */
+body.kids { --f-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif; --f-body: "Nunito", system-ui, sans-serif; font-family: var(--f-body); }
+body { margin: 0; }
+h1, h2, h3 { letter-spacing: -.015em; }
+.tabs { overflow-y: hidden; }
+.card, .side.pnav, .gate-card { border-radius: 14px; }
+.card { padding: 24px; }
+.mark.logo { border: 0; padding: 4px 0; background: none; }
+:root[data-theme="dark"] .mark.logo { background: #fff; padding: 4px 9px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mark.logo { background: #fff; padding: 4px 9px; } }
+.top .brand-t { font-size: 17px; } .top .brand-t strong { display: none; } .top .brand-t small { display: none; }
+.top .brand-t { font-weight: 700; padding-left: 12px; border-left: 1px solid var(--line); }
+.shell:not(:has(> .side)) { grid-template-columns: minmax(0, 1fr); max-width: 1120px; }
+body:not(:has(.shell > .side)) .idx-btn { display: none; }
+
+/* barra per tornare indietro: resta sempre visibile in alto */
+.vai { border-top: 1px solid var(--line); background: var(--surface); }
+.vai-in { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 7px max(16px, env(safe-area-inset-right, 0px)) 7px max(16px, env(safe-area-inset-left, 0px)); }
+.vai-b { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; padding: 6px 18px 6px 10px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 16px; text-decoration: none; }
+.vai-b:hover { background: var(--accent); color: var(--accent-ink); }
+.vai-b svg, .lz-fr svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.vai ol { display: flex; list-style: none; margin: 0; padding: 0; min-width: 0; font-size: 15px; color: var(--muted); }
+.vai li { white-space: nowrap; } .vai li:last-child { overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-weight: 600; }
+.vai li + li::before { content: "/"; margin: 0 9px; color: var(--line); }
+.vai li a { color: inherit; text-decoration: none; } .vai li a:hover { color: var(--accent); text-decoration: underline; }
+.top:has(.vai) ~ .shell .side { top: calc(env(safe-area-inset-top, 0px) + 142px); max-height: calc(100vh - 165px); }
+
+/* pagina iniziale */
+.hub-h { margin: 12px 0 28px; } .hub-h h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; } .hub-h p { margin: 8px 0 0; color: var(--muted); font-size: 1.1rem; }
+.hub { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+.hub-b { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; min-height: 340px; padding: 30px; border-radius: 18px; text-decoration: none; color: #fff; background: var(--azzurro); transition: transform .18s ease-out, box-shadow .18s ease-out; }
+.hub-b.hub-didattica { background: var(--nero); }
+.hub-b::after { content: ""; position: absolute; z-index: -1; right: -90px; top: -110px; width: 320px; height: 320px; border-radius: 50%; border: 34px solid rgba(255, 255, 255, .09); }
+.hub-b.hub-didattica::after { border-color: #1088D8; opacity: .55; }
+.hub-b:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(20, 23, 28, .2); } .hub-b:focus-visible { outline: 4px solid var(--mark); outline-offset: 3px; border-radius: 18px; }
+.hub-i { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.hub-t { margin-top: auto; padding-top: 32px; display: grid; gap: 8px; font-size: 1.08rem; padding-right: 56px; } .hub-t strong { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.55rem, 3.2vw, 2.15rem); line-height: 1.1; letter-spacing: -.02em; }
+.hub-n { display: grid; margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .3); padding-right: 56px; line-height: 1.35; } .hub-n small { font-size: 14px; } .hub-n b { font-size: 1.12rem; } .hub-n > span { font-size: 1rem; }
+.hub-f { position: absolute; right: 28px; bottom: 30px; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* lezioni e pagamenti */
+.lz-h { margin: 4px 0 22px; } .lz-h h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; } .lz-h p { margin: 6px 0 0; color: var(--muted); font-size: 1.1rem; }
+.lz-al { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+.lz-al button { font: inherit; font-size: 1.08rem; font-weight: 600; min-height: 46px; padding: 4px 2px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); cursor: pointer; } .lz-al button:hover { color: var(--ink); }
+.lz-al button[aria-pressed="true"] { color: var(--ink); font-weight: 700; border-color: var(--accent); }
+.lz-pr { background: var(--nero); color: #fff; border-radius: 14px; padding: 24px 28px; margin-bottom: 22px; border-left: 0; }
+.lz-pr h2 { font-family: var(--f-body); font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #9AD0F7; } .lz-pr p { margin: 0; font-size: 1.08rem; } .lz-pr .lz-pr-d { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.45rem, 4vw, 2.1rem); line-height: 1.15; letter-spacing: -.02em; margin: 6px 0 8px; }
+.lz-g { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(270px, 1fr); gap: 22px; align-items: start; } .lz-s { min-width: 0; }
+.lz-mh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .lz-nv { display: flex; align-items: center; gap: 8px; }
+.lz-l, .lz-k { list-style: none; margin: 0; padding: 0; }
+.lz-r { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 18px; align-items: start; padding: 18px 0; border-top: 1px solid var(--line); }
+.lz-r time { display: grid; justify-items: center; padding: 8px 0; border-radius: 10px; background: var(--accent-soft); color: var(--accent); line-height: 1.1; }
+.lz-r time small { font-size: 14px; font-weight: 600; } .lz-r time b { font-family: var(--f-display); font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.lz-rd { grid-template-columns: minmax(0, 1fr); }
+.lz-c p { margin: 2px 0 0; } .lz-c h3 { font-family: var(--f-body); font-size: 1.15rem; font-weight: 700; letter-spacing: 0; } .lz-n { color: var(--muted); font-size: 15px; line-height: 1.45; }
+.lz-c .lz-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; } .lz-a { margin-top: 4px; }
+.lz-r.off time { background: var(--bg); color: var(--muted); } .lz-r.off h3 { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.lz-tag { display: inline-block; justify-self: start; font-size: 13.5px; font-weight: 700; line-height: 1.3; padding: 3px 9px; border-radius: 6px; background: var(--bg); color: var(--muted); white-space: nowrap; }
+.lz-tag.si { background: var(--ok-soft); color: var(--ok); } .lz-tag.no { background: var(--bad-soft); color: var(--bad); } .lz-tag.giallo { background: var(--giallo-soft); color: var(--giallo); }
+.lz-si { margin-top: 12px; padding: 16px; border-radius: 10px; background: var(--bad-soft); } .lz-si .row { margin-top: 12px; } .lz-si .btn { background: var(--surface); } .lz-si .btn.bad { background: var(--bad); color: var(--surface); }
+.lz-x summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 8px 0; } .lz-x .lz-r { opacity: .75; }
+.lz-reg { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--bg); font-size: 15px; line-height: 1.5; }
+.lz-k li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); } .lz-k li:first-child { border-top: 0; padding-top: 0; } .lz-k li:last-child { padding-bottom: 0; } .lz-k .lz-pg { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lz-p { color: var(--muted); font-size: 15px; } .lz-p .as-link { min-height: 32px; }
+.lz-fr { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; } .lz-fr:hover { border-color: var(--accent); color: var(--accent); }
+.lz-w { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border-top: 1px solid var(--line); }
+.lz-d { padding: 14px 10px 10px; min-width: 0; border-left: 1px solid var(--line); } .lz-d:first-child { border-left: 0; }
+.lz-d h3 { display: grid; gap: 2px; margin-bottom: 12px; } .lz-d h3 small { font-family: var(--f-body); font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; } .lz-d h3 b { font-size: 1.5rem; font-weight: 800; } .lz-d.oggi h3 * { color: var(--accent); }
+.lz-d.oggi { background: var(--accent-soft); }
+.lz-e { display: grid; gap: 2px; padding: 10px 12px; margin-bottom: 8px; border-radius: 10px; background: var(--azzurro); color: #fff; line-height: 1.3; overflow-wrap: anywhere; } .lz-e strong { font-variant-numeric: tabular-nums; } .lz-e span { font-weight: 600; } .lz-e small { font-size: 14px; } .lz-e .lz-tag { margin-top: 4px; }
+.lz-e.off { background: var(--bg); color: var(--muted); } .lz-e.off strong, .lz-e.off > span:not(.lz-tag) { text-decoration: line-through; }
+.lz-d .empty { font-size: 15px; }
+
+@media (max-width: 860px) { .lz-g { grid-template-columns: 1fr; gap: 0; } }
+@media (max-width: 760px) {
+  .card { padding: 18px 16px; } .shell { padding-block: 20px 48px; }
+  .top:has(.vai) { display: contents; } .top:has(.vai) .top-in { background: var(--surface); } .vai { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; border-bottom: 1px solid var(--line); }
+  .vai-in { gap: 12px; } .vai li:not(:last-child) { display: none; } .vai li + li::before { content: none; }
+  .hub { grid-template-columns: 1fr; gap: 14px; } .hub-b { min-height: 210px; padding: 22px; } .hub-t { padding-top: 20px; } .hub-f { right: 20px; bottom: 22px; } .hub-b::after { width: 190px; height: 190px; border-width: 22px; right: -60px; top: -70px; }
+  .hub-h { margin: 4px 0 20px; } .lz-pr { padding: 20px 18px; }
+  .lz-r { grid-template-columns: 52px minmax(0, 1fr); gap: 14px; } .lz-a { grid-column: 2; justify-self: start; min-height: 44px; margin-top: -6px; }
+  .lz-rd { grid-template-columns: minmax(0, 1fr); }
+  .lz-w { grid-template-columns: 1fr; } .lz-d { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 12px; border-left: 0; border-top: 1px solid var(--line); padding: 14px 8px 6px; } .lz-d:first-child { border-top: 0; } .lz-d h3 { grid-row: 1 / span 20; align-content: start; } .lz-d > :not(h3) { grid-column: 2; }
+}
+@media (max-width: 560px) { .top .brand-t { display: none; } .top-r { gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { .hub-b { transition: none; } .hub-b:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -1457,7 +1551,7 @@ const NOTA = (function () {
     });
   }
   function expire(msg) {
-    pushLogout(); PRS = null; EAR = null;
+    pushLogout(); PRS = null; EAR = null; LEZ = null; STORIA = null;
     pulisciCache(SESS && SESS.user); MSG = null; try { document.title = TITOLO0; } catch (e) { } DPG = null; COMP = null; DC = null; PEND_NEW = null; PRE_P = null; PRE_C = null;
     SESS = null; DATA = null; SEZ = null; PROG = {}; tries = {}; savedT = {}; adm = null; pg = null; PORTAL = null; MAT = null; editing = false; dirty = false; route = { v: 'portal', i: 0, tab: 'teoria' };
     login.msg = msg || 'La sessione è scaduta. Accedi di nuovo.'; login.busy = false;
@@ -2688,7 +2782,7 @@ const NOTA = (function () {
   const go_ = h => '<a href="#' + h + '" data-go="' + h + '"';
 
   function nav() {
-    let h = '<nav class="side" aria-label="Indice dei capitoli">' + go_('portal') + ' class="n-home back">← ' + (isSeg() ? 'Dashboard' : 'Le mie sezioni') + '</a><div class="n-sez">' + esc(SEZ ? SEZ.nome : '') + '</div>' + go_('home') + ' class="n-home ' + (route.v === 'home' ? 'cur' : '') + '">Tutti i capitoli</a>';
+    let h = '<nav class="side" aria-label="Indice dei capitoli">' + go_(isSeg() ? 'portal' : 'didattica') + ' class="n-home back">← ' + (isSeg() ? 'Dashboard' : 'Didattica') + '</a><div class="n-sez">' + esc(SEZ ? SEZ.nome : '') + '</div>' + go_('home') + ' class="n-home ' + (route.v === 'home' ? 'cur' : '') + '">Indice dei capitoli</a>';
     DATA.percorsi.forEach((p, pi) => {
       const chs = DATA.capitoli.map((c, i) => [c, i]).filter(x => x[0].percorso === pi);
       if (!chs.length) return;
@@ -2907,7 +3001,7 @@ const NOTA = (function () {
   const sezNome = id => (SEZ_LIST.filter(s => s.id === id)[0] || {}).nome || id;
   const gNome = id => ((adm && adm.grp || PORTAL && PORTAL.grp || []).filter(g => g.id === id)[0] || {}).nome || id;
   const PAGES_SEG = [['portal', 'Dashboard'], ['p-account', 'Account e inviti'], ['p-solfeggio', 'Classi di solfeggio'], ['p-allievi', 'Allievi'], ['p-elenco-doc', 'Docenti'], ['p-corsi', 'Corsi e sezioni'], ['p-recupero', 'Recupero password'], ['p-archivio', 'Archivio Google Drive'], ['p-progressi', 'Progressi allievi'], ['p-docenti', 'Assegnazioni dei docenti'], ['materiali', 'Materiali'], ['p-ear', 'Domus Form Ear']];
-  const PORTAL_ROUTES = PAGES_SEG.map(p => p[0]).concat(['messaggi', 'presenze']);
+  const PORTAL_ROUTES = PAGES_SEG.map(p => p[0]).concat(['messaggi', 'presenze', 'didattica', 'lezioni']);
   const isPortal = () => PORTAL_ROUTES.indexOf(route.v) >= 0;
   let PORTAL = null, MAT = null;
   const AREA_VUOTA = 'Altri corsi', AREA_SOLF = 'Teoria e solfeggio', AREE_ORD = ['Teoria e solfeggio', 'Band', 'Recitazione', 'Corsi individuali'];
@@ -3051,7 +3145,7 @@ const NOTA = (function () {
       COMP.gruppi = r.gruppi || []; COMP.at = Date.now(); COMP.off = false;
       try { localStorage.setItem(cpKey(), JSON.stringify({ gruppi: COMP.gruppi, at: COMP.at })); } catch (e) { }
     }).catch(e => { if (COMP && /Operazione non valida/.test(e.message)) COMP.off = true; })
-      .then(() => { if (!COMP) return; COMP.busy = false; if (SESS && isPortal() && route.v === 'portal') render(); });
+      .then(() => { if (!COMP) return; COMP.busy = false; if (SESS && isPortal() && suHome()) render(); });
   }
   /* categoria del corso, per distinguere a colpo d'occhio solfeggio, strumento, band… */
   function catCorso(area) {
@@ -3097,7 +3191,7 @@ const NOTA = (function () {
   /* ---------- progressi degli allievi nella dashboard ---------- */
   let DPG = null; const DPF = { s: '', q: '', ord: 'seguire' };
   const dpKey = () => 'dfa-dp-' + (SESS && SESS.user ? SESS.user.id : '');
-  const dpVisible = () => !!SESS && isStaff() && isPortal() && (route.v === 'portal' || route.v === 'p-progressi');
+  const dpVisible = () => !!SESS && isStaff() && isPortal() && (suHome() || route.v === 'p-progressi');
   function dpSezioni() {
     if (isSeg()) { const d = PORTAL && PORTAL.dash; return d && d.sezioni ? d.sezioni.filter(x => (x.allievi || 0) > 0).map(x => ({ id: x.id, nome: x.nome })) : null; }
     return PORTAL && PORTAL.secs ? PORTAL.secs.map(x => ({ id: x.id, nome: x.nome })) : null;
@@ -3338,13 +3432,13 @@ const NOTA = (function () {
     if (DC.busy || Date.now() - DC.at < 60000) return;
     const grp = (PORTAL && PORTAL.grp) || [];
     if (!grp.length) return;
-    DC.busy = true; if (isPortal() && route.v === 'portal') setTimeout(render, 0);
+    DC.busy = true; if (isPortal() && suHome()) setTimeout(render, 0);
     const uid = SESS.user.id, coda = grp.map(g => g.id);
     const lavora = () => { const gid = coda.shift(); if (!gid) return Promise.resolve(); return tcall('elencoAssegni', gid).then(r => { if (SESS && SESS.user.id === uid) dcMetti(gid, r); }).catch(() => { }).then(lavora); };
     Promise.all([lavora(), lavora(), lavora(), lavora()]).then(() => {
       if (!DC || !SESS || SESS.user.id !== uid) return;
       DC.busy = false; DC.at = Date.now(); dcSalva();
-      if (isPortal() && route.v === 'portal') render();
+      if (isPortal() && suHome()) render();
     });
   }
   const dataBreve = v => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDi(v)); if (!m) return String(v || ''); return new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' }); };
@@ -3440,7 +3534,7 @@ const NOTA = (function () {
     P.busy = true; const sett = P.sett, uid = SESS.user.id;
     tcall('presenzeDocente', sett || '').then(r => { if (!SESS || SESS.user.id !== uid) return; r.req = sett; P.doc = r; P.at = Date.now(); P.err = ''; })
       .catch(e => { if (prsOff(e)) P.off = true; else P.err = e.message; })
-      .then(() => { P.busy = false; if (isPortal() && (route.v === 'presenze' || route.v === 'portal')) render(); });
+      .then(() => { P.busy = false; if (isPortal() && (route.v === 'presenze' || suHome())) render(); });
     if (isSeg()) loadPrsRie();
   }
   function loadPrsRie() {
@@ -3449,7 +3543,7 @@ const NOTA = (function () {
   }
   function loadPrsAll() {
     const P = prsStato(); if (P.off || !isAll()) return;
-    tcall('presenzeAllievo').then(r => { P.all = r; }).catch(e => { if (prsOff(e)) P.off = true; }).then(() => { if (isPortal() && route.v === 'portal') render(); });
+    tcall('presenzeAllievo').then(r => { P.all = r; }).catch(e => { if (prsOff(e)) P.off = true; }).then(() => { if (isPortal() && suHome()) render(); });
   }
   function prsApri(gid, data) {
     const P = prsStato(); P.ap = { gid: gid, data: data, busy: true, saving: false, err: '', r: null, stati: {}, annullata: false };
@@ -3650,7 +3744,7 @@ const NOTA = (function () {
   function pushAggiorna() {
     msgPoll(true);
     if (!isPortal()) return;
-    if (route.v === 'portal') { if (isAll()) loadCompiti(); else if (isDoc()) loadDocCompiti(); }
+    if (suHome()) { if (isAll()) loadCompiti(); else if (isDoc()) loadDocCompiti(); }
     else if (route.v === 'materiali' && MAT && MAT.gid) { loadMat(MAT.cart && MAT.cart.cartella ? MAT.cart.cartella.id : ''); loadAss(); }
   }
   function pushCard() {
@@ -3690,7 +3784,8 @@ const NOTA = (function () {
       return true;
     }
     if (v === 'presenze' && isStaff()) { if (avvio) { route = { v: 'presenze', i: 0, tab: 'teoria' }; loadPrsDoc(true); } else go('presenze'); return true; }
-    if (!avvio) go('portal');
+    const dove = isSeg() || v === 'portal' ? 'portal' : 'didattica';
+    if (avvio) route = { v: dove, i: 0, tab: 'teoria' }; else go(dove);
     return true;
   }
 
@@ -3994,7 +4089,9 @@ const NOTA = (function () {
       h += navGroup('Allievi e docenti', [navItem('p-allievi', 'Allievi', 'cap', navCount(d.allievi)), navItem('p-elenco-doc', 'Docenti', 'teach', navCount(d.docenti)), navItem('p-docenti', 'Assegnazioni dei docenti', 'link')]);
       h += navGroup('Progressi e accessi', [navItem('p-progressi', 'Progressi allievi', 'chart'), navItem('p-recupero', 'Recupero password', 'key')]);
     } else {
-      const it = [navItem('portal', isDoc() ? 'Home' : 'Le mie sezioni', 'home')];
+      if (route.v === 'portal' || route.v === 'lezioni') return ''; // due pulsanti grandi e barra in alto: il menu non serve
+      h += navGroup('', [navItem('portal', 'Home', 'home'), navItem('lezioni', lezNome(), 'cal'), navItem('didattica', 'Didattica', 'note')]);
+      const it = [];
       if (isStaff()) it.push(navItem('p-progressi', 'Progressi allievi', 'chart'));
       if (isDoc() && !(PRS && PRS.off)) it.push(navItem('presenze', 'Presenze', 'cal'));
       if (msgOn()) it.push(msgB());
@@ -4008,6 +4105,188 @@ const NOTA = (function () {
     if (earVis()) h += navGroup(EAR_NOME, earNavs);
     return h + '</nav>';
   }
+
+  /* ---------- pagina iniziale con due pulsanti, percorso per tornare indietro e Lezioni (motore: Gestionale.gs) ---------- */
+  let LEZ = null; // { vista, allievo, mese, giorno, r, busy, err, off, conf, seq }
+  function suHome() { return route.v === 'portal' || route.v === 'didattica'; }
+  const lezNome = () => isDoc() ? 'Lezioni' : 'Lezioni e pagamenti';
+  const lezStato = () => (LEZ = LEZ || { vista: '', allievo: '', mese: '', giorno: '', r: null, busy: false, err: '', off: false, conf: '', seq: 0 });
+  const lezVisibile = () => route.v === 'lezioni' || (route.v === 'portal' && !isSeg());
+  // Questi dati non vengono salvati nel browser: su un dispositivo condiviso non restano dopo l'uscita.
+  function loadLez() {
+    const L = lezStato(), seq = ++L.seq, uid = SESS.user.id;
+    const mio = () => SESS && SESS.user.id === uid && LEZ === L && L.seq === seq;
+    L.busy = true; L.err = ''; render();
+    (isDoc() ? tcall('lezioniDocente', L.giorno) : tcall('lezioniUtente', L.allievo, L.mese))
+      .then(r => { if (mio()) { L.r = r; L.off = false; } })
+      .catch(e => { if (mio()) { L.r = null; if (/Operazione non valida/.test(e.message)) L.off = true; else L.err = e.message; } })
+      .then(() => { if (mio()) { L.busy = false; if (lezVisibile()) render(); } });
+  }
+
+  /* ---------- date ---------- */
+  const lezFmt = (iso, f) => { const d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? '' : d.toLocaleDateString('it-IT', Object.assign({ timeZone: 'UTC' }, f)); };
+  const lezMaiu = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const lezGiorno = iso => lezFmt(iso, { weekday: 'long', day: 'numeric', month: 'long' });
+  const lezBreve = iso => lezFmt(iso, { day: 'numeric', month: 'long', year: 'numeric' });
+  const lezMese = m => lezMaiu(lezFmt(m + '-01', { month: 'long' }));
+  const lezOra = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('it-IT', { timeZone: 'Europe/Rome', weekday: 'short', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); };
+  const lezOrario = l => esc(l.inizio) + (l.fine ? '–' + esc(l.fine) : '');
+  const lezTitolo = l => esc(l.corso) + (l.gruppo && l.gruppo !== l.corso ? ' · ' + esc(l.gruppo) : '');
+
+  /* ---------- barra per tornare indietro ---------- */
+  function percorsoHTML() {
+    if (!isPortal()) {
+      const casa = isSeg() ? ['portal', 'Dashboard'] : ['didattica', 'Didattica'], sez = SEZ ? SEZ.nome : 'Sezione';
+      const qui = route.v === 'cap' ? 'Capitolo ' + (route.i + 1) : route.v === 'gloss' ? 'Glossario' : route.v === 'progressi' ? 'Progressi' : '';
+      const strada = (isSeg() ? [] : [['portal', 'Home']]).concat([casa], [['home', sez]], qui ? [['', qui]] : []);
+      return vaiBarra(qui ? ['home', 'Indice dei capitoli'] : casa, strada);
+    }
+    if (isSeg() || route.v === 'portal') return '';
+    const nomi = { messaggi: 'Messaggi', materiali: 'Materiali', presenze: 'Presenze', 'p-progressi': 'Progressi allievi' };
+    if (route.v === 'lezioni' || route.v === 'didattica') return vaiBarra(['portal', 'Home'], [['portal', 'Home'], ['', route.v === 'lezioni' ? lezNome() : 'Didattica']]);
+    return vaiBarra(['didattica', 'Didattica'], [['portal', 'Home'], ['didattica', 'Didattica'], ['', nomi[route.v] || '']]);
+  }
+  function vaiBarra(indietro, strada) {
+    return '<nav class="vai" aria-label="Torna indietro"><div class="vai-in">' + go_(indietro[0]) + ' class="vai-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>' + esc(indietro[1]) + '</span></a><ol>' +
+      strada.map((p, i) => i === strada.length - 1 ? '<li aria-current="page">' + esc(p[1]) + '</li>' : '<li>' + go_(p[0]) + '>' + esc(p[1]) + '</a></li>').join('') + '</ol></div></nav>';
+  }
+  /* Il tasto Indietro del telefono e del browser torna alla pagina precedente invece di uscire da Academy. */
+  let STORIA = null, STORIA_POP = false;
+  const storiaQui = () => isPortal() ? route.v : (SEZ ? SEZ.id : '') + '/' + (route.v === 'cap' ? 'cap-' + (route.i + 1) : route.v === 'gloss' ? 'glossario' : route.v);
+  function storiaSegna() {
+    const k = storiaQui(); if (k === STORIA) return;
+    const prima = STORIA === null; STORIA = k;
+    if (STORIA_POP) { STORIA_POP = false; return; }
+    try { history[prima ? 'replaceState' : 'pushState']({ dfa: k }, ''); } catch (e) { }
+  }
+  window.addEventListener('popstate', ev => {
+    const k = ev.state && ev.state.dfa; if (!k || !SESS || SESS.user.cambio || k === STORIA) return;
+    const p = k.split('/'); STORIA_POP = true;
+    if (p[1] && !(DATA && SEZ && SEZ.id === p[0])) { openSez(p[0]); return; }
+    go(p[1] || k);
+    // Modifiche non salvate: la pagina resta dov'è, e anche la cronologia.
+    if (STORIA !== k) { STORIA_POP = false; try { history.pushState({ dfa: STORIA }, ''); } catch (e) { } }
+  });
+
+  /* ---------- pagina iniziale ---------- */
+  function hubLezione() {
+    const L = lezStato(), r = L.r;
+    if (!r && !L.busy && !L.err && !L.off) setTimeout(() => { if (SESS && route.v === 'portal' && LEZ === L && !L.r && !L.busy) loadLez(); }, 0);
+    if (!r) return '';
+    if (isDoc()) {
+      if (!r.collegato || r.oggi < r.da || r.oggi > r.a) return '';
+      const oggi = r.lezioni.filter(l => l.data === r.oggi && l.tipo !== 'annullata');
+      return '<small>Oggi</small><b>' + (oggi.length ? (oggi.length === 1 ? '1 lezione' : oggi.length + ' lezioni') + ', dalle ' + esc(oggi[0].inizio) : 'Nessuna lezione') + '</b>' + (r.recuperi.length ? '<span>' + (r.recuperi.length === 1 ? '1 recupero' : r.recuperi.length + ' recuperi') + ' da fare</span>' : '');
+    }
+    const a = r.allievi.filter(x => x.prossima).sort((x, y) => (x.prossima.data + x.prossima.inizio).localeCompare(y.prossima.data + y.prossima.inizio))[0];
+    return a ? '<small>Prossima lezione' + (r.allievi.length > 1 ? ' · ' + esc(a.nome) : '') + '</small><b>' + esc(lezMaiu(lezGiorno(a.prossima.data))) + ', ' + esc(a.prossima.inizio) + '</b>' : '';
+  }
+  function hubView() {
+    const doc = isDoc(), voce = (dove, ico, titolo, testo, info) => go_(dove) + ' class="hub-b hub-' + dove + '"><svg class="hub-i" viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[ico] + '</svg><span class="hub-t"><strong>' + titolo + '</strong><span>' + testo + '</span></span>' + (info ? '<span class="hub-n">' + info + '</span>' : '') + '<svg class="hub-f" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>';
+    return '<header class="hub-h"><h1>Ciao ' + esc(String(SESS.user.nome).split(' ')[0]) + '</h1><p>' + esc(lezMaiu(new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }))) + '</p></header>' +
+      '<div class="hub">' + voce('lezioni', 'cal', lezNome(), doc ? 'Calendario della settimana e recuperi' : 'Calendario del mese, recuperi e rate', hubLezione()) +
+      voce('didattica', 'note', 'Didattica', doc ? 'Gruppi, assegni, materiali e progressi' : 'Compiti, teoria, materiali ed esercizi') + '</div>' +
+      (MSG && MSG.n ? msgHomeCard() : '');
+  }
+
+  /* ---------- allievi e genitori ---------- */
+  function lezRecupero(r) {
+    if (!r || !r.data) return 'Data da concordare con la segreteria.';
+    const dove = [r.inizio && r.fine ? r.inizio + '–' + r.fine : '', r.aula].filter(Boolean).join(' · ');
+    return (r.effettuato ? 'Recuperata ' : 'Recupero fissato: ') + esc(lezGiorno(r.data)) + (dove ? ', ' + esc(dove) : r.effettuato ? '' : '. Orario e aula da definire') + '.';
+  }
+  const lezData = iso => '<time datetime="' + esc(iso) + '"><small>' + esc(lezFmt(iso, { weekday: 'short' })) + '</small><b>' + esc(lezFmt(iso, { day: 'numeric' })) + '</b></time>';
+  // Al docente non serve il nome del familiare: gli basta sapere da che parte arriva l'annullamento.
+  const lezChi = (da, nome) => ({ allievo: nome ? 'da ' + esc(nome) : 'dall’allievo o dalla famiglia', docente: 'per assenza del docente', scuola: 'dalla scuola' }[da] || '');
+  const lezTag = (testo, tipo) => '<span class="lz-tag ' + (tipo || '') + '">' + testo + '</span>';
+  function lezRiga(l) {
+    const L = LEZ, id = ' data-id="' + esc(l.id) + '"' + (L.busy ? ' disabled' : '');
+    const chi = lezChi(l.da, l.nome), frase = chi ? 'Annullata ' + chi + '. ' : '';
+    const stato = {
+      pending: ['In attesa', 'giallo', 'Annullamento richiesto ' + chi + ': la segreteria lo sta registrando.'],
+      eligible: ['Annullata', 'no', frase + 'Hai diritto al recupero. ' + lezRecupero(l.recupero)],
+      docente: ['Annullata', 'no', frase + 'La lezione si recupera. ' + lezRecupero(l.recupero)],
+      recuperabile: ['Annullata', 'no', frase + 'La lezione si recupera. ' + lezRecupero(l.recupero)],
+      late: ['Annullata', 'no', frase + 'Annullamento oltre il termine: non si recupera.'],
+      stale: ['Non applicata', 'giallo', 'La lezione è cambiata: controlla l’orario o contatta la segreteria.'],
+      annullata: ['Annullata', 'no', frase], trascorsa: ['', '', ''], gruppo: ['', '', ''] }[l.stato];
+    const tag = (l.gruppo ? lezTag('Di gruppo') : '') + (l.tipo === 'recupero' ? lezTag('Recupero', 'si') : l.tipo === 'prova' ? lezTag('Prova') : '') + (stato && stato[0] ? lezTag(stato[0], stato[1]) : '');
+    let h = '<li class="lz-r' + (/^(eligible|docente|recuperabile|late|annullata)$/.test(l.stato) ? ' off' : '') + '">' + lezData(l.data) + '<div class="lz-c"><h3>' + lezTitolo(l) + '</h3><p>' + lezOrario(l) + ' · ' + esc(l.aula) + '</p>' + (tag ? '<p class="lz-tags">' + tag + '</p>' : '');
+    if (stato) return h + (stato[2] ? '<p class="lz-n">' + stato[2] + '</p>' : '') + '</div></li>';
+    const diritto = l.diritto ? 'Se annulli entro ' + esc(lezOra(l.termine)) + ', la lezione si recupera.' : 'Termine superato: se annulli, la lezione non si recupera.';
+    if (L.conf === l.id) return h + '<div class="lz-si" role="alert"><p><strong>Vuoi annullare questa lezione?</strong><br>' + diritto + '</p><div class="row"><button type="button" class="btn bad" data-lez="si"' + id + '>Sì, annulla</button><button type="button" class="btn ghost" data-lez="no">No, mantieni</button></div></div></div></li>';
+    return h + '<p class="lz-n">' + diritto + '</p></div><button type="button" class="btn ghost sm lz-a" data-lez="chiedi"' + id + '>Annulla</button></li>';
+  }
+  function lezPiede(r) {
+    return '<p class="lz-p">' + (r.aggiornato ? 'Aggiornato ' + esc(lezOra(r.aggiornato)) + ' ' : '') + '<button type="button" class="as-link" data-lez="aggiorna"' + (LEZ.busy ? ' disabled' : '') + '>Aggiorna ora</button></p>';
+  }
+  const lezTesta = (titolo, sotto) => '<header class="lz-h"><h1>' + esc(titolo) + '</h1>' + (sotto ? '<p>' + esc(sotto) + '</p>' : '') + '</header>';
+  const lezVuoto = t => '<section class="card"><p class="empty">' + t + '</p></section>';
+  function lezioniView() {
+    const L = lezStato(), r = L.r;
+    const avviso = (L.err ? '<p class="alert bad" role="alert">' + esc(L.err) + ' <button type="button" class="mini" data-lez="aggiorna">Riprova</button></p>' : '') + (L.off ? lezVuoto('Questa pagina non è ancora attiva. Per informazioni scrivi alla segreteria.') : '') + (L.busy && !r ? lezVuoto('Caricamento…') : '');
+    if (isDoc()) return lezDocView(L, r, avviso);
+    const s = r && r.allievi.filter(x => x.id === r.scelto)[0];
+    let h = lezTesta(lezNome(), s && r.allievi.length === 1 ? s.nome : '') + avviso;
+    if (!r) return h;
+    if (!s) return h + lezVuoto('Nessun allievo collegato a questo accesso. Contatta la segreteria.');
+    if (r.allievi.length > 1) h += '<div class="lz-al" role="group" aria-label="Scegli l’allievo">' + r.allievi.map(x => '<button type="button" aria-pressed="' + (x.id === r.scelto) + '" data-lez="allievo" data-id="' + esc(x.id) + '">' + esc(x.nome) + '</button>').join('') + '</div>';
+    if (!r.disponibile) return h + lezVuoto('Dati non ancora disponibili per questo allievo.') + lezPiede(r);
+    const p = s.prossima, passate = r.lezioni.filter(l => l.stato === 'trascorsa'), altre = r.lezioni.filter(l => l.stato !== 'trascorsa');
+    if (p) h += '<section class="lz-pr"><h2>Prossima lezione</h2><p class="lz-pr-d">' + esc(lezMaiu(lezGiorno(p.data))) + '</p><p>' + lezOrario(p) + ' · ' + esc(p.aula) + ' · ' + lezTitolo(p) + '</p></section>';
+    h += '<div class="lz-g"><section class="card lz-m"><div class="lz-mh"><h2>' + esc(lezMese(r.mese) + ' ' + r.mese.slice(0, 4)) + '</h2><div class="seg" role="group" aria-label="Scegli il mese">' + r.mesi.map(m => '<button type="button" class="' + (m === r.mese ? 'on' : '') + '" aria-pressed="' + (m === r.mese) + '" data-lez="mese" data-id="' + esc(m) + '">' + esc(lezMese(m)) + '</button>').join('') + '</div></div>';
+    if (passate.length) h += '<details class="lz-x"><summary>Lezioni passate (' + passate.length + ')</summary><ol class="lz-l">' + passate.map(lezRiga).join('') + '</ol></details>';
+    h += altre.length ? '<ol class="lz-l">' + altre.map(lezRiga).join('') + '</ol>' : '<p class="empty">' + (passate.length ? 'Nessun’altra lezione in programma questo mese.' : 'Nessuna lezione in programma questo mese.') + '</p>';
+    if (r.lezioni.some(l => l.gruppo)) h += '<p class="lz-reg"><strong>Solfeggio, band e corsi collettivi.</strong> Se l’allievo manca, la lezione non si recupera. Si recupera solo se manca il docente.</p>';
+    h += '</section><div class="lz-s">';
+    if (r.recuperi.length) h += '<section class="card"><h2>Recuperi da fare</h2><ul class="lz-k">' + r.recuperi.map(l => '<li><strong>' + lezTitolo(l) + '</strong><span>Lezione del ' + esc(lezFmt(l.data, { day: 'numeric', month: 'long' })) + '</span><span>' + lezRecupero(l.recupero) + '</span></li>').join('') + '</ul></section>';
+    return h + '<section class="card"><h2>Pagamenti</h2>' + (r.pagamenti.length ? '<ul class="lz-k">' + r.pagamenti.map(x => '<li class="lz-pg"><span>' + esc(lezBreve(x.scadenza)) + '</span>' + lezTag(esc(x.stato), x.stato === 'Saldato' ? 'si' : 'giallo') + '</li>').join('') + '</ul>' : '<p class="empty">Nessuna rata registrata.</p>') + '</section></div></div>' + lezPiede(r);
+  }
+
+  /* ---------- docenti ---------- */
+  function lezDocView(L, r, avviso) {
+    let h = lezTesta('Lezioni', '') + avviso;
+    if (!r) return h;
+    if (!r.collegato) return h + lezVuoto('Il tuo accesso non è ancora collegato al calendario. Contatta la segreteria.');
+    const tab = (v, testo) => '<button type="button" aria-pressed="' + (L.vista === v) + '" data-lez="vista" data-id="' + v + '">' + testo + '</button>';
+    h += '<div class="lz-al" role="group" aria-label="Scegli cosa vedere">' + tab('', 'Calendario') + tab('recuperi', 'Recuperi da fare (' + r.recuperi.length + ')') + '</div>';
+    if (L.vista === 'recuperi') return h + lezDocRecuperi(r) + lezPiede(r);
+    const ora = r.oggi >= r.da && r.oggi <= r.a, freccia = (id, testo, d) => '<button type="button" class="lz-fr" data-lez="giorno" data-id="' + esc(id) + '" aria-label="' + testo + '"' + (L.busy ? ' disabled' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>';
+    h += '<section class="card"><div class="lz-mh"><h2>' + esc(lezFmt(r.da, { day: 'numeric', month: 'long' })) + ' – ' + esc(lezBreve(r.a)) + '</h2><div class="lz-nv">' + (ora ? '' : '<button type="button" class="btn ghost sm" data-lez="giorno" data-id="">Questa settimana</button>') + freccia(r.prima, 'Settimana precedente', 'M15 5l-7 7 7 7') + freccia(r.dopo, 'Settimana successiva', 'M9 5l7 7-7 7') + '</div></div><div class="lz-w">';
+    for (let i = 0; i < 7; i++) {
+      const g = prsSomma(r.da, i), ls = r.lezioni.filter(l => l.data === g);
+      if (i === 6 && !ls.length) continue; // la domenica compare solo se c'è lezione
+      h += '<section class="lz-d' + (g === r.oggi ? ' oggi' : '') + (ls.length ? '' : ' vuoto') + '"><h3><small>' + esc(lezFmt(g, { weekday: 'long' })) + '</small><b>' + esc(lezFmt(g, { day: 'numeric' })) + '</b></h3>' +
+        (ls.map(l => '<article class="lz-e' + (l.tipo === 'annullata' ? ' off' : '') + '"><strong>' + lezOrario(l) + '</strong><span>' + esc(String(l.allievo).replace(/ · \d{4}\/\d{4}$/, '')) + '</span><small>' + esc([l.corso, l.aula].filter(Boolean).join(' · ')) + '</small>' + (l.tipo === 'annullata' ? lezTag('Annullata', 'no') + (l.da ? '<small>' + lezMaiu(lezChi(l.da)) + '</small>' : '') : l.tipo === 'recupero' ? lezTag('Recupero', 'si') : l.tipo === 'prova' ? lezTag('Prova') : '') + '</article>').join('') || '<p class="empty">Libero</p>') + '</section>';
+    }
+    return h + '</div></section>' + lezPiede(r);
+  }
+  function lezDocRecuperi(r) {
+    const nome = x => esc(String(x.allievo).replace(/ · \d{4}\/\d{4}$/, '')), giorno = iso => esc(lezFmt(iso, { weekday: 'short', day: 'numeric', month: 'long' }));
+    const persa = x => '<p>' + (x.corso ? esc(x.corso) + ' · ' : '') + 'Lezione persa: ' + giorno(x.persa) + '</p>' + (x.da ? '<p class="lz-n">Annullata ' + lezChi(x.da) + '.</p>' : '') + (x.verificare ? '<p class="lz-n">L’allievo ha più docenti: verifica con la segreteria a chi spetta.</p>' : '');
+    const senza = r.recuperi.filter(x => !x.recupero).sort((a, b) => a.persa.localeCompare(b.persa));
+    const con = r.recuperi.filter(x => x.recupero).sort((a, b) => (a.recupero.data + a.recupero.inizio).localeCompare(b.recupero.data + b.recupero.inizio));
+    const parte = (titolo, nota, righe, vuoto) => '<section class="card"><div><h2>' + titolo + ' (' + righe.length + ')</h2><p class="lz-n">' + nota + '</p></div>' + (righe.length ? '<ol class="lz-l">' + righe.join('') + '</ol>' : '<p class="empty">' + vuoto + '</p>') + '</section>';
+    return parte('Da fissare', 'Data, ora e aula si concordano con la segreteria.', senza.map(x => '<li class="lz-r lz-rd"><div class="lz-c"><h3>' + nome(x) + '</h3>' + persa(x) + '</div></li>'), 'Nessun recupero da fissare.') +
+      parte('Già fissati', 'Restano qui finché la segreteria non li segna come effettuati.', con.map(x => { const q = x.recupero; return '<li class="lz-r">' + lezData(q.data) + '<div class="lz-c"><h3>' + nome(x) + '</h3><p>' + (q.inizio ? lezOrario(q) + (q.aula ? ' · ' + esc(q.aula) : '') : 'Orario e aula da definire') + '</p>' + persa(x) + (q.data < r.oggi ? '<p class="lz-tags">' + lezTag('Data passata: da confermare', 'giallo') + '</p>' : '') + '</div></li>'; }), 'Nessun recupero fissato.');
+  }
+  app.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-lez]'); if (!b || !SESS || !LEZ || LEZ.busy) return;
+    const L = LEZ, id = b.dataset.id || '', cosa = b.dataset.lez;
+    if (cosa === 'chiedi' || cosa === 'no') { L.conf = cosa === 'no' ? '' : id; render(); return; }
+    if (cosa === 'allievo') { L.allievo = id; L.mese = ''; L.r = null; L.conf = ''; loadLez(); return; }
+    if (cosa === 'mese') { L.mese = id; L.conf = ''; loadLez(); return; }
+    if (cosa === 'vista') { L.vista = id; render(); return; }
+    if (cosa === 'giorno') { L.giorno = id; loadLez(); return; }
+    if (cosa === 'aggiorna') { L.conf = ''; loadLez(); return; }
+    const l = cosa === 'si' && L.r && L.r.lezioni.filter(x => x.id === id)[0]; if (!l) return;
+    L.busy = true; L.err = ''; render();
+    tcall('annullaLezione', L.r.scelto, l.id, l.versione).then(() => '', e => e.message).then(err => {
+      if (!SESS || LEZ !== L) return;
+      L.conf = ''; L.busy = false;
+      if (err) { L.err = err; if (route.v === 'lezioni') render(); } else { toast('Richiesta di annullamento inviata.'); loadLez(); }
+    });
+  });
 
   function portalHome() {
     if (!isSeg()) {
@@ -4462,7 +4741,7 @@ const NOTA = (function () {
     if (isPortal()) {
       adm = adm || newAdm();
       const v = route.v;
-      main = v === 'p-ear' ? earAbilView() : v === 'p-allievi' ? allieviView() : v === 'p-corsi' ? corsiView() : v === 'p-recupero' ? recuperoView() : v === 'p-archivio' ? archivioView() : v === 'p-account' ? accountView() : v === 'p-elenco-doc' ? elencoDocentiView() : v === 'p-docenti' ? docentiView() : v === 'materiali' ? materialiView() : v === 'p-progressi' ? dpView() : v === 'p-solfeggio' ? solfView() : v === 'messaggi' ? msgView() : v === 'presenze' ? prsView() : portalHome();
+      main = v === 'p-ear' ? earAbilView() : v === 'p-allievi' ? allieviView() : v === 'p-corsi' ? corsiView() : v === 'p-recupero' ? recuperoView() : v === 'p-archivio' ? archivioView() : v === 'p-account' ? accountView() : v === 'p-elenco-doc' ? elencoDocentiView() : v === 'p-docenti' ? docentiView() : v === 'materiali' ? materialiView() : v === 'p-progressi' ? dpView() : v === 'p-solfeggio' ? solfView() : v === 'messaggi' ? msgView() : v === 'presenze' ? prsView() : v === 'lezioni' ? lezioniView() : v === 'portal' && !isSeg() ? hubView() : portalHome();
       side = portalNav();
     } else {
       if (!DATA) { app.innerHTML = '<div class="loading">Domus Form Academy</div>'; return; }
@@ -4474,8 +4753,9 @@ const NOTA = (function () {
     }
     const u = SESS.user;
     const modeSw = isStaff() && !isPortal() ? '<div class="seg" role="group" aria-label="Vista"><button type="button" class="' + (mode === 'allievo' ? 'on' : '') + '" data-act="mode" data-m="allievo">Vista allievo</button><button type="button" class="' + (mode === 'docente' ? 'on' : '') + '" data-act="mode" data-m="docente">Vista docente</button></div>' : '';
-    app.innerHTML = '<div class="top"><div class="top-in"><a class="brand" href="#portal" data-go="portal" aria-label="Domus Form Academy, torna all\'inizio">' + brandHTML() + '</a><div class="top-r">' + modeSw + msgTopBtn() + '<span class="who"><strong>' + esc(u.nome) + '</strong><small>' + esc(RUOLI[u.ruolo]) + '</small></span><button type="button" class="btn ghost sm" data-act="pw-open">Password</button><button type="button" class="btn ghost sm" data-act="logout">Esci</button><button type="button" class="btn ghost idx-btn" data-act="idx" aria-expanded="' + document.body.classList.contains('idx-open') + '">Indice</button></div></div></div><div class="shell">' + side + '<main id="main" tabindex="-1">' + main + '</main></div>';
+    app.innerHTML = '<div class="top"><div class="top-in"><a class="brand" href="#portal" data-go="portal" aria-label="Domus Form Academy, torna all\'inizio">' + brandHTML() + '</a><div class="top-r">' + modeSw + msgTopBtn() + '<span class="who"><strong>' + esc(u.nome) + '</strong><small>' + esc(RUOLI[u.ruolo]) + '</small></span><button type="button" class="btn ghost sm" data-act="pw-open">Password</button><button type="button" class="btn ghost sm" data-act="logout">Esci</button><button type="button" class="btn ghost idx-btn" data-act="idx" aria-expanded="' + document.body.classList.contains('idx-open') + '">' + (isPortal() ? 'Menu' : 'Capitoli') + '</button></div></div>' + percorsoHTML() + '</div><div class="shell">' + side + '<main id="main" tabindex="-1">' + main + '</main></div>';
     if (route.v === 'gloss' && !isPortal()) wireGloss();
+    storiaSegna();
     loadMedia();
   }
   function wireGloss() {
@@ -4494,14 +4774,14 @@ const NOTA = (function () {
     leaveArmed = false;
     let m;
     pendingDelete = null; saveMsg = '';
-    if (PORTAL_ROUTES.indexOf(h) >= 0 && (h === 'portal' || h === 'materiali' || isSeg() || (h === 'p-progressi' && isStaff()) || (h === 'messaggi' && !isSeg()) || (h === 'presenze' && isStaff()))) {
+    if (PORTAL_ROUTES.indexOf(h) >= 0 && (h === 'portal' || h === 'materiali' || isSeg() || (h === 'p-progressi' && isStaff()) || (h === 'messaggi' && !isSeg()) || (h === 'presenze' && isStaff()) || ((h === 'didattica' || h === 'lezioni') && !isSeg()))) {
       editing = false; dirty = false; route = { v: h, i: 0, tab: 'teoria' };
       if (adm) { adm.cred = null; adm.editId = null; adm.confirm = null; adm.gEdit = null; adm.gMsg = ''; adm.q = ''; adm.nuOpen = false; }
       document.body.classList.remove('idx-open'); window.scrollTo({ top: 0 });
       const caricato = PORTAL && PORTAL.secs && (!isSeg() || adm.users);
       if (h === 'messaggi') msgCarica();
       if (h === 'presenze') { prsStato().msg = ''; PRS.ap = null; loadPrsDoc(true); }
-      if (h === 'portal' || !caricato) loadPortal(); else if (h === 'materiali') initMat(); else if (h === 'p-progressi') { render(); loadDashProg(); } else render();
+      if (h === 'lezioni') { lezStato().conf = ''; if (!caricato) loadPortal(); loadLez(); } else if (h === 'portal' || h === 'didattica' || !caricato) loadPortal(); else if (h === 'materiali') initMat(); else if (h === 'p-progressi') { render(); loadDashProg(); } else render();
       return;
     }
     if (!DATA) return;
@@ -4550,7 +4830,7 @@ const NOTA = (function () {
       case 'prs-save': prsSalva(); return;
       case 'push-retry': location.reload(); return;
       case 'push-no': try { localStorage.setItem(KEY_PUSHNO + SESS.user.id, '1'); } catch (e) { } render(); toast('Va bene. Puoi attivarle più tardi dal menu, alla voce «Notifiche».'); return;
-      case 'push-menu': try { localStorage.removeItem(KEY_PUSHNO + SESS.user.id); } catch (e) { } if (PUSH && PUSH.on) toast('🔔 Le notifiche sono già attive su questo dispositivo.'); else go('portal'); return;
+      case 'push-menu': try { localStorage.removeItem(KEY_PUSHNO + SESS.user.id); } catch (e) { } if (PUSH && PUSH.on) toast('🔔 Le notifiche sono già attive su questo dispositivo.'); else go(isSeg() ? 'portal' : 'didattica'); return;
       case 'push-test': if (!adm) return; adm.pushMsg = 'Invio in corso…'; adm.pushBad = false; render(); tcall('provaNotifica').then(r => { adm.pushMsg = r; }).catch(e => { adm.pushMsg = e.message; adm.pushBad = true; }).then(() => { pushStato(); }); return;
       case 'pw-open': pwOpen = true; pw = { msg: '', busy: false }; render(); return;
       case 'pw-cancel': pwOpen = false; render(); return;
@@ -4947,7 +5227,7 @@ const NOTA = (function () {
 
   /* ---------- avvio ---------- */
   function startCourse() {
-    DATA = null; SEZ = null; PORTAL = null; MAT = null; adm = null; pg = null; editing = false; dirty = false;
+    DATA = null; SEZ = null; PORTAL = null; MAT = null; adm = null; pg = null; LEZ = null; editing = false; dirty = false;
     route = { v: 'portal', i: 0, tab: 'teoria' };
     const v = VAI || leggiVai(); if (v) vaiA(v, true);
     loadPortal();
