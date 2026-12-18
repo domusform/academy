@@ -1087,6 +1087,21 @@ body:not(:has(.shell > .side)) .idx-btn { display: none; }
 }
 @media (max-width: 560px) { .top .brand-t { display: none; } .top-r { gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { .hub-b { transition: none; } .hub-b:hover { transform: none; } }
+
+/* scrittura di assegni e note, e passaggio dal calendario */
+.as-foglio textarea { font-size: 1.2rem; line-height: 1.65; padding: 14px 16px; resize: none; overflow: hidden; }
+.as-foglio textarea[name="testo"] { min-height: 190px; }
+.as-conta { margin: -4px 0 0; } .as-conta strong { color: var(--bad); }
+.as-bozza { margin: 0; align-self: center; }
+button.lz-e { font: inherit; line-height: 1.3; text-align: left; border: 0; width: 100%; cursor: pointer; }
+button.lz-e:hover { filter: brightness(1.1); } button.lz-e:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.lz-e .lz-vai { margin-top: 4px; font-weight: 700; text-decoration: underline; }
+.lz-da { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; background: var(--accent-soft); border-radius: 14px; padding: 16px 20px; margin-bottom: 16px; scroll-margin-top: 150px; }
+.lz-da > div:first-child { display: grid; gap: 2px; } .lz-da strong { font-size: 1.1rem; } .lz-da .row { margin: 0; align-items: center; }
+.lz-cart { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.lz-cart li { border-bottom: 1px solid var(--line); }
+.lz-cart button { font: inherit; color: inherit; background: none; border: 0; width: 100%; min-height: 52px; padding: 10px 4px; display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; align-items: center; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.lz-cart button:hover { background: var(--accent-soft); } .lz-cart small { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -1551,7 +1566,7 @@ const NOTA = (function () {
     });
   }
   function expire(msg) {
-    pushLogout(); PRS = null; EAR = null; LEZ = null; STORIA = null;
+    pushLogout(); PRS = null; EAR = null; LEZ = null; STORIA = null; ASS = null; DALEZ = null;
     pulisciCache(SESS && SESS.user); MSG = null; try { document.title = TITOLO0; } catch (e) { } DPG = null; COMP = null; DC = null; PEND_NEW = null; PRE_P = null; PRE_C = null;
     SESS = null; DATA = null; SEZ = null; PROG = {}; tries = {}; savedT = {}; adm = null; pg = null; PORTAL = null; MAT = null; editing = false; dirty = false; route = { v: 'portal', i: 0, tab: 'teoria' };
     login.msg = msg || 'La sessione è scaduta. Accedi di nuovo.'; login.busy = false;
@@ -3450,7 +3465,7 @@ const NOTA = (function () {
     if (!g.length) return '<section class="card"><h2>I tuoi gruppi</h2><p class="empty">Non hai ancora nessun gruppo assegnato. Scrivi alla segreteria.</p></section>';
     const aree = [];
     g.forEach(x => { const a = x.area || AREA_VUOTA; let o = aree.filter(y => y.a === a)[0]; if (!o) { o = { a: a, items: [] }; aree.push(o); } o.items.push(x); });
-    const nDa = DC ? g.filter(x => daAssegnare(DC.g[x.id])).length : 0;
+    const nDa = DC ? g.filter(x => daAssegnare(DC.g[x.id])).length : 0, bz = bzLeggi();
     let h = '<section class="card"><div class="dp-h"><h2>I tuoi gruppi <small class="dg-n">(' + g.length + ')</small></h2>' + (nDa ? '<span class="cp-sum"><b>' + nDa + '</b> senza assegno da più di una settimana</span>' : '') + '</div>';
     if (g.length > 8) h += '<label class="srch dg-srch"><span class="sr">Cerca un gruppo o un allievo</span><input type="search" data-dgq placeholder="Cerca un gruppo o un allievo…" value="' + esc(DGQ) + '" autocomplete="off"></label>';
     h += aree.map(o => {
@@ -3459,7 +3474,7 @@ const NOTA = (function () {
       const kDet = 'dga-' + o.a, nDaA = DC ? o.items.filter(x => daAssegnare(DC.g[x.id])).length : 0, apri = DET_OPEN[kDet] || (DGQ && o.items.some(x => x.nome.toLowerCase().indexOf(DGQ.toLowerCase()) >= 0));
       return '<details class="dg-area cp-' + cat.c + '" data-det="' + esc(kDet) + '"' + (apri ? ' open' : '') + '><summary class="dg-t"><span class="cp-cat">' + esc(tit) + '</span> <small>' + o.items.length + (o.items.length === 1 ? ' gruppo' : ' gruppi') + '</small>' + (nDaA ? ' <em class="dg-da">' + nDaA + ' da assegnare</em>' : '') + '</summary><div class="dg-grid">' + o.items.map(x => {
         const d = DC && DC.g[x.id], ult = d && d.assegni[0];
-        const riga = !d ? 'Assegni, note e materiali' : ult ? 'Ultimo: ' + dataBreve(ult.data) + ' · fatto ' + (ult.fattiNomi || []).length + (ult.iscritti ? '/' + ult.iscritti : '') : 'Nessun assegno';
+        const riga = bz[x.id] ? 'Bozza da pubblicare' : !d ? 'Assegni, note e materiali' : ult ? 'Ultimo: ' + dataBreve(ult.data) + ' · fatto ' + (ult.fattiNomi || []).length + (ult.iscritti ? '/' + ult.iscritti : '') : 'Nessun assegno';
         const da = daAssegnare(d);
         const nasc = DGQ && x.nome.toLowerCase().indexOf(DGQ.toLowerCase()) < 0;
         return '<button type="button" class="dg-btn' + (da ? ' da' : '') + '" data-act="cl-open" data-id="' + esc(x.id) + '" data-n="' + esc(x.nome.toLowerCase()) + '"' + (nasc ? ' hidden' : '') + '><strong>' + esc(x.nome) + '</strong><span>' + esc(riga) + (d && d.nNote ? ' · ' + d.nNote + ' note' : '') + '</span>' + (da ? '<em class="dg-da">Da assegnare</em>' : '') + '</button>';
@@ -4143,6 +4158,7 @@ const NOTA = (function () {
     }
     if (isSeg() || route.v === 'portal') return '';
     const nomi = { messaggi: 'Messaggi', materiali: 'Materiali', presenze: 'Presenze', 'p-progressi': 'Progressi allievi' };
+    if (daLezione()) return vaiBarra(['lezioni', 'Lezioni'], [['portal', 'Home'], ['lezioni', 'Lezioni'], ['', lezChiamata(DALEZ.l)]]);
     if (route.v === 'lezioni' || route.v === 'didattica') return vaiBarra(['portal', 'Home'], [['portal', 'Home'], ['', route.v === 'lezioni' ? lezNome() : 'Didattica']]);
     return vaiBarra(['didattica', 'Didattica'], [['portal', 'Home'], ['didattica', 'Didattica'], ['', nomi[route.v] || '']]);
   }
@@ -4224,6 +4240,7 @@ const NOTA = (function () {
   const lezVuoto = t => '<section class="card"><p class="empty">' + t + '</p></section>';
   function lezioniView() {
     const L = lezStato(), r = L.r;
+    if (L.scegli && isDoc()) return scegliCartellaHTML(L.scegli);
     const avviso = (L.err ? '<p class="alert bad" role="alert">' + esc(L.err) + ' <button type="button" class="mini" data-lez="aggiorna">Riprova</button></p>' : '') + (L.off ? lezVuoto('Questa pagina non è ancora attiva. Per informazioni scrivi alla segreteria.') : '') + (L.busy && !r ? lezVuoto('Caricamento…') : '');
     if (isDoc()) return lezDocView(L, r, avviso);
     const s = r && r.allievi.filter(x => x.id === r.scelto)[0];
@@ -4257,9 +4274,9 @@ const NOTA = (function () {
       const g = prsSomma(r.da, i), ls = r.lezioni.filter(l => l.data === g);
       if (i === 6 && !ls.length) continue; // la domenica compare solo se c'è lezione
       h += '<section class="lz-d' + (g === r.oggi ? ' oggi' : '') + (ls.length ? '' : ' vuoto') + '"><h3><small>' + esc(lezFmt(g, { weekday: 'long' })) + '</small><b>' + esc(lezFmt(g, { day: 'numeric' })) + '</b></h3>' +
-        (ls.map(l => '<article class="lz-e' + (l.tipo === 'annullata' ? ' off' : '') + '"><strong>' + lezOrario(l) + '</strong><span>' + esc(String(l.allievo).replace(/ · \d{4}\/\d{4}$/, '')) + '</span><small>' + esc([l.corso, l.aula].filter(Boolean).join(' · ')) + '</small>' + (l.tipo === 'annullata' ? lezTag('Annullata', 'no') + (l.da ? '<small>' + lezMaiu(lezChi(l.da)) + '</small>' : '') : l.tipo === 'recupero' ? lezTag('Recupero', 'si') : l.tipo === 'prova' ? lezTag('Prova') : '') + '</article>').join('') || '<p class="empty">Libero</p>') + '</section>';
+        (ls.map(l => { const off = l.tipo === 'annullata'; return (off ? '<article class="lz-e off">' : '<button type="button" class="lz-e" data-lez="assegno" data-id="' + r.lezioni.indexOf(l) + '">') + '<strong>' + lezOrario(l) + '</strong><span>' + esc(String(l.allievo).replace(/ · \d{4}\/\d{4}$/, '')) + '</span><small>' + esc([l.corso, l.aula].filter(Boolean).join(' · ')) + '</small>' + (l.tipo === 'annullata' ? lezTag('Annullata', 'no') + (l.da ? '<small>' + lezMaiu(lezChi(l.da)) + '</small>' : '') : l.tipo === 'recupero' ? lezTag('Recupero', 'si') : l.tipo === 'prova' ? lezTag('Prova') : '') + (off ? '</article>' : '<small class="lz-vai">Assegno ›</small></button>'); }).join('') || '<p class="empty">Libero</p>') + '</section>';
     }
-    return h + '</div></section>' + lezPiede(r);
+    return h + '</div><p class="lz-n">Tocca una lezione per scrivere l’assegno dell’allievo.</p></section>' + lezPiede(r);
   }
   function lezDocRecuperi(r) {
     const nome = x => esc(String(x.allievo).replace(/ · \d{4}\/\d{4}$/, '')), giorno = iso => esc(lezFmt(iso, { weekday: 'short', day: 'numeric', month: 'long' }));
@@ -4271,8 +4288,12 @@ const NOTA = (function () {
       parte('Già fissati', 'Restano qui finché la segreteria non li segna come effettuati.', con.map(x => { const q = x.recupero; return '<li class="lz-r">' + lezData(q.data) + '<div class="lz-c"><h3>' + nome(x) + '</h3><p>' + (q.inizio ? lezOrario(q) + (q.aula ? ' · ' + esc(q.aula) : '') : 'Orario e aula da definire') + '</p>' + persa(x) + (q.data < r.oggi ? '<p class="lz-tags">' + lezTag('Data passata: da confermare', 'giallo') + '</p>' : '') + '</div></li>'; }), 'Nessun recupero fissato.');
   }
   app.addEventListener('click', ev => {
-    const b = ev.target.closest('[data-lez]'); if (!b || !SESS || !LEZ || LEZ.busy) return;
+    const b = ev.target.closest('[data-lez]'); if (!b || !SESS || !LEZ) return;
     const L = LEZ, id = b.dataset.id || '', cosa = b.dataset.lez;
+    if (cosa === 'assegno') { const l = L.r && L.r.lezioni[+id]; if (l) apriLezione(l); return; }
+    if (cosa === 'cartella') { const l = L.scegli; if (l) { lzrScrivi(l, id); L.scegli = null; apriCartella(l, id); } return; }
+    if (cosa === 'cartella-no') { L.scegli = null; render(); return; }
+    if (L.busy) return;
     if (cosa === 'chiedi' || cosa === 'no') { L.conf = cosa === 'no' ? '' : id; render(); return; }
     if (cosa === 'allievo') { L.allievo = id; L.mese = ''; L.r = null; L.conf = ''; loadLez(); return; }
     if (cosa === 'mese') { L.mese = id; L.conf = ''; loadLez(); return; }
@@ -4288,6 +4309,196 @@ const NOTA = (function () {
     });
   });
 
+  /* ---------- scrittura di assegni e note: bozza automatica, foglio unico, arrivo dal calendario ---------- */
+  /* Ogni bozza resta su questo dispositivo, separata per utente e gruppo, finché non si pubblica o si elimina. */
+  const BZ_GIORNI = 30, VOCI_MAX = 20, VOCE_MAX = 300;
+  const bzKey = () => 'dfa-bozze-' + (SESS && SESS.user ? SESS.user.id : '');
+  function bzLeggi() {
+    try {
+      const b = JSON.parse(localStorage.getItem(bzKey()) || '{}') || {};
+      Object.keys(b).forEach(g => { if (!(Date.now() - b[g].at < BZ_GIORNI * 86400000)) delete b[g]; });
+      return b;
+    } catch (e) { return {}; }
+  }
+  const bzDi = gid => bzLeggi()[gid] || null;
+  const assPieno = f => !!(f && (f.testo.trim() || f.titolo.trim() || f.link.some(l => l.t.trim() || l.u.trim())));
+  const notaPiena = f => !!(f && f.testo.trim());
+  function bzSalva() {
+    if (!SESS || !ASS || !ASS.gid) return;
+    try {
+      const b = bzLeggi(), x = {};
+      if (assPieno(ASS.form)) x.ass = ASS.form;
+      if (notaPiena(ASS.nform)) x.nota = ASS.nform;
+      if (x.ass || x.nota) { x.at = Date.now(); b[ASS.gid] = x; } else delete b[ASS.gid];
+      if (Object.keys(b).length) localStorage.setItem(bzKey(), JSON.stringify(b)); else localStorage.removeItem(bzKey());
+      ASS.bzErr = false;
+    } catch (e) { ASS.bzErr = true; }
+  }
+  /* Tolta solo la parte pubblicata, nel gruppo in cui è stata scritta: l'utente nel frattempo può essere altrove. */
+  function bzTogli(gid, parte) {
+    try { const b = bzLeggi(); if (!b[gid]) return; delete b[gid][parte]; if (!b[gid].ass && !b[gid].nota) delete b[gid]; if (Object.keys(b).length) localStorage.setItem(bzKey(), JSON.stringify(b)); else localStorage.removeItem(bzKey()); } catch (e) { }
+  }
+  /* Uscendo le bozze si eliminano, ma prima si avvisa. */
+  let ESCI_OK = false;
+  function esciConBozze() {
+    const n = Object.keys(bzLeggi()).length;
+    if (n && !ESCI_OK) { ESCI_OK = true; setTimeout(() => { ESCI_OK = false; }, 8000); toast((n === 1 ? 'Hai una bozza non pubblicata.' : 'Hai ' + n + ' bozze non pubblicate.') + ' Premi di nuovo «Esci» per eliminarle.'); return false; }
+    try { localStorage.removeItem(bzKey()); } catch (e) { }
+    ESCI_OK = false; return true;
+  }
+
+  /* Aggiornamenti in arrivo mentre si scrive: si aspetta una pausa, poi cursore e testo tornano dov'erano. */
+  let SCR_AT = 0, SCR_T = null;
+  const SCR_FORM = '[data-form="assegno"],[data-form="nota"]';
+  const campoScritto = () => { const a = document.activeElement; return a && a.name && a.closest && a.closest(SCR_FORM) ? a : null; };
+  ['click', 'submit', 'change'].forEach(t => document.addEventListener(t, () => { SCR_AT = 0; }, true));
+  function scriveOra() {
+    if (!SESS || route.v !== 'materiali' || pwOpen || Date.now() - SCR_AT > 1500 || !campoScritto()) return false;
+    clearTimeout(SCR_T); SCR_T = setTimeout(render, 600); return true;
+  }
+  function fuocoPrendi() {
+    const a = campoScritto(); if (!a) return null;
+    const f = a.closest('form'), r = { form: f.dataset.form, nome: a.name, i: $$('[name="' + a.name + '"]', f).indexOf(a), s: null, e: null };
+    try { r.s = a.selectionStart; r.e = a.selectionEnd; } catch (e) { }
+    return r;
+  }
+  function fuocoRimetti(r) {
+    $$('textarea[data-cresce]').forEach(cresci);
+    const f = r && $('[data-form="' + r.form + '"]'), a = f && $$('[name="' + r.nome + '"]', f)[r.i];
+    if (!a) return;
+    a.focus({ preventScroll: true });
+    if (r.s != null) try { a.setSelectionRange(r.s, r.e); } catch (e) { }
+  }
+  function cresci(t) {
+    const y = window.scrollY; t.style.height = 'auto'; t.style.height = (t.scrollHeight + t.offsetHeight - t.clientHeight) + 'px';
+    if (window.scrollY !== y) window.scrollTo(0, y);
+  }
+  app.addEventListener('input', ev => {
+    const t = ev.target, f = t && t.closest && t.closest(SCR_FORM); if (!f || !ASS) return;
+    SCR_AT = Date.now();
+    if (f.dataset.form === 'assegno') leggiAssForm(f); else leggiNotaForm(f);
+    if (t.dataset.cresce) cresci(t);
+    bzSalva();
+    const c = $('.as-conta', f), s = $('.as-bozza', f);
+    if (c) c.innerHTML = contaVoci(ASS.form);
+    if (s) s.textContent = bzStato(f.dataset.form === 'assegno' ? assPieno(ASS.form) : notaPiena(ASS.nform));
+  });
+
+  /* ---------- foglio dell'assegno: una riga, una voce ---------- */
+  const righeDi = f => f.testo.split('\n').map(x => x.replace(/^\s*[-•*]\s+/, '').trim()).filter(Boolean);
+  function problemaVoci(f) {
+    const r = righeDi(f), i = r.findIndex(x => x.length > VOCE_MAX);
+    if (i >= 0) return 'La voce ' + (i + 1) + ' è troppo lunga: ' + r[i].length + ' caratteri su ' + VOCE_MAX + '. Vai a capo per dividerla.';
+    return r.length > VOCI_MAX ? 'Le voci sono ' + r.length + ': il massimo è ' + VOCI_MAX + '.' : '';
+  }
+  function contaVoci(f) {
+    const n = righeDi(f).length, p = problemaVoci(f);
+    return p ? '<strong>' + esc(p) + '</strong>' : n === 0 ? 'Vai a capo per ogni nuova voce.' : n === 1 ? '1 voce. Vai a capo per aggiungerne un’altra.' : n + ' voci';
+  }
+  const bzStato = pieno => !pieno ? '' : ASS.bzErr ? 'Questo browser non conserva la bozza: pubblica prima di uscire.' : 'Bozza salvata su questo dispositivo';
+  const nuovoAss = data => ({ id: '', data: data || oggiISO(), titolo: '', testo: '', link: [{ t: '', u: '' }], solo: false, dest: [] });
+  function assFormHTML(f) {
+    const ro = ASS.save ? ' readonly' : '';
+    return '<form class="u-edit" data-form="assegno" autocomplete="off"><h3 class="area-title">' + (f.id ? 'Modifica assegno' : 'Nuovo assegno') + '</h3>' +
+      (ASS.ripresa ? '<p class="alert ok" role="status">Bozza ritrovata: puoi continuare da dove eri rimasto.</p>' : '') +
+      '<label class="fld as-foglio"><span>Cosa fare</span><textarea name="testo" rows="7" data-cresce="1" placeholder="Scala di Do maggiore, mani separate, 5 volte&#10;Studio n. 4, prima pagina"' + ro + '>' + esc(f.testo) + '</textarea></label>' +
+      '<p class="note as-conta" aria-live="polite">' + contaVoci(f) + '</p>' +
+      '<div class="nu-grid">' + fld('Data della lezione', '<input type="date" name="data" value="' + esc(f.data) + '" required' + ro + '>') + fld('Titolo (facoltativo)', '<input name="titolo" value="' + esc(f.titolo) + '" maxlength="120" placeholder="Es. Studio per giovedì"' + ro + '>') + '</div>' +
+      '<fieldset class="chk-set"><legend>Link (video, basi, spartiti online…)</legend><div class="as-rows">' +
+      f.link.map((l, i) => '<div class="as-row"><input name="lt" data-i="' + i + '" value="' + esc(l.t) + '" maxlength="100" placeholder="Descrizione (es. Video della lezione)" aria-label="Descrizione link ' + (i + 1) + '"' + ro + '><input name="lu" data-i="' + i + '" value="' + esc(l.u) + '" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://…" aria-label="Indirizzo link ' + (i + 1) + '"' + ro + '><button type="button" class="mini" data-act="as-rm" data-k="link" data-i="' + i + '" aria-label="Togli il link ' + (i + 1) + '">✕</button></div>').join('') +
+      '</div><button type="button" class="btn ghost sm" data-act="as-add" data-k="link">+ Aggiungi link</button></fieldset>' + chiHTML('a', f) +
+      // Pulsante normale e non di invio: il tasto Invio non deve mai pubblicare un assegno a metà.
+      '<div class="row"><button type="button" class="btn" data-act="as-pub"' + (ASS.save ? ' disabled' : '') + '>' + (ASS.save ? 'Salvo…' : f.id ? 'Salva le modifiche' : 'Pubblica l\'assegno') + '</button>' + annullaHTML('as-cancel', assPieno(f), ASS.save) + '<span class="note as-bozza" role="status">' + bzStato(assPieno(f)) + '</span></div></form>';
+  }
+  const annullaHTML = (act, pieno, fermo) => '<button type="button" class="btn ' + (pieno && ASS.butta === act ? 'bad' : 'ghost') + '" data-act="' + act + '"' + (fermo ? ' disabled' : '') + '>' + (pieno && ASS.butta === act ? 'Conferma: elimina il testo' : 'Annulla') + '</button>';
+  /* Annulla su un foglio scritto chiede conferma. Restituisce true quando si può chiudere. */
+  function annullaOk(act, pieno) { if (pieno && ASS.butta !== act) { ASS.butta = act; render(); return false; } ASS.butta = null; ASS.ripresa = false; return true; }
+  function leggiAssForm(form) {
+    const f = ASS && ASS.form; if (!form || !f) return;
+    f.data = form.elements.data.value; f.titolo = form.elements.titolo.value; f.testo = form.elements.testo.value;
+    const lt = $$('input[name="lt"]', form), lu = $$('input[name="lu"]', form);
+    f.link = lu.map((u, i) => ({ t: lt[i] ? lt[i].value : '', u: u.value }));
+    leggiChi(form, 'a', f);
+  }
+  function pubblicaAssegno(form) {
+    if (!ASS || ASS.save || !form) return;
+    if (form.reportValidity && !form.reportValidity()) return;
+    leggiAssForm(form); bzSalva();
+    const f = ASS.form, gid = ASS.gid, uid = SESS.user.id;
+    ASS.err = f.solo && !f.dest.length ? 'Scegli almeno un allievo, oppure «Tutta la classe».' : !assPieno(f) ? 'Scrivi almeno un compito o un link.' : problemaVoci(f);
+    if (ASS.err) { render(); toast(ASS.err); return; }
+    const dati = { id: f.id, data: f.data, titolo: f.titolo.trim(), voci: righeDi(f), link: f.link.filter(l => l.u.trim() || l.t.trim()).map(l => ({ t: l.t.trim(), u: /^https?:\/\//i.test(l.u.trim()) || !l.u.trim() ? l.u.trim() : 'https://' + l.u.trim() })), destinatari: f.solo ? f.dest : [] };
+    ASS.save = true; render();
+    tcall('salvaAssegno', gid, dati).then(() => {
+      if (!SESS || SESS.user.id !== uid) return;
+      bzTogli(gid, 'ass'); toast(f.id ? 'Assegno aggiornato.' : 'Assegno pubblicato: gli allievi lo vedono subito.');
+      if (DALEZ && DALEZ.gid === gid) DALEZ.fatto = true;
+      if (ASS && ASS.gid === gid) { ASS.form = null; ASS.save = false; ASS.ripresa = false; if (MAT && MAT.gid === gid) loadAss(); }
+    }).catch(e => { if (ASS && ASS.gid === gid) { ASS.save = false; ASS.err = e.message; render(); } toast('Assegno non pubblicato: ' + e.message); });
+  }
+  /* Dopo il caricamento del gruppo: prima la bozza in sospeso, poi l'assegno chiesto dal calendario. */
+  function riprendiAss(gid) {
+    if (!ASS.scrive) return;
+    const b = bzDi(gid), da = DALEZ && DALEZ.gid === gid && DALEZ.apri ? DALEZ : null;
+    if (b && b.ass && !ASS.form) {
+      ASS.form = b.ass; ASS.ripresa = true;
+      if (b.ass.id && !ASS.list.some(a => a.id === b.ass.id)) ASS.form.id = ''; // l'assegno che si modificava non c'è più
+    }
+    if (b && b.nota && !ASS.nform) { ASS.nform = b.nota; if (b.nota.id && !(ASS.note || []).some(n => n.id === b.nota.id)) ASS.nform.id = ''; }
+    if (!da) return;
+    da.apri = false;
+    // In una cartella con più allievi l'assegno di una lezione individuale va solo a quell'allievo.
+    const mio = ASS.allievi.filter(a => paroleDi(a.nome) === paroleDi(da.l.allievo));
+    da.solo = ASS.allievi.length > 1 && mio.length === 1 ? mio[0].id : '';
+    da.gia = ASS.list.some(a => isoDi(a.data) === da.l.data && (!(a.destinatari || []).length || mio.some(m => a.destinatari.indexOf(m.id) >= 0)));
+    if (!ASS.form && !da.gia) { ASS.form = assDaLezione(da); da.fuoco = true; }
+  }
+  function assDaLezione(da) { const f = nuovoAss(da && da.l.data); if (da && da.solo) { f.solo = true; f.dest = [da.solo]; } return f; }
+
+  /* ---------- dalla lezione del calendario alla cartella dell'allievo ---------- */
+  let DALEZ = null, DALEZ_VAI = false; // { l, gid, apri, solo, gia, fatto, fuoco }
+  const pulito = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\b\d{4}\/\d{4}\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
+  const paroleDi = s => pulito(s).split(' ').sort().join(' '); // «Rossi Anna» e «Anna Rossi» sono la stessa persona
+  const lzrKey = () => 'dfa-lezgruppi-' + SESS.user.id;
+  const lzrVoce = l => paroleDi(l.allievo) + '|' + pulito(l.corso);
+  function lzrLeggi() { try { return JSON.parse(localStorage.getItem(lzrKey()) || '{}') || {}; } catch (e) { return {}; } }
+  function lzrScrivi(l, gid) { try { const m = lzrLeggi(); if (gid) m[lzrVoce(l)] = gid; else delete m[lzrVoce(l)]; localStorage.setItem(lzrKey(), JSON.stringify(m)); } catch (e) { } }
+  /* Cartelle con lo stesso nome della lezione; con più strumenti decide il corso. Mai una somiglianza parziale. */
+  function cartelleDi(l) {
+    const chi = paroleDi(l.allievo), corso = pulito(l.corso);
+    const pari = PORTAL.grp.filter(g => paroleDi(g.nome) === chi || paroleDi(g.nome.replace(/ \(\d+\)$/, '').split(' - ')[0]) === chi);
+    const esatte = pari.length > 1 && corso ? pari.filter(g => pulito(g.nome.replace(/ \(\d+\)$/, '').split(' - ').slice(1).join(' ')) === corso) : pari;
+    return esatte.length ? esatte : pari;
+  }
+  function apriLezione(l) {
+    if (!PORTAL || !PORTAL.grp) { toast('Sto caricando i tuoi corsi: riprova tra un momento.'); return; }
+    if (!PORTAL.grp.length) { toast('Non hai ancora corsi assegnati nella Didattica: scrivi alla segreteria.'); return; }
+    const noto = lzrLeggi()[lzrVoce(l)], trovate = cartelleDi(l);
+    if (noto && PORTAL.grp.some(g => g.id === noto)) apriCartella(l, noto);
+    else if (trovate.length === 1) apriCartella(l, trovate[0].id);
+    else { LEZ.scegli = l; render(); window.scrollTo({ top: 0 }); }
+  }
+  function apriCartella(l, gid) {
+    MAT = MAT || { gid: '', cart: null, busy: false, err: '', msg: '', del: null };
+    if (MAT.gid !== gid) { MAT.gid = gid; MAT.cart = null; ASS = null; }
+    DALEZ = { l: l, gid: gid, apri: true }; DALEZ_VAI = true;
+    go('materiali');
+  }
+  function scegliCartellaHTML(l) {
+    const parole = pulito(l.allievo).split(' '), punti = g => { const n = ' ' + pulito(g.nome) + ' '; return parole.filter(p => p.length > 2 && n.indexOf(' ' + p + ' ') >= 0).length; };
+    const lista = PORTAL.grp.map(g => ({ g: g, p: punti(g) })).sort((a, b) => b.p - a.p || a.g.nome.localeCompare(b.g.nome, 'it'));
+    return lezTesta('Scegli la cartella', '') + '<section class="card"><p>Dove vuoi scrivere l’assegno per la lezione di <strong>' + esc(lezChiamata(l)) + '</strong>? La scelta resta memorizzata su questo dispositivo.</p><ul class="lz-cart">' +
+      lista.map(x => '<li><button type="button" data-lez="cartella" data-id="' + esc(x.g.id) + '"><strong>' + esc(x.g.nome) + '</strong><small>' + esc(x.g.area || AREA_VUOTA) + '</small></button></li>').join('') +
+      '</ul><p class="note">Se manca la cartella dell’allievo, chiedila alla segreteria.</p><div class="row"><button type="button" class="btn ghost" data-lez="cartella-no">Torna al calendario</button></div></section>';
+  }
+  const lezChiamata = l => String(l.allievo).replace(/ · \d{4}\/\d{4}$/, '');
+  const daLezione = () => route.v === 'materiali' && DALEZ && MAT && DALEZ.gid === MAT.gid ? DALEZ : null;
+  function daLezioneHTML() {
+    const d = daLezione(); if (!d) return '';
+    const testo = d.fatto ? 'Assegno pubblicato.' : d.gia ? 'C’è già un assegno con la data di questa lezione.' : ASS && ASS.form && ASS.form.data !== d.l.data ? 'Attenzione: il foglio aperto ha la data di un’altra lezione.' : '';
+    return '<section class="lz-da" role="status"><div><strong>Lezione di ' + esc(lezChiamata(d.l)) + '</strong><span>' + esc(lezMaiu(lezGiorno(d.l.data))) + ', ' + lezOrario(d.l) + (d.l.corso ? ' · ' + esc(d.l.corso) : '') + '</span>' + (testo ? '<span><b>' + testo + '</b></span>' : '') + '</div><div class="row">' +
+      go_('lezioni') + ' class="btn' + (d.fatto ? '' : ' ghost') + '">Torna alle lezioni</a><button type="button" class="as-link" data-act="dl-cambia">Cambia cartella</button></div></section>';
+  }
   function portalHome() {
     if (!isSeg()) {
       const doc = SESS.user.ruolo === 'docente';
@@ -4503,7 +4714,6 @@ const NOTA = (function () {
   /* la data della lezione può arrivare come 2026-11-26 oppure come data completa del foglio (es. «Thu Nov 26 2026 00:00:00 GMT+0100»): la riportiamo sempre ad AAAA-MM-GG */
   const isoDi = v => { const t = String(v || ''); if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t; const d = new Date(t); if (!t || isNaN(d)) return t; return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const dataIt = v => { const iso = isoDi(v); const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return iso || ''; const d = new Date(+m[1], +m[2] - 1, +m[3]); return d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
-  const nuovoAss = () => ({ id: '', data: oggiISO(), titolo: '', voci: ['', ''], link: [{ t: '', u: '' }], solo: false, dest: [] });
   /* «A chi»: tutta la classe oppure allievi scelti */
   function chiHTML(pre, f) {
     const al = (ASS && ASS.allievi) || [];
@@ -4517,20 +4727,9 @@ const NOTA = (function () {
     if (!MAT || !MAT.gid) return;
     const gid = MAT.gid;
     const st = ASS && ASS.gid === gid;
-    ASS = { gid: gid, list: st ? ASS.list : null, note: st ? ASS.note : undefined, allievi: st ? ASS.allievi : [], busy: true, err: '', form: st ? ASS.form : null, nform: st ? ASS.nform : null, del: null, ndel: null, save: false, nsave: false, aperti: (ASS && ASS.aperti) || 0, naperte: (ASS && ASS.naperte) || 0 };
-    tcall('elencoAssegni', gid).then(r => { if (!ASS || ASS.gid !== gid) return; ASS.list = r.assegni; ASS.scrive = r.puoScrivere; ASS.note = r.note; ASS.allievi = r.allievi || []; dcMetti(gid, r); if (PEND_NEW === gid) { PEND_NEW = null; if (r.puoScrivere && !ASS.form) ASS.form = nuovoAss(); } })
-      .catch(e => { if (ASS) ASS.err = e.message; }).then(() => { if (ASS && ASS.gid === gid) { ASS.busy = false; if (route.v === 'materiali') render(); } });
-  }
-  function assFormHTML(f) {
-    return '<form class="u-edit" data-form="assegno" autocomplete="off"><h3 class="area-title">' + (f.id ? 'Modifica assegno' : 'Nuovo assegno') + '</h3>' +
-      '<div class="nu-grid">' + fld('Data della lezione', '<input type="date" name="data" value="' + esc(f.data) + '" required>') + fld('Titolo (facoltativo)', '<input name="titolo" value="' + esc(f.titolo) + '" maxlength="120" placeholder="Es. Studio per giovedì">') + '</div>' +
-      '<fieldset class="chk-set"><legend>Cosa fare (una voce per riga dell\'elenco)</legend><div class="as-rows">' +
-      f.voci.map((v, i) => '<div class="as-row"><span aria-hidden="true">•</span><input name="voce" data-i="' + i + '" value="' + esc(v) + '" maxlength="300" aria-label="Voce ' + (i + 1) + '" placeholder="Es. Scala di Do maggiore, mani separate, 5 volte"><button type="button" class="mini" data-act="as-rm" data-k="voci" data-i="' + i + '" aria-label="Togli la voce ' + (i + 1) + '">✕</button></div>').join('') +
-      '</div><button type="button" class="btn ghost sm" data-act="as-add" data-k="voci">+ Aggiungi voce</button></fieldset>' +
-      '<fieldset class="chk-set"><legend>Link (video, basi, spartiti online…)</legend><div class="as-rows">' +
-      f.link.map((l, i) => '<div class="as-row"><input name="lt" data-i="' + i + '" value="' + esc(l.t) + '" maxlength="100" placeholder="Descrizione (es. Video della lezione)" aria-label="Descrizione link ' + (i + 1) + '"><input name="lu" data-i="' + i + '" value="' + esc(l.u) + '" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://…" aria-label="Indirizzo link ' + (i + 1) + '"><button type="button" class="mini" data-act="as-rm" data-k="link" data-i="' + i + '" aria-label="Togli il link ' + (i + 1) + '">✕</button></div>').join('') +
-      '</div><button type="button" class="btn ghost sm" data-act="as-add" data-k="link">+ Aggiungi link</button></fieldset>' + chiHTML('a', f) +
-      '<div class="row"><button class="btn" type="submit" ' + (ASS.save ? 'disabled' : '') + '>' + (ASS.save ? 'Salvo…' : (f.id ? 'Salva le modifiche' : 'Pubblica l\'assegno')) + '</button><button type="button" class="btn ghost" data-act="as-cancel">Annulla</button></div></form>';
+    ASS = { gid: gid, list: st ? ASS.list : null, note: st ? ASS.note : undefined, allievi: st ? ASS.allievi : [], busy: true, err: '', form: st ? ASS.form : null, nform: st ? ASS.nform : null, del: null, ndel: null, save: false, nsave: false, aperti: (ASS && ASS.aperti) || 0, naperte: (ASS && ASS.naperte) || 0, ripresa: st && ASS.ripresa };
+    tcall('elencoAssegni', gid).then(r => { if (!ASS || ASS.gid !== gid) return; ASS.list = r.assegni; ASS.scrive = r.puoScrivere; ASS.note = r.note; ASS.allievi = r.allievi || []; dcMetti(gid, r); if (PEND_NEW === gid) { PEND_NEW = null; if (r.puoScrivere && !ASS.form && !bzDi(gid)) ASS.form = nuovoAss(); } riprendiAss(gid); })
+      .catch(e => { if (ASS) ASS.err = e.message; }).then(() => { if (ASS && ASS.gid === gid) { ASS.busy = false; if (route.v === 'materiali') { render(); if (DALEZ && DALEZ.fuoco) { DALEZ.fuoco = false; const t = $('[data-form="assegno"] textarea'); if (t && window.innerWidth > 800) t.focus(); else if (t && !campoScritto()) $('.lz-da').scrollIntoView({ block: 'start' }); } } } });
   }
   function assegniHTML() {
     if (!ASS || ASS.gid !== MAT.gid) return '';
@@ -4557,20 +4756,12 @@ const NOTA = (function () {
     if (ASS.list.length > max) h += '<div class="row"><button type="button" class="btn ghost sm" data-act="as-more">Mostra tutti gli assegni (' + ASS.list.length + ')</button></div>';
     return h + '</section>';
   }
-  function leggiAssForm(form) {
-    const f = ASS.form; if (!form || !f) return;
-    f.data = form.elements.data.value; f.titolo = form.elements.titolo.value;
-    f.voci = $$('input[name="voce"]', form).map(i => i.value);
-    const lt = $$('input[name="lt"]', form), lu = $$('input[name="lu"]', form);
-    f.link = lu.map((u, i) => ({ t: lt[i] ? lt[i].value : '', u: u.value }));
-    leggiChi(form, 'a', f);
-  }
   /* ---------- note del docente ---------- */
   const nuovaNota = () => ({ id: '', testo: '', solo: false, dest: [] });
   function notaFormHTML(f) {
     return '<form class="u-edit" data-form="nota" autocomplete="off"><h3 class="area-title">' + (f.id ? 'Modifica nota' : 'Nuova nota') + '</h3>' +
-      fld('Testo della nota', '<textarea name="testo" rows="4" maxlength="2000" placeholder="Es. Ottimo lavoro oggi! Per la prossima volta ripassate le figure di valore." required>' + esc(f.testo) + '</textarea>') + chiHTML('n', f) +
-      '<div class="row"><button class="btn" type="submit" ' + (ASS.nsave ? 'disabled' : '') + '>' + (ASS.nsave ? 'Salvo…' : (f.id ? 'Salva le modifiche' : 'Invia la nota')) + '</button><button type="button" class="btn ghost" data-act="nt-cancel">Annulla</button></div></form>';
+      '<div class="as-foglio">' + fld('Testo della nota', '<textarea name="testo" rows="5" maxlength="2000" data-cresce="1" placeholder="Es. Ottimo lavoro oggi! Per la prossima volta ripassate le figure di valore." required' + (ASS.nsave ? ' readonly' : '') + '>' + esc(f.testo) + '</textarea>') + '</div>' + chiHTML('n', f) +
+      '<div class="row"><button class="btn" type="submit" ' + (ASS.nsave ? 'disabled' : '') + '>' + (ASS.nsave ? 'Salvo…' : (f.id ? 'Salva le modifiche' : 'Invia la nota')) + '</button>' + annullaHTML('nt-cancel', notaPiena(f), ASS.nsave) + '<span class="note as-bozza" role="status">' + bzStato(notaPiena(f)) + '</span></div></form>';
   }
   function leggiNotaForm(form) { const f = ASS.nform; if (!form || !f) return; f.testo = form.elements.testo.value; leggiChi(form, 'n', f); }
   function noteHTML() {
@@ -4598,7 +4789,7 @@ const NOTA = (function () {
   function materialiView() {
     const v = materialiBase();
     if (!(MAT && MAT.gid && PORTAL && PORTAL.grp && PORTAL.grp.length)) return v;
-    const gc = PORTAL.grp.filter(x => x.id === MAT.gid)[0], extra = assegniHTML() + noteHTML();
+    const gc = PORTAL.grp.filter(x => x.id === MAT.gid)[0], extra = daLezioneHTML() + assegniHTML() + noteHTML();
     if (gc) { const i = v.indexOf('<section class="card">'); if (i >= 0) return v.slice(0, i) + extra + v.slice(i); } // prima assegni e note, poi i file
     return v + extra;
   }
@@ -4734,6 +4925,8 @@ const NOTA = (function () {
   /* ---------- disegno della pagina ---------- */
   let pwOpen = false;
   function render() {
+    if (scriveOra()) return;
+    const fuoco = fuocoPrendi();
     document.body.classList.toggle('kids', !!(SESS && SEZ && SEZ.id === 'kids' && !isPortal()));
     if (!SESS) { app.innerHTML = loginView(); return; }
     if (SESS.user.cambio || pwOpen) { app.innerHTML = pwView(!!SESS.user.cambio); return; }
@@ -4756,6 +4949,7 @@ const NOTA = (function () {
     app.innerHTML = '<div class="top"><div class="top-in"><a class="brand" href="#portal" data-go="portal" aria-label="Domus Form Academy, torna all\'inizio">' + brandHTML() + '</a><div class="top-r">' + modeSw + msgTopBtn() + '<span class="who"><strong>' + esc(u.nome) + '</strong><small>' + esc(RUOLI[u.ruolo]) + '</small></span><button type="button" class="btn ghost sm" data-act="pw-open">Password</button><button type="button" class="btn ghost sm" data-act="logout">Esci</button><button type="button" class="btn ghost idx-btn" data-act="idx" aria-expanded="' + document.body.classList.contains('idx-open') + '">' + (isPortal() ? 'Menu' : 'Capitoli') + '</button></div></div>' + percorsoHTML() + '</div><div class="shell">' + side + '<main id="main" tabindex="-1">' + main + '</main></div>';
     if (route.v === 'gloss' && !isPortal()) wireGloss();
     storiaSegna();
+    fuocoRimetti(fuoco);
     loadMedia();
   }
   function wireGloss() {
@@ -4777,11 +4971,12 @@ const NOTA = (function () {
     if (PORTAL_ROUTES.indexOf(h) >= 0 && (h === 'portal' || h === 'materiali' || isSeg() || (h === 'p-progressi' && isStaff()) || (h === 'messaggi' && !isSeg()) || (h === 'presenze' && isStaff()) || ((h === 'didattica' || h === 'lezioni') && !isSeg()))) {
       editing = false; dirty = false; route = { v: h, i: 0, tab: 'teoria' };
       if (adm) { adm.cred = null; adm.editId = null; adm.confirm = null; adm.gEdit = null; adm.gMsg = ''; adm.q = ''; adm.nuOpen = false; }
+      if (!DALEZ_VAI) DALEZ = null; DALEZ_VAI = false;
       document.body.classList.remove('idx-open'); window.scrollTo({ top: 0 });
       const caricato = PORTAL && PORTAL.secs && (!isSeg() || adm.users);
       if (h === 'messaggi') msgCarica();
       if (h === 'presenze') { prsStato().msg = ''; PRS.ap = null; loadPrsDoc(true); }
-      if (h === 'lezioni') { lezStato().conf = ''; if (!caricato) loadPortal(); loadLez(); } else if (h === 'portal' || h === 'didattica' || !caricato) loadPortal(); else if (h === 'materiali') initMat(); else if (h === 'p-progressi') { render(); loadDashProg(); } else render();
+      if (h === 'lezioni') { lezStato().conf = ''; LEZ.scegli = null; if (!caricato) loadPortal(); loadLez(); } else if (h === 'portal' || h === 'didattica' || !caricato) loadPortal(); else if (h === 'materiali') initMat(); else if (h === 'p-progressi') { render(); loadDashProg(); } else render();
       return;
     }
     if (!DATA) return;
@@ -4818,7 +5013,7 @@ const NOTA = (function () {
     const ch = DATA && DATA.capitoli[route.i];
     switch (act) {
       case 'showpw': { const on = el.checked; $$('input[type="password"],input[data-pw="1"]', el.closest('form')).forEach(i => { i.type = on ? 'text' : 'password'; i.dataset.pw = '1'; }); return; }
-      case 'logout': expire('Sei uscito. A presto!'); pwOpen = false; lastPwd = ''; return;
+      case 'logout': if (!esciConBozze()) return; expire('Sei uscito. A presto!'); pwOpen = false; lastPwd = ''; return;
       case 'push-on': pushAttiva(); return;
       case 'prs-week': { const P = prsStato(); P.sett = el.dataset.d || ''; P.msg = ''; loadPrsDoc(true); return; }
       case 'prs-open': if (el.dataset.d) { prsStato().msg = ''; prsApri(el.dataset.id, el.dataset.d); } return;
@@ -4880,15 +5075,17 @@ const NOTA = (function () {
       case 'mat-open': MAT.msg = ''; loadMat(el.dataset.id); return;
       case 'mat-go': go('materiali'); MAT = MAT || {}; MAT.gid = el.dataset.id; return;
       case 'mat-dl': dlMat(el.dataset.id); return;
-      case 'as-new': ASS.form = nuovoAss(); ASS.del = null; render(); return;
+      case 'as-new': ASS.form = assDaLezione(daLezione()); ASS.del = null; ASS.butta = null; render(); { const t = $('[data-form="assegno"] textarea'); if (t) t.focus(); } return;
+      case 'as-pub': pubblicaAssegno(el.closest('form')); return;
+      case 'dl-cambia': { const l = DALEZ && DALEZ.l; if (!l) return; lzrScrivi(l, ''); go('lezioni'); LEZ.scegli = l; render(); return; }
       case 'dc-more': DCMAX += 12; render(); return;
       case 'dc-new': PEND_NEW = el.dataset.id; MAT = MAT || { gid: '', cart: null, busy: false, err: '', msg: '', del: null }; if (MAT.gid !== el.dataset.id) { MAT.gid = el.dataset.id; MAT.cart = null; ASS = null; } go('materiali'); return;
       case 'cl-open': MAT = MAT || { gid: '', cart: null, busy: false, err: '', msg: '', del: null }; if (MAT.gid !== el.dataset.id) { MAT.gid = el.dataset.id; MAT.cart = null; ASS = null; } go('materiali'); return;
       case 'solf-edit': adm.solfEdit = adm.solfEdit === el.dataset.id ? null : el.dataset.id; adm.solfMsg = ''; render(); return;
       case 'nt-new': ASS.nform = nuovaNota(); ASS.ndel = null; render(); { const t = $('[data-form="nota"] textarea'); if (t) t.focus(); } return;
-      case 'nt-cancel': ASS.nform = null; render(); return;
+      case 'nt-cancel': if (!annullaOk(act, notaPiena(ASS.nform))) return; ASS.nform = null; bzSalva(); render(); return;
       case 'nt-more': ASS.naperte = 1; render(); return;
-      case 'nt-edit': { const n = (ASS.note || []).filter(x => x.id === el.dataset.id)[0]; if (!n) return; ASS.nform = { id: n.id, testo: n.testo, solo: !!(n.destinatari && n.destinatari.length), dest: (n.destinatari || []).slice() }; render(); const fm = $('[data-form="nota"]'); if (fm) fm.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      case 'nt-edit': { const n = (ASS.note || []).filter(x => x.id === el.dataset.id)[0]; if (!n) return; if (notaPiena(ASS.nform)) { toast('Prima invia o annulla la nota che stai scrivendo.'); return; } ASS.nform = { id: n.id, testo: n.testo, solo: !!(n.destinatari && n.destinatari.length), dest: (n.destinatari || []).slice() }; render(); const fm = $('[data-form="nota"]'); if (fm) fm.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       case 'nt-del': {
         const id = el.dataset.id;
         if (ASS.ndel !== id) { ASS.ndel = id; render(); return; }
@@ -4919,11 +5116,11 @@ const NOTA = (function () {
         tcall('segnaNota', ASS.gid, id, true).catch(e => { n.letta = false; toast(e.message); render(); });
         return;
       }
-      case 'as-cancel': ASS.form = null; render(); return;
+      case 'as-cancel': if (!annullaOk(act, assPieno(ASS.form))) return; ASS.form = null; bzSalva(); render(); return;
       case 'as-more': ASS.aperti = 1; render(); return;
-      case 'as-add': { leggiAssForm(el.closest('form')); const k = el.dataset.k; if (k === 'voci' && ASS.form.voci.length < 20) ASS.form.voci.push(''); if (k === 'link' && ASS.form.link.length < 10) ASS.form.link.push({ t: '', u: '' }); render(); const ins = $$('input[name="' + (k === 'voci' ? 'voce' : 'lt') + '"]'); if (ins.length) ins[ins.length - 1].focus(); return; }
-      case 'as-rm': { leggiAssForm(el.closest('form')); ASS.form[el.dataset.k].splice(+el.dataset.i, 1); render(); return; }
-      case 'as-edit': { const a = ASS.list.filter(x => x.id === el.dataset.id)[0]; if (!a) return; ASS.form = { id: a.id, data: isoDi(a.data), titolo: a.titolo, voci: a.voci.length ? a.voci.slice() : [''], link: a.link.length ? a.link.map(l => ({ t: l.t, u: l.u })) : [{ t: '', u: '' }], solo: !!(a.destinatari && a.destinatari.length), dest: (a.destinatari || []).slice() }; render(); const fm = $('[data-form="assegno"]'); if (fm) fm.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      case 'as-add': { leggiAssForm(el.closest('form')); if (ASS.form.link.length < 10) ASS.form.link.push({ t: '', u: '' }); render(); const ins = $$('input[name="lt"]'); if (ins.length) ins[ins.length - 1].focus(); return; }
+      case 'as-rm': { leggiAssForm(el.closest('form')); ASS.form[el.dataset.k].splice(+el.dataset.i, 1); bzSalva(); render(); return; }
+      case 'as-edit': { const a = ASS.list.filter(x => x.id === el.dataset.id)[0]; if (!a) return; if (assPieno(ASS.form)) { toast('Prima pubblica o annulla l’assegno che stai scrivendo.'); return; } ASS.form = { id: a.id, data: isoDi(a.data), titolo: a.titolo, testo: a.voci.join('\n'), link: a.link.length ? a.link.map(l => ({ t: l.t, u: l.u })) : [{ t: '', u: '' }], solo: !!(a.destinatari && a.destinatari.length), dest: (a.destinatari || []).slice() }; render(); const fm = $('[data-form="assegno"]'); if (fm) fm.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       case 'as-del': {
         const id = el.dataset.id;
         if (ASS.del !== id) { ASS.del = id; render(); return; }
@@ -5167,18 +5364,11 @@ const NOTA = (function () {
       leggiNotaForm(form);
       const f = ASS.nform;
       if (f.solo && !f.dest.length) { ASS.err = 'Scegli almeno un allievo, oppure «Tutta la classe».'; render(); return; }
+      const gid = ASS.gid, qui = () => ASS && ASS.gid === gid;
       ASS.nsave = true; ASS.err = ''; render();
-      tcall('salvaNota', ASS.gid, { id: f.id, testo: f.testo.trim(), destinatari: f.solo ? f.dest : [] }).then(() => { ASS.nform = null; ASS.nsave = false; toast(f.id ? 'Nota aggiornata.' : 'Nota inviata.'); loadAss(); })
-        .catch(e => { ASS.nsave = false; ASS.err = e.message; render(); });
+      tcall('salvaNota', gid, { id: f.id, testo: f.testo.trim(), destinatari: f.solo ? f.dest : [] }).then(() => { bzTogli(gid, 'nota'); toast(f.id ? 'Nota aggiornata.' : 'Nota inviata.'); if (qui()) { ASS.nform = null; ASS.nsave = false; if (MAT && MAT.gid === gid) loadAss(); } })
+        .catch(e => { if (qui()) { ASS.nsave = false; ASS.err = e.message; render(); } toast('Nota non inviata: ' + e.message); });
     } else if (kind === 'assegno') {
-      if (ASS.save) return;
-      leggiAssForm(form);
-      const f = ASS.form;
-      if (f.solo && !f.dest.length) { ASS.err = 'Scegli almeno un allievo, oppure «Tutta la classe».'; render(); return; }
-      const dati = { id: f.id, data: f.data, titolo: f.titolo.trim(), voci: f.voci.map(v => v.trim()).filter(Boolean), link: f.link.filter(l => l.u.trim() || l.t.trim()).map(l => ({ t: l.t.trim(), u: /^https?:\/\//i.test(l.u.trim()) || !l.u.trim() ? l.u.trim() : 'https://' + l.u.trim() })), destinatari: f.solo ? f.dest : [] };
-      ASS.save = true; ASS.err = ''; render();
-      tcall('salvaAssegno', ASS.gid, dati).then(() => { ASS.form = null; ASS.save = false; toast(f.id ? 'Assegno aggiornato.' : 'Assegno pubblicato: gli allievi del gruppo lo vedono subito.'); loadAss(); })
-        .catch(e => { ASS.save = false; ASS.err = e.message; render(); });
     } else if (kind === 'recupero') {
       if (login.busy) return;
       const utente = fe.utente.value.trim(); if (!utente) return;
@@ -5227,7 +5417,7 @@ const NOTA = (function () {
 
   /* ---------- avvio ---------- */
   function startCourse() {
-    DATA = null; SEZ = null; PORTAL = null; MAT = null; adm = null; pg = null; LEZ = null; editing = false; dirty = false;
+    DATA = null; SEZ = null; PORTAL = null; MAT = null; adm = null; pg = null; LEZ = null; ASS = null; DALEZ = null; editing = false; dirty = false;
     route = { v: 'portal', i: 0, tab: 'teoria' };
     const v = VAI || leggiVai(); if (v) vaiA(v, true);
     loadPortal();
