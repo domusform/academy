@@ -4135,8 +4135,23 @@ const NOTA = (function () {
     (isDoc() ? tcall('lezioniDocente', L.giorno) : tcall('lezioniUtente', L.allievo, L.mese))
       .then(r => { if (mio()) { L.r = r; L.off = false; } })
       .catch(e => { if (mio()) { L.r = null; if (/Operazione non valida/.test(e.message)) L.off = true; else L.err = e.message; } })
-      .then(() => { if (mio()) { L.busy = false; if (lezVisibile()) render(); } });
+      .then(() => { if (mio()) { L.busy = false; L.letto = Date.now(); if (lezVisibile()) render(); } });
   }
+  /* Chi tiene aperte le lezioni, o torna su Academy, vede le novità senza premere Aggiorna. In silenzio: un errore non cambia la pagina. */
+  function lezRinfresca() {
+    const L = LEZ, libero = () => SESS && LEZ === L && !document.hidden && lezVisibile() && L.r && !L.busy && !L.conf && !L.scegli;
+    if (!L || !libero() || Date.now() - (L.letto || 0) < 25000) return;
+    const seq = L.seq; L.letto = Date.now();
+    (isDoc() ? tcall('lezioniDocente', L.giorno) : tcall('lezioniUtente', L.allievo, L.mese)).then(r => {
+      if (!libero() || L.seq !== seq) return;
+      const senzaOra = x => JSON.stringify(Object.assign({}, x, { aggiornato: '' })), nuovo = senzaOra(r) !== senzaOra(L.r);
+      L.r = r; if (!nuovo) return;
+      const aperte = !!document.querySelector('.lz-x[open]'); render();
+      const x = aperte && document.querySelector('.lz-x'); if (x) x.open = true;
+    }, () => { });
+  }
+  document.addEventListener('visibilitychange', lezRinfresca);
+  setInterval(lezRinfresca, 30000);
 
   /* ---------- date ---------- */
   const lezFmt = (iso, f) => { const d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? '' : d.toLocaleDateString('it-IT', Object.assign({ timeZone: 'UTC' }, f)); };
@@ -4269,10 +4284,13 @@ const NOTA = (function () {
     h += '<div class="lz-al" role="group" aria-label="Scegli cosa vedere">' + tab('', 'Calendario') + tab('recuperi', 'Recuperi da fare (' + r.recuperi.length + ')') + '</div>';
     if (L.vista === 'recuperi') return h + lezDocRecuperi(r) + lezPiede(r);
     const ora = r.oggi >= r.da && r.oggi <= r.a, freccia = (id, testo, d) => '<button type="button" class="lz-fr" data-lez="giorno" data-id="' + esc(id) + '" aria-label="' + testo + '"' + (L.busy ? ' disabled' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>';
-    h += '<section class="card"><div class="lz-mh"><h2>' + esc(lezFmt(r.da, { day: 'numeric', month: 'long' })) + ' – ' + esc(lezBreve(r.a)) + '</h2><div class="lz-nv">' + (ora ? '' : '<button type="button" class="btn ghost sm" data-lez="giorno" data-id="">Questa settimana</button>') + freccia(r.prima, 'Settimana precedente', 'M15 5l-7 7 7 7') + freccia(r.dopo, 'Settimana successiva', 'M9 5l7 7-7 7') + '</div></div><div class="lz-w">';
+    // I giorni già passati non servono al docente: la settimana in corso parte da oggi.
+    const inizio = ora ? r.oggi : r.da, periodo = inizio === r.a ? '' : esc(lezFmt(inizio, { day: 'numeric', month: 'long' })) + ' – ';
+    h += '<section class="card"><div class="lz-mh"><h2>' + periodo + esc(lezBreve(r.a)) + '</h2><div class="lz-nv">' + (ora ? '' : '<button type="button" class="btn ghost sm" data-lez="giorno" data-id="">Questa settimana</button>') + (r.da > r.oggi ? freccia(r.prima, 'Settimana precedente', 'M15 5l-7 7 7 7') : '') + freccia(r.dopo, 'Settimana successiva', 'M9 5l7 7-7 7') + '</div></div><div class="lz-w">';
     for (let i = 0; i < 7; i++) {
       const g = prsSomma(r.da, i), ls = r.lezioni.filter(l => l.data === g);
-      if (i === 6 && !ls.length) continue; // la domenica compare solo se c'è lezione
+      if (g < inizio) continue;
+      if (i === 6 && !ls.length && g !== r.oggi) continue; // la domenica compare solo se c'è lezione
       h += '<section class="lz-d' + (g === r.oggi ? ' oggi' : '') + (ls.length ? '' : ' vuoto') + '"><h3><small>' + esc(lezFmt(g, { weekday: 'long' })) + '</small><b>' + esc(lezFmt(g, { day: 'numeric' })) + '</b></h3>' +
         (ls.map(l => { const off = l.tipo === 'annullata'; return (off ? '<article class="lz-e off">' : '<button type="button" class="lz-e" data-lez="assegno" data-id="' + r.lezioni.indexOf(l) + '">') + '<strong>' + lezOrario(l) + '</strong><span>' + esc(String(l.allievo).replace(/ · \d{4}\/\d{4}$/, '')) + '</span><small>' + esc([l.corso, l.aula].filter(Boolean).join(' · ')) + '</small>' + (l.tipo === 'annullata' ? lezTag('Annullata', 'no') + (l.da ? '<small>' + lezMaiu(lezChi(l.da)) + '</small>' : '') : l.tipo === 'recupero' ? lezTag('Recupero', 'si') : l.tipo === 'prova' ? lezTag('Prova') : '') + (off ? '</article>' : '<small class="lz-vai">Assegno ›</small></button>'); }).join('') || '<p class="empty">Libero</p>') + '</section>';
     }
