@@ -1542,14 +1542,29 @@ const NOTA = (function () {
     m = m.replace(/^(Error|Exception):\s*/i, '');
     return m || 'Qualcosa non ha funzionato. Riprova.';
   }
+  /* Chiamate al motore. Se Google è occupato si riprova da soli, ma solo per leggere: ciò che scrive non si ripete mai. */
+  const LETTURE = new Set(['ping', 'login', 'ripristina', 'caricaPortale', 'caricaCorso', 'elencoSezioni', 'elencoGruppi', 'elencoAssegni', 'elencoMessaggi', 'elencoUtenze', 'compitiAllievo', 'contaMessaggi',
+    'novita', 'lezioniUtente', 'lezioniDocente', 'listaMateriali', 'leggiMedia', 'riepilogoProgressi', 'riepilogoPresenze', 'presenzeAllievo', 'presenzeDocente', 'infoNotifiche', 'statoNotifiche', 'earStato']);
+  function chiama(url, fn, args, volta) {
+    const legge = LETTURE.has(fn), n = volta || 0, via = Date.now(), ferma = legge && window.AbortController ? new AbortController() : null;
+    const t = ferma && setTimeout(() => ferma.abort(), 45000);
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }), redirect: 'follow', signal: ferma ? ferma.signal : undefined })
+      .then(r => r.text()).then(x => { clearTimeout(t); const j = JSON.parse(x); if (!j || typeof j !== 'object') throw new Error('vuota'); return { j: j }; })
+      .catch(() => {
+        clearTimeout(t);
+        // Attese diverse per ciascuno: se molti trovano occupato, non riprovano tutti nello stesso istante.
+        if (legge && fn !== 'novita' && n < 2 && Date.now() - via < 20000) return new Promise(ok => setTimeout(ok, (n ? 4000 : 1500) * (0.7 + Math.random() * 0.6))).then(() => ({ altra: chiama(url, fn, args, n + 1) }));
+        const e = new Error(navigator.onLine === false ? 'Connessione assente. Controlla la rete e riprova.' : legge ? 'Academy non risponde in questo momento. Riprova tra poco.' : 'Risposta non ricevuta. Prima di ripetere, ricarica la pagina e controlla se l’operazione è già riuscita.');
+        e.rete = true; throw e;
+      })
+      .then(x => { if (x.altra) return x.altra; if (!x.j.ok) throw new Error(cleanErr(new Error(x.j.e))); return x.j.r; });
+  }
   function api(fn) {
     const args = Array.prototype.slice.call(arguments, 1);
     if (!(window.google && google.script && google.script.run)) {
       const cfg = String(window.DFA_EXEC_URL || ''); const url = /^https:\/\/script\.google\.com\//.test(cfg) || /^https:\/\/script\.test\//.test(cfg) ? cfg : 'https://script.google.com/macros/s/AKfycbydv0K9dp-st9UFi2AfGNmdiKqtQl_le8_D4xjghuPO2alcsZ3DNenhBa4G4qGJu4_O/exec';
       if (!url) return Promise.reject(new Error('Servizio non raggiungibile da questa pagina.'));
-      return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }), redirect: 'follow' })
-        .then(r => r.json(), () => { throw new Error('Connessione non riuscita. Controlla la rete e riprova.'); })
-        .then(j => { if (!j || !j.ok) throw new Error(cleanErr(new Error(j && j.e))); return j.r; });
+      return chiama(url, fn, args);
     }
     return new Promise((ok, ko) => {
       try {
@@ -3822,13 +3837,13 @@ const NOTA = (function () {
     } catch (e) { }
   }
   /* controllo leggero ogni minuto: numero dei non letti */
-  function msgPoll(forza) {
+  function msgPoll(forza, gia) {
     if (!msgOn()) return;
     const M = msgStato();
     if (M.pollBusy || (!forza && Date.now() - M.polled < 20000)) return;
     M.pollBusy = true;
     const uid = SESS.user.id;
-    tcall('contaMessaggi').then(r => {
+    (gia ? Promise.resolve(gia) : tcall('contaMessaggi')).then(r => {
       if (!SESS || SESS.user.id !== uid || !MSG) return;
       const prima = MSG.n, ultimo = r.ultimo;
       MSG.n = r.n || 0; MSG.polled = Date.now(); msgTitolo();
@@ -3848,8 +3863,6 @@ const NOTA = (function () {
   function msgBadge() {
     $$('[data-msg-n]').forEach(b => { b.textContent = MSG && MSG.n ? String(MSG.n) : ''; b.hidden = !(MSG && MSG.n); });
   }
-  setInterval(() => { if (!document.hidden) msgPoll(true); }, 60000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) msgPoll(false); });
 
   function msgCarica(silenzioso) {
     if (!msgOn()) return;
@@ -4133,25 +4146,50 @@ const NOTA = (function () {
     const mio = () => SESS && SESS.user.id === uid && LEZ === L && L.seq === seq;
     L.busy = true; L.err = ''; render();
     (isDoc() ? tcall('lezioniDocente', L.giorno) : tcall('lezioniUtente', L.allievo, L.mese))
-      .then(r => { if (mio()) { L.r = r; L.off = false; } })
-      .catch(e => { if (mio()) { L.r = null; if (/Operazione non valida/.test(e.message)) L.off = true; else L.err = e.message; } })
+      .then(r => { if (mio()) { L.r = r; L.off = false; L.buona = { allievo: L.allievo, mese: L.mese, giorno: L.giorno }; } })
+      .catch(e => {
+        if (!mio()) return;
+        // Solo la rete non ha risposto: restano gli ultimi dati ricevuti, con i loro mese e settimana.
+        if (e.rete && L.r && L.buona) { Object.assign(L, L.buona); L.err = e.message + ' Qui sotto vedi gli ultimi dati ricevuti.'; return; }
+        L.r = null; if (/Operazione non valida/.test(e.message)) L.off = true; else L.err = e.message;
+      })
       .then(() => { if (mio()) { L.busy = false; L.letto = Date.now(); if (lezVisibile()) render(); } });
   }
-  /* Chi tiene aperte le lezioni, o torna su Academy, vede le novità senza premere Aggiorna. In silenzio: un errore non cambia la pagina. */
-  function lezRinfresca() {
-    const L = LEZ, libero = () => SESS && LEZ === L && !document.hidden && lezVisibile() && L.r && !L.busy && !L.conf && !L.scegli;
-    if (!L || !libero() || Date.now() - (L.letto || 0) < 25000) return;
-    const seq = L.seq; L.letto = Date.now();
-    (isDoc() ? tcall('lezioniDocente', L.giorno) : tcall('lezioniUtente', L.allievo, L.mese)).then(r => {
-      if (!libero() || L.seq !== seq) return;
-      const senzaOra = x => JSON.stringify(Object.assign({}, x, { aggiornato: '' })), nuovo = senzaOra(r) !== senzaOra(L.r);
-      L.r = r; if (!nuovo) return;
-      const aperte = !!document.querySelector('.lz-x[open]'); render();
-      const x = aperte && document.querySelector('.lz-x'); if (x) x.open = true;
-    }, () => { });
+  /* Novità senza premere nulla: una sola chiamata al minuto per messaggi e lezioni; più rada se nessuno tocca la pagina, sospesa se è nascosta.
+     In silenzio: un errore non cambia la pagina. */
+  let NOV = { toccata: Date.now(), dopo: Date.now() + 60000, letta: 0, busy: false, vecchio: false };
+  const novAttesa = () => { const ferma = Date.now() - NOV.toccata; return (ferma < 300000 ? 60000 : ferma < 1200000 ? 180000 : 300000) * (0.85 + Math.random() * 0.3); };
+  const lezLibera = L => L && SESS && LEZ === L && !document.hidden && lezVisibile() && L.r && !L.busy && !L.conf && !L.scegli;
+  function lezNovita(r, L, seq) {
+    if (!r || !lezLibera(L) || L.seq !== seq) return;
+    const senzaOra = x => JSON.stringify(Object.assign({}, x, { aggiornato: '' })), nuovo = senzaOra(r) !== senzaOra(L.r);
+    const errore = !!L.err; L.r = r; L.letto = Date.now(); L.err = ''; if (!nuovo && !errore) return;
+    const aperte = !!document.querySelector('.lz-x[open]'); render();
+    const x = aperte && document.querySelector('.lz-x'); if (x) x.open = true;
   }
-  document.addEventListener('visibilitychange', lezRinfresca);
-  setInterval(lezRinfresca, 30000);
+  function novita() {
+    if (!SESS || document.hidden || NOV.busy || SESS.user.cambio) return;
+    const L = LEZ, seq = L && L.seq, uid = SESS.user.id, lez = lezLibera(L) && Date.now() - (L.letto || 0) > 20000, msg = msgOn() && !msgStato().pollBusy;
+    NOV.dopo = Date.now() + novAttesa(); NOV.letta = Date.now();
+    if (!lez && !msg) return;
+    if (NOV.vecchio || !lez) { // motore non ancora aggiornato, oppure servono solo i messaggi
+      if (msg) msgPoll(true);
+      if (lez) tcall(isDoc() ? 'lezioniDocente' : 'lezioniUtente', ...(isDoc() ? [L.giorno] : [L.allievo, L.mese])).then(r => lezNovita(r, L, seq), () => { });
+      return;
+    }
+    NOV.busy = true;
+    tcall('novita', { msg: msg, lez: true, allievo: L.allievo, mese: L.mese, giorno: L.giorno }).then(r => {
+      NOV.busy = false; if (!SESS || SESS.user.id !== uid) return;
+      if (r.msg) msgPoll(true, r.msg);
+      lezNovita(r.lez, L, seq);
+    }, e => { NOV.busy = false; if (/Operazione non valida/.test(e.message)) { NOV.vecchio = true; novita(); } });
+  }
+  ['pointerdown', 'keydown'].forEach(x => document.addEventListener(x, () => {
+    const ferma = Date.now() - NOV.toccata; NOV.toccata = Date.now();
+    if (ferma > 300000) NOV.dopo = Math.min(NOV.dopo, Date.now() + 1000); // qualcuno è tornato: si aggiorna subito
+  }, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { NOV.toccata = Date.now(); if (Date.now() - NOV.letta > 20000) novita(); } });
+  setInterval(() => { if (Date.now() >= NOV.dopo) novita(); }, 5000);
 
   /* ---------- date ---------- */
   const lezFmt = (iso, f) => { const d = new Date(String(iso).slice(0, 10) + 'T12:00:00Z'); return isNaN(d) ? '' : d.toLocaleDateString('it-IT', Object.assign({ timeZone: 'UTC' }, f)); };
