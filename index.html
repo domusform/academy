@@ -3774,6 +3774,7 @@ const NOTA = (function () {
   function pushAggiorna() {
     msgPoll(true);
     if (!isPortal()) return;
+    if (isAll()) lezAvviso();
     if (suHome()) { if (isAll()) loadCompiti(); else if (isDoc()) loadDocCompiti(); }
     else if (route.v === 'materiali' && MAT && MAT.gid) { loadMat(MAT.cart && MAT.cart.cartella ? MAT.cart.cartella.id : ''); loadAss(); }
   }
@@ -3781,7 +3782,7 @@ const NOTA = (function () {
     if (!SESS || isSeg() || !PUSH || !PUSH.appId || PUSH.on) return '';
     let no = false; try { no = localStorage.getItem(KEY_PUSHNO + SESS.user.id) === '1'; } catch (e) { }
     if (no) return '';
-    const cosa = isDoc() ? 'quando un allievo ti scrive un messaggio' : 'quando il docente pubblica un assegno, una nota, carica spartiti o audio, o ti scrive un messaggio';
+    const cosa = isDoc() ? 'quando un allievo ti scrive un messaggio' : 'quando la segreteria fissa una nuova lezione e quando il docente pubblica un assegno, una nota, carica spartiti o audio, o ti scrive un messaggio';
     let corpo, btn = '';
     if (pushIOS() && !pushStandalone()) {
       corpo = 'Su iPhone e iPad gli avvisi funzionano solo con l\'app sulla schermata Home: in Safari tocca <strong>Condividi</strong> → <strong>Aggiungi alla schermata Home</strong>, poi apri «Didattica DF» da lì e premi «Attiva notifiche».';
@@ -3801,12 +3802,13 @@ const NOTA = (function () {
     const m = /^#vai=([^&]*)/.exec(h); if (!m) return null;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
     let v = ''; try { v = decodeURIComponent(m[1]); } catch (e) { v = ''; }
-    return /^(compiti|presenze|g:[\w-]{1,40}|msg:[\w-]{1,40})?$/.test(v) ? (v || 'portal') : null;
+    return /^(compiti|presenze|lez:[\w-]{1,60}(:\d{4}-\d{2})?|g:[\w-]{1,40}|msg:[\w-]{1,40})?$/.test(v) ? (v || 'portal') : null;
   }
   function vaiA(v, avvio) {
     VAI = null;
     if (!SESS || !v) return false;
     if (/^msg:/.test(v)) { msgStato().open = v.slice(4); if (avvio) { route = { v: 'messaggi', i: 0, tab: 'teoria' }; msgCarica(); } else go('messaggi'); return true; }
+    if (/^lez:/.test(v) && isAll()) return vaiLezione(v, avvio);
     if (/^g:/.test(v)) {
       MAT = MAT || { gid: '', cart: null, busy: false, err: '', msg: '', del: null };
       const gid = v.slice(2); if (MAT.gid !== gid) { MAT.gid = gid; MAT.cart = null; ASS = null; }
@@ -4184,6 +4186,15 @@ const NOTA = (function () {
       lezNovita(r.lez, L, seq);
     }, e => { NOV.busy = false; if (/Operazione non valida/.test(e.message)) { NOV.vecchio = true; novita(); } });
   }
+  /* È arrivata una notifica con la pagina aperta: le lezioni si aggiornano subito. */
+  function lezAvviso() { if (LEZ) LEZ.letto = 0; novita(); }
+  /* Notifica di una nuova lezione toccata: si apre l'allievo giusto, nel mese giusto. */
+  function vaiLezione(v, avvio) {
+    const p = v.split(':'), L = lezStato();
+    L.allievo = p[1]; L.mese = p[2] || ''; L.r = null; L.conf = '';
+    if (avvio) { route = { v: 'lezioni', i: 0, tab: 'teoria' }; loadLez(); } else go('lezioni');
+    return true;
+  }
   ['pointerdown', 'keydown'].forEach(x => document.addEventListener(x, () => {
     const ferma = Date.now() - NOV.toccata; NOV.toccata = Date.now();
     if (ferma > 300000) NOV.dopo = Math.min(NOV.dopo, Date.now() + 1000); // qualcuno è tornato: si aggiorna subito
@@ -4255,7 +4266,7 @@ const NOTA = (function () {
     return '<header class="hub-h"><h1>Ciao ' + esc(String(SESS.user.nome).split(' ')[0]) + '</h1><p>' + esc(lezMaiu(new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }))) + '</p></header>' +
       '<div class="hub">' + voce('lezioni', 'cal', lezNome(), doc ? 'Calendario della settimana e recuperi' : 'Calendario del mese, recuperi e rate', hubLezione()) +
       voce('didattica', 'note', 'Didattica', doc ? 'Gruppi, assegni, materiali e progressi' : 'Compiti, teoria, materiali ed esercizi') + '</div>' +
-      (MSG && MSG.n ? msgHomeCard() : '');
+      (MSG && MSG.n ? msgHomeCard() : '') + (doc ? '' : pushCard());
   }
 
   /* ---------- allievi e genitori ---------- */
@@ -4266,7 +4277,7 @@ const NOTA = (function () {
   }
   const lezData = iso => '<time datetime="' + esc(iso) + '"><small>' + esc(lezFmt(iso, { weekday: 'short' })) + '</small><b>' + esc(lezFmt(iso, { day: 'numeric' })) + '</b></time>';
   // Al docente non serve il nome del familiare: gli basta sapere da che parte arriva l'annullamento.
-  const lezChi = (da, nome) => ({ allievo: nome ? 'da ' + esc(nome) : 'dall’allievo o dalla famiglia', docente: 'per assenza del docente', scuola: 'dalla scuola' }[da] || '');
+  const lezChi = (da, nome) => ({ allievo: nome ? 'da ' + esc(nome) : 'dall’allievo o dal genitore', docente: 'per assenza del docente', scuola: 'dalla scuola' }[da] || '');
   const lezTag = (testo, tipo) => '<span class="lz-tag ' + (tipo || '') + '">' + testo + '</span>';
   function lezRiga(l) {
     const L = LEZ, id = ' data-id="' + esc(l.id) + '"' + (L.busy ? ' disabled' : '');
