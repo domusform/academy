@@ -4321,7 +4321,7 @@ const NOTA = (function () {
     if (r.lezioni.some(l => l.gruppo)) h += '<p class="lz-reg"><strong>Solfeggio, band e corsi collettivi.</strong> Se l’allievo manca, la lezione non si recupera. Si recupera solo se manca il docente.</p>';
     h += '</section><div class="lz-s">';
     if (r.recuperi.length) h += '<section class="card"><h2>Recuperi da fare</h2><ul class="lz-k">' + r.recuperi.map(l => '<li><strong>' + lezTitolo(l) + '</strong><span>Lezione del ' + esc(lezFmt(l.data, { day: 'numeric', month: 'long' })) + '</span><span>' + lezRecupero(l.recupero) + '</span></li>').join('') + '</ul></section>';
-    return h + '<section class="card"><h2>Pagamenti</h2>' + (r.pagamenti.length ? '<ul class="lz-k">' + r.pagamenti.map(x => '<li class="lz-pg"><span>' + esc(lezBreve(x.scadenza)) + '</span>' + lezTag(esc(x.stato), x.stato === 'Saldato' ? 'si' : 'giallo') + '</li>').join('') + '</ul>' : '<p class="empty">Nessuna rata registrata.</p>') + '</section></div></div>' + lezPiede(r);
+    return h + '<section class="card"><h2>Pagamenti</h2>' + (r.pagamenti.length ? '<ul class="lz-k">' + r.pagamenti.map(x => '<li class="lz-pg"><span>' + esc(lezBreve(x.scadenza)) + '</span>' + lezTag(esc(x.stato), x.stato === 'Saldato' ? 'si' : x.stato === 'Scaduto' ? 'no' : 'giallo') + '</li>').join('') + '</ul>' : '<p class="empty">Nessuna rata registrata.</p>') + '</section></div></div>' + lezPiede(r);
   }
 
   /* ---------- docenti ---------- */
