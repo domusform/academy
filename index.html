@@ -1240,6 +1240,123 @@ button.lz-e:hover { filter: brightness(1.1); } button.lz-e:focus-visible { outli
 .lz-cart li { border-bottom: 1px solid var(--line); }
 .lz-cart button { font: inherit; color: inherit; background: none; border: 0; width: 100%; min-height: 52px; padding: 10px 4px; display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; align-items: center; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
 .lz-cart button:hover { background: var(--accent-soft); } .lz-cart small { color: var(--muted); }
+/* ===== Stile comune (28 dicembre 2026): campi, scelte, interruttori, elenchi e riquadri uguali in tutto il portale =====
+   Modello: il modulo account. Riquadri senza bordo, fondo chiaro, scelta = blu. Le pagine nuove usano queste classi. */
+body.portale [hidden] { display: none !important; }
+body.portale { --campo: 13px; }
+.i { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -4px; }
+.ac-ico { flex: none; width: 44px; height: 44px; padding: 11px; border-radius: 14px; background: var(--accent-soft); fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+/* titoli */
+body.portale :is(.ch-h, .lz-h, .ho-h) h1 { font-size: clamp(1.6rem, 3.4vw, 2rem); font-weight: 800; letter-spacing: -.02em; }
+body.portale :is(.ch-h .lead, .lz-h p, .ho-h p) { margin: 6px 0 0; font-size: 1.05rem; color: var(--muted); max-width: 68ch; }
+body.portale :is(.card, .ac-el, .ho-av, .co-c, .pal-a, .cred) h2, body.portale .ho-g h2, body.portale .dg-area > h2, body.portale .pal-t { font-family: var(--f-display); font-size: 1.2rem; font-weight: 800; letter-spacing: -.01em; }
+body.portale .area-title, body.portale .dp-sub { margin: 4px 0; font-family: var(--f-display); font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; text-transform: none; color: var(--ink); }
+body.portale .card { padding: 22px; gap: 16px; margin-bottom: 18px; } body.portale .note { margin: 0; font-size: 15px; line-height: 1.45; } body.portale .note + .note { margin-top: 0; }
+body.portale .empty { margin: 0; } body.portale main > .empty { padding: 26px 22px; border-radius: 18px; background: var(--surface); box-shadow: var(--ombra); }
+/* pulsanti */
+body.portale .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; }
+body.portale .btn.bad { background: var(--bad-soft); color: var(--bad); border: 0; }
+body.portale .mini { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 6px 16px; border: 0; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 700; text-decoration: none; }
+body.portale .mini:hover { filter: brightness(.96); } body.portale .mini.bad { background: var(--bad-soft); color: var(--bad); } body.portale .mini:disabled { opacity: .5; cursor: default; }
+body.portale .mini.on, body.portale .seg-f .mini.on, body.portale .seg button.on, body.portale .lz-chi button[aria-pressed="true"], body.portale .ac-az button[aria-pressed="true"] { background: var(--blu); color: #fff; }
+body.portale .seg-f { flex-wrap: wrap; gap: 8px; } body.portale .seg-f .mini:not(.on) { background: var(--surface); color: var(--ink); box-shadow: var(--ombra); } body.portale .card .seg-f .mini:not(.on) { background: var(--bg); box-shadow: none; }
+body.portale .ac-bar + .seg-f { margin: -6px 0 18px; }
+body.portale .seg { border: 0; background: var(--bg); padding: 4px; flex-wrap: wrap; } body.portale .seg button { min-height: 40px; font-size: 15px; }
+body.portale .lz-chi button { border: 0; box-shadow: var(--ombra); }
+/* campi */
+body.portale.portale main :is(input, select, textarea):where(:not([type="checkbox"], [type="radio"], [type="file"], [type="range"])) { font: inherit; color: var(--ink); background-color: var(--bg); border: 2px solid transparent; border-radius: var(--campo); min-height: 50px; padding: 10px 15px; }
+body.portale.portale main :is(input, select, textarea):focus { border-color: var(--accent); outline: 0; }
+body.portale main select { appearance: none; -webkit-appearance: none; padding-right: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d8aa0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 18px; }
+body.portale main :is(.ac-cer, .dg-srch, .dp-bar, .area-box .u-row, .ac-o) :is(input[type="search"], input:not([type]), select) { background-color: var(--surface); }
+body.portale main .ac-cer input[type="search"] { min-height: 54px; padding-left: 48px; border-radius: 16px; box-shadow: var(--ombra); }
+body.portale main .card .ac-cer input[type="search"] { background-color: var(--bg); box-shadow: none; }
+body.portale .fld { gap: 6px; } body.portale .fld > span { font-size: 14px; font-weight: 700; } body.portale .srch { max-width: none; margin: 0; width: 100%; }
+body.portale .adm-bar { margin-bottom: 18px; } body.portale .dp-bar select { box-shadow: var(--ombra); }
+/* scelte a pillola */
+body.portale .chk-set { border: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } body.portale .chk-set > legend { float: left; width: 100%; padding: 0; margin-bottom: 2px; font-size: 1.02rem; font-weight: 700; } body.portale .chk-set > :is(.note, .srch, .solf-al, .chi-al, .as-rows) { flex: 1 1 100%; }
+body.portale main .chk { position: relative; margin: 0; min-height: 44px; padding: 8px 18px; border-radius: 99px; background: var(--bg); font-size: 15px; font-weight: 600; gap: 7px; }
+body.portale main .chk input { position: absolute; opacity: 0; width: 1px; height: 1px; } body.portale main .chk:hover { color: var(--accent); }
+body.portale main .chk:has(:checked) { background: var(--accent); color: var(--accent-ink); } body.portale main .chk:has(:checked)::before { content: "✓"; font-weight: 800; } body.portale main .chk:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+body.portale main .ac-f .ac-ar .chk:not(:has(:checked)) { background: var(--surface); } body.portale main .ac-o .ac-f .chk:not(:has(:checked)) { background: var(--surface); } body.portale main .ac-o .ac-f .ac-ar .chk:not(:has(:checked)) { background: var(--bg); } body.portale main .ac-f .ac-cs .chk:has(:checked) { background: var(--accent) !important; }
+body.portale main .ac-f .ac-sz .chk { border-radius: 16px; padding: 12px 14px; font-weight: 700; } body.portale main .ac-f .ac-sz .chk:has(:checked) { background: var(--accent-soft); color: var(--ink); } body.portale main .ac-f .ac-sz .chk:has(:checked)::before { content: "✓"; }
+body.portale :is(.solf-al, .chi-al) { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 3px; } body.portale .solf-al { max-height: 340px; }
+body.portale main :is(.card .u-row, .area-box .u-row, .as-it) .chk:not(:has(:checked)) { background: var(--surface); }
+body.portale main .card .area-box .u-row :is(input[type="search"], input:not([type]), select) { background-color: var(--bg); }
+body.portale .card > :is(.mini, .btn) { justify-self: start; } body.portale .u-list + .note, body.portale .area-box + .note { margin-top: 14px; }
+body.portale .card > form:not(.row):not(.u-edit) { display: grid; gap: 14px; } body.portale .card > form:not(.row) > .btn { justify-self: start; } body.portale .msg-it.cur .msg-av:not(.dir):not(.doc) { background: var(--accent); color: var(--accent-ink); }
+/* persone o voci con interruttore */
+.rg-l { list-style: none; margin: 0; padding: 3px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); max-height: 62vh; overflow: auto; }
+body.portale .rg { grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; min-height: 68px; height: 100%; padding: 12px 74px 12px 14px; } body.portale .rg:hover { transform: none; }
+body.portale .rg > span:only-of-type:not(.ac-av) { grid-column: 1 / -1; } body.portale .rg > .ac-ico + span:only-of-type { grid-column: 2; }
+body.portale .rg .ac-av { background: var(--surface); font-weight: 800; } body.portale .rg input { top: calc(50% - 14px); right: 14px; } .rg small { overflow-wrap: anywhere; }
+body.portale .rg:has(:checked) { background: var(--accent-soft); border-color: var(--accent); } body.portale .rg:has(:checked) :is(.ac-av, .ac-ico) { background: var(--accent); color: var(--accent-ink); stroke: var(--accent-ink); }
+body.portale .rg:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+body.portale .ear-list { border: 0; border-radius: 0; } body.portale .ear-list li { padding: 0; border: 0; } body.portale .ear-tools { margin: 0; } body.portale .ear-save { padding: 0; }
+body.portale .msg-pick { border: 0; padding: 3px; background: none; max-height: 340px; } body.portale .rg .tag { margin: 0; }
+/* righe ed elenchi */
+body.portale .u-row { border: 0; border-radius: 18px; padding: 16px 18px; background: var(--surface); box-shadow: var(--ombra); } body.portale :is(.card, .area-box) .u-row { background: var(--bg); box-shadow: none; } body.portale .card .area-box .u-row { background: var(--surface); }
+body.portale .u-row.con-av { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 14px; } body.portale .con-av > .u-edit { grid-column: 1 / -1; } body.portale .u-main strong { font-size: 1.05rem; }
+body.portale .u-edit { gap: 16px; border-top: 1px solid var(--line); padding-top: 16px; } body.portale .u-edit.nb, body.portale .card > .u-edit { border: 0; padding: 0; }
+body.portale .area-box { margin: 0 0 12px; } body.portale .card .area-box { margin: 0; background: var(--bg); } body.portale .area-btn { padding: 14px 18px; } body.portale .area-box.open .area-btn { border: 0; } body.portale .area-name { font-size: 1.08rem; } body.portale .area-n { font-size: 14px; color: var(--muted); opacity: 1; } body.portale .area-chev { border-width: 0 2px 2px 0; border-color: var(--muted); margin-top: -6px; } body.portale .area-body { padding: 0 14px 14px; }
+body.portale .sec-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); } body.portale .sec-card { position: relative; border: 0; border-radius: 18px; padding: 18px; background: var(--bg); grid-template-rows: auto auto 1fr auto auto; } body.portale .sec-card:not(.card .sec-card) { background: var(--surface); box-shadow: var(--ombra); } body.portale .sec-card h3 { font-size: 1.12rem; margin-top: 4px; } body.portale .sec-card p { color: var(--muted); }
+body.portale :is(.as-it, .mat-f, .prs-it, .prs-gr, .dc-row, .dp-sez, .dp-list li, .prs-all .prs-g, .prs-next, .msg-inv) { border: 0; border-radius: 16px; background: var(--bg); padding: 14px 16px; }
+body.portale .as-it { padding: 18px; } body.portale .as-it h3 { font-family: var(--f-body); font-size: 1.12rem; font-weight: 700; } body.portale .as-meta { font-size: 14px; color: var(--muted); }
+body.portale .as-links a { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 6px 16px; border: 0; background: var(--accent-soft); font-weight: 600; } body.portale .er-a { border: 0; border-radius: 14px; background: var(--surface); }
+body.portale :is(.tag, .chi-tag, .dp-badge, .dc-f, .prs-n, .pg-es span, .lz-tag) { border-radius: 99px; padding: 3px 11px; font-size: 13px; }
+body.portale :is(.alert, .lz-reg) { margin: 0 0 14px; border-radius: 14px; padding: 13px 17px; font-weight: 600; line-height: 1.4; } body.portale :is(.card, .ac-ri, .ac-el) .alert { margin: 0; } body.portale .lz-reg { margin: 0; font-weight: 400; } body.portale .alert.warn { background: var(--giallo-soft); color: var(--giallo); }
+body.portale .cred { border: 0; border-radius: 22px; padding: 24px; background: var(--blu-notte); color: #fff; } body.portale .cred h2, body.portale .cred :is(dt, .note) { color: #fff; } body.portale .cred :is(dt, .note) { color: #D6E6FF; } body.portale .cred .pw { color: var(--ink); border-radius: 12px; } body.portale .cred summary { cursor: pointer; } body.portale .cred .msg-prev { color: var(--ink); border-radius: 14px; } body.portale .cred .btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .4); }
+/* parti che si aprono: stessa freccia */
+body.portale :is(.prs-seg-g, .er-card, .lz-x, .er-p details, .msg-inv details, .ac-d) > summary { position: relative; list-style: none; padding-right: 34px; cursor: pointer; } body.portale :is(.prs-seg-g, .er-card, .lz-x, .er-p details, .msg-inv details, .ac-d) > summary::-webkit-details-marker { display: none; }
+body.portale :is(.prs-seg-g, .er-card, .lz-x, .er-p details, .msg-inv details, .ac-d) > summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 8px; height: 8px; margin-top: -7px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); } body.portale :is(.prs-seg-g, .er-card, .lz-x, .er-p details, .msg-inv details, .ac-d)[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+body.portale .prs-seg-g { border: 0; border-radius: 16px; background: var(--bg); padding: 14px 16px; }
+/* presenze */
+body.portale .prs-gr-h { gap: 14px; } body.portale .prs-gr small, body.portale .prs-nm small, body.portale .dc-m small { font-size: 14px; } body.portale .prs-gr .mini:not(.on):not(.prs-todo-f) { background: var(--surface); } body.portale .prs-cfg { display: grid; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+body.portale main :is(.prs-gr, .prs-seg-g) :is(.chk:not(:has(:checked)), input:not([type="checkbox"]):not([type="radio"])), body.portale .prs-seg-g .rg { background-color: var(--surface); } body.portale main .prs-gr .chk:has(:checked) { background: var(--accent); }
+body.portale .prs-it { padding: 12px 14px; } body.portale .prs-nm { flex: 1; } body.portale .prs-it .ac-av { background: var(--surface); } body.portale .prs-list { margin: 0; gap: 10px; }
+body.portale .prs-b { border: 0; border-radius: 99px; padding: 0 18px; background: var(--surface); } body.portale .prs-ann { height: auto; margin: 0; } body.portale .prs-rg { align-items: center; margin: 14px 0 0; } body.portale .prs-rg .rg { flex: 1 1 280px; height: auto; } body.portale .prs-tb { margin-top: 14px; font-size: 15px; } body.portale .prs-tb :is(th, td) { padding: 10px 8px; } body.portale .prs-wk { margin: 0; }
+body.portale .prs-wk-t strong { font-family: var(--f-display); font-size: 1.12rem; } body.portale .dc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; } body.portale .dc-row:not(:disabled):hover { background: var(--accent-soft); } body.portale .dc-row { min-height: 66px; } body.portale .dc-d { font-size: 14px; } body.portale .prs-bar { background: var(--surface); }
+/* lezioni, recuperi, rate */
+body.portale .lz-l { display: grid; gap: 10px; } body.portale .lz-r { border: 0; border-radius: 16px; background: var(--bg); padding: 14px 16px; align-items: center; } body.portale .lz-r time { border-radius: 13px; background: var(--surface); padding: 10px 0; } body.portale .lz-r:not(.off) time { background: var(--blu); color: #fff; } body.portale .lz-x .lz-r { opacity: 1; } body.portale .lz-x .lz-r:not(.off) time { background: var(--surface); color: var(--accent); } body.portale .lz-x .lz-l { margin-top: 10px; }
+body.portale .lz-tag:not(.si):not(.no):not(.giallo) { background: var(--surface); } body.portale .lz-si { border-radius: 14px; } body.portale .lz-fr { border: 0; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
+body.portale .lz-k { display: grid; gap: 10px; } body.portale .lz-k li, body.portale .lz-k li:first-child, body.portale .lz-k li:last-child { border: 0; border-radius: 16px; background: var(--bg); padding: 14px 16px; } body.portale .lz-k .lz-pg { justify-content: flex-start; gap: 14px; } .lz-pg > span:not(.lz-tag) { flex: 1; font-weight: 600; } .lz-pg .i { width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: var(--accent-soft); stroke: var(--accent); }
+body.portale .lz-w { border: 0; gap: 8px; } body.portale .lz-d, body.portale .lz-d:first-child { border: 0; border-radius: 16px; background: var(--bg); padding: 14px 10px 8px; } body.portale .lz-d.oggi { background: var(--accent-soft); } body.portale .lz-e { border-radius: 13px; background: var(--blu); } body.portale .lz-e.off { background: var(--surface); } body.portale .lz-e .lz-tag { justify-self: start; }
+body.portale .lz-cart { border: 0; display: grid; gap: 8px; } body.portale .lz-cart li { border: 0; } body.portale .lz-cart button { border-radius: 14px; background: var(--bg); padding: 12px 16px; }
+/* avvisi, abilitazioni, palestra */
+body.portale .ho-av { padding: 22px 22px 12px; } body.portale .ho-av li a { grid-template-columns: 42px minmax(0, 1fr) auto; min-height: 64px; } body.portale .ho-av li svg { width: 42px; height: 42px; padding: 10px; border-radius: 13px; background: var(--accent-soft); } body.portale .ho-av li.forte svg { background: var(--bad-soft); }
+body.portale .ab-l { display: grid; gap: 10px; } body.portale .ab-l li { border: 0; border-radius: 16px; background: var(--bg); padding: 14px 16px; } body.portale .ab-l li > div:first-of-type { flex: 1; display: grid; line-height: 1.35; } .ab-l li > div:first-of-type span { color: var(--muted); } body.portale .ear-seg { margin: 0; border-radius: 16px; padding: 14px 18px; background: var(--bg); }
+body.portale .pal-a h2 { margin-top: 12px; font-size: 1.25rem; } body.portale .pal-a li a { border-radius: 14px; }
+body.portale .push-home { border: 0; background: var(--surface); } .msg-bell { display: grid; } .msg-bell .i { width: 46px; height: 46px; padding: 11px; border-radius: 14px; background: var(--accent-soft); stroke: var(--accent); }
+body.portale .dp-grid { gap: 12px; } body.portale .dp-n, body.portale .dp-row { font-size: 14px; } body.portale .dp-list { gap: 10px; } body.portale .dp-sez .bar { background: var(--surface); } body.portale .dp-wrap { background: var(--surface); border-radius: 18px; box-shadow: var(--ombra); padding: 10px 18px; } body.portale .dp-tab { width: 100%; margin: 0; font-size: 15px; } body.portale .dp-tab tr:last-child td { border: 0; } body.portale .pg-tab :is(th, td) { padding: 11px 8px; } body.portale .pg-tab th { text-transform: none; letter-spacing: 0; font-size: 14px; }
+/* materiali */
+body.portale .mat-f { min-height: 62px; } body.portale .mat-n { display: flex; align-items: center; gap: 14px; flex: 1 1 220px; } .mat-n > span { display: grid; min-width: 0; } .mat-n .i { width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: var(--surface); stroke: var(--accent); } button.mat-n .i { background: var(--accent-soft); } body.portale .mat-f .mini { background: var(--surface); }
+body.portale .mat-up { border: 0; padding: 0; } .mat-su { position: relative; display: flex; align-items: center; gap: 14px; padding: 18px; border: 2px dashed var(--line); border-radius: 16px; cursor: pointer; } .mat-su:hover, .mat-su:focus-within { border-color: var(--accent); background: var(--accent-soft); } .mat-su > span { display: grid; line-height: 1.35; } .mat-su small { color: var(--muted); font-size: 14px; } .mat-su .i { width: 44px; height: 44px; padding: 11px; border-radius: 14px; background: var(--blu); stroke: #fff; } .mat-su input { position: absolute; opacity: 0; width: 1px; height: 1px; } body.portale .mat-up input[name="nome"] { flex: 1 1 200px; }
+body.portale .solf-new input { flex: 1 1 260px; }
+/* messaggi */
+body.portale .msg-box { padding: 0; gap: 0; min-height: 520px; } body.portale .msg-tools { padding: 16px; gap: 10px; border: 0; } body.portale .msg-tools input { padding: 10px 15px; } body.portale .msg-it { width: calc(100% - 16px); margin: 0 8px 4px; padding: 12px; border: 0; border-radius: 14px; } body.portale .msg-it.dir { background: none; } body.portale .msg-it:hover { background: var(--bg); } body.portale .msg-it.cur { background: var(--accent-soft); } body.portale .msg-it small, body.portale .msg-it-chi { font-size: 13px; }
+body.portale .msg-av { width: 42px; height: 42px; background: var(--accent-soft); color: var(--accent); } body.portale .msg-av.dir { background: var(--blu); color: #fff; } body.portale .msg-av.doc { background: var(--giallo-soft); color: var(--giallo); } body.portale .msg-invb { border: 0; border-radius: 13px; background: var(--bg); padding: 10px 14px; gap: 8px; justify-content: flex-start; font-weight: 600; } body.portale .msg-invb b { margin-left: auto; background: var(--surface); }
+body.portale .msg-ch { padding: 16px 20px; } body.portale .msg-ch strong { font-size: 1.1rem; } body.portale .msg-ch small { font-size: 14px; } body.portale .msg-th { padding: 18px 20px; background: var(--bg); } body.portale .msg-b { border: 0; border-radius: 18px; padding: 10px 15px; } body.portale .msg-b.mio { background: var(--blu); color: #fff; border-bottom-right-radius: 5px; } body.portale .msg-b.suo { border-bottom-left-radius: 5px; } body.portale .msg-b small { font-size: 12px; } body.portale .msg-day { border: 0; font-size: 13px; } body.portale .msg-form { padding: 14px 16px; }
+body.portale .msg-nb { padding: 20px; gap: 18px; } body.portale .msg-tipi { gap: 8px; } body.portale .msg-tipo { position: relative; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 99px; background: var(--bg); font-size: 15px; font-weight: 600; } body.portale .msg-tipo input { position: absolute; opacity: 0; width: 1px; height: 1px; } body.portale .msg-tipo.on { background: var(--accent); color: var(--accent-ink); } body.portale .msg-tipo.on em { color: inherit; } body.portale .msg-tipo span { display: inline-flex; align-items: center; gap: 7px; } body.portale :is(.msg-tipo, .msg-per):has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+body.portale .msg-per { position: relative; border: 2px solid transparent; border-radius: 16px; background: var(--bg); padding: 12px 14px; } body.portale .msg-per.on { border-color: var(--accent); background: var(--accent-soft); } body.portale .msg-per small { font-size: 14px; } body.portale .msg-dest { border-radius: 14px; padding: 12px 16px; font-size: 15px; } body.portale .msg-dest.vuoto { background: var(--bg); } body.portale .msg-fs legend, body.portale .msg-lab { font-size: 1.05rem; margin-bottom: 10px; } body.portale .msg-step { width: 26px; height: 26px; font-size: 14px; } body.portale .msg-row .chk { padding: 8px 18px; }
+body.portale .msg-ok-ic { margin: 0; } .msg-ok-ic .i { width: 72px; height: 72px; padding: 18px; border-radius: 24px; background: var(--accent-soft); stroke: var(--accent); } body.portale .msg-notif { display: flex; align-items: center; gap: 12px; border-radius: 14px; padding: 12px 16px; font-size: 15px; } body.portale .msg-notif .mini { background: var(--surface); margin-left: 6px; } body.portale .msg-ph .note { margin: 6px 0; }
+body.portale .msg-back { display: none; }
+/* finestre */
+.ear-fin-b { border-radius: 20px; }
+/* accesso e password */
+.gate { background: linear-gradient(125deg, #0A2A6B 0%, #0B57DE 100%); } .gate-card { border: 0; border-radius: 24px; padding: 34px 32px; box-shadow: 0 30px 70px -30px rgba(3, 12, 40, .7); --accent: #0B5FE0; }
+.gate-card h1 { font-size: 1.7rem; font-weight: 800; } .gate-card .fld { gap: 6px; } .gate-card .fld > span { font-size: 14px; font-weight: 700; } .gate-card .fld input { background: var(--bg); border-color: transparent; border-radius: 13px; min-height: 52px; padding: 10px 15px; } .gate-card .fld input:focus { border-color: var(--accent); outline: 0; } .gate-card .btn { border: 0; border-radius: 13px; min-height: 50px; } .gate-card .btn:not(.ghost) { background: linear-gradient(135deg, #0F5BD6 0%, #07388F 100%); color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .gate-card { --accent: #7DB2FF; } } :root[data-theme="dark"] .gate-card { --accent: #7DB2FF; }
+@media (max-width: 760px) {
+  body.portale .card { padding: 18px 16px; } body.portale .msg-back { display: inline-flex; } body.portale .msg-box { padding: 0; min-height: 0; } body.portale .u-row.con-av { grid-template-columns: auto minmax(0, 1fr); } body.portale .con-av > .u-act { grid-column: 1 / -1; } body.portale .con-av > .u-act .mini { flex: 1 1 auto; }
+  body.portale .lz-r { gap: 12px; padding: 12px; } body.portale .lz-w { gap: 10px; } body.portale .prs-it { flex-wrap: wrap; } body.portale .prs-nm { flex: 1 1 60%; min-width: 0; } body.portale .prs-seg { width: 100%; } body.portale .prs-b { flex: 1 1 auto; padding: 0 10px; } body.portale .prs-gr-h > div { min-width: 0; flex-basis: 60%; } body.portale .rg-l { max-height: none; } body.portale .msg-pick { max-height: 340px; } body.portale .gate-card { padding: 26px 20px; } body.portale .ab-l .row { width: 100%; } body.portale .ab-l .row .btn { flex: 1 1 auto; } body.portale .dp-wrap { padding: 6px 10px; }
+}
+/* teoria (Kids e stampe esclusi): stesso blu, stessi pulsanti e riquadri del portale */
+@media screen {
+  body:not(.kids):not(.portale) { --accent: #0B5FE0; --accent-soft: #E2ECFF; }
+  body:not(.kids):not(.portale) .btn { border-radius: 13px; } body:not(.kids):not(.portale) .btn:not(.ghost):not(.bad) { border-color: transparent; background: linear-gradient(135deg, #0F5BD6 0%, #07388F 100%); color: #fff; }
+  body:not(.kids):not(.portale) main .card { border: 0; border-radius: 18px; box-shadow: 0 1px 2px rgba(13, 27, 42, .05), 0 8px 24px -18px rgba(13, 27, 42, .28); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body:not(.kids):not(.portale) { --accent: #7DB2FF; --accent-soft: #15305F; } }
+  :root[data-theme="dark"] body:not(.kids):not(.portale) { --accent: #7DB2FF; --accent-soft: #15305F; }
+}
 </style>
 </head>
 <body>
@@ -3201,7 +3318,7 @@ const NOTA = (function () {
   };
   const areaBox = (pre, ar, inner) => {
     const k = pre + ':' + ar.area, open = !!(adm.aperte && adm.aperte[k]), n = ar.items.length, pers = ar.items.reduce((t, g) => t + (g.iscritti || 0), 0);
-    return '<section class="area-box' + (open ? ' open' : '') + '"><button type="button" class="area-btn" data-act="area-t" data-id="' + esc(k) + '" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="area-name">' + esc(ar.area) + '</span><span class="area-n">' + n + (n === 1 ? ' gruppo' : ' gruppi') + ' · ' + pers + (pers === 1 ? ' persona' : ' persone') + '</span><span class="area-chev" aria-hidden="true"></span></button>' + (open ? '<div class="area-body">' + inner + '</div>' : '') + '</section>';
+    return '<section class="area-box' + (open ? ' open' : '') + '"><button type="button" class="area-btn" data-act="area-t" data-id="' + esc(k) + '" aria-expanded="' + (open ? 'true' : 'false') + '">' + accAreaIco(ar.area) + '<span class="area-name">' + esc(ar.area) + '</span><span class="area-n">' + n + (n === 1 ? ' gruppo' : ' gruppi') + ' · ' + pers + (pers === 1 ? ' persona' : ' persone') + '</span><span class="area-chev" aria-hidden="true"></span></button>' + (open ? '<div class="area-body">' + inner + '</div>' : '') + '</section>';
   };
   const docentiAttivi = () => (adm.users || []).filter(x => x.ruolo === 'docente' && x.stato === 'attivo');
   const indivCampi = (strumento, selDoc) => fld('Strumento o corso (facoltativo)', '<input name="strumento" value="' + esc(strumento || '') + '" maxlength="30" placeholder="Es. Pianoforte">') +
@@ -3337,7 +3454,7 @@ const NOTA = (function () {
   function linkAss(l) {
     let ear = '';
     try { const u = new URL(l.u), q = new URL('ear-training.html', location.href); if (u.origin === q.origin && u.pathname === q.pathname && /^#[\w=.%~!*'()-]+$/.test(u.hash)) ear = earUrl() + u.hash; } catch (e) { }
-    return ear ? '<a href="' + esc(ear) + '">🎧 ' + esc(l.t || 'Esercizio d’orecchio') + '</a>' : '<a href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer">🔗 ' + esc(l.t || l.u) + '</a>';
+    return ear ? '<a href="' + esc(ear) + '">' + icona('cuffie') + '' + esc(l.t || 'Esercizio d’orecchio') + '</a>' : '<a href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer">' + icona('link') + '' + esc(l.t || l.u) + '</a>';
   }
   function compitiTutti(gid) {
     if (!COMP || COMP.storico) return;
@@ -3349,6 +3466,8 @@ const NOTA = (function () {
     }).catch(e => toast(e.message)).then(() => { if (COMP) COMP.storico = ''; if (route.v === 'assegni') render(); });
   }
   /* icona colorata del tipo di corso: la stessa in assegni, gruppi e presenze */
+  /* icona dentro testi e pulsanti: stesso tratto del menu */
+  const icona = k => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (NAV_ICO[k] || '') + '</svg>';
   const corsoIco = c => '<i class="co-i" aria-hidden="true"><svg viewBox="0 0 24 24">' + NAV_ICO[{ solf: 'note', str: 'cap', band: 'gente', rec: 'teach' }[c] || 'folder'] + '</svg></i>';
   const cpCorpo = a => ((a.voci || []).length ? '<ul class="as-v">' + a.voci.map(v => '<li>' + esc(v) + '</li>').join('') + '</ul>' : '') + ((a.link || []).length ? '<div class="as-links">' + a.link.map(linkAss).join('') + '</div>' : '');
   function compitiCard() {
@@ -3463,7 +3582,7 @@ const NOTA = (function () {
     const secs = dpSezioni();
     if (!secs) return h;
     if (isDoc()) { h += dpCard(true); if (!secs.length || !DPG || !DPG.at) return h; }
-    h += '<div class="adm-bar dp-bar"><label class="fld sm dp-q"><span>Cerca</span><input type="search" data-dpf="q" value="' + esc(DPF.q) + '" placeholder="Nome dell\'allievo"></label><label class="fld sm"><span>Sezione</span><select data-dpf="s"><option value="">Tutte</option>' + secs.map(x => '<option value="' + esc(x.id) + '"' + (DPF.s === x.id ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select></label>' +
+    h += cercaBox('data-dpf="q"', DPF.q, 'Cerca un allievo') + '<div class="adm-bar dp-bar"><label class="fld sm"><span>Sezione</span><select data-dpf="s"><option value="">Tutte</option>' + secs.map(x => '<option value="' + esc(x.id) + '"' + (DPF.s === x.id ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select></label>' +
       '<label class="fld sm"><span>Ordina per</span><select data-dpf="ord">' + [['seguire', 'Da seguire prima'], ['nome', 'Nome'], ['comp', 'Completamento (più indietro prima)'], ['acc', 'Esatte (più basse prima)'], ['quando', 'Ultima attività']].map(o => '<option value="' + o[0] + '"' + (DPF.ord === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></label>' +
       '<div class="dp-act">' + dpStato() + '</div></div>';
     if (!DPG || (!DPG.at && DPG.busy)) return h + '<p class="empty">Carico i progressi…</p>';
@@ -3540,7 +3659,7 @@ const NOTA = (function () {
   const earConta = r => { const us = ((adm && adm.users) || []).filter(u => accTipo(u) === r && u.stato === 'attivo'); return { tot: us.length, on: us.filter(u => earHas(u.id)).length }; };
   const earGestibile = () => isSeg() && !!EAR && !EAR.off && !!EAR.ids;
   function earAreeHTML() {
-    return '<div class="pal">' + earAree().map(x => '<section class="pal-a"><h2>' + esc(x[0]) + '</h2><p>' + esc(x[1]) + '</p><ul>' + x[3].map(e => '<li><a href="' + esc(e[1]) + '">' + esc(e[0]) + '</a></li>').join('') + '</ul><div class="pal-b"><a class="btn" href="' + esc(x[2]) + '">Apri ' + esc(x[0]) + '</a>' +
+    return '<div class="pal">' + earAree().map(x => '<section class="pal-a">' + accDis({ 'Ear Training': NAV_ICO.ear, 'Drum Ear': '<ellipse cx="12" cy="9" rx="8" ry="3.500"/><path d="M4 9v7c0 2 3.600 3.500 8 3.500s8-1.500 8-3.500V9M3 3l7 5M21 3l-7 5"/>', 'Voice Ear': '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6"/>' }[x[0]] || NAV_ICO.note) + '<h2>' + esc(x[0]) + '</h2><p>' + esc(x[1]) + '</p><ul>' + x[3].map(e => '<li><a href="' + esc(e[1]) + '">' + esc(e[0]) + '</a></li>').join('') + '</ul><div class="pal-b"><a class="btn" href="' + esc(x[2]) + '">Apri ' + esc(x[0]) + '</a>' +
       (x[4] || []).map(b => '<a class="btn ghost" href="' + esc(b[1]) + '">' + esc(b[0]) + '</a>').join('') + '</div></section>').join('') + '</div>' +
       (EAR && EAR.puo ? '<p class="note">Per caricare un tuo esercizio (MuseScore, MusicXML o PDF) apri «Esercizi dei docenti» in Drum Ear o Voice Ear.</p>' : '');
   }
@@ -3549,7 +3668,7 @@ const NOTA = (function () {
     if (!earGestibile() || !adm.users) return '';
     return '<section class="card"><h2>' + esc(titolo) + '</h2><ul class="ab-l">' + quali.map(x => {
       const c = earConta(x[0]), spento = adm.earBusy ? ' disabled' : '', b = (on, testo, cl) => '<button type="button" class="btn ' + cl + '" data-act="ear-tutti" data-r="' + x[0] + '" data-on="' + on + '"' + spento + '>' + testo + '</button>';
-      return '<li><div><strong>' + x[1] + '</strong><span>' + (c.tot ? c.on === c.tot ? 'Tutti abilitati (' + c.tot + ')' : c.on + ' di ' + c.tot + ' abilitati' : 'Nessuno in elenco') + '</span></div><div class="row">' +
+      return '<li><svg class="ac-ico" viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[x[0] === 'docente' ? 'teach' : 'cap'] + '</svg><div><strong>' + x[1] + '</strong><span>' + (c.tot ? c.on === c.tot ? 'Tutti abilitati (' + c.tot + ')' : c.on + ' di ' + c.tot + ' abilitati' : 'Nessuno in elenco') + '</span></div><div class="row">' +
         (adm.earConf === x[0] ? '<span>Togliere l’accesso a tutti?</span>' + b(0, 'Sì, togli', 'bad') + '<button type="button" class="btn ghost" data-act="ear-no">Annulla</button>'
           : (c.on < c.tot ? b(1, 'Abilita tutti', '') : '') + (c.on ? '<button type="button" class="btn ghost" data-act="ear-chiedi" data-r="' + x[0] + '"' + spento + '>Togli a tutti</button>' : '')) + '</div></li>';
     }).join('') + '</ul>' + (adm.earMsg ? '<p class="alert ' + (adm.earBad ? 'bad' : 'ok') + '" role="status">' + esc(adm.earMsg) + '</p>' : '') +
@@ -3570,8 +3689,8 @@ const NOTA = (function () {
       '<div class="ear-tools"><div class="seg-f" role="group" aria-label="Mostra">' + [['tutti', 'Tutti'], ['allievo', 'Allievi'], ['docente', 'Docenti']].map(x => '<button type="button" class="mini' + (R === x[0] ? ' on' : '') + '" data-act="ear-r" data-r="' + x[0] + '" aria-pressed="' + (R === x[0]) + '">' + x[1] + '</button>').join('') + '</div>' +
       '<label class="srch"><span class="sr">Cerca per nome</span><input type="search" data-earq placeholder="Cerca per nome o gruppo…" value="' + esc(adm.earQ || '') + '" autocomplete="off"></label>' +
       '<button type="button" class="mini" data-act="ear-all">Seleziona i mostrati</button><button type="button" class="mini" data-act="ear-none">Togli i mostrati</button></div>' +
-      '<ul class="ear-list">' + list.map(u => { const g = (u.gruppi || []).map(gNome).join(', '), on = sel.indexOf(u.id) >= 0, vis = !q || (String(u.nome) + ' ' + g).toLowerCase().indexOf(q) >= 0;
-        return '<li data-earn="' + esc((String(u.nome) + ' ' + g).toLowerCase()) + '"' + (vis ? '' : ' hidden') + '><label class="chk"><input type="checkbox" data-earchk value="' + esc(u.id) + '"' + (on ? ' checked' : '') + '> <strong>' + esc(u.nome) + '</strong> <em class="tag' + (u.ruolo === 'docente' ? ' grp' : '') + '">' + esc(RUOLI[u.ruolo] || u.ruolo) + '</em>' + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + (g ? '<span class="u-meta">' + esc(g) + '</span>' : '') + '</label></li>'; }).join('') + '</ul>' +
+      '<ul class="ear-list rg-l">' + list.map(u => { const g = (u.gruppi || []).map(gNome).join(', '), on = sel.indexOf(u.id) >= 0, vis = !q || (String(u.nome) + ' ' + g).toLowerCase().indexOf(q) >= 0;
+        return '<li data-earn="' + esc((String(u.nome) + ' ' + g).toLowerCase()) + '"' + (vis ? '' : ' hidden') + '><label class="sw rg"><span class="ac-av" aria-hidden="true">' + esc(accIni(u.nome)) + '</span><span class="rg-t"><span class="ac-n"><strong>' + esc(u.nome) + '</strong> <em class="tag' + (u.ruolo === 'docente' ? ' grp' : '') + '">' + esc(ACC_T[accTipo(u)][0]) + '</em>' + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + '</span>' + (g ? '<small>' + esc(g) + '</small>' : '') + '</span><input type="checkbox" data-earchk value="' + esc(u.id) + '"' + (on ? ' checked' : '') + '></label></li>'; }).join('') + '</ul>' +
       (list.length ? '' : '<p class="empty">Nessuna persona in elenco.</p>') +
       '<div class="row ear-save"><button type="button" class="btn" data-act="ear-save"' + (adm.earBusy ? ' disabled' : '') + '>' + (adm.earBusy ? 'Salvo…' : 'Salva le abilitazioni') + '</button>' + (cambiato ? '<span class="cp-sum">Modifiche non ancora salvate</span>' : '') + '</div>' +
       '</section>';
@@ -3590,7 +3709,7 @@ const NOTA = (function () {
     let t;
     if (!EAR || (!EAR.ids && !EAR.off)) t = 'Carico le abilitazioni…';
     else if (EAR.off) t = 'Visibile a tutti: per sceglierlo persona per persona va installato Ear.gs nel motore.';
-    else { const us = (adm && adm.users) || [], r = x => us.filter(u => u.ruolo === x && EAR.ids.indexOf(u.id) >= 0).length; t = 'Abilitata per ' + r('allievo') + ' allievi e ' + r('docente') + ' docenti' + (EAR.n ? ' · ' + EAR.n + ' esercizi caricati dai docenti' : '') + '.'; }
+    else { const us = (adm && adm.users) || [], r = x => us.filter(u => u.ruolo === x && EAR.ids.indexOf(u.id) >= 0).length; t = 'Abilitati: allievi e genitori ' + r('allievo') + ', docenti ' + r('docente') + (EAR.n ? ' · ' + EAR.n + ' esercizi caricati dai docenti' : '') + '.'; }
     return '<div class="ear-seg"><span>' + esc(t) + '</span>' + go_('p-ear') + ' class="btn ghost">Gestisci le abilitazioni</a></div>';
   }
   document.addEventListener('input', e => { const t = e.target; if (!t || !t.matches || !t.matches('input[data-earq]')) return; adm.earQ = t.value; const q = t.value.trim().toLowerCase(); $$('li[data-earn]').forEach(li => { li.hidden = !!q && li.dataset.earn.indexOf(q) < 0; }); });
@@ -3630,7 +3749,7 @@ const NOTA = (function () {
     }
   }
   function secCard(s, extra) {
-    return '<article class="sec-card">' + (s.id === 'kids' ? '<span class="sec-dm">' + domussino('ciao', 0) + '</span>' : '') + '<h3>' + esc(s.nome) + '</h3><p>' + esc(s.desc) + '</p><p class="sec-n">' + s.capitoli + ' capitoli · ' + s.esercizi + ' esercizi' + (extra || '') + '</p><button type="button" class="btn" data-act="open-sez" data-s="' + esc(s.id) + '">Apri lezioni e materiali</button></article>';
+    return '<article class="sec-card">' + (s.id === 'kids' ? '<span class="sec-dm">' + domussino('ciao', 0) + '</span>' : '') + accDis(ACC_LIBRO) + '<h3>' + esc(s.nome) + '</h3><p>' + esc(s.desc) + '</p><p class="sec-n">' + s.capitoli + ' capitoli · ' + s.esercizi + ' esercizi' + (extra || '') + '</p><button type="button" class="btn" data-act="open-sez" data-s="' + esc(s.id) + '">Apri lezioni e materiali</button></article>';
   }
   const pageHead = (eyebrow, title, lead) => '<header class="ch-h"><p class="eyebrow">' + esc(eyebrow) + '</p><h1>' + esc(title) + '</h1>' + (lead ? '<p class="lead sm">' + esc(lead) + '</p>' : '') + '</header>';
   const waiting = () => (adm && adm.err ? '<p class="alert bad" role="alert">' + esc(adm.err) + '</p>' : '') + (adm && adm.busy ? (!(PORTAL && PORTAL.secs) ? '<p class="empty">Caricamento…</p>' : '<p class="sync-note" role="status">Aggiorno i dati…</p>') : '');
@@ -3771,8 +3890,8 @@ const NOTA = (function () {
   const prsBadge = (n, soglia) => '<span class="prs-n' + (n >= soglia ? ' max' : n >= soglia - 1 && n > 0 ? ' warn' : '') + '">' + n + ' / ' + soglia + '</span>';
   function prsCfgForm(g) {
     const c = g.cfg || {}, oggi = (PRS.doc && PRS.doc.oggi) || '', lun = prsLun(oggi);
-    return '<form class="prs-cfg" data-form="prs-giorno" data-id="' + esc(g.id) + '"><div class="nu-grid">' +
-      fld('Giorno della lezione', '<select name="giorno" required><option value="">— scegli —</option>' + [1, 2, 3, 4, 5, 6, 0].map(d => '<option value="' + d + '"' + (c.giorno === d ? ' selected' : '') + '>' + GIORNI_IT[d] + '</option>').join('') + '</select>') +
+    return '<form class="prs-cfg" data-form="prs-giorno" data-id="' + esc(g.id) + '"><fieldset class="chk-set"><legend>Giorno della lezione</legend>' + [1, 2, 3, 4, 5, 6, 0].map(d => '<label class="chk"><input type="radio" name="giorno" required value="' + d + '"' + (c.giorno === d ? ' checked' : '') + '> ' + GIORNI_IT[d] + '</label>').join('') + '</fieldset><div class="nu-grid">' +
+      
       fld('Orario (facoltativo)', '<input name="ora" type="time" value="' + esc(c.ora || '') + '">') +
       fld('Dal (prima lezione da segnare)', '<input name="inizio" type="date" value="' + esc(c.inizio || lun) + '">') +
       fld('Fino al', '<input name="fine" type="date" value="' + esc(c.fine || '') + '" placeholder="30 giugno">') +
@@ -3817,12 +3936,12 @@ const NOTA = (function () {
     h += '</section>';
     // gruppi: giorno e lezioni da segnare
     const senza = d.gruppi.filter(g => g.cfg.giorno == null);
-    h += '<section class="card"><h2>I gruppi e il giorno della lezione</h2><p class="note">Il giorno è fisso per tutto l\'anno, fino a giugno. Le lezioni compaiono da sole ogni settimana.</p>' + (senza.length ? '<p class="alert warn">' + (senza.length === 1 ? 'Un gruppo non ha' : senza.length + ' gruppi non hanno') + ' ancora il giorno della lezione: impostalo qui sotto.</p>' : '') +
+    h += '<section class="card"><h2>I gruppi e il giorno della lezione</h2><p class="note">Il giorno è fisso per tutto l\'anno, fino a giugno. Le lezioni compaiono da sole ogni settimana.</p>' + (senza.length ? '<p class="alert warn">' + (senza.length === 1 ? 'Un gruppo non ha' : senza.length + ' gruppi non hanno') + ' ancora il giorno della lezione: premi «Scegli il giorno».</p>' : '') +
       d.gruppi.map(g => {
-        const c = g.cfg, aperto = c.giorno == null || P.cfgOpen[g.id];
-        return '<div class="prs-gr"><div class="prs-gr-h"><div><strong>' + esc(g.nome) + '</strong><small>' + esc(catCorso(g.area).t) + ' · ' + g.allievi + (g.allievi === 1 ? ' allievo' : ' allievi') + (c.giorno != null ? ' · ' + esc(c.giornoNome) + (c.ora ? ' alle ' + esc(c.ora) : '') + ' · dal ' + esc(dataBreve(c.inizio)) + ' al ' + esc(dataBreve(c.fine)) + ' · limite ' + c.soglia + (c.soglia === 1 ? ' assenza' : ' assenze') + (c.esclusione ? ' (con esclusione)' : '') + (g.prossima ? ' · prossima lezione: ' + esc(dataBreve(g.prossima)) : '') : '') + '</small></div>' + (P.saved === g.id ? '<span class="dc-f ok">✓ Giorno salvato</span>' : '') +
+        const c = g.cfg, aperto = !!P.cfgOpen[g.id];
+        return '<div class="prs-gr cp-' + catCorso(g.area).c + '"><div class="prs-gr-h">' + corsoIco(catCorso(g.area).c) + '<div><strong>' + esc(g.nome) + '</strong><small>' + esc(catCorso(g.area).t) + ' · ' + g.allievi + (g.allievi === 1 ? ' allievo' : ' allievi') + (c.giorno != null ? ' · ' + esc(c.giornoNome) + (c.ora ? ' alle ' + esc(c.ora) : '') + ' · dal ' + esc(dataBreve(c.inizio)) + ' al ' + esc(dataBreve(c.fine)) + ' · limite ' + c.soglia + (c.soglia === 1 ? ' assenza' : ' assenze') + (c.esclusione ? ' (con esclusione)' : '') + (g.prossima ? ' · prossima lezione: ' + esc(dataBreve(g.prossima)) : '') : '') + '</small></div>' + (P.saved === g.id ? '<span class="dc-f ok">✓ Giorno salvato</span>' : '') +
           (g.daSegnare ? '<button type="button" class="mini prs-todo-f" data-act="prs-open" data-id="' + esc(g.id) + '" data-d="' + esc(g.ultimaDaSegnare) + '">' + g.daSegnare + ' da segnare</button>' : '') +
-          (c.giorno != null ? '<button type="button" class="mini" data-act="prs-cfg" data-id="' + esc(g.id) + '">' + (aperto ? 'Chiudi' : 'Cambia giorno') + '</button>' : '') + '</div>' + (aperto ? prsCfgForm(g) : '') + '</div>';
+          '<button type="button" class="mini' + (c.giorno == null && !aperto ? ' on' : '') + '" data-act="prs-cfg" data-id="' + esc(g.id) + '">' + (aperto ? 'Chiudi' : c.giorno == null ? 'Scegli il giorno' : 'Cambia giorno') + '</button>' + '</div>' + (aperto ? prsCfgForm(g) : '') + '</div>';
       }).join('') + '</section>';
     if (isSeg()) h += prsSegCard();
     return h;
@@ -3833,13 +3952,13 @@ const NOTA = (function () {
     if (A.busy || !A.r) return h + (A.err ? '<p class="alert bad">' + esc(A.err) + '</p>' : '<p class="empty">Carico l\'appello…</p>') + '</section>';
     const r = A.r, c = r.cfg;
     h += '<h2>' + esc(r.gruppo.nome) + ' · ' + esc(r.dataIt) + '</h2><p class="note">Limite: ' + c.soglia + ' assenze' + (c.esclusione ? ', con esclusione dal corso' : '') + '. Le assenze giustificate non contano.' + (r.segnata ? ' Appello già salvato: puoi correggerlo.' : '') + '</p>';
-    h += '<label class="chk prs-ann"><input type="checkbox" data-act="prs-ann"' + (A.annullata ? ' checked' : '') + '> Lezione non svolta (festività, chiusura, docente assente): le assenze non contano</label>';
+    h += '<label class="sw rg prs-ann">' + accIco('ann') + '<span>Lezione non svolta<small>Festività, chiusura o docente assente: le assenze non contano</small></span><input type="checkbox" data-act="prs-ann"' + (A.annullata ? ' checked' : '') + '></label>';
     if (!A.annullata) {
       if (!r.allievi.length) h += '<p class="empty">Nessun allievo attivo in questo gruppo.</p>';
       else {
         h += '<div class="row"><button type="button" class="btn ghost sm" data-act="prs-tutti">✓ Tutti presenti</button></div><ul class="prs-list">' + r.allievi.map(a => {
           const s = A.stati[a.id] || '', b = (v, t, cl) => '<button type="button" class="prs-b ' + cl + (s === v ? ' on' : '') + '" aria-pressed="' + (s === v) + '" data-act="prs-set" data-id="' + esc(a.id) + '" data-v="' + v + '">' + t + '</button>';
-          return '<li class="prs-it"><div class="prs-nm"><strong>' + esc(a.nome) + '</strong><small>Assenze ' + prsBadge(a.assenze, c.soglia) + (a.giustificate ? ' · ' + a.giustificate + ' giust.' : '') + '</small></div><div class="prs-seg" role="group" aria-label="Presenza di ' + esc(a.nome) + '">' + b('P', 'Presente', 'p') + b('A', 'Assente', 'a') + b('G', 'Giustificato', 'g') + '</div></li>';
+          return '<li class="prs-it"><span class="ac-av" aria-hidden="true">' + esc(accIni(a.nome)) + '</span><div class="prs-nm"><strong>' + esc(a.nome) + '</strong><small>Assenze ' + prsBadge(a.assenze, c.soglia) + (a.giustificate ? ' · ' + a.giustificate + ' giust.' : '') + '</small></div><div class="prs-seg" role="group" aria-label="Presenza di ' + esc(a.nome) + '">' + b('P', 'Presente', 'p') + b('A', 'Assente', 'a') + b('G', 'Giustificato', 'g') + '</div></li>';
         }).join('') + '</ul>';
       }
     }
@@ -3854,7 +3973,7 @@ const NOTA = (function () {
     h += R.map(g => {
       const c = g.cfg, oltre = g.allievi.filter(a => a.assenze >= c.soglia).length;
       return '<details class="prs-seg-g"><summary><strong>' + esc(g.nome) + '</strong><small>' + esc(catCorso(g.area).t) + (c.giornoNome ? ' · ' + esc(c.giornoNome) + (c.ora ? ' ' + esc(c.ora) : '') : ' · giorno non impostato') + ' · ' + g.svolte + (g.svolte === 1 ? ' lezione svolta' : ' lezioni svolte') + (g.daSegnare ? ' · ' + g.daSegnare + ' da segnare' : '') + (g.docenti.length ? ' · ' + esc(g.docenti.join(', ')) : '') + '</small>' + (oltre ? '<span class="prs-n max">' + oltre + ' al limite</span>' : '') + '</summary>' +
-        '<form class="prs-rg" data-form="prs-regole" data-id="' + esc(g.id) + '">' + fld('Limite di assenze', '<input name="soglia" type="number" min="1" max="50" value="' + c.soglia + '">') + '<label class="chk"><input type="checkbox" name="esclusione"' + (c.esclusione ? ' checked' : '') + '> Al limite è prevista l\'esclusione dal corso (lo vedono gli allievi)</label><button class="btn sm" type="submit">Salva</button></form>' +
+        '<form class="prs-rg" data-form="prs-regole" data-id="' + esc(g.id) + '">' + fld('Limite di assenze', '<input name="soglia" type="number" min="1" max="50" value="' + c.soglia + '">') + '<label class="sw rg"><span>Esclusione dal corso<small>Al limite lo vedono anche gli allievi</small></span><input type="checkbox" name="esclusione"' + (c.esclusione ? ' checked' : '') + '></label><button class="btn sm" type="submit">Salva</button></form>' +
         (g.allievi.length ? '<table class="prs-tb"><thead><tr><th>Allievo</th><th>Assenze</th><th>Giustificate</th></tr></thead><tbody>' + g.allievi.slice().sort((a, b) => b.assenze - a.assenze || a.nome.localeCompare(b.nome, 'it')).map(a => '<tr><td>' + esc(a.nome) + '</td><td>' + prsBadge(a.assenze, c.soglia) + '</td><td>' + a.giustificate + '</td></tr>').join('') + '</tbody></table>' : '<p class="note">Nessun allievo.</p>') + '</details>';
     }).join('');
     return h + '</section>';
@@ -3929,7 +4048,7 @@ const NOTA = (function () {
     const OS = PUSH.os;
     Promise.resolve().then(() => OS.Notifications.requestPermission()).then(() => {
       const ok = OS.Notifications.permission;
-      if (ok) return Promise.resolve(OS.User.PushSubscription.optIn ? OS.User.PushSubscription.optIn() : null).then(pushLogin).then(() => { PUSH.on = true; toast('🔔 Notifiche attive su questo dispositivo.'); });
+      if (ok) return Promise.resolve(OS.User.PushSubscription.optIn ? OS.User.PushSubscription.optIn() : null).then(pushLogin).then(() => { PUSH.on = true; toast('Notifiche attive su questo dispositivo.'); });
       toast('Gli avvisi sono bloccati: consentili nelle impostazioni del browser per questo sito, poi riprova.');
     }).catch(() => toast('Non sono riuscito ad attivare gli avvisi. Riprova.')).then(() => { PUSH.busy = false; render(); });
   }
@@ -3957,7 +4076,7 @@ const NOTA = (function () {
       corpo = 'Ricevi un avviso sul telefono anche ad app chiusa, ' + cosa + '.';
       btn = '<button type="button" class="btn" data-act="push-on" ' + (PUSH.busy || !PUSH.os ? 'disabled' : '') + '>' + (PUSH.busy ? 'Attivo…' : PUSH.os ? 'Attiva notifiche' : 'Preparo…') + '</button>';
     }
-    return '<section class="card push-home"><div class="msg-home-in"><span class="msg-bell" aria-hidden="true">🔔</span><div><h2>Attiva le notifiche</h2><p class="note">' + corpo + '</p></div>' + btn + '<button type="button" class="btn ghost sm" data-act="push-no">Non ora</button></div></section>';
+    return '<section class="card push-home"><div class="msg-home-in"><span class="msg-bell">' + icona('bell') + '</span><div><h2>Attiva le notifiche</h2><p class="note">' + corpo + '</p></div>' + btn + '<button type="button" class="btn ghost sm" data-act="push-no">Non ora</button></div></section>';
   }
   /* destinazione dell'avviso toccato: #vai=compiti | g:<gruppo> | msg:<persona> */
   function leggiVai() {
@@ -4015,7 +4134,7 @@ const NOTA = (function () {
       const nuovo = ultimo && ultimo.id !== MSG.last;
       if (ultimo) MSG.last = ultimo.id;
       if (nuovo && MSG.n > prima && MSG.polledOnce) {
-        toast('✉️ Nuovo messaggio' + (ultimo.da ? ' da ' + ultimo.da : '') + '.');
+        toast('Nuovo messaggio' + (ultimo.da ? ' da ' + ultimo.da : '') + '.');
         msgNotifica(ultimo);
         if (route.v === 'messaggi') { MSG.polledOnce = true; msgCarica(true); return; }
       }
@@ -4130,15 +4249,15 @@ const NOTA = (function () {
     const dir = tutti.filter(c => c.id === MSG_DIR)[0];
     const nAll = cs.filter(c => c.ruolo === 'allievo').length, nDoc = cs.filter(c => c.ruolo === 'docente').length;
     const chip = (v, txt, n, extra) => '<label class="msg-tipo' + (N.tipo === v && !extra ? ' on' : '') + '"><input type="radio" name="msg-tipo" data-mn="tipo" value="' + v + '"' + (N.tipo === v && !extra ? ' checked' : '') + '><span>' + txt + (n !== '' && n != null ? ' <em>(' + n + ')</em>' : '') + '</span></label>';
-    let h = '<div class="msg-conv msg-nuovo">' + msgHead('✏️ Nuovo messaggio', seg ? 'Scrivi come «Direzione»: ognuno lo riceve nella sua chat e può risponderti.' : all ? 'Scegli a chi scrivere, poi scrivi il messaggio.' : 'Ogni allievo lo riceve nella sua chat con te e può risponderti.') + '<div class="msg-nb">';
+    let h = '<div class="msg-conv msg-nuovo">' + msgHead('Nuovo messaggio', seg ? 'Scrivi come «Direzione»: ognuno lo riceve nella sua chat e può risponderti.' : all ? 'Scegli a chi scrivere, poi scrivi il messaggio.' : 'Ogni allievo lo riceve nella sua chat con te e può risponderti.') + '<div class="msg-nb">';
     h += '<fieldset class="msg-fs"><legend><span class="msg-step">1</span> A chi scrivi</legend>';
     if (all) {
       // allievo: un destinatario alla volta, con il corso accanto al nome
-      h += '<div class="msg-pers">' + tutti.map(c => '<label class="msg-per' + (N.uno === c.id ? ' on' : '') + '"><input type="radio" name="msg-uno" data-mn="uno" value="' + esc(c.id) + '"' + (N.uno === c.id ? ' checked' : '') + '><span class="msg-av' + (c.id === MSG_DIR ? ' dir' : '') + '" aria-hidden="true">' + (c.id === MSG_DIR ? '🏛' : esc(String(c.nome).charAt(0).toUpperCase())) + '</span><span><strong>' + esc(c.nome) + '</strong><small>' + esc(msgChi(c)) + '</small></span></label>').join('') + '</div>';
+      h += '<div class="msg-pers">' + tutti.map(c => '<label class="msg-per' + (N.uno === c.id ? ' on' : '') + '"><input type="radio" name="msg-uno" data-mn="uno" value="' + esc(c.id) + '"' + (N.uno === c.id ? ' checked' : '') + '><span class="msg-av' + (c.id === MSG_DIR ? ' dir' : '') + '" aria-hidden="true">' + (c.id === MSG_DIR ? icona('home') : esc(String(c.nome).charAt(0).toUpperCase())) + '</span><span><strong>' + esc(c.nome) + '</strong><small>' + esc(msgChi(c)) + '</small></span></label>').join('') + '</div>';
       if (!tutti.length) h += '<p class="note">Non hai ancora docenti collegati ai tuoi corsi.</p>';
     } else {
       h += '<div class="msg-tipi">';
-      if (dir) h += '<label class="msg-tipo' + (N.tipo === 'uno' && N.uno === MSG_DIR ? ' on' : '') + '"><input type="radio" name="msg-tipo" data-mn="dir" value="1"' + (N.tipo === 'uno' && N.uno === MSG_DIR ? ' checked' : '') + '><span>🏛 Direzione</span></label>';
+      if (dir) h += '<label class="msg-tipo' + (N.tipo === 'uno' && N.uno === MSG_DIR ? ' on' : '') + '"><input type="radio" name="msg-tipo" data-mn="dir" value="1"' + (N.tipo === 'uno' && N.uno === MSG_DIR ? ' checked' : '') + '><span>' + icona('home') + 'Direzione</span></label>';
       h += seg ? chip('allievi', 'Tutti gli allievi', nAll) + chip('docenti', 'Tutti i docenti', nDoc) + chip('tutti', 'Tutti', cs.length) + chip('gruppo', 'Un gruppo o una classe', '') + chip('scelti', 'Scelgo io', '')
         : chip('scelti', 'Scelgo io gli allievi', '') + chip('gruppo', 'Un gruppo', '') + chip('tutti', 'Tutti i miei allievi', cs.length);
       h += '</div>';
@@ -4155,31 +4274,31 @@ const NOTA = (function () {
       const vis = cs.filter(c => (!N.ruolo || c.ruolo === N.ruolo) && (!q || (c.nome + ' ' + (c.gruppi || []).join(' ')).toLowerCase().indexOf(q) >= 0));
       const nSc = Object.keys(N.scelti).filter(k => N.scelti[k]).length;
       h += '<div class="msg-row"><label class="fld sm"><span>Cerca per nome, cognome o gruppo</span><input id="msg-nq" type="search" data-mn="nq" value="' + esc(N.nq) + '" placeholder="Es. Rossi, Red Curl…"></label>' + (seg ? '<label class="fld sm msg-fr"><span>Mostra</span><select data-mn="ruolo"><option value="">Allievi e docenti</option><option value="allievo"' + (N.ruolo === 'allievo' ? ' selected' : '') + '>Solo allievi</option><option value="docente"' + (N.ruolo === 'docente' ? ' selected' : '') + '>Solo docenti</option></select></label>' : '') + '</div>';
-      h += '<div class="msg-pick">' + (vis.length ? vis.map(c => '<label class="chk"><input type="checkbox" data-mn="p" value="' + esc(c.id) + '"' + (N.scelti[c.id] ? ' checked' : '') + '> <span><strong>' + esc(c.nome) + '</strong><small>' + esc(msgChi(c)) + '</small></span></label>').join('') : '<p class="note">Nessuno trovato.</p>') + '</div>';
+      h += '<div class="msg-pick rg-l">' + (vis.length ? vis.map(c => '<label class="sw rg"><span class="ac-av" aria-hidden="true">' + esc(accIni(c.nome)) + '</span><span class="rg-t"><strong>' + esc(c.nome) + '</strong><small>' + esc(msgChi(c)) + '</small></span><input type="checkbox" data-mn="p" value="' + esc(c.id) + '"' + (N.scelti[c.id] ? ' checked' : '') + '></label>').join('') : '<p class="note">Nessuno trovato.</p>') + '</div>';
       h += '<div class="msg-row sm"><button type="button" class="mini" data-act="msg-pick-all">✓ Seleziona i ' + vis.length + ' mostrati</button>' + (nSc ? '<button type="button" class="mini" data-act="msg-pick-none">Togli tutti (' + nSc + ')</button>' : '') + '</div>';
     }
     const dest = msgDest(), n = dest.length;
-    h += '<p class="msg-dest' + (n ? '' : ' vuoto') + '">' + (n ? '👥 <strong>' + (n === 1 ? esc(dest[0].nome) : n + ' destinatari') + '</strong>' + (n > 1 && n <= 8 ? ': ' + dest.map(c => esc(c.nome)).join(', ') : '') : (all ? 'Scegli il docente o la Direzione.' : 'Nessun destinatario scelto.')) + '</p>';
+    h += '<p class="msg-dest' + (n ? '' : ' vuoto') + '">' + (n ? icona('gente') + ' <strong>' + (n === 1 ? esc(dest[0].nome) : n + ' destinatari') + '</strong>' + (n > 1 && n <= 8 ? ': ' + dest.map(c => esc(c.nome)).join(', ') : '') : (all ? 'Scegli il docente o la Direzione.' : 'Nessun destinatario scelto.')) + '</p>';
     h += '<form data-form="msg-multi"><label class="msg-lab" for="msg-new-txt"><span class="msg-step">2</span> Scrivi il messaggio</label><textarea id="msg-new-txt" name="testo" rows="5" maxlength="2000" placeholder="Scrivi qui…" required>' + esc(N.testo) + '</textarea>';
     if (N.conf && n) h += '<p class="alert warn" role="alert">Stai per inviare il messaggio a <strong>' + n + ' persone</strong>. Confermi?</p><div class="row"><button class="btn" type="submit"' + (M.sending ? ' disabled' : '') + '>' + (M.sending ? 'Invio…' : 'Sì, invia a ' + n) + '</button><button type="button" class="btn ghost" data-act="msg-conf-no">Annulla</button></div>';
-    else h += '<div class="row"><button class="btn" type="submit"' + (n && !M.sending ? '' : ' disabled') + '>' + (M.sending ? 'Invio…' : n > 1 ? '➤ Invia a ' + n + ' persone' : '➤ Invia') + '</button></div>';
+    else h += '<div class="row"><button class="btn" type="submit"' + (n && !M.sending ? '' : ' disabled') + '>' + (M.sending ? 'Invio…' : n > 1 ? icona('invia') + 'Invia a ' + n + ' persone' : icona('invia') + 'Invia') + '</button></div>';
     return h + '</form></div></div>';
   }
   /* dopo un invio a più persone */
   function msgEsitoView() {
     const M = MSG, e = M.esito || {};
-    return '<div class="msg-conv">' + msgHead('Messaggio inviato', '') + '<div class="msg-nb msg-ok"><p class="msg-ok-ic" aria-hidden="true">✅</p><h2>Inviato a ' + (e.n || 0) + ' persone</h2><p class="msg-inv-t">' + esc(e.testo || '') + '</p><p class="note">Ognuno lo trova nella sua chat. Le risposte arrivano qui, nell\'elenco a sinistra.</p><div class="row msg-ok-b"><button type="button" class="btn" data-act="msg-new">✏️ Scrivi un altro messaggio</button><button type="button" class="btn ghost" data-act="msg-invii">📣 Vedi chi l\'ha letto</button></div></div></div>';
+    return '<div class="msg-conv">' + msgHead('Messaggio inviato', '') + '<div class="msg-nb msg-ok"><p class="msg-ok-ic" aria-hidden="true">' + icona('spunta') + '</p><h2>Inviato a ' + (e.n || 0) + ' persone</h2><p class="msg-inv-t">' + esc(e.testo || '') + '</p><p class="note">Ognuno lo trova nella sua chat. Le risposte arrivano qui, nell\'elenco a sinistra.</p><div class="row msg-ok-b"><button type="button" class="btn" data-act="msg-new">' + icona('penna') + 'Scrivi un altro messaggio</button><button type="button" class="btn ghost" data-act="msg-invii">' + icona('mega') + 'Vedi chi l\'ha letto</button></div></div></div>';
   }
   /* riepilogo degli invii a più persone */
   function msgInviiView() {
     const M = MSG, l = M.invii || [];
-    let h = '<div class="msg-conv">' + msgHead('📣 Inviati a più persone', 'Chi ha letto. Le risposte arrivano nelle singole chat.', '<button type="button" class="btn sm" data-act="msg-new">✏️ Nuovo</button>') + '<div class="msg-nb">';
+    let h = '<div class="msg-conv">' + msgHead('Inviati a più persone', 'Chi ha letto. Le risposte arrivano nelle singole chat.', '<button type="button" class="btn sm" data-act="msg-new">' + icona('penna') + 'Nuovo</button>') + '<div class="msg-nb">';
     if (!l.length) h += '<p class="note">Non hai ancora inviato messaggi a più persone.</p>';
     h += l.map(v => {
       const chi = (M.conv || []).filter(c => c.msgs.some(m => m.inv === v.id));
       const non = chi.filter(c => c.msgs.some(m => m.inv === v.id && !m.letto)).map(c => c.nome).sort((a, b) => a.localeCompare(b, 'it'));
       const risp = chi.filter(c => c.msgs.some(m => !m.mio && String(m.data) > String(v.data)));
-      return '<article class="msg-inv"><p class="msg-inv-h"><strong>' + esc(msgOra(v.data)) + '</strong> · ' + v.n + (v.n === 1 ? ' destinatario' : ' destinatari') + (v.autore && isSeg() ? ' · da ' + esc(v.autore) : '') + '</p><p class="msg-inv-t">' + esc(v.testo) + '</p><p class="msg-inv-s"><span class="pill ok">✓✓ letto da ' + v.letti + ' su ' + v.n + '</span>' + (risp.length ? ' <span class="pill">💬 ' + risp.length + (risp.length === 1 ? ' risposta' : ' risposte') + '</span>' : '') + '</p>' +
+      return '<article class="msg-inv"><p class="msg-inv-h"><strong>' + esc(msgOra(v.data)) + '</strong> · ' + v.n + (v.n === 1 ? ' destinatario' : ' destinatari') + (v.autore && isSeg() ? ' · da ' + esc(v.autore) : '') + '</p><p class="msg-inv-t">' + esc(v.testo) + '</p><p class="msg-inv-s"><span class="pill ok">✓✓ letto da ' + v.letti + ' su ' + v.n + '</span>' + (risp.length ? ' <span class="pill">' + risp.length + (risp.length === 1 ? ' risposta' : ' risposte') + '</span>' : '') + '</p>' +
         (risp.length ? '<div class="msg-inv-r">' + risp.map(c => '<button type="button" class="mini" data-act="msg-open" data-id="' + esc(c.id) + '">' + esc(c.nome) + '</button>').join('') + '</div>' : '') +
         (non.length ? '<details><summary>Non ancora letto (' + non.length + ')</summary><p class="note">' + non.map(esc).join(', ') + '</p></details>' : '') + '</article>';
     }).join('');
@@ -4193,19 +4312,19 @@ const NOTA = (function () {
     if (M.off) return h + '<p class="empty">I messaggi non sono ancora attivi. Chiedi alla segreteria.</p>';
     if (M.err) h += '<p class="alert bad" role="alert">' + esc(M.err) + '</p>';
     if (!M.conv) return h + '<p class="empty">Carico i messaggi…</p>';
-    if (!all && 'Notification' in window && Notification.permission === 'default') h += '<p class="msg-notif">🔔 Vuoi un avviso quando arriva un messaggio mentre l\'app è aperta? <button type="button" class="mini" data-act="msg-notif">Attiva gli avvisi</button></p>';
+    if (!all && 'Notification' in window && Notification.permission === 'default') h += '<p class="msg-notif">' + icona('bell') + '<span>Vuoi un avviso quando arriva un messaggio mentre l\'app è aperta? <button type="button" class="mini" data-act="msg-notif">Attiva gli avvisi</button></span></p>';
     const lista = msgLista();
     const speciale = M.open === MSG_NEW || M.open === MSG_INV || M.open === MSG_OK;
     const aperta = !speciale && M.open && msgLista(true).filter(c => c.id === M.open)[0];
     // colonna sinistra: un'unica barra con «Nuovo messaggio», ricerca e invii multipli
-    let L = '<div class="msg-list' + (aperta || speciale ? ' has-open' : '') + '"><div class="msg-tools"><button type="button" class="btn msg-new-b' + (M.open === MSG_NEW ? ' cur' : '') + '" data-act="msg-new">✏️ Nuovo messaggio</button>';
-    if (!all) L += '<label class="sr" for="msg-q">Cerca una conversazione</label><input id="msg-q" type="search" data-mq="1" value="' + esc(M.q || '') + '" placeholder="🔍 Cerca per nome, cognome o gruppo">';
-    if ((M.invii || []).length) L += '<button type="button" class="msg-invb' + (M.open === MSG_INV ? ' cur' : '') + '" data-act="msg-invii">📣 Inviati a più persone <b>' + M.invii.length + '</b></button>';
+    let L = '<div class="msg-list' + (aperta || speciale ? ' has-open' : '') + '"><div class="msg-tools"><button type="button" class="btn msg-new-b' + (M.open === MSG_NEW ? ' cur' : '') + '" data-act="msg-new">' + icona('penna') + 'Nuovo messaggio</button>';
+    if (!all) L += '<label class="sr" for="msg-q">Cerca una conversazione</label><input id="msg-q" type="search" data-mq="1" value="' + esc(M.q || '') + '" placeholder="Cerca per nome, cognome o gruppo">';
+    if ((M.invii || []).length) L += '<button type="button" class="msg-invb' + (M.open === MSG_INV ? ' cur' : '') + '" data-act="msg-invii">' + icona('mega') + 'Inviati a più persone <b>' + M.invii.length + '</b></button>';
     L += '</div>';
     if (!lista.length) L += '<p class="empty">' + (M.q ? 'Nessuna conversazione trovata. Per scrivere a una persona nuova usa «Nuovo messaggio».' : all ? 'Non hai ancora docenti collegati ai tuoi corsi. Scrivi alla segreteria.' : 'Nessun messaggio per ora. Premi «Nuovo messaggio» per scrivere.') + '</p>';
     L += lista.map(c => {
       const ult = c.msgs[c.msgs.length - 1], dir = c.id === MSG_DIR, chi = msgChi(c);
-      return '<button type="button" class="msg-it' + (aperta && aperta.id === c.id ? ' cur' : '') + (c.nonLetti ? ' new' : '') + (dir ? ' dir' : '') + '" data-act="msg-open" data-id="' + esc(c.id) + '"><span class="msg-av' + (dir ? ' dir' : c.ruolo === 'docente' ? ' doc' : '') + '" aria-hidden="true">' + (dir ? '🏛' : esc(String(c.nome).charAt(0).toUpperCase())) + '</span><span class="msg-it-m"><strong>' + esc(c.nome) + '</strong>' + (chi ? '<span class="msg-it-chi">' + esc(chi) + '</span>' : '') + '<small>' + (ult ? (ult.mio ? 'Tu: ' : '') + esc(msgTxt(ult).slice(0, 70)) : 'Nessun messaggio') + '</small></span><span class="msg-it-r">' + (ult ? '<small>' + esc(msgOra(ult.data)) + '</small>' : '') + (c.nonLetti ? '<b class="msg-n">' + c.nonLetti + '</b>' : '') + '</span></button>';
+      return '<button type="button" class="msg-it' + (aperta && aperta.id === c.id ? ' cur' : '') + (c.nonLetti ? ' new' : '') + (dir ? ' dir' : '') + '" data-act="msg-open" data-id="' + esc(c.id) + '"><span class="msg-av' + (dir ? ' dir' : c.ruolo === 'docente' ? ' doc' : '') + '" aria-hidden="true">' + (dir ? icona('home') : esc(String(c.nome).charAt(0).toUpperCase())) + '</span><span class="msg-it-m"><strong>' + esc(c.nome) + '</strong>' + (chi ? '<span class="msg-it-chi">' + esc(chi) + '</span>' : '') + '<small>' + (ult ? (ult.mio ? 'Tu: ' : '') + esc(msgTxt(ult).slice(0, 70)) : 'Nessun messaggio') + '</small></span><span class="msg-it-r">' + (ult ? '<small>' + esc(msgOra(ult.data)) + '</small>' : '') + (c.nonLetti ? '<b class="msg-n">' + c.nonLetti + '</b>' : '') + '</span></button>';
     }).join('');
     L += '</div>';
     // pannello di destra
@@ -4215,25 +4334,25 @@ const NOTA = (function () {
     else if (M.open === MSG_INV) T = msgInviiView();
     else if (aperta) {
       const dir = aperta.id === MSG_DIR;
-      T = '<div class="msg-conv">' + msgHead(esc(aperta.nome), esc(msgChi(aperta)), '<button type="button" class="btn ghost sm" data-act="msg-new" title="Scrivi a un\'altra persona">✏️ Nuovo</button>') + '<div class="msg-th" id="msg-th">';
+      T = '<div class="msg-conv">' + msgHead(esc(aperta.nome), esc(msgChi(aperta)), '<button type="button" class="btn ghost sm" data-act="msg-new" title="Scrivi a un\'altra persona">' + icona('penna') + 'Nuovo</button>') + '<div class="msg-th" id="msg-th">';
       if (!aperta.msgs.length) T += '<p class="note msg-vuota">' + (dir ? 'Scrivi qui alla Direzione: risponde la segreteria.' : 'Scrivi il tuo primo messaggio a ' + esc(aperta.nome) + '.') + '</p>';
       let giorno = '';
       aperta.msgs.forEach(m => {
         const d = new Date(m.data), g = isNaN(d) ? '' : d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
         if (g && g !== giorno) { giorno = g; T += '<p class="msg-day">' + esc(g) + '</p>'; }
-        const info = (m.inv && m.mio ? '📣 a più persone · ' : '') + (m.autore ? m.autore + ' · ' : '');
+        const info = (m.inv && m.mio ? 'a più persone · ' : '') + (m.autore ? m.autore + ' · ' : '');
         T += '<div class="msg-b ' + (m.mio ? 'mio' : 'suo') + (m.inv ? ' inv' : '') + '"><p>' + esc(msgTxt(m)) + '</p><small>' + esc(info + (isNaN(d) ? '' : d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }))) + (m.mio ? (m.letto ? ' · ✓✓ letto' : ' · ✓ inviato') : '') + '</small></div>';
       });
       T += '</div>';
-      if (M.flash === aperta.id) T += '<p class="msg-flash" role="status">✅ Messaggio inviato. Puoi continuare a scrivere qui oppure <button type="button" class="linkbtn" data-act="msg-new">scrivere a un\'altra persona</button>.</p>';
-      if (aperta.puo) T += '<form class="msg-form" data-form="msg-send" data-id="' + esc(aperta.id) + '"><label class="sr" for="msg-txt">Messaggio per ' + esc(aperta.nome) + '</label><textarea id="msg-txt" name="testo" rows="2" maxlength="2000" placeholder="Scrivi a ' + esc(aperta.nome) + '…" required>' + esc(M.bozza && M.bozza[aperta.id] || '') + '</textarea><button class="btn" type="submit"' + (M.sending ? ' disabled' : '') + '>' + (M.sending ? 'Invio…' : '➤ Invia') + '</button></form>';
+      if (M.flash === aperta.id) T += '<p class="msg-flash" role="status">Messaggio inviato. Puoi continuare a scrivere qui oppure <button type="button" class="linkbtn" data-act="msg-new">scrivere a un\'altra persona</button>.</p>';
+      if (aperta.puo) T += '<form class="msg-form" data-form="msg-send" data-id="' + esc(aperta.id) + '"><label class="sr" for="msg-txt">Messaggio per ' + esc(aperta.nome) + '</label><textarea id="msg-txt" name="testo" rows="2" maxlength="2000" placeholder="Scrivi a ' + esc(aperta.nome) + '…" required>' + esc(M.bozza && M.bozza[aperta.id] || '') + '</textarea><button class="btn" type="submit"' + (M.sending ? ' disabled' : '') + '>' + (M.sending ? 'Invio…' : icona('invia') + 'Invia') + '</button></form>';
       else T += '<p class="note">Non puoi più scrivere a questa persona' + (seg ? ' (non è più attiva).' : ' (non avete più corsi in comune).') + '</p>';
       T += '</div>';
-    } else T = '<div class="msg-conv msg-ph"><div><p class="msg-ok-ic" aria-hidden="true">✉️</p><p class="note">Apri una conversazione dall\'elenco oppure</p><button type="button" class="btn" data-act="msg-new">✏️ Scrivi un nuovo messaggio</button></div></div>';
+    } else T = '<div class="msg-conv msg-ph"><div><p class="msg-ok-ic" aria-hidden="true">' + icona('mail') + '</p><p class="note">Apri una conversazione dall\'elenco oppure</p><button type="button" class="btn" data-act="msg-new">' + icona('penna') + 'Scrivi un nuovo messaggio</button></div></div>';
     return h + '<section class="card msg-box' + (aperta || speciale ? ' open' : '') + '">' + L + T + '</section>' + (M.busy ? '<p class="sync-note" role="status">Aggiorno i messaggi…</p>' : '');
   }
   /* riquadro nella pagina iniziale */
-  const msgTopBtn = () => msgOn() ? '<a href="#messaggi" data-go="messaggi" class="btn ghost sm msg-top" aria-label="Messaggi">✉️ <span class="msg-top-t">Messaggi</span><b class="msg-n" data-msg-n' + (MSG && MSG.n ? '' : ' hidden') + '>' + (MSG && MSG.n ? MSG.n : '') + '</b></a>' : '';
+  const msgTopBtn = () => msgOn() ? '<a href="#messaggi" data-go="messaggi" class="btn ghost sm msg-top" aria-label="Messaggi">' + icona('mail') + '<span class="msg-top-t">Messaggi</span><b class="msg-n" data-msg-n' + (MSG && MSG.n ? '' : ' hidden') + '>' + (MSG && MSG.n ? MSG.n : '') + '</b></a>' : '';
 
   /* ---------- menu del portale: cinque sezioni, ognuna con le sue pagine ---------- */
   const NAV_ICO = {
@@ -4254,6 +4373,14 @@ const NOTA = (function () {
     cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
     giro: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',
     carta: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>',
+    penna: '<path d="M4 20l1-4.5L16.500 4a2.100 2.100 0 0 1 3 3L8.500 19z"/><path d="m14.500 6 3.500 3.500"/>',
+    invia: '<path d="M21 3 10 14"/><path d="M21 3l-6.500 18L10 14 3 9.500z"/>',
+    mega: '<path d="M4 10v4a1 1 0 0 0 1 1h3l9 4.500v-15L8 9H5a1 1 0 0 0-1 1z"/><path d="M8.500 15.500 10 21M20.500 10v4"/>',
+    cuffie: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.500" height="7" rx="2"/><rect x="16.500" y="14" width="4.500" height="7" rx="2"/>',
+    file: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/>',
+    su: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3.500A1.500 1.500 0 0 0 5.500 21h13a1.500 1.500 0 0 0 1.500-1.500V16"/>',
+    cerca: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    persona: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/>',
     spunta: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 9.5"/>',
     foglio: '<path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v5H19M9 12.5h6.5M9 16.5h6.5"/>',
     gente: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>'
@@ -4758,7 +4885,7 @@ const NOTA = (function () {
     if (!r.disponibile) return h + lezVuoto('Dati non ancora disponibili per questo allievo.') + lezPiede(r);
     if (route.v === 'recuperi') return h + '<section class="card"><h2>Recuperi da fare</h2>' + (r.recuperi.length ? '<ul class="lz-k">' + r.recuperi.map(l => '<li><strong>' + lezTitolo(l) + '</strong><span>Lezione del ' + esc(lezFmt(l.data, { day: 'numeric', month: 'long' })) + '</span><span>' + lezRecupero(l.recupero) + '</span></li>').join('') + '</ul>' : '<p class="empty">Nessun recupero da fare.</p>') + '</section>' + lezPiede(r);
     if (route.v === 'pagamenti' && !lezPuo(r, 'pagamenti')) return h + lezVuoto('Le rate si vedono dall’account del genitore. Per informazioni scrivi alla segreteria.');
-    if (route.v === 'pagamenti') return h + '<section class="card"><h2>Rate</h2>' + (r.pagamenti.length ? '<ul class="lz-k">' + r.pagamenti.map(x => '<li class="lz-pg"><span>' + esc(lezBreve(x.scadenza)) + '</span>' + lezTag(esc(x.stato), x.stato === 'Saldato' ? 'si' : x.stato === 'Scaduto' ? 'no' : 'giallo') + '</li>').join('') + '</ul>' : '<p class="empty">Nessuna rata registrata.</p>') + '</section>' + lezPiede(r);
+    if (route.v === 'pagamenti') return h + '<section class="card"><h2>Rate</h2>' + (r.pagamenti.length ? '<ul class="lz-k">' + r.pagamenti.map(x => '<li class="lz-pg">' + icona('carta') + '<span>' + esc(lezBreve(x.scadenza)) + '</span>' + lezTag(esc(x.stato), x.stato === 'Saldato' ? 'si' : x.stato === 'Scaduto' ? 'no' : 'giallo') + '</li>').join('') + '</ul>' : '<p class="empty">Nessuna rata registrata.</p>') + '</section>' + lezPiede(r);
     const p = s.prossima, passate = r.lezioni.filter(l => l.stato === 'trascorsa'), altre = r.lezioni.filter(l => l.stato !== 'trascorsa');
     if (p) h += '<section class="lz-pr"><h2>Prossima lezione</h2><p class="lz-pr-d">' + esc(lezMaiu(lezGiorno(p.data))) + '</p><p>' + lezOrario(p) + ' · ' + esc(p.aula) + ' · ' + lezTitolo(p) + '</p></section>';
     h += '<section class="card lz-m"><div class="lz-mh"><h2>' + esc(lezMese(r.mese) + ' ' + r.mese.slice(0, 4)) + '</h2><div class="seg" role="group" aria-label="Scegli il mese">' + r.mesi.map(m => '<button type="button" class="' + (m === r.mese ? 'on' : '') + '" aria-pressed="' + (m === r.mese) + '" data-lez="mese" data-id="' + esc(m) + '">' + esc(lezMese(m)) + '</button>').join('') + '</div></div>';
@@ -4977,7 +5104,7 @@ const NOTA = (function () {
       '<div class="nu-grid">' + fld('Data della lezione', '<input type="date" name="data" value="' + esc(f.data) + '" required' + ro + '>') + fld('Titolo (facoltativo)', '<input name="titolo" value="' + esc(f.titolo) + '" maxlength="120" placeholder="Es. Studio per giovedì"' + ro + '>') + '</div>' +
       '<fieldset class="chk-set"><legend>Link (video, basi, spartiti online…)</legend><div class="as-rows">' +
       f.link.map((l, i) => '<div class="as-row"><input name="lt" data-i="' + i + '" value="' + esc(l.t) + '" maxlength="100" placeholder="Descrizione (es. Video della lezione)" aria-label="Descrizione link ' + (i + 1) + '"' + ro + '><input name="lu" data-i="' + i + '" value="' + esc(l.u) + '" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://…" aria-label="Indirizzo link ' + (i + 1) + '"' + ro + '><button type="button" class="mini" data-act="as-rm" data-k="link" data-i="' + i + '" aria-label="Togli il link ' + (i + 1) + '">✕</button></div>').join('') +
-      '</div><button type="button" class="btn ghost sm" data-act="as-add" data-k="link">+ Aggiungi link</button>' + (earVis() ? ' <button type="button" class="btn ghost sm" data-act="as-ear">🎧 Esercizio d’orecchio</button>' : '') + '</fieldset>' + chiHTML('a', f) +
+      '</div><button type="button" class="btn ghost sm" data-act="as-add" data-k="link">+ Aggiungi link</button>' + (earVis() ? ' <button type="button" class="btn ghost sm" data-act="as-ear">' + icona('cuffie') + 'Esercizio d’orecchio</button>' : '') + '</fieldset>' + chiHTML('a', f) +
       // Pulsante normale e non di invio: il tasto Invio non deve mai pubblicare un assegno a metà.
       '<div class="row"><button type="button" class="btn" data-act="as-pub"' + (ASS.save ? ' disabled' : '') + '>' + (ASS.save ? 'Salvo…' : f.id ? 'Salva le modifiche' : 'Pubblica l\'assegno') + '</button>' + annullaHTML('as-cancel', assPieno(f), ASS.save) + '<span class="note as-bozza" role="status">' + bzStato(assPieno(f)) + '</span></div></form>';
   }
@@ -5146,12 +5273,12 @@ const NOTA = (function () {
     if (!gs.length) return h + '<p class="empty">Non ci sono ancora classi di solfeggio. Creane una qui sopra.</p>';
     h += '<ul class="u-list">' + gs.map(g => {
       const al = membri(g, 'allievo'), dc = membri(g, 'docente');
-      let x = '<li class="u-row"><div class="u-main"><strong>' + esc(g.nome) + '</strong><span class="u-meta">' + al.length + (al.length === 1 ? ' allievo' : ' allievi') + ' · ' + (dc.length ? 'Docente: ' + esc(dc.map(d => d.nome).join(', ')) : 'Nessun docente') + '</span></div><div class="u-act"><button type="button" class="mini" data-act="solf-edit" data-id="' + esc(g.id) + '">' + (adm.solfEdit === g.id ? 'Chiudi' : 'Allievi e docenti') + '</button><button type="button" class="mini" data-act="cl-open" data-id="' + esc(g.id) + '">Assegni e note</button></div>';
+      let x = '<li class="u-row con-av cp-solf">' + corsoIco('solf') + '<div class="u-main"><strong>' + esc(g.nome) + '</strong><span class="u-meta">' + al.length + (al.length === 1 ? ' allievo' : ' allievi') + ' · ' + (dc.length ? 'Docente: ' + esc(dc.map(d => d.nome).join(', ')) : 'Nessun docente') + '</span></div><div class="u-act"><button type="button" class="mini" data-act="solf-edit" data-id="' + esc(g.id) + '">' + (adm.solfEdit === g.id ? 'Chiudi' : 'Allievi e docenti') + '</button><button type="button" class="mini" data-act="cl-open" data-id="' + esc(g.id) + '">Assegni e note</button></div>';
       if (adm.solfEdit === g.id) {
-        const box = (r, lista) => lista.map(u => '<label class="chk" data-n="' + esc((u.nome + ' ' + u.utente).toLowerCase()) + '"><input type="checkbox" name="membri" value="' + esc(u.id) + '" ' + ((u.gruppi || []).indexOf(g.id) >= 0 ? 'checked' : '') + '> ' + esc(u.nome) + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + (u.ruolo !== 'segreteria' && !/\s/.test(String(u.nome || '').trim()) ? ' <em class="tag wait" title="Nei messaggi si vede solo il nome: premi Modifica e scrivi nome e cognome">manca il cognome</em>' : '') + '</label>').join('');
+        const box = (r, lista) => lista.map(u => '<label class="chk"' + (r === 'allievo' && lista.length > 16 && (u.gruppi || []).indexOf(g.id) < 0 ? ' style="display:none"' : '') + ' data-n="' + esc((u.nome + ' ' + u.utente).toLowerCase()) + '"><input type="checkbox" name="membri" value="' + esc(u.id) + '" ' + ((u.gruppi || []).indexOf(g.id) >= 0 ? 'checked' : '') + '> ' + esc(u.nome) + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + (u.ruolo !== 'segreteria' && !/\s/.test(String(u.nome || '').trim()) ? ' <em class="tag wait" title="Nei messaggi si vede solo il nome: premi Modifica e scrivi nome e cognome">manca il cognome</em>' : '') + '</label>').join('');
         const tutti = r => adm.users.filter(u => u.ruolo === r).sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
         x += '<form class="u-edit" data-form="solf-membri" data-id="' + esc(g.id) + '"><fieldset class="chk-set"><legend>Docenti della classe</legend>' + (tutti('docente').length ? box('docente', tutti('docente')) : '<span class="note">Nessun docente: crealo da «Account e inviti».</span>') + '</fieldset>' +
-          '<fieldset class="chk-set"><legend>Allievi della classe</legend><label class="fld sm"><span>Cerca</span><input type="search" data-solf-q placeholder="Nome dell\'allievo"></label><div class="solf-al">' + (tutti('allievo').length ? box('allievo', tutti('allievo')) : '<span class="note">Nessun allievo inserito.</span>') + '</div></fieldset>' +
+          '<fieldset class="chk-set"><legend>Allievi della classe</legend><label class="srch"><span class="sr">Cerca un allievo</span><input type="search" data-solf-q placeholder="Cerca un allievo…" autocomplete="off"></label>' + (tutti('allievo').length > 16 ? '<p class="note">Vedi gli allievi già in classe: per aggiungerne altri scrivi il nome.</p>' : '') + '<div class="solf-al">' + (tutti('allievo').length ? box('allievo', tutti('allievo')) : '<span class="note">Nessun allievo inserito.</span>') + '</div></fieldset>' +
           '<div class="row"><button class="btn" type="submit"' + (adm.solfBusy ? ' disabled' : '') + '>' + (adm.solfBusy ? 'Salvo…' : 'Salva allievi e docenti') + '</button><button type="button" class="btn ghost" data-act="solf-edit" data-id="' + esc(g.id) + '">Annulla</button></div></form>';
       }
       return x + '</li>';
@@ -5163,7 +5290,7 @@ const NOTA = (function () {
   /* riga della pagina «Recupero password»: le altre pagine usano accRiga */
   function userRow(u) {
     const c = adm.confirm === 'c' + u.id;
-    return '<li class="u-row ' + (u.stato !== 'attivo' ? 'off' : '') + '"><div class="u-main"><strong>' + esc(u.nome) + '</strong>' + (SESS.user.id === u.id ? ' <em class="tag">tu</em>' : '') + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + (u.cambio ? ' <em class="tag wait">non ha ancora fatto il primo accesso</em>' : '') +
+    return '<li class="u-row ' + (u.stato !== 'attivo' ? 'off' : '') + ' con-av"><span class="ac-av" aria-hidden="true">' + esc(accIni(u.nome)) + '</span><div class="u-main"><strong>' + esc(u.nome) + '</strong>' + (SESS.user.id === u.id ? ' <em class="tag">tu</em>' : '') + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + (u.cambio ? ' <em class="tag wait">non ha ancora fatto il primo accesso</em>' : '') +
       '<span class="u-meta">' + esc(u.utente) + ' · ' + esc(ACC_T[accTipo(u)][0]) + ' · ' + esc(telVista(u.telefono)) + '</span><span class="u-meta">Ultimo accesso: ' + esc(fmtData(u.accesso)) + '</span></div><div class="u-act"><button type="button" class="mini ' + (c ? 'bad' : '') + '" data-act="ucred" data-id="' + esc(u.id) + '">' + (c ? 'Conferma: nuova password' : 'Nuove credenziali') + '</button></div></li>';
   }
 
@@ -5172,7 +5299,8 @@ const NOTA = (function () {
     const u = c.user;
     return '<section class="cred" aria-live="polite"><h2>' + esc(c.titolo) + '</h2><p class="cred-who">' + esc(u.nome) + ' · ' + esc(ACC_T[accTipo(u)][0]) + ' · ' + esc(telVista(u.telefono)) + '</p><dl class="cred-dl"><div><dt>Nome utente</dt><dd>' + esc(u.utente) + '</dd></div><div><dt>Password provvisoria</dt><dd class="pw">' + esc(c.password) + '</dd></div></dl><p class="note">La password viene mostrata solo adesso e non è salvata da nessuna parte. Alla prima entrata la persona sceglierà la sua.</p><div class="row">' + (waOk(c.whatsapp) ? '<a class="btn wa" href="' + esc(c.whatsapp) + '" target="_blank" rel="noopener">Invia su WhatsApp</a>' : '') + '<button type="button" class="btn ghost" data-act="copymsg">Copia il messaggio</button>' + (c.nuovo && accOk() && accTipo(u) === 'allievo' ? '<button type="button" class="btn ghost" data-act="nu-gen" data-id="' + esc(u.id) + '">Crea anche l’account del genitore</button>' : '') + '<button type="button" class="btn ghost" data-act="credclose">Ho finito</button></div><details><summary>Anteprima del messaggio</summary><pre class="msg-prev">' + esc(c.messaggio) + '</pre></details></section>';
   }
-  const searchBar = (ruoli) => '<div class="adm-bar"><label class="fld sm"><span>Cerca</span><input type="search" data-adm="q" value="' + esc(adm.q) + '" placeholder="Nome o nome utente"></label>' + (ruoli ? '<label class="fld sm"><span>Ruolo</span><select data-adm="ruolo"><option value="">Tutti</option>' + Object.keys(RUOLI).map(r => '<option value="' + r + '" ' + (adm.ruolo === r ? 'selected' : '') + '>' + RUOLI[r] + '</option>').join('') + '</select></label>' : '') + '</div>';
+  const cercaBox = (attr, val, testo, extra) => '<div class="ac-bar"><label class="ac-cer"><span class="sr">' + testo + '</span>' + icona('cerca') + '<input type="search" ' + attr + ' value="' + esc(val) + '" placeholder="' + testo + '…" autocomplete="off"></label>' + (extra || '') + '</div>';
+  const searchBar = (ruoli) => cercaBox('data-adm="q"', adm.q, 'Cerca per nome o nome utente') + (ruoli ? '<div class="seg-f" role="group" aria-label="Ruolo">' + [''].concat(Object.keys(RUOLI)).map(r => '<button type="button" class="mini' + (adm.ruolo === r ? ' on' : '') + '" data-act="ruolo" data-r="' + r + '" aria-pressed="' + (adm.ruolo === r) + '">' + (r ? { allievo: 'Allievi e genitori', docente: 'Docenti', segreteria: 'Segreteria' }[r] || RUOLI[r] : 'Tutti') + '</button>').join('') + '</div>' : '');
   const CERCA_MIN = 2, CERCA_MAX = 25;
   function cercaRisultati(list, opz) {
     if (adm.q.trim().length < CERCA_MIN) return '<p class="empty">Scrivi almeno ' + CERCA_MIN + ' lettere del nome o del nome utente per trovare ' + (opz && opz.chi || 'la persona') + '.</p>';
@@ -5182,7 +5310,7 @@ const NOTA = (function () {
   }
   function filtraUtenti(ruoloFisso) {
     const q = adm.q.trim().toLowerCase();
-    return (adm.users || []).filter(u => (ruoloFisso ? u.ruolo === ruoloFisso : (!adm.ruolo || u.ruolo === adm.ruolo)) && (!q || (u.nome + ' ' + u.utente).toLowerCase().includes(q)));
+    return (adm.users || []).slice().sort((a, b) => String(a.nome).localeCompare(String(b.nome), 'it')).filter(u => (ruoloFisso ? u.ruolo === ruoloFisso : (!adm.ruolo || u.ruolo === adm.ruolo)) && (!q || (u.nome + ' ' + u.utente).toLowerCase().includes(q)));
   }
   function allieviView() {
     const h = pageHead('Segreteria', 'Allievi e genitori', 'Tocca un nome per vedere e cambiare che cosa può fare.') + credCard() + waiting();
@@ -5203,15 +5331,21 @@ const NOTA = (function () {
     let h = pageHead('Segreteria', 'Recupero password', 'Cerca la persona e genera una nuova password provvisoria: l\'app prepara il messaggio WhatsApp. La vecchia password smette di funzionare.') + credCard() + waiting();
     if (!adm.users) return h;
     const list = filtraUtenti('');
-    return h + '<section class="card">' + searchBar(true) + cercaRisultati(list, { row: { soloCred: true } }) + '</section>';
+    return h + searchBar(true) + '<section class="card">' + cercaRisultati(list, { row: { soloCred: true } }) + '</section>';
   }
   function docentiView() {
     let h = pageHead('Segreteria', 'Assegnazioni dei docenti', 'Scegli i gruppi di materiali e le sezioni di teoria a cui può accedere ogni docente. Le sezioni di teoria sono materiale messo a disposizione dei docenti come supporto didattico, in sola consultazione.') + waiting();
     if (!adm.users) return h;
     const list = filtraUtenti('docente');
-    h += '<section class="card">' + searchBar(false);
-    h += list.length ? '<ul class="u-list">' + list.map(u => '<li class="u-row"><form class="u-edit nb" data-form="assegna" data-id="' + esc(u.id) + '"><div class="u-main"><strong>' + esc(u.nome) + '</strong><span class="u-meta">' + esc(u.utente) + ' · ' + esc(telVista(u.telefono)) + '</span></div>' + checks('sezioni', SEZ_LIST, u.sezioni || [], 'Sezioni di teoria (solo consultazione)') + checks('gruppi', adm.grp || [], u.gruppi || [], 'Gruppi e materiali') + earCheck(u.id, 'docente') + '<div class="row"><button class="btn" type="submit">Salva assegnazioni</button></div></form></li>').join('') + '</ul>' : '<p class="empty">Nessun docente in elenco. Crealo da «Account e inviti».</p>';
-    return h + '<div class="row">' + go_('p-account') + ' class="btn ghost">+ Nuovo docente</a></div></section>';
+    if ((adm.users || []).filter(u => u.ruolo === 'docente').length > 6 || adm.q) h += searchBar(false);
+    h += '<section class="ac-el"><div class="ac-eh"><h2>Docenti <small>' + list.length + '</small></h2><div class="row">' + go_('p-account') + ' class="btn ghost">+ Nuovo docente</a></div></div>';
+    h += list.length ? '<ul class="ac-l">' + list.map(u => {
+      const f = adm.docF && adm.docF.id === u.id ? adm.docF : null, g = (u.gruppi || []).map(gNome), s = (u.sezioni || []).length;
+      return '<li class="ac-r' + (u.stato === 'attivo' ? '' : ' off') + '"><button type="button" class="ac-b" data-act="doc-apri" data-id="' + esc(u.id) + '" aria-expanded="' + !!f + '"><span class="ac-av" aria-hidden="true">' + esc(accIni(u.nome)) + '</span><span class="ac-w"><strong>' + esc(u.nome) + '</strong><span class="u-meta">' + (g.length ? esc(g.join(', ')) : 'Nessun gruppo assegnato') + '</span></span><span class="ac-p">' + [g.length ? (g.length === 1 ? '1 gruppo' : g.length + ' gruppi') : '', s ? (s === 1 ? '1 sezione' : s + ' sezioni') : '', earHas(u.id) ? 'Orecchio' : ''].filter(Boolean).join(' · ') + '</span></button>' +
+        (f ? '<div class="ac-o"><form class="ac-f" data-form="assegna" data-id="' + esc(u.id) + '"><div class="ac-m"><fieldset class="ac-s"><legend>Dove insegna?</legend>' + accGruppi(f, 'Tocca i suoi gruppi e i suoi allievi individuali.') + '</fieldset><fieldset class="ac-s"><legend>Che cosa può consultare?</legend>' + accSezioni(f, 'La teoria da usare come supporto a lezione, in sola consultazione.') + '</fieldset>' +
+          (earGestibile() ? '<fieldset class="ac-s"><legend>Quali strumenti usa?</legend><div class="ac-sw">' + accSw('ear', f.ear, 'Palestra dell’orecchio', 'Può anche caricare esercizi') + '</div></fieldset>' : '') + '</div><aside class="ac-ri" aria-label="Riepilogo"><div class="ac-vivo">' + accSchedina(f) + '</div><div class="row"><button class="btn" type="submit">Salva assegnazioni</button><button type="button" class="btn ghost" data-act="doc-apri" data-id="' + esc(u.id) + '">Chiudi</button></div></aside></form></div>' : '') + '</li>';
+    }).join('') + '</ul>' : '<p class="empty">Nessun docente in elenco.</p>';
+    return h + '</section>';
   }
   function corsiView() {
     const d = PORTAL && PORTAL.dash;
@@ -5222,7 +5356,7 @@ const NOTA = (function () {
     h += '<section class="card"><h2>Gruppi e corsi (materiali)</h2><p class="note">I gruppi sono raggruppati per macro area (per esempio Band, Recitazione, Altri corsi). Ogni gruppo ha la sua cartella su Google Drive. Assegna i gruppi alle persone dalle pagine «Allievi», «Account e inviti» e «Assegnazioni dei docenti».</p>' + areeOpts() +
       perArea(adm.grp || []).map(ar => areaBox('c', ar, '<ul class="u-list">' + ar.items.map(g => '<li class="u-row"><div class="u-main"><strong>' + esc(g.nome) + '</strong><span class="u-meta">' + g.iscritti + ' persone</span></div><div class="u-act"><button type="button" class="mini" data-act="gedit" data-id="' + esc(g.id) + '">Modifica</button></div>' +
         (adm.gEdit === g.id ? '<form class="u-edit" data-form="gruppo" data-id="' + esc(g.id) + '">' + fld('Nome del gruppo', '<input name="nome" value="' + esc(g.nome) + '" required maxlength="60">') + fld('Macro area', '<input name="area" list="aree-list" value="' + esc(g.area || '') + '" maxlength="40" placeholder="Es. Band, Recitazione, Altri corsi">') + '<div class="row"><button class="btn" type="submit">Salva</button><button class="btn ghost" type="button" data-act="gcancel">Annulla</button></div></form>' : '') + '</li>').join('') + '</ul>')).join('') +
-      '<form class="u-edit" data-form="gruppo" data-id=""><h3 class="area-title">Nuovo gruppo o corso</h3>' + fld('Nome', '<input name="nome" required maxlength="60" placeholder="Es. Red Curl, Recitazione Piccoli, Tammorra">') + fld('Macro area', '<input name="area" list="aree-list" maxlength="40" placeholder="Es. Band, Recitazione, Altri corsi">') + '<p class="note">Scrivi una macro area nuova oppure scegline una già usata. Se la lasci vuota il gruppo va in «Altri corsi».</p><div class="row"><button class="btn" type="submit">Aggiungi il gruppo</button></div></form>' + (adm.gMsg ? '<p class="alert ' + (adm.gBad ? 'bad' : 'ok') + '" role="status">' + esc(adm.gMsg) + '</p>' : '') + '</section>';
+      '</section><section class="card"><h2>Nuovo gruppo o corso</h2><form class="u-edit nb" data-form="gruppo" data-id=""><div class="nu-grid">' + fld('Nome', '<input name="nome" required maxlength="60" placeholder="Es. Red Curl, Recitazione Piccoli, Tammorra">') + fld('Macro area', '<input name="area" list="aree-list" maxlength="40" placeholder="Es. Band, Recitazione, Altri corsi">') + '</div><p class="note">Scrivi una macro area nuova oppure scegline una già usata. Se la lasci vuota il gruppo va in «Altri corsi».</p><div class="row"><button class="btn" type="submit">Aggiungi il gruppo</button></div></form>' + (adm.gMsg ? '<p class="alert ' + (adm.gBad ? 'bad' : 'ok') + '" role="status">' + esc(adm.gMsg) + '</p>' : '') + '</section>';
     return h;
   }
   function archivioView() {
@@ -5266,18 +5400,18 @@ const NOTA = (function () {
     const p = adm.push;
     if (!p) { pushStato(); adm.push = { loading: true }; }
     const q = adm.push || {};
-    let h = '<section class="card"><h2>🔔 Notifiche sul telefono</h2>';
+    let h = '<section class="card"><h2>Notifiche sul telefono</h2>';
     if (q.loading) return h + '<p class="note">Caricamento…</p></section>';
     if (q.off) return h + '<p class="note">Per attivarle serve il file <strong>Notifiche.gs</strong> nel motore Apps Script.</p></section>';
     h += '<p class="note">Gli allievi ricevono un avviso quando il docente pubblica un assegno o una nota, carica materiale nel gruppo o scrive loro un messaggio; il docente quando un allievo gli scrive. Servono App ID e REST API Key di OneSignal (Settings → Keys &amp; IDs dell\'app «Didattica»).</p>' +
-      '<p><strong>Stato:</strong> ' + (q.appId && q.hasKey ? '✅ configurate' : '⚪ non configurate') + '</p>' +
+      '<p><strong>Stato:</strong> ' + (q.appId && q.hasKey ? '<span class="co-n ok">Configurate</span>' : '<span class="co-n">Non configurate</span>') + '</p>' +
       '<form data-form="push" autocomplete="off">' +
       fld('OneSignal App ID', '<input name="appid" value="' + esc(q.appId || '') + '" placeholder="es. 1a2b3c4d-…" autocapitalize="none" spellcheck="false">') +
       fld('REST API Key', '<input name="key" type="password" autocomplete="new-password" placeholder="' + (q.hasKey ? '(già salvata: lascia vuoto per non cambiarla)' : 'incolla qui la chiave') + '" autocapitalize="none" spellcheck="false">') +
       (adm.pushMsg ? '<p class="alert ' + (adm.pushBad ? 'bad' : 'ok') + '" role="status">' + esc(adm.pushMsg) + '</p>' : '') +
       '<div class="row"><button class="btn" type="submit">Salva</button>' + (q.appId && q.hasKey ? '<button type="button" class="btn ghost" data-act="push-test">Invia una prova a me</button>' : '') + '</div></form>';
-    if (q.appId && q.hasKey) h += '<p class="note">Per la prova devi aver attivato gli avvisi su questo dispositivo: ' + (PUSH && PUSH.on ? '✅ attivi qui.' : PUSH && PUSH.os ? '<button type="button" class="btn ghost sm" data-act="push-on">Attiva notifiche qui</button>' : PUSH && PUSH.err ? '⚠️ OneSignal non si è avviato' + (PUSH.errMsg ? ' (' + esc(PUSH.errMsg) + ')' : '') + '. <button type="button" class="btn ghost sm" data-act="push-retry">Riprova</button>' : 'preparo gli avvisi… (qualche secondo)') + '</p>';
-    if (q.ultimo) h += '<p class="note">Ultimo avviso: ' + esc(fmtData(q.ultimo.data)) + ' · ' + esc(q.ultimo.titolo || '') + ' · ' + (q.ultimo.ok ? (q.ultimo.destinatari ? q.ultimo.destinatari + ' destinatari, di cui ' : '') + (q.ultimo.count || 0) + ' con le notifiche attive' : '⚠️ ' + esc(q.ultimo.msg || 'errore')) + '</p>';
+    if (q.appId && q.hasKey) h += '<p class="note">Per la prova devi aver attivato gli avvisi su questo dispositivo: ' + (PUSH && PUSH.on ? 'attivi qui.' : PUSH && PUSH.os ? '<button type="button" class="btn ghost sm" data-act="push-on">Attiva notifiche qui</button>' : PUSH && PUSH.err ? 'OneSignal non si è avviato' + (PUSH.errMsg ? ' (' + esc(PUSH.errMsg) + ')' : '') + '. <button type="button" class="btn ghost sm" data-act="push-retry">Riprova</button>' : 'preparo gli avvisi… (qualche secondo)') + '</p>';
+    if (q.ultimo) h += '<p class="note">Ultimo avviso: ' + esc(fmtData(q.ultimo.data)) + ' · ' + esc(q.ultimo.titolo || '') + ' · ' + (q.ultimo.ok ? (q.ultimo.destinatari ? q.ultimo.destinatari + ' destinatari, di cui ' : '') + (q.ultimo.count || 0) + ' con le notifiche attive' : 'non riuscito: ' + esc(q.ultimo.msg || 'errore')) + '</p>';
     return h + '</section>';
   }
 
@@ -5432,7 +5566,7 @@ const NOTA = (function () {
     let h = (!assQui() ? pageHead(gc ? catCorso(gc.area).t : 'Studio', gc ? 'Materiali · ' + gc.nome : 'Materiali', 'Spartiti, basi, documenti e registrazioni. I compiti sono in «Assegni».') : gc && gc.area === AREA_SOLF ? pageHead('Teoria e solfeggio', gc.nome, 'Assegni e note della classe, più la cartella con spartiti ed esercizi da scaricare.') : gc ? pageHead(catCorso(gc.area).t, gc.nome, 'Assegni e note del gruppo, poi spartiti, basi, documenti e registrazioni.') : pageHead('Domus Form Academy', 'Materiali', 'Spartiti, basi, documenti, registrazioni e assegni delle lezioni dei tuoi gruppi.')) + waiting();
     if (!PORTAL || !PORTAL.grp) return h;
     if (!g.length) return h + '<p class="empty">Non hai ancora nessun gruppo abilitato. Scrivi alla segreteria.</p>';
-    h += '<section class="card"><label class="fld sm"><span>Gruppo</span><select data-mat="gid">' + perArea(g).map(ar => '<optgroup label="' + esc(ar.area) + '">' + ar.items.map(x => '<option value="' + esc(x.id) + '" ' + (MAT && MAT.gid === x.id ? 'selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</optgroup>').join('') + '</select></label>';
+    h += '<section class="card"><h2>File e cartelle</h2><label class="fld sm"><span>Gruppo</span><select data-mat="gid">' + perArea(g).map(ar => '<optgroup label="' + esc(ar.area) + '">' + ar.items.map(x => '<option value="' + esc(x.id) + '" ' + (MAT && MAT.gid === x.id ? 'selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</optgroup>').join('') + '</select></label>';
     if (MAT && MAT.err) h += '<p class="alert bad" role="alert">' + esc(MAT.err) + '</p>';
     if (MAT && MAT.msg) h += '<p class="alert ok" role="status">' + esc(MAT.msg) + '</p>';
     const c = MAT && MAT.cart;
@@ -5440,11 +5574,11 @@ const NOTA = (function () {
     h += '<nav class="crumbs" aria-label="Percorso">' + c.percorso.map((p, i) => i === c.percorso.length - 1 ? '<strong>' + esc(p.nome) + '</strong>' : '<button type="button" class="as-link" data-act="mat-open" data-id="' + esc(i === 0 ? '' : p.id) + '">' + esc(p.nome) + '</button> /').join(' ') + '</nav>';
     if (MAT.busy) h += '<p class="empty">Caricamento…</p>';
     else {
-      h += '<ul class="mat-list">' + c.cartelle.map(f => '<li class="mat-f"><button type="button" class="mat-n" data-act="mat-open" data-id="' + esc(f.id) + '">📁 ' + esc(f.nome) + '</button>' + (isSeg() ? delBtn(f.id) : '') + '</li>').join('') +
-        c.file.map(f => '<li class="mat-f"><span class="mat-n">' + esc(f.nome) + '<small>' + esc(dim(f.dimensione)) + ' · ' + esc(fmtData(f.data)) + '</small></span><button type="button" class="mini" data-act="mat-dl" data-id="' + esc(f.id) + '">Scarica</button>' + (isSeg() ? delBtn(f.id) : '') + '</li>').join('') + '</ul>';
+      h += '<ul class="mat-list">' + c.cartelle.map(f => '<li class="mat-f"><button type="button" class="mat-n" data-act="mat-open" data-id="' + esc(f.id) + '">' + icona('folder') + '<span>' + esc(f.nome) + '</span></button>' + (isSeg() ? delBtn(f.id) : '') + '</li>').join('') +
+        c.file.map(f => '<li class="mat-f"><span class="mat-n">' + icona('file') + '<span>' + esc(f.nome) + '<small>' + esc(dim(f.dimensione)) + ' · ' + esc(fmtData(f.data)) + '</small></span></span><button type="button" class="mini" data-act="mat-dl" data-id="' + esc(f.id) + '">Scarica</button>' + (isSeg() ? delBtn(f.id) : '') + '</li>').join('') + '</ul>';
       if (!c.cartelle.length && !c.file.length) h += '<p class="empty">Questa cartella è vuota.</p>';
     }
-    if (c.puoCaricare) h += '<div class="mat-up"><label class="fld"><span>Carica uno o più file (massimo 15 MB ciascuno)</span><input type="file" multiple data-act="mat-up"></label><form class="row" data-form="cartella">' + '<input name="nome" placeholder="Nome nuova cartella" maxlength="60" aria-label="Nome della nuova cartella" required><button class="btn ghost" type="submit">Crea cartella</button></form></div>';
+    if (c.puoCaricare) h += '<div class="mat-up"><label class="mat-su">' + icona('su') + '<span><strong>Carica file</strong><small>Anche più di uno, massimo 15 MB ciascuno</small></span><input type="file" multiple data-act="mat-up"></label><form class="row" data-form="cartella">' + '<input name="nome" placeholder="Nome nuova cartella" maxlength="60" aria-label="Nome della nuova cartella" required><button class="btn ghost" type="submit">Crea cartella</button></form></div>';
     return h + '</section>';
   }
   const delBtn = id => '<button type="button" class="mini ' + (MAT.del === id ? 'bad' : '') + '" data-act="mat-del" data-id="' + esc(id) + '">' + (MAT.del === id ? 'Conferma: elimina' : 'Elimina') + '</button>';
@@ -5605,7 +5739,7 @@ const NOTA = (function () {
     pendingDelete = null; saveMsg = '';
     if (puoAprire(h)) {
       editing = false; dirty = false; route = { v: h, i: 0, tab: 'teoria' };
-      if (adm) { adm.cred = null; adm.editId = null; adm.confirm = null; adm.gEdit = null; adm.gMsg = ''; adm.q = ''; adm.nuOpen = false; }
+      if (adm) { adm.cred = null; adm.editId = null; adm.confirm = null; adm.gEdit = null; adm.gMsg = ''; adm.q = ''; adm.nuOpen = false; adm.docF = null; }
       if (!DALEZ_VAI) DALEZ = null; DALEZ_VAI = false;
       if (h !== 'materiali') MAT_DA = '';
       document.body.classList.remove('idx-open'); window.scrollTo({ top: 0 });
@@ -5677,7 +5811,7 @@ const NOTA = (function () {
       case 'prs-save': prsSalva(); return;
       case 'push-retry': location.reload(); return;
       case 'push-no': try { localStorage.setItem(KEY_PUSHNO + SESS.user.id, '1'); } catch (e) { } render(); toast('Va bene. Puoi attivarle più tardi dal menu, alla voce «Notifiche».'); return;
-      case 'push-menu': try { localStorage.removeItem(KEY_PUSHNO + SESS.user.id); } catch (e) { } if (PUSH && PUSH.on) toast('🔔 Le notifiche sono già attive su questo dispositivo.'); else go('portal'); return;
+      case 'push-menu': try { localStorage.removeItem(KEY_PUSHNO + SESS.user.id); } catch (e) { } if (PUSH && PUSH.on) toast('Le notifiche sono già attive su questo dispositivo.'); else go('portal'); return;
       case 'push-test': if (!adm) return; adm.pushMsg = 'Invio in corso…'; adm.pushBad = false; render(); tcall('provaNotifica').then(r => { adm.pushMsg = r; }).catch(e => { adm.pushMsg = e.message; adm.pushBad = true; }).then(() => { pushStato(); }); return;
       case 'pw-open': pwOpen = true; pw = { msg: '', busy: false }; render(); return;
       case 'pw-cancel': pwOpen = false; render(); return;
@@ -5796,7 +5930,9 @@ const NOTA = (function () {
       case 'credclose': adm.cred = null; render(); break;
       case 'nu-open': accApri(el.dataset.ruolo); break;
       case 'nu-gen': { const u = accUt(el.dataset.id); if (u) accApri('', u); break; }
-      case 'ac-tutte': { const fm = el.closest('form'), f = fm.dataset.form === 'nuova' ? adm.f : adm.ed, on = el.dataset.on === '1'; $$('input[name="sezioni"]', fm).forEach(x => { x.checked = on; }); accAggiorna(fm, f); break; }
+      case 'ruolo': adm.ruolo = el.dataset.r; render(); break;
+      case 'doc-apri': { const u = adm.users.filter(x => x.id === el.dataset.id)[0], ap = adm.docF && adm.docF.id === el.dataset.id; adm.docF = ap || !u ? null : accDa(u); render(); break; }
+      case 'ac-tutte': { const fm = el.closest('form'), f = fm.dataset.form === 'nuova' ? adm.f : fm.dataset.form === 'assegna' ? adm.docF : adm.ed, on = el.dataset.on === '1'; $$('input[name="sezioni"]', fm).forEach(x => { x.checked = on; }); accAggiorna(fm, f); break; }
       case 'ac-g': { const G = adm.gr = adm.gr || {}, r = el.dataset.r; G[route.v] = el.getAttribute('aria-expanded') === 'true' ? '' : r; adm.let = ''; adm.sosp = false; adm.quanti = 25; adm.editId = null; render(); break; }
       case 'ac-l': adm.let = el.dataset.r; adm.quanti = 25; adm.editId = null; render(); break;
       case 'ac-s': adm.sosp = !adm.sosp; adm.let = ''; adm.quanti = 25; adm.editId = null; render(); break;
@@ -5875,7 +6011,7 @@ const NOTA = (function () {
       if (ch && bar && route.v === 'cap') { const tab = route.tab === 'casa' ? 'casa' : 'aula', b = DPE() ? curBlk(ch, tab) : null; const tmp = document.createElement('div'); tmp.innerHTML = testBar(ch, tab, b); if (tmp.firstChild) bar.replaceWith(tmp.firstChild); }
     }
     else if (el.dataset.ed && el.tagName !== 'SELECT' && el.type !== 'number') onEdit(el);
-    else if (el.hasAttribute && el.hasAttribute('data-solf-q')) { const q = el.value.trim().toLowerCase(); $$('.solf-al label.chk', el.form).forEach(l => { l.style.display = q && !l.dataset.n.includes(q) ? 'none' : ''; }); }
+    else if (el.hasAttribute && el.hasAttribute('data-solf-q')) { const q = el.value.trim().toLowerCase(); const L = $$('.solf-al label.chk', el.form); L.forEach(l => { l.style.display = (q ? l.dataset.n.includes(q) : L.length <= 16 || $('input', l).checked) ? '' : 'none'; }); }
     else if (el.dataset.dpf === 'q') { DPF.q = el.value; const pos = el.selectionStart; render(); const n = $('[data-dpf="q"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } } }
     else if (el.dataset.adm === 'q') { adm.q = el.value; const pos = el.selectionStart; render(); const n = $('[data-adm="q"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } } }
     else if (el.form && el.form.dataset.form === 'nuova') {
@@ -5884,6 +6020,7 @@ const NOTA = (function () {
       accAggiorna(el.form, adm.f);
     }
     else if (el.form && el.form.dataset.form === 'uedit' && adm.ed) accAggiorna(el.form, adm.ed);
+    else if (el.form && el.form.dataset.form === 'assegna' && adm.docF) accAggiorna(el.form, adm.docF);
   });
   function updateProgress() {
     const ch = DATA.capitoli[route.i]; if (!ch || route.v !== 'cap') return;
@@ -5994,7 +6131,7 @@ const NOTA = (function () {
     } else if (kind === 'assegna') {
       const id = form.dataset.id, u = (adm.users || []).filter(x => x.id === id)[0]; if (!u) return;
       tcall('modificaUtenza', id, { nome: u.nome, telefono: u.telefono, sezioni: readChecks(form, 'sezioni'), gruppi: readChecks(form, 'gruppi') })
-        .then(() => earSalvaUno(id, form)).then(() => refreshSeg()).then(() => toast('Assegnazioni salvate per ' + u.nome + '.')).catch(e => toast(e.message)).then(render);
+        .then(() => earSalvaUno(id, form)).then(() => refreshSeg()).then(() => { adm.docF = null; toast('Assegnazioni salvate per ' + u.nome + '.'); }).catch(e => toast(e.message)).then(render);
     } else if (kind === 'gruppo') {
       adm.gMsg = '';
       tcall('salvaGruppo', form.dataset.id || '', fe.nome.value, '', fe.area ? fe.area.value : null).then(() => refreshSeg()).then(() => { adm.gEdit = null; adm.gBad = false; adm.gMsg = form.dataset.id ? 'Gruppo aggiornato.' : 'Gruppo aggiunto: la cartella è stata creata su Google Drive.'; })

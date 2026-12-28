@@ -9,7 +9,7 @@
 <title>Domus Form Ear</title>
 <meta name="claude:search" content="Domus Form Ear, la palestra dell'orecchio musicale: un trainer per allievi di musica diviso in sezione ritmica e sezione canto. Nella sezione ritmica si ripetono battute ed esercizi da 16 battute su un pad elettronico USB-MIDI o sulla tastiera; nella sezione canto si cantano solfeggi e seconde voci al microfono, con valutazione di tempo e intonazione nota per nota. Somiglia a un ear trainer o a un trainer di lettura ritmica e cantata.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Music&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=Sora:wght@500;700&family=Inter:wght@400;500;600&family=Noto+Music&display=swap" rel="stylesheet">
 <style>
 /* VOICE: allegro ma preciso, un gioco da sala prove della scuola Domus Form
    IDEA: una flash-card ritmica appoggiata sul palco, sopra un pad che si illumina
@@ -171,8 +171,8 @@ body.leggi{overflow:hidden}
       <button class="b" id="prev" type="button">‹ Precedente</button>
       <button class="b" id="next" type="button">Successivo ›</button>
       <button class="b" id="rnd" type="button">Battuta casuale</button>
-      <button class="b sing-only acc-b" id="accB" type="button" aria-pressed="false">🎹 Accompagnamento: no</button>
-      <button class="b setb2" id="setB2" type="button">⚙️ Impostazioni</button>
+      <button class="b sing-only acc-b" id="accB" type="button" aria-pressed="false">Accompagnamento: no</button>
+      <button class="b setb2" id="setB2" type="button">Impostazioni</button>
     </div>
     </div>
 
@@ -224,7 +224,7 @@ details ol{padding-left:18px;margin:6px 0}
 .mtl{height:12px;border-radius:99px;background:var(--card);overflow:hidden;border:1px solid var(--line)}.mtl i{display:block;height:100%;width:0;background:#9aa0b8;transition:width .08s}
 </style>
   <aside class="side" aria-label="Esercizi">
-    <button class="b setb" id="setB" type="button">⚙️ Impostazioni</button>
+    <button class="b setb" id="setB" type="button">Impostazioni</button>
     <div class="stats">
       <div><b id="sPts">0</b><span>punti</span></div>
       <div><b id="sStr">0</b><span>serie</span></div>
@@ -302,16 +302,42 @@ details ol{padding-left:18px;margin:6px 0}
 .dxd .b{background:var(--card);color:var(--ink);border-color:var(--line)}.dxd .b.main{background:var(--acc);color:#fff;border-color:var(--acc)}
 @media(max-width:560px){.dx-seg{grid-template-columns:1fr}}
 </style>
+<style id="stile-academy">
+/* Stesso stile dell'Academy: pagina chiara, testata blu, riquadri morbidi. Lo spartito e i suoi caratteri restano come prima. */
+:root{--bg:light-dark(#fff,#171B22);--ink:light-dark(#14171C,#EEF1F5);--mut:light-dark(#566170,#A0ABB9);--line:light-dark(#DDE3EA,#2B323D);--card:light-dark(#F3F5F8,#222833);--stage:light-dark(#F3F5F8,#0E1116);--stage2:light-dark(#fff,#171B22);--acc:light-dark(#0B5FE0,#2F7BF0);--ac-t:light-dark(#0B5FE0,#7DB2FF);--ac-s:light-dark(#E2ECFF,#15305F);--blu:linear-gradient(135deg,#0F5BD6 0%,#07388F 100%);--notte:linear-gradient(125deg,#0A2A6B 0%,#0B57DE 100%);--omb:0 1px 2px rgba(13,27,42,.05),0 8px 24px -18px rgba(13,27,42,.28)}
+body{background:var(--stage);font:16px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.tagline,.big,.verdict .sc,.secs button b,.bt b,.bpm,.stats b,.areas button b,.dx-sum b{font-family:Montserrat,"Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+.top{background:var(--notte);padding-top:22px;padding-bottom:22px}.top h1{font-size:clamp(24px,3vw,32px)}.tagline,.eyebrow{color:#D6E6FF;font-size:17px;font-weight:600;letter-spacing:0;font-family:inherit}.top p{color:#D6E6FF}.logo{height:66px;box-shadow:none}
+.back{border:0;background:#fff;color:#0A2A6B;border-radius:13px;min-height:44px;padding:8px 18px;font-weight:700;font-size:15px}.back:hover{color:#0A2A6B;filter:brightness(.95)}.back+.back{background:rgba(255,255,255,.16);color:#fff}
+.dev{background:rgba(255,255,255,.14);color:#fff}.dev button{border-color:rgba(255,255,255,.4);flex:none;white-space:nowrap;padding:4px 14px}
+.wrap{color:var(--ink);padding-top:24px}.sheet{border-radius:18px;box-shadow:var(--omb)}.zoom button{border:0;background:#E2ECFF;color:#0B5FE0;border-radius:99px;min-width:46px;min-height:40px}.tbpm{border:0;background:#E2ECFF;color:#0B5FE0;font-weight:700}
+.secs button{border:2px solid transparent;border-radius:18px;background:var(--stage2);color:var(--mut);box-shadow:var(--omb);min-height:72px}.secs button b{color:var(--ink)}.secs button span{color:var(--mut);font-size:15px}.secs button[aria-selected=true]{background:var(--blu)}.secs button[aria-selected=true] b{color:#fff}.secs button[aria-selected=true] span{color:#D6E6FF}
+.modes{gap:8px}.modes button{border:0;background:var(--stage2);color:var(--ink);box-shadow:var(--omb)}.modes button[aria-selected=true]{background:var(--ac-s);color:var(--ac-t);box-shadow:inset 0 0 0 2px var(--ac-t)}.dx-tab{border-style:none!important}
+.sub{color:var(--mut);font-size:16px}.beats i{background:light-dark(#CBD5E3,#3a4352)}.dock{box-shadow:none}
+.b{border:0;border-radius:13px;min-height:46px;background:var(--ac-s);color:var(--ac-t);font-weight:700}.b.main{background:var(--blu);color:#fff}.b:hover:not(:disabled){filter:brightness(.97)}.acc-b[aria-pressed=true]{background:var(--blu);color:#fff}
+.pad{background:radial-gradient(circle at 40% 35%,#2D66CF,#0A1F52 72%);box-shadow:inset 0 -6px 0 #0003,0 0 0 6px var(--ac-s);color:#fff}.pad.hit{background:radial-gradient(circle at 40% 35%,#9CC4FF,#0B5FE0 70%);box-shadow:inset 0 -6px 0 #0002,0 0 0 10px #0B5FE044}
+.res{--ok:#7EE0B6;--near:#F5CD6B;background:var(--notte);color:#fff;border-radius:18px;padding:20px}.res .b{background:rgba(255,255,255,.16);color:#fff}.res .b.main{background:#fff;color:#0A2A6B}.res .chip,.res .bt{background:rgba(6,18,52,.55)}.res :is(.tip,.resb small,.bt){color:#D6E6FF}
+.hp{background:light-dark(#FBE5E2,#442020);border:0;border-radius:16px}.hp p{color:light-dark(#8E241C,#FFB9B0)}
+.side{border-radius:18px;box-shadow:var(--omb);padding:20px}.side h3,.setd-b h3{font-size:17px}.side select,.side input[type=number],.setd select,.dx-l input,.dx-l select{border:2px solid transparent;border-radius:13px;min-height:48px;background:var(--card);font-family:inherit}
+.sm,.setx,.dx-fl button{border:0;border-radius:99px;background:var(--ac-s);color:var(--ac-t);font-weight:700}.sm{min-height:42px;padding:0 16px}.dx-fl button{min-height:38px;padding:0 15px;font-size:14.5px}.dx-fl button[aria-pressed=true]{background:var(--blu);color:#fff}
+.seg{border:0;background:var(--card);border-radius:99px;padding:4px}.seg button{background:none;border-radius:99px;font-weight:600}.seg button[aria-pressed=true]{background:var(--blu)}
+.areas button,.dx-del{border:0;border-radius:14px}.areas button[aria-pressed=true]{background:var(--blu)}.areas button span{font-size:13px}.it{border:2px solid transparent;border-radius:14px;min-height:48px;padding:8px 14px;font-size:15.5px}.it[aria-current=true]{border-color:var(--ac-t);background:var(--ac-s)}.it .dx-k{font-size:13.5px}.it .dx-k b{color:var(--ac-t)}.hint,.stats span{font-size:14.5px}
+.dx-up{border:2px dashed var(--line);border-radius:14px;color:var(--ac-t);min-height:50px}.dx-up:hover{border-color:var(--ac-t);background:var(--ac-s)}.dx-note{background:#E2ECFF;color:#0A2A6B;border-radius:13px;font-size:15px}.cal,.dx-sum{border-radius:14px}
+.dxd{border-radius:22px}.dx-seg span{border:2px solid transparent;border-radius:16px}.dx-seg input:checked+span{border-color:var(--ac-t);background:var(--ac-s);box-shadow:none}.dx-seg small{font-size:14px}.dxd .b{background:var(--ac-s);color:var(--ac-t)}.dxd .b.main{background:var(--blu);color:#fff}
+.leggi #stop{background:#C0392B;color:#fff}
+.gate{background:var(--notte)}.gate-b p{color:#D6E6FF}.gate-b .b.main{background:#fff;color:#0A2A6B}
+@media(max-width:700px){.top p{display:none}.logo{height:52px}.top{padding-top:16px;padding-bottom:16px;gap:12px}.brand{gap:14px;flex-wrap:nowrap}.btxt{flex:1 1 auto}}
+</style>
 <div class="gate" id="gate" hidden><div class="gate-b"><img class="logo" alt="" id="gateLogo"><h2 id="gateT">Controllo l'accesso…</h2><p id="gateP">Un attimo: verifico che l'area Domus Form Ear sia abilitata per il tuo account.</p><a class="b main" href="./" id="gateA" hidden>← Torna alla Domus Form Academy</a></div></div>
 
 <dialog class="setd" id="setD" aria-labelledby="setT">
-  <div class="setd-h"><h2 id="setT">⚙️ Impostazioni</h2><button type="button" class="setx" id="setX" aria-label="Chiudi le impostazioni">✕</button></div>
+  <div class="setd-h"><h2 id="setT">Impostazioni</h2><button type="button" class="setx" id="setX" aria-label="Chiudi le impostazioni">✕</button></div>
   <div class="setd-b">
     <div class="sing-only-b mt">
       <h3>Prova il microfono</h3>
       <p class="hint">Canta una nota lunga: se la barra diventa verde e compare il nome della nota, il microfono funziona.</p>
       <div class="mtl"><i id="mtBar"></i></div>
-      <div class="row" style="margin-top:8px"><button class="sm" id="mtB" type="button">🎤 Prova il microfono</button><span class="hint" id="mtOut" style="margin:0"></span></div>
+      <div class="row" style="margin-top:8px"><button class="sm" id="mtB" type="button">Prova il microfono</button><span class="hint" id="mtOut" style="margin:0"></span></div>
       <p class="hint" id="mtInfo" style="margin:6px 0 0"></p>
     </div>
     <div class="rit-only">
@@ -2203,7 +2229,7 @@ $('#setB').onclick=openSet;$('#setB2').onclick=openSet;$('#setX').onclick=closeS
 setD.addEventListener('click',e=>{if(e.target===setD)closeSet()});
 setD.addEventListener('close',()=>{cancelAnimationFrame(micTestT);if(!run)showEx()});
 $('#mtB').onclick=micTest;
-function accLabel(){const b=$('#accB');b.setAttribute('aria-pressed',cfg.oAcc?'true':'false');b.textContent='🎹 Accompagnamento: '+(cfg.oAcc?'sì':'no');b.title=cfg.oAcc?'Il software accompagna il solfeggio con accordi ricavati dalle note':'Solfeggio senza accompagnamento'}
+function accLabel(){const b=$('#accB');b.setAttribute('aria-pressed',cfg.oAcc?'true':'false');b.textContent='Accompagnamento: '+(cfg.oAcc?'sì':'no');b.title=cfg.oAcc?'Il software accompagna il solfeggio con accordi ricavati dalle note':'Solfeggio senza accompagnamento'}
 $('#accB').onclick=()=>{if(run)return;cfg.oAcc=!cfg.oAcc;saveCfg();accLabel();showEx()};accLabel();
 function zoomLabel(){const a=!cfg.zs;$('#zVal').textContent=a?'Auto':Math.round(zoomNow()*100)+'%';$('#zVal').setAttribute('aria-pressed',a);$('#zOut').disabled=!a&&zoomNow()<=ZL[0];$('#zIn').disabled=!a&&zoomNow()>=ZL[ZL.length-1]}
 function setZoom(d){

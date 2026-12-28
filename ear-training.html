@@ -9,7 +9,7 @@
 <title>Ear Training Domus Form</title>
 <meta name="claude:search" content="Software di ear training in italiano per scuole di musica: percorsi su intervalli, accordi, scale, ascolto tonale, tonalità, sassofono, dettato melodico e ritmico, orecchio assoluto, con livelli Base, Intermedio, Avanzato ed Esperto. Interfaccia chiara ed essenziale con mappa laterale dei percorsi, grande tasto di ascolto, pentagramma in doppio rigo e tastiera di pianoforte. Simile a programmi didattici come EarMaster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Music&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Noto+Music&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f7f8,#0f1013);--pn:light-dark(#ffffff,#18191d);--pn2:light-dark(#f1f2f4,#222329);--ln:light-dark(#e6e7ea,#2b2d33);--ink:light-dark(#14161a,#ececee);--mu:light-dark(#6b6f78,#9a9ea8);--ac:#1f4fd1;--ok:#138a4b;--ko:#d13b3b;--warn:#b57800}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -326,6 +326,32 @@ input[type=range]{width:200px;accent-color:var(--ink)}
 </div>
 <div id="toast" hidden style="position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--pn);padding:10px 16px;border-radius:10px;font-weight:500;font-size:14px;z-index:70"></div>
 
+<style id="stile-academy">
+/* Stesso stile dell'Academy: colori, caratteri, riquadri e pulsanti. Solo aspetto. */
+:root{--bg:light-dark(#F3F5F8,#0E1116);--pn:light-dark(#fff,#171B22);--pn2:light-dark(#F3F5F8,#222833);--ln:light-dark(#DDE3EA,#2B323D);--ink:light-dark(#14171C,#EEF1F5);--mu:light-dark(#566170,#A0ABB9);--ac:light-dark(#0B5FE0,#7DB2FF);--ac-s:light-dark(#E2ECFF,#15305F);--ko:light-dark(#B42E24,#FF8A7D);--ok:light-dark(#17794E,#5FD09B);--blu:linear-gradient(135deg,#0F5BD6 0%,#07388F 100%);--notte:linear-gradient(125deg,#0A2A6B 0%,#0B57DE 100%);--omb:0 1px 2px rgba(13,27,42,.05),0 8px 24px -18px rgba(13,27,42,.28)}
+body{font:16px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+h1,h2,.jd-bpm b,.rs .big,.st4 b{font-family:Montserrat,"Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+h3{font-weight:700;letter-spacing:0}.hh h1,.ah h1,.dh h1{font-size:clamp(26px,3.4vw,32px)}.hh p,.dh p,.ah p{font-size:17px}
+.btn{border:0;border-radius:13px;min-height:46px;font-weight:700;color:var(--ac);background:var(--ac-s)}.btn:hover{background:var(--ac-s);filter:brightness(.96)}
+.btn.pri,.home-acad,.gate-b .b{background:var(--blu);color:#fff;border-radius:13px}.btn.pri:hover,.home-acad:hover{background:var(--blu);opacity:1;filter:brightness(1.08)}
+.next,.rip,.card,.tipo,.list,.lvb,.pn,.sets,.st4 div,.fb,.stw,.jd-top,.jd-card,details.dt{border:0;border-radius:18px;box-shadow:var(--omb)}
+.next{background:var(--notte);color:#fff}.next::before{display:none}.next small,.next p{color:#D6E6FF}.next .btn,.next .btn:hover{background:#fff;color:#0A2A6B}
+.tipo{min-height:70px;font-size:16px}.tipo:hover,.card:hover{transform:translateY(-1px);box-shadow:var(--omb),inset 0 0 0 2px color-mix(in srgb,var(--c) 55%,transparent)}
+.ic{border-radius:13px;width:42px;height:42px}.st4 span,.tipo em,.card p,.card small,.row span.t,.eg-h p,.rip span,.rip small,.next p,.next small,.set span,.lvb small,.fb span,.jd-hint{font-size:14.5px}
+.bk{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:99px;background:var(--ac-s);color:var(--ac);font-weight:700;margin-bottom:16px}.bk:hover{color:var(--ac);filter:brightness(.96)}
+.mtop{border-bottom:0;box-shadow:var(--omb);min-height:64px}.mtop>b{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:-.02em}.mtop button{border:0;background:var(--pn2)}
+.mtop .tabs button{background:none;border-radius:12px;font-size:16px}.mtop .tabs button:hover{background:var(--pn2)}.mtop .tabs button[aria-current=true]{background:var(--blu);color:#fff}
+.side{border-right:0}.brand svg{color:#0B5FE0}.brand b{font-family:Montserrat,sans-serif;font-weight:800}.nav button{min-height:44px;border-radius:12px;font-weight:600;font-size:16px}.nav button[aria-current=true]{background:var(--ac-s);color:var(--ac)}.dfe-l{border:0;background:var(--pn2);border-radius:13px;min-height:44px}.tah{font-weight:600;min-height:44px}.tx{font-size:15px;min-height:38px}.mh,.lgn,.tah em{font-size:13px}
+.chip,.seg,.lgd div{border:0;background:var(--pn);box-shadow:var(--omb)}.chip{border-radius:99px}.chip.on{background:var(--ac-s)}.chip button{min-height:44px;font-size:15px;font-weight:600}.seg{border-radius:99px;padding:4px;gap:2px}.seg button{border:0;border-radius:99px;min-height:40px;font-size:15px;font-weight:600}.seg button[aria-pressed=true]{background:var(--blu);color:#fff}
+.lvb{border:2px solid transparent;padding:14px 16px}.lvb[aria-pressed=true]{border-color:var(--ac);background:var(--ac-s);box-shadow:none}.lvb b{font-size:16px}
+.cr .ch button{border:0;border-radius:99px;padding:0 18px;font-size:15.5px;font-weight:600;box-shadow:var(--omb)}.cr .ch button[aria-pressed=true]{background:var(--blu);color:#fff}.cr .ch.el button[aria-pressed=true]{background:light-dark(#0B5FE0,#7DB2FF);color:light-dark(#fff,#07131D);box-shadow:none}.cr .ch.el button[aria-pressed=true]::before{content:"✓ ";font-weight:800}
+.cr{gap:16px}.cr>div:not(.az2){background:var(--pn);border-radius:18px;padding:20px;box-shadow:var(--omb)}.cr>div:not(.az2) .ch button:not([aria-pressed=true]){background:var(--pn2);box-shadow:none}.cr h3{font-family:Montserrat,sans-serif;font-weight:800;font-size:17px}.cr .az2{border:0;padding-top:6px}.cr .lk,.eg-h button{color:var(--ac);font-size:15px}
+.cr input[type=text]{border:2px solid transparent;border-radius:13px;background:var(--pn2);min-height:50px;max-width:none}.cr input[type=text]:focus{border-color:var(--ac);outline:0}
+.opt{border:2px solid transparent;border-radius:16px;min-height:60px;font-size:17px;font-weight:600;box-shadow:var(--omb)}.opt:hover{border-color:var(--ac)}.opt kbd{font-family:inherit;font-size:13px}.opt.ok,.opt.ko{box-shadow:none}.fb{border-radius:16px}.tl button,.kbt{background:var(--ac-s);color:var(--ac);border-radius:99px;padding:6px 16px;min-height:40px;font-size:15px;font-weight:600}.tl button:hover,.kbt:hover{background:var(--ac-s);color:var(--ac)}
+.prog,.pb,.bar{height:7px}.days i{background:var(--ac);border-radius:6px 6px 0 0}input[type=range]{accent-color:var(--ac)}.set b{font-weight:700}
+.jd-sty button,.jd-mx label,.jd-chk label{border:2px solid transparent;border-radius:14px}.jd-card h3{font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;color:var(--ink)}.jd-go{background:var(--blu);box-shadow:0 14px 34px -12px #0B57DE}.jd-go[aria-pressed=true]{background:light-dark(#0A1F52,#EEF1F5)}.jd-sty button[aria-pressed=true]{border-color:var(--ac);background:var(--ac-s);box-shadow:none}.jd-beats i.on{background:#0B5FE0;border-color:#0B5FE0}.jd-beats i.hh{border-color:var(--ac)}.jd-sl,.jd-chk input,.jd-line input[type=range],.jd-mx input{accent-color:var(--ac)}.jd-bpm em{background:var(--ac-s);color:var(--ac)}
+.gate{background:var(--notte)}.gate-b{background:var(--pn);border-radius:24px;padding:34px 30px}#toast{border-radius:13px!important}
+</style>
 <div class="gate" id="gate" hidden><div class="gate-b"><img class="logo" alt="" id="gateLogo"><h2 id="gateT">Controllo l'accesso…</h2><p id="gateP"></p><a class="b" href="./" id="gateA" hidden>← Torna alla Domus Form Academy</a></div></div>
 <script>
 /* Accesso all'area Domus Form Ear: solo per chi è abilitato dalla segreteria nella Domus Form Academy */
@@ -785,11 +811,11 @@ function drawCrea(){const d=CF,t=crT(d.t),c=catOf(t.cat).c,seg=(k,s,v)=>`<div cl
  const testa=(h,p)=>`<button class="bk" data-go="home">← Esercizi</button><header class="dh"><h1>${h}</h1><p>${p}</p></header>`;
  if(CR_VIS){$('cr-box').innerHTML=testa(esc(crNome(d)),esc(crSunto(d)))+`<div class="cr" style="--c:${c}">${t.v?`<div><h3>Cosa ascolterai</h3><div class="lgd">${d.v.map(k=>`<div>${esc(crEl(t,k))}</div>`).join('')}</div></div>`:''}<div class="az2"><button class="btn pri lg" data-ca="via">Inizia</button><button class="btn lg" data-ca="salva">Salva tra i miei</button></div></div>`;return}
  $('cr-box').innerHTML=testa(d.id?esc(crNome(d)):'Crea esercizio',d.id?esc(crSunto(d)):'Scegli che cosa ascoltare e quante domande fare.')+`<div class="cr" style="--c:${c}">
+ <div><h3><label for="cr-nm">Nome</label></h3><input type="text" id="cr-nm" maxlength="40" value="${esc(d.nm)}" placeholder="${t.n}" autocomplete="off"></div>
  <div><h3>Tipo</h3><div class="ch">${TIPI_CR.map(x=>`<button data-ct="${x.k}" aria-pressed="${x.k===d.t}">${x.n}</button>`).join('')}</div></div>
  ${t.v?`<div><div class="hr2"><h3>Elementi · ${d.v.length} scelti</h3><button class="lk" data-ca="tutti">${d.v.length===t.v.length?'Togli tutti':'Scegli tutti'}</button></div><div class="ch el">${t.v.map(k=>`<button data-cv="${k}" aria-pressed="${d.v.includes(k)}">${esc(crEl(t,k))}</button>`).join('')}</div></div>`:''}
  ${t.o.map(x=>`<div><h3>${x[1]}</h3>${seg(x[0],x[2],d.o[x[0]])}</div>`).join('')}
  <div><h3>Domande</h3>${seg('n',CR_N.map(x=>[x,x]),d.n)}</div>
- <div><h3><label for="cr-nm">Nome</label></h3><input type="text" id="cr-nm" maxlength="40" value="${esc(d.nm)}" placeholder="${t.n}" autocomplete="off"></div>
  <div class="az2">${SCEGLI?'<button class="btn pri lg" data-ca="dai">Aggiungi all\'assegno</button><button class="btn lg" data-ca="via">Prova</button>':'<button class="btn pri lg" data-ca="via">Inizia</button><button class="btn lg" data-ca="salva">Salva</button>'+(DOC?'<button class="btn lg" data-ca="dai">Assegna</button>':'')+'<button class="btn lg" data-ca="link">Copia link</button>'}${d.id&&!SCEGLI?`<button class="btn lg via" data-ca="elimina">${CR_DEL?'Conferma: elimina':'Elimina'}</button>`:''}</div></div>`}
 function crSalva(d){const l=miei(),i=l.findIndex(x=>x.id&&x.id===d.id);if(i<0&&l.length>=60){toast('Hai già 60 esercizi: eliminane uno');return false}
  if(i<0){d.id='m'+Date.now().toString(36);l.push({...d})}else l[i]={...d};S.miei=l;save();return true}
