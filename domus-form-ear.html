@@ -2248,6 +2248,8 @@ const EARM=(()=>{try{return new URLSearchParams(location.search).get('ear')||''}
 const EARL={drum:['Drum Ear','Solfeggio ritmico','Leggi e suona a tempo sul pad o sulla tastiera: battute in eco, esercizi da 16 battute ed esercizi del docente.','r'],voice:['Voice Ear','Solfeggio cantato e polifonia','Canta al microfono: solfeggi, polifonia a due voci ed esercizi del docente, con valutazione di intonazione e tempo.','c']}[EARM];
 if(EARL){document.title=EARL[0]+' · Domus Form Ear';const h=document.querySelector('.brand h1'),tg=document.querySelector('.brand .tagline'),pp=document.querySelector('.brand .btxt p');if(h)h.textContent=EARL[0];if(tg)tg.textContent=EARL[1];if(pp)pp.textContent=EARL[2];$('#secs').hidden=true;
  const keep=EARL[3],m0=['long','sing','poly','dr','dc','eco'].includes(cfg.mode)&&((['sing','poly','dc'].includes(cfg.mode)?'c':'r')===keep)?cfg.mode:(cfg['last'+keep]||(keep==='c'?'sing':'eco'));cfg.mode=m0}
+/* #modo-long, #modo-sing…: apre subito quel tipo di esercizio */
+{const mh=(location.hash.match(/^#modo-(eco|long|dr|sing|poly|dc)$/)||[])[1];if(mh&&(!EARL||(['sing','poly','dc'].includes(mh)?'c':'r')===EARL[3]))cfg.mode=mh}
 areaUI();setBpm(cfg.bpm);setTol(cfg.tol);setITol(cfg.itol);showStats();padLabel();setMode(['long','sing','poly','dr','dc'].includes(cfg.mode)?cfg.mode:'eco');if(!EARL||EARL[3]==='r')initMIDI();
 }
 </script>

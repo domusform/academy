@@ -291,28 +291,12 @@ tbody tr:last-child > * { border-bottom: 0; }
 .pnav .pn-sz.teoria { background: var(--l2-soft); color: var(--l2); }
 .pnav .pn-sz.arm { background: var(--l3-soft); color: var(--l3); }
 .pnav .pn-sz.ear { background: #E3EDFF; color: #1F4FB0; }
-.sec-card.ear-card { border-color: #9DB8F0; background: linear-gradient(135deg, rgba(36,99,209,.08), transparent 60%), var(--fig); }
-.sec-card.ear-card .btn { justify-self: start; text-decoration: none; }
-.ear-area .sec-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-details.cp-dg { padding: 0; }
-details.cp-dg > summary.cp-h { cursor: pointer; list-style: none; position: relative; padding: 10px 40px 10px 12px; flex-wrap: wrap; }
-details.cp-dg > summary::-webkit-details-marker { display: none; }
-details.cp-dg > summary::after { content: "▾"; position: absolute; right: 12px; top: 8px; font-size: 20px; transition: transform .2s; }
-details.cp-dg[open] > summary::after { transform: rotate(180deg); }
-details.cp-dg > .cp-body { padding: 0 12px 10px; }
-.cp-tutto { font-style: normal; font-size: 11px; font-weight: 800; color: #1d6b3c; background: #dff3e6; border-radius: 6px; padding: 1px 6px; }
 .er-a { margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
 .er-a strong { font-size: 14.5px; } .er-a ul, .er-p ul { list-style: none; margin: 6px 0 0; padding: 0; }
 .er-a li, .er-p li { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; padding: 4px 0; } .er-a li span, .er-p li span { flex: 1 1 150px; }
 .er-a small, .er-p small { color: var(--muted); font-size: 13.5px; } .er-ok { color: var(--ok); } .er-no { color: var(--bad); }
 .er-card > summary { cursor: pointer; } .er-card > summary h2 { display: inline; } .er-card > summary .note { display: block; margin: 4px 0 0; }
 .er-p { padding: 12px 0; border-top: 1px solid var(--line); } .er-card[open] > summary { margin-bottom: 12px; } .er-p p { margin: 0 0 4px; } .er-p summary { cursor: pointer; min-height: 32px; font-size: 14.5px; color: var(--accent); }
-.or-g { margin: 0 0 22px; }
-.or-g h2 { font-size: 1.1rem; margin: 0 0 10px; }
-.or-t { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
-.or-t a { display: flex; align-items: center; min-height: 54px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font-weight: 600; line-height: 1.25; text-decoration: none; }
-.or-t a:hover, .or-t a:focus-visible { border-color: var(--accent); }
-.or-s { margin: 0 0 26px; display: flex; flex-wrap: wrap; gap: 8px; }
 .ear-fin { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 14, 30, .55); display: grid; place-items: center; padding: 20px; }
 .ear-fin-b { width: min(900px, 100%); height: min(820px, 100%); background: var(--surface); color: var(--ink); border-radius: 16px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .ear-fin header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
@@ -320,14 +304,6 @@ details.cp-dg > .cp-body { padding: 0 12px 10px; }
 .ear-chi { padding: 14px 16px 18px; overflow: auto; }
 .ear-fin iframe { width: 100%; height: 100%; border: 0; }
 @media (max-width: 700px) { .ear-fin { padding: 0; } .ear-fin-b { height: 100%; border-radius: 0; } }
-@media (max-width: 560px) { .or-t { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .or-t a { padding: 8px 12px; } }
-.ear-area { border-color: #9DB8F0; background: linear-gradient(160deg, rgba(36,99,209,.07), transparent 45%), var(--surface); }
-.ear-h { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
-.ear-h h2 { margin: 0; }
-.ear-ic { width: 46px; height: 46px; border-radius: 12px; background: var(--accent); color: var(--accent-ink, #fff); display: grid; place-items: center; flex: none; }
-.ear-ic svg { width: 26px; height: 26px; }
-.ear-sub { margin: 2px 0 0; color: var(--accent); font-weight: 700; }
-.sec-card.dfe-card { border-color: #7fb8e6; }
 .ear-seg { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; background: var(--accent-soft, #EEF3FF); border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-weight: 600; }
 .ear-seg .btn { text-decoration: none; }
 .ear-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 10px; }
@@ -540,81 +516,19 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 a.mini { display: inline-flex; align-items: center; text-decoration: none; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 15px; }
 .as-link { background: none; border: 0; padding: 4px 2px; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }
-.cp-sum { font-size: 14px; color: var(--muted); } .cp-sum b { color: var(--ink, inherit); font-size: 1.05rem; }
-.cp-g { border: 1px solid var(--line); border-left: 6px solid #8a94a6; border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; background: var(--surface); }
-.cp-g.cp-solf { border-left-color: #2f7d4f; } .cp-g.cp-str { border-left-color: #3b47d6; } .cp-g.cp-band { border-left-color: #b4561c; } .cp-g.cp-rec { border-left-color: #8a3fb0; }
 .cp-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .cp-h small { color: var(--muted); font-size: 13px; }
-.cp-h .mini { margin-left: auto; }
-.cp-cat { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; border-radius: 6px; padding: 2px 8px; color: #fff; background: #8a94a6; }
-.cp-solf .cp-cat { background: #2f7d4f; } .cp-str .cp-cat { background: #3b47d6; } .cp-band .cp-cat { background: #b4561c; } .cp-rec .cp-cat { background: #8a3fb0; }
-.cp-it { border-top: 1px dashed var(--line); padding-top: 8px; }
-.cp-it.done { opacity: .7; }
-.cp-nota { background: color-mix(in srgb, #f5cb3c 13%, var(--surface)); color: var(--ink); border: 1px solid color-mix(in srgb, #f5cb3c 40%, var(--line)); border-radius: 10px; padding: 8px 10px; }
-.cp-chk { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
-.cp-chk input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
-.cp-chk span { display: grid; } .cp-chk .chi-tag { justify-self: start; } .cp-chk small { color: var(--muted); font-size: 12px; }
-.cp-it ul.as-v { margin: 4px 0 2px 32px; padding-left: 1.1em; }
-.cp-it .as-links { margin-left: 32px; }
-.cp-old summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--muted); }
-.cp-ok { margin: 0; }
-.cp { gap: 12px; }
-.dg-n { font-size: .8em; color: var(--muted); font-weight: 600; }
-.dg-srch { display: block; margin: 4px 0 6px; } .dg-srch input { width: 100%; }
-.dg-t small { color: var(--muted); font-weight: 700; }
-.dg-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
-.dg-btn { position: relative; display: grid; gap: 2px; text-align: left; border: 1px solid var(--line); border-left: 6px solid #8a94a6; border-radius: 10px; padding: 9px 12px; background: var(--surface); cursor: pointer; font: inherit; color: inherit; }
-.dg-btn[hidden], .dg-area[hidden] { display: none; }
-.dg-btn:hover, .dg-btn:focus-visible { border-color: var(--accent, #3b47d6); }
-.dg-btn span { font-size: 12.5px; color: var(--muted); }
-.dg-btn.da { background: color-mix(in srgb, #f2a33a 14%, var(--surface)); }
-.dg-btn strong { color: var(--ink); }
-.dg-da { justify-self: start; font-style: normal; font-size: 11px; font-weight: 800; color: #9a5300; background: #ffe7c2; border-radius: 6px; padding: 1px 6px; }
-.dc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.dc-row { width: 100%; display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center; text-align: left; border: 1px solid var(--line); border-left: 6px solid #8a94a6; border-radius: 10px; padding: 8px 12px; background: var(--surface); cursor: pointer; font: inherit; color: inherit; }
+.dc-row { width: 100%; display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center; text-align: left; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; background: var(--surface); cursor: pointer; font: inherit; color: inherit; }
 .dc-row:hover, .dc-row:focus-visible { border-color: var(--accent, #3b47d6); }
-.dc-row.cp-solf, .dg-area.cp-solf .dg-btn { border-left-color: #2f7d4f; } .dc-row.cp-str, .dg-area.cp-str .dg-btn { border-left-color: #3b47d6; } .dc-row.cp-band, .dg-area.cp-band .dg-btn { border-left-color: #b4561c; } .dc-row.cp-rec, .dg-area.cp-rec .dg-btn { border-left-color: #8a3fb0; }
 .dc-d { font-size: 13px; font-weight: 700; color: var(--muted); }
 .dc-m { display: grid; min-width: 0; } .dc-m small { color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dc-f { font-size: 13px; font-weight: 800; border-radius: 6px; padding: 2px 8px; background: var(--line); }
 .dc-f.ok { background: #dff3e6; color: #1d6b3c; }
 /* ultimi assegni raggruppati per allievo / gruppo */
-.dcg { border: 1px solid var(--line); border-left: 6px solid #8a94a6; border-radius: 10px; background: var(--surface); overflow: hidden; }
-.dcg.cp-solf { border-left-color: #2f7d4f; } .dcg.cp-str { border-left-color: #3b47d6; } .dcg.cp-band { border-left-color: #b4561c; } .dcg.cp-rec { border-left-color: #8a3fb0; }
-.dcg-h { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; text-align: left; border: 0; background: none; padding: 9px 12px 6px; cursor: pointer; font: inherit; color: var(--ink); }
-.dcg-h strong { font-size: 1.02rem; } .dcg-h small { color: var(--muted); font-size: 12.5px; }
-.dcg-l { list-style: none; margin: 0; padding: 0 0 4px; }
-.dcg-r { width: 100%; display: grid; grid-template-columns: 78px 1fr auto; gap: 8px; align-items: center; text-align: left; border: 0; border-top: 1px dashed var(--line); background: none; padding: 6px 12px; cursor: pointer; font: inherit; color: var(--ink); }
-.dcg-r:hover, .dcg-h:hover, .dcg-r:focus-visible, .dcg-h:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.dcg-r .dc-d { font-size: 12.5px; } .dcg-t { min-width: 0; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; } .dcg-t small { display: block; color: var(--muted); font-size: 12.5px; }
-.dcg-more { padding: 4px 12px 6px; font-size: 12.5px; color: var(--muted); }
-@media (max-width: 520px) { .dcg-r { grid-template-columns: 1fr auto; } .dcg-r .dc-d { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .dc-row { grid-template-columns: 1fr auto; } .dc-d { grid-column: 1 / -1; } }
-.dg-area { display: block; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-.dg-area > summary.dg-t { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 11px 40px 11px 14px; margin: 0; font-size: 15px; position: relative; }
-.dg-area > summary::-webkit-details-marker { display: none; }
-.dg-area > summary::after { content: "▾"; position: absolute; right: 14px; top: 8px; font-size: 20px; transition: transform .2s; }
-.dg-area[open] > summary::after { transform: rotate(180deg); }
-.dg-area[open] > summary { border-bottom: 1px solid var(--line); }
-.dg-area > .dg-grid { padding: 10px 12px 12px; }
-.dg-t { margin: 4px 0 0; font-size: 14px; }
-.dg-area .dg-btn { border-left: 6px solid #8a94a6; }
-.dg-area.cp-band .dg-btn { border-left-color: #b4561c; } .dg-area.cp-solf .dg-btn { border-left-color: #2f7d4f; } .dg-area.cp-str .dg-btn { border-left-color: #3b47d6; } .dg-area.cp-rec .dg-btn { border-left-color: #8a3fb0; }
-.dg-btn strong { font-size: 1.05rem; }
-.cp-h .mini + .mini { margin-left: 0; }
-details.dc-det:not([open]) > summary { margin-bottom: 0; }
 .dc-a { margin: 0; } .dc-a small { color: var(--muted); }
-.cp-it ul.dc-v { margin-left: 0; }
 .dc-more { margin: 0; font-size: 13px; }
 .dc-vuoti .row { flex-wrap: wrap; }
-details.dc-det > summary { cursor: pointer; list-style: none; display: grid; gap: 2px; padding-right: 28px; position: relative; }
-details.dc-det > summary::-webkit-details-marker { display: none; }
-details.dc-det > summary::after { content: "▾"; position: absolute; right: 4px; top: 2px; font-size: 20px; transition: transform .2s; }
-details.dc-det[open] > summary::after { transform: rotate(180deg); }
-details.dc-det[open] > summary { margin-bottom: 12px; }
-.dc-sum-t { font-size: 1.25rem; font-weight: 800; }
-.dc-sum-s { font-size: 14px; color: var(--muted); }
-details.dc-det .card { border: 0; box-shadow: none; padding: 0; margin: 0; background: none; }
 .cl-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 .cl-btn { display: grid; gap: 2px; text-align: left; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); cursor: pointer; font: inherit; color: inherit; min-height: 56px; }
 .cl-btn:hover, .cl-btn:focus-visible { border-color: var(--accent, #3b47d6); }
@@ -912,8 +826,7 @@ body.board-on { overflow: hidden; }
 .prs-n { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 6px; padding: 1px 7px; background: var(--line); }
 .prs-n.warn { background: #fff0c2; color: #7a4d00; } .prs-n.max { background: #fde0dc; color: #a12a1c; }
 .prs-ann { margin: 8px 0 4px; }
-.prs-all .prs-g { border: 1px solid var(--line); border-left: 6px solid #8a94a6; border-radius: 12px; padding: 12px 14px; margin-top: 10px; display: grid; gap: 8px; }
-.prs-g.cp-solf { border-left-color: #2f7d4f; } .prs-g.cp-band { border-left-color: #b4561c; }
+.prs-all .prs-g { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-top: 10px; display: grid; gap: 8px; }
 .prs-row { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; } .prs-row .note { grid-column: 1 / -1; margin: 0; }
 .prs-big { display: flex; align-items: baseline; gap: 6px; } .prs-big b { font-size: 30px; line-height: 1; } .prs-big span { color: var(--muted); font-size: 14px; }
 .prs-big.warn b { color: #b86e00; } .prs-big.max b { color: #c0392b; }
@@ -1112,6 +1025,111 @@ body:not(:has(.shell > .side)) .idx-btn { display: none; }
   .lz-w { grid-template-columns: 1fr; } .lz-d { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 0 12px; border-left: 0; border-top: 1px solid var(--line); padding: 14px 8px 6px; } .lz-d:first-child { border-top: 0; } .lz-d h3 { grid-row: 1 / span 20; align-content: start; } .lz-d > :not(h3) { grid-column: 2; }
 }
 @media (max-width: 560px) { .top .brand-t { display: none; } .top-r { gap: 6px; } }
+
+/* ===== Portale: cinque sezioni, schede e grafica (dicembre 2026) =====
+   Vale solo con body.portale: le lezioni di teoria, Kids e le schede stampate tengono il loro stile. */
+.conto { position: relative; }
+.conto summary { list-style: none; cursor: pointer; border-radius: 50%; } .conto summary::-webkit-details-marker { display: none; }
+.conto summary b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--nero); color: #fff; font-size: 15px; font-weight: 700; }
+.conto summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.conto-m { position: absolute; right: 0; top: 52px; z-index: 60; width: min(280px, 88vw); padding: 8px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 40px -16px rgba(13, 27, 42, .35); }
+.conto-m p { margin: 0 0 6px; padding: 10px 12px 12px; border-bottom: 1px solid var(--line); display: grid; line-height: 1.3; } .conto-m small { color: var(--muted); }
+.conto-m button { font: inherit; font-weight: 600; display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 46px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.conto-m button:hover, .conto-m button:focus-visible { background: var(--accent-soft); }
+
+.aree { display: flex; gap: 4px; margin-right: auto; margin-left: 18px; }
+.aree a { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 15px; border-radius: 12px; color: var(--muted); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.aree a:hover { color: var(--ink); background: var(--bg); } .aree a.on { color: var(--accent); background: var(--accent-soft); }
+.aree svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.aree a:focus-visible, .schede a:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.aree .msg-n { margin: 0; }
+.schede { display: flex; gap: 26px; margin: 0 0 26px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; } .schede::-webkit-scrollbar { display: none; }
+.schede a { display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 4px 2px; margin-bottom: -1px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.schede a:hover { color: var(--ink); } .schede a.on { color: var(--ink); border-bottom-color: var(--accent); }
+
+html:has(body.portale) { scrollbar-gutter: stable; }
+body.portale { --blu: linear-gradient(135deg, #0F5BD6 0%, #07388F 100%); --blu-notte: linear-gradient(125deg, #0A2A6B 0%, #0B57DE 100%); --tasto: linear-gradient(150deg, #143C8C 0%, #0A1F52 62%, #081740 100%); --r: 18px; --ombra: 0 1px 2px rgba(13, 27, 42, .05), 0 8px 24px -18px rgba(13, 27, 42, .28); }
+body.portale .shell { max-width: 1120px; padding-top: 26px; }
+body.portale .top-in { max-width: 1120px; flex-wrap: nowrap; }
+body.portale .top .brand-t { display: none; }
+body.portale .ch-h { margin-bottom: 20px; } body.portale .ch-h .eyebrow { display: none; }
+body.portale .ch-h h1 { font-size: clamp(1.55rem, 3.4vw, 2rem); } body.portale .ch-h .lead { color: var(--muted); max-width: 62ch; }
+body.portale .card, body.portale .ho-av, body.portale .stat, body.portale .area-box { border-color: transparent; border-radius: var(--r); box-shadow: var(--ombra); }
+body.portale .card .stat, body.portale .card .area-box { box-shadow: none; background: var(--fig); }
+body.portale .card h2 { font-size: 1.2rem; }
+body.portale .btn { border-radius: 12px; font-weight: 600; } body.portale .btn.ghost { border: 1px solid var(--line); background: var(--surface); padding: 10px 17px; } body.portale .btn.ghost:hover { border-color: var(--accent); filter: none; }
+body.portale .btn.ghost.sm { padding: 6px 13px; }
+body.portale .mini { border-radius: 10px; font-weight: 600; } body.portale .seg-f .mini.on { color: var(--accent-ink); }
+body.portale .u-row, body.portale .sec-card { border-color: transparent; border-radius: 14px; }
+
+body.portale .lz-pr { background: var(--blu-notte); border-radius: var(--r); }
+body.portale .lz-pr h2 { color: #D6EAF9; } .ho-top .ho-l small { color: #E3F0FA; }
+.ho-top .lz-pr.con-d { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 22px; }
+.ho-top .con-d > * { grid-column: 2; } .ho-top .con-d > .ho-d { grid-column: 1; grid-row: 1 / span 4; }
+.ho-d { align-self: start; width: 88px; padding: 10px 0 12px; border-radius: 14px; background: #fff; color: #14171C; display: grid; justify-items: center; line-height: 1.15; } .ho-d b { font-family: var(--f-display); font-size: 2.5rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; } .ho-d small { font-size: 15px; font-weight: 600; color: #566170; }
+.ho-num > div { display: flex; gap: 34px; margin: 10px 0 14px; } .ho-num a { display: grid; color: #fff; text-decoration: none; } .ho-num a:hover span { text-decoration: underline; } .ho-num a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 6px; } .ho-num b { font-family: var(--f-display); font-size: clamp(2.4rem, 6vw, 3.4rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; } .ho-num p { margin-top: auto; color: #D6EAF9; }
+body.portale .ho-v { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+body.portale .ho-t { isolation: isolate; overflow: hidden; grid-template-columns: minmax(0, 1fr); align-content: space-between; min-height: 164px; border: 0; border-radius: var(--r); padding: 18px; background: var(--tasto); color: #fff; box-shadow: 0 14px 26px -18px rgba(8, 23, 64, .9); transition: transform .15s; }
+body.portale .ho-t:hover { transform: translateY(-2px); } body.portale .ho-t small { color: #C9D8F7; }
+body.portale .ho-t > svg { stroke: #fff; background: rgba(255, 255, 255, .14); }
+body.portale .ho-t > svg.ho-dis { position: absolute; z-index: -1; right: -12px; top: 4px; width: 150px; height: 112px; padding: 0; border-radius: 0; background: none; stroke: #6FA8FF; stroke-width: 2.2; opacity: .5; } .ho-dis .p { fill: #6FA8FF; stroke: none; }
+body.portale .ho-t > svg.ho-dis.gr { width: 124px; height: 124px; stroke-width: 1.1; }
+@media (prefers-reduced-motion: reduce) { body.portale .ho-t { transition: none; } body.portale .ho-t:hover { transform: none; } }
+body.portale .ho-t .pn-c { background: #fff; color: #0A1F52; }
+body.portale .btn:not(.ghost):not(.bad):not(.wa) { background: var(--blu); color: #fff; border: 0; padding: 11px 19px; }
+body.portale .btn.ghost.sm { min-height: 40px; }
+.aree a.on { font-weight: 700; } .conto summary b { background: var(--blu, var(--nero)); }
+/* corsi, gruppi e assegni: schede con icona colorata */
+.cp-solf { --k: #12805C; --ks: #DDF3EA; } .cp-str { --k: #4447D8; --ks: #E6E7FD; } .cp-band { --k: #C2410C; --ks: #FDE8DC; } .cp-rec { --k: #8A3FB0; --ks: #F2E4F9; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cp-solf { --k: #6FD9B2; --ks: #143A2E; } :root:not([data-theme="light"]) .cp-str { --k: #A9ACFF; --ks: #26285A; } :root:not([data-theme="light"]) .cp-band { --k: #FFAE85; --ks: #47220F; } :root:not([data-theme="light"]) .cp-rec { --k: #DDA6F5; --ks: #3B1D4A; } }
+:root[data-theme="dark"] .cp-solf { --k: #6FD9B2; --ks: #143A2E; } :root[data-theme="dark"] .cp-str { --k: #A9ACFF; --ks: #26285A; } :root[data-theme="dark"] .cp-band { --k: #FFAE85; --ks: #47220F; } :root[data-theme="dark"] .cp-rec { --k: #DDA6F5; --ks: #3B1D4A; }
+.co-i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--ks, var(--accent-soft)); } .co-i svg { width: 24px; height: 24px; fill: none; stroke: var(--k, var(--accent)); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cp-sum { font-size: 14px; color: var(--muted); } .cp-sum b { color: var(--ink); }
+.co-n { flex: none; font-style: normal; font-size: .82rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--giallo-soft); color: var(--giallo); white-space: nowrap; } .co-n.ok { background: var(--ok-soft); color: var(--ok); }
+.co { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; align-items: start; margin-bottom: 18px; }
+.co-c { min-width: 0; padding: 20px; border-radius: 18px; background: var(--surface); box-shadow: var(--ombra); }
+.co-h { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; } .co-h > div { flex: 1; min-width: 0; } .co-h h2 { margin: 0; font-size: 1.15rem; line-height: 1.25; overflow-wrap: anywhere; } .co-h p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+.cp-it { padding: 14px; border-radius: 14px; background: var(--bg); } .cp-it + .cp-it, .cp-nota + .cp-it, .cp-nota + .cp-nota { margin-top: 8px; }
+.cp-chk { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; } .cp-chk span { display: grid; gap: 1px; } .cp-chk strong { font-size: 1.05rem; line-height: 1.3; } .cp-chk small { color: var(--muted); font-size: .88rem; }
+.cp-chk input { appearance: none; -webkit-appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--muted); border-radius: 50%; background: var(--surface); cursor: pointer; } .cp-chk input:hover { border-color: var(--accent); } .cp-chk input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cp-chk input:checked { border-color: #12805C; background: #12805C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.cp-it ul.as-v { margin: 8px 0 0 38px; padding-left: 1.1em; line-height: 1.5; } .cp-it .as-links { margin: 10px 0 0 38px; } .cp-it.done strong { color: var(--muted); }
+.cp-nota { padding: 14px; border-radius: 14px; background: var(--giallo-soft); } .cp-nota p { margin: 0; } .cp-nota p:first-child { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; } .cp-nota small { color: inherit; opacity: .85; } .cp-nota .nt-t { margin: 6px 0 10px; }
+.cp-old { margin-top: 12px; } .cp-old summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; gap: 8px; color: var(--muted); font-weight: 600; list-style: none; } .cp-old summary::-webkit-details-marker { display: none; } .cp-old summary span { padding: 0 8px; border-radius: 999px; background: var(--bg); font-size: .85rem; }
+.cp-old summary::after, .dg-btn::after { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; } .cp-old summary::after { margin-left: auto; margin-right: 6px; } .cp-old[open] summary::after { transform: rotate(225deg); } .cp-old .mini { margin-top: 10px; }
+.co-c footer { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); } .co-m { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; } .co-m:hover { text-decoration: underline; } .co-m svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gr { margin-bottom: 18px; } .gr-da { margin: 0 0 14px; color: var(--muted); } .gr-da b { color: var(--ink); } .dg-srch { display: block; margin-bottom: 16px; } .dg-srch input { width: 100%; background: var(--surface); }
+.dg-area + .dg-area { margin-top: 26px; } .dg-area > h2 { margin: 0 0 12px; font-size: 1.15rem; } .dg-area > h2 small { margin-left: 4px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+.dg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.dg-btn { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 16px 18px; border: 0; border-radius: 18px; background: var(--surface); box-shadow: var(--ombra); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: transform .15s; } .dg-btn:hover { transform: translateY(-2px); } .dg-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; } .dg-btn::after { transform: rotate(-45deg); }
+.dg-x { flex: 1; min-width: 0; display: grid; gap: 2px; justify-items: start; } .dg-x strong { font-size: 1.08rem; line-height: 1.25; overflow-wrap: anywhere; } .dg-x small { color: var(--muted); font-size: .9rem; } .dg-x .co-n { margin-top: 6px; }
+.dg-btn[hidden], .dg-area[hidden] { display: none; }
+.dcg-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .dcg-r { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 12px 14px; border: 0; border-radius: 14px; background: var(--bg); color: var(--ink); font: inherit; text-align: left; cursor: pointer; } .dcg-r:hover { background: var(--accent-soft); } .dcg-r .dc-d { grid-column: 1; font-weight: 400; } .dcg-t { grid-row: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; } .dcg-t small { display: block; color: var(--muted); font-weight: 400; } .dcg-r .dc-f { grid-column: 2; grid-row: 1 / span 2; border-radius: 999px; padding: 4px 10px; }
+@media (prefers-reduced-motion: reduce) { .dg-btn { transition: none; } .dg-btn:hover { transform: none; } }
+@media (max-width: 560px) { .co-c { padding: 16px; } .co-h { gap: 12px; flex-wrap: wrap; } .co-h > div { flex-basis: 60%; } .cp-it ul.as-v, .cp-it .as-links { margin-left: 0; } }
+.pal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.pal-a { display: flex; flex-direction: column; min-width: 0; padding: 22px; border-radius: 18px; background: var(--surface); box-shadow: var(--ombra); } .pal-a:first-child { grid-column: 1 / -1; }
+.pal-a h2 { font-size: 1.3rem; } .pal-a p { margin: 6px 0 16px; color: var(--muted); line-height: 1.4; }
+.pal-a ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; } .pal-a:first-child ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pal-a li a { display: flex; align-items: center; min-height: 48px; height: 100%; padding: 8px 14px; border-radius: 12px; background: var(--bg); color: var(--ink); font-weight: 600; line-height: 1.25; text-decoration: none; } .pal-a li a:hover { background: var(--accent-soft); color: var(--accent); } .pal-a li a:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+.pal-b { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; } .pal-t { font-size: 1.2rem; margin: 8px 0 14px; }
+@media (max-width: 860px) { .pal { grid-template-columns: minmax(0, 1fr); } .pal-a ul, .pal-a:first-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pal-a { padding: 18px; } }
+.ab-l { list-style: none; margin: 0; padding: 0; } .ab-l li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; padding: 14px 0; border-top: 1px solid var(--line); } .ab-l li > div:first-child { display: grid; line-height: 1.35; } .ab-l li > div:first-child span { color: var(--muted); } .ab-l .row { align-items: center; margin: 0; }
+body.portale { --accent: #0B5FE0; --accent-soft: #E2ECFF; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.portale { --accent: #7DB2FF; --accent-soft: #15305F; } }
+:root[data-theme="dark"] body.portale { --accent: #7DB2FF; --accent-soft: #15305F; }
+@media (min-width: 901px) { body.portale .aree a.on { background: var(--blu); color: #fff; } }
+@media (max-width: 900px) {
+  .aree { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; margin: 0; gap: 0; padding: 6px max(4px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+  .aree a { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 3px; min-height: 52px; padding: 4px 2px; font-size: 13px; line-height: 1.1; } .aree a.on { background: none; } .aree a:hover { background: none; } .aree svg { width: 24px; height: 24px; }
+  .aree .msg-n { position: absolute; top: 1px; left: calc(50% + 5px); }
+  body.portale .shell { padding-top: 18px; padding-bottom: 104px; } body.portale #toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 760px) {
+  .schede { gap: 22px; margin: -8px -16px 20px; padding: 0 16px; }
+  body.portale .ho-v { grid-template-columns: 1fr 1fr; gap: 12px; } body.portale .ho-t { padding: 16px; min-height: 132px; } body.portale .ho-t > svg.ho-dis { width: 118px; height: 88px; right: -14px; } body.portale .ho-t > svg.ho-dis.gr { width: 96px; height: 96px; } body.portale .ho-t:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 92px; grid-template-columns: 44px minmax(0, 1fr); align-items: center; align-content: center; } body.portale .ho-t:last-child:nth-child(odd) small { display: block; }
+  .ho-top .lz-pr.con-d { column-gap: 16px; } .ho-d { width: 72px; } .ho-d b { font-size: 2.1rem; }
+}
 
 /* scrittura di assegni e note, e passaggio dal calendario */
 .as-foglio textarea { font-size: 1.2rem; line-height: 1.65; padding: 14px 16px; resize: none; overflow: hidden; }
@@ -3055,7 +3073,7 @@ const NOTA = (function () {
   const SEZ_LIST = [{ id: 'kids', nome: 'Teoria Musicale Kids' }, { id: 'basic', nome: 'Teoria Musicale Basic' }, { id: 'teoria', nome: 'Teoria Musicale' }, { id: 'armonia1', nome: 'Armonia 1' }, { id: 'armonia2', nome: 'Armonia 2' }];
   const sezNome = id => (SEZ_LIST.filter(s => s.id === id)[0] || {}).nome || id;
   const gNome = id => ((adm && adm.grp || PORTAL && PORTAL.grp || []).filter(g => g.id === id)[0] || {}).nome || id;
-  const PAGES_SEG = [['portal', 'Dashboard'], ['p-account', 'Account e inviti'], ['p-solfeggio', 'Classi di solfeggio'], ['p-allievi', 'Allievi'], ['p-elenco-doc', 'Docenti'], ['p-corsi', 'Corsi e sezioni'], ['p-recupero', 'Recupero password'], ['p-archivio', 'Archivio Google Drive'], ['p-progressi', 'Progressi allievi'], ['p-docenti', 'Assegnazioni dei docenti'], ['materiali', 'Materiali'], ['p-ear', 'Domus Form Ear']];
+  const PAGES_SEG = [['portal', 'Home'], ['p-account', 'Account e inviti'], ['p-solfeggio', 'Classi di solfeggio'], ['p-allievi', 'Allievi'], ['p-elenco-doc', 'Docenti'], ['p-corsi', 'Corsi e gruppi'], ['p-recupero', 'Recupero password'], ['p-archivio', 'Archivio Google Drive'], ['p-progressi', 'Progressi allievi'], ['p-docenti', 'Assegnazioni dei docenti'], ['materiali', 'Materiali'], ['p-ear', 'La palestra del tuo orecchio']];
   const PAG_LEZ = ['lezioni', 'recuperi', 'pagamenti'], PAG_GRUPPI = ['gruppi', 'individuali', 'assegni'];
   const PORTAL_ROUTES = PAGES_SEG.map(p => p[0]).concat(['messaggi', 'presenze', 'teoria', 'orecchio', 'assenze'], PAG_LEZ, PAG_GRUPPI);
   /* pagine che ogni ruolo può aprire; i permessi sui dati li controlla sempre il motore */
@@ -3102,7 +3120,7 @@ const NOTA = (function () {
     return '<fieldset class="chk-set"><legend>' + esc(legend) + '</legend>' + body + '</fieldset>';
   };
   const readChecks = (form, name) => $$('input[name="' + name + '"]:checked', form).map(x => x.value);
-  const tags = u => (u.sezioni || []).map(s => '<em class="tag">' + esc(sezNome(s)) + '</em>').join('') + (earHas(u.id) ? '<em class="tag ear">Domus Form Ear</em>' : '') + (u.gruppi || []).map(g => '<em class="tag grp">' + esc(gNome(g)) + '</em>').join('');
+  const tags = u => (u.sezioni || []).map(s => '<em class="tag">' + esc(sezNome(s)) + '</em>').join('') + (earHas(u.id) ? '<em class="tag ear">Palestra dell’orecchio</em>' : '') + (u.gruppi || []).map(g => '<em class="tag grp">' + esc(gNome(g)) + '</em>').join('');
 
   function newAdm() { return { users: null, grp: null, set: null, err: '', busy: false, q: '', ruolo: '', f: { nome: '', utente: '', telefono: '', ruolo: 'allievo', sezioni: [], gruppi: [], indiv: false, strumento: '', indDoc: [] }, uTouched: false, formErr: '', formBusy: false, cred: null, editId: null, confirm: null, setMsg: '', setMsgBad: false, gEdit: null, gMsg: '', gBad: false, aperte: {} }; }
   let LOADSEQ = 0;
@@ -3224,37 +3242,40 @@ const NOTA = (function () {
     try { const u = new URL(l.u), q = new URL('ear-training.html', location.href); if (u.origin === q.origin && u.pathname === q.pathname && /^#[\w=.%~!*'()-]+$/.test(u.hash)) ear = earUrl() + u.hash; } catch (e) { }
     return ear ? '<a href="' + esc(ear) + '">🎧 ' + esc(l.t || 'Esercizio d’orecchio') + '</a>' : '<a href="' + esc(l.u) + '" target="_blank" rel="noopener noreferrer">🔗 ' + esc(l.t || l.u) + '</a>';
   }
+  function compitiTutti(gid) {
+    if (!COMP || COMP.storico) return;
+    COMP.storico = gid; render();
+    tcall('elencoAssegni', gid).then(r => {
+      const g = COMP && (COMP.gruppi || []).filter(x => x.id === gid)[0]; if (!g) return;
+      g.assegni = r.assegni; if (r.note) g.note = r.note;
+      g.tutto = true; DET_OPEN['cp-' + gid] = true; // resta aperto
+    }).catch(e => toast(e.message)).then(() => { if (COMP) COMP.storico = ''; if (route.v === 'assegni') render(); });
+  }
+  /* icona colorata del tipo di corso: la stessa in assegni, gruppi e presenze */
+  const corsoIco = c => '<i class="co-i" aria-hidden="true"><svg viewBox="0 0 24 24">' + NAV_ICO[{ solf: 'note', str: 'cap', band: 'gente', rec: 'teach' }[c] || 'folder'] + '</svg></i>';
+  const cpCorpo = a => ((a.voci || []).length ? '<ul class="as-v">' + a.voci.map(v => '<li>' + esc(v) + '</li>').join('') + '</ul>' : '') + ((a.link || []).length ? '<div class="as-links">' + a.link.map(linkAss).join('') + '</div>' : '');
   function compitiCard() {
-    if (!COMP || COMP.off || !COMP.gruppi) return COMP && COMP.busy && !COMP.gruppi ? '<section class="card cp"><h2>I miei compiti</h2><p class="empty">Carico i compiti…</p></section>' : '';
+    if (!COMP || COMP.off || !COMP.gruppi) return COMP && COMP.busy && !COMP.gruppi ? '<p class="empty">Carico i compiti…</p>' : '';
     const G = COMP.gruppi;
-    let daFare = 0, daLeggere = 0;
-    G.forEach(g => { daFare += g.assegni.filter(a => !a.fatto).length; daLeggere += g.note.filter(n => !n.letta).length; });
-    let h = '<section class="card cp" id="compiti"><div class="dp-h"><h2>I miei compiti</h2><span class="cp-sum">' + (daFare ? '<b>' + daFare + '</b> da fare' : 'Nessun compito da fare') + (daLeggere ? ' · <b>' + daLeggere + '</b> ' + (daLeggere === 1 ? 'nota da leggere' : 'note da leggere') : '') + '</span></div>';
-    if (!G.length) return h + '<p class="note">Quando i tuoi insegnanti pubblicano assegni o note, li trovi qui.</p></section>';
-    const ord = G.slice().sort((a, b) => {
-      const pa = a.assegni.filter(x => !x.fatto).length + a.note.filter(x => !x.letta).length, pb = b.assegni.filter(x => !x.fatto).length + b.note.filter(x => !x.letta).length;
-      return (pb ? 1 : 0) - (pa ? 1 : 0) || a.nome.localeCompare(b.nome, 'it');
-    });
-    h += ord.map(g => {
+    if (!G.length) return '<p class="empty" id="compiti">Quando i tuoi insegnanti pubblicano assegni o note, li trovi qui.</p>';
+    const peso = g => g.assegni.filter(x => !x.fatto).length + g.note.filter(x => !x.letta).length;
+    const ord = G.slice().sort((a, b) => (peso(b) ? 1 : 0) - (peso(a) ? 1 : 0) || a.nome.localeCompare(b.nome, 'it'));
+    return '<div class="co" id="compiti">' + ord.map(g => {
       const cat = catCorso(g.area), aperti = g.assegni.filter(a => !a.fatto), fatti = g.assegni.filter(a => a.fatto), nuove = g.note.filter(n => !n.letta), lette = g.note.filter(n => n.letta);
       const prof = g.assegni.concat(g.note).map(x => x.autore).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
       const kD = 'cp-' + g.id, nF = aperti.length, nN = nuove.length;
-      const badge = (nF ? '<em class="dg-da">' + nF + ' da fare</em>' : '') + (nN ? '<em class="dg-da">' + nN + (nN === 1 ? ' nota nuova' : ' note nuove') + '</em>' : '') + (!nF && !nN ? '<em class="cp-tutto">✓ tutto fatto</em>' : '');
-      let x = '<details class="cp-g cp-dg cp-' + cat.c + '" data-det="' + esc(kD) + '"' + (DET_OPEN[kD] ? ' open' : '') + '><summary class="cp-h"><span class="cp-cat">' + esc(cat.t) + '</span><strong>' + esc(g.nome) + '</strong>' + (prof.length ? '<small>' + esc(prof.join(', ')) + '</small>' : '') + badge + '</summary><div class="cp-body"><div class="row"><button type="button" class="mini" data-act="cl-open" data-id="' + esc(g.id) + '">Apri il corso</button></div>';
-      nuove.forEach(n => { x += '<div class="cp-it cp-nota"><p class="as-meta">📝 Nota · ' + esc(fmtData(n.creato)) + (n.perTe ? ' · <span class="chi-tag">Per te</span>' : '') + '</p><p class="nt-t">' + esc(n.testo) + '</p><button type="button" class="mini" data-act="cp-letta" data-g="' + esc(g.id) + '" data-id="' + esc(n.id) + '">Ho letto</button></div>'; });
-      aperti.forEach(a => {
-        x += '<div class="cp-it"><label class="cp-chk"><input type="checkbox" data-act="cp-fatto" data-g="' + esc(g.id) + '" data-id="' + esc(a.id) + '"><span><strong>' + esc(a.titolo || 'Assegno') + '</strong>' + (a.perTe ? ' <em class="chi-tag">Solo per te</em>' : '') + '<small>Lezione di ' + esc(dataIt(a.data)) + '</small></span></label>';
-        if (a.voci.length) x += '<ul class="as-v">' + a.voci.map(v => '<li>' + esc(v) + '</li>').join('') + '</ul>';
-        if (a.link.length) x += '<div class="as-links">' + a.link.map(linkAss).join('') + '</div>';
-        x += '</div>';
-      });
-      if (!aperti.length && !nuove.length) x += '<p class="note cp-ok">✓ Tutto fatto per questo corso.</p>';
-      if (fatti.length || lette.length) x += '<details class="cp-old"><summary>Già fatti e note lette (' + (fatti.length + lette.length) + ')</summary>' +
-        fatti.map(a => '<div class="cp-it done"><label class="cp-chk"><input type="checkbox" checked data-act="cp-fatto" data-g="' + esc(g.id) + '" data-id="' + esc(a.id) + '"><span><strong>' + esc(a.titolo || 'Assegno') + '</strong><small>Lezione di ' + esc(dataIt(a.data)) + '</small></span></label></div>').join('') +
-        lette.map(n => '<div class="cp-it done"><p class="as-meta">📝 ' + esc(fmtData(n.creato)) + '</p><p class="nt-t">' + esc(n.testo) + '</p></div>').join('') + '</details>';
-      return x + '</div></details>';
-    }).join('');
-    return h + '</section>';
+      const riga = (a, fatto) => '<div class="cp-it' + (fatto ? ' done' : '') + '"><label class="cp-chk"><input type="checkbox"' + (fatto ? ' checked' : '') + ' data-act="cp-fatto" data-g="' + esc(g.id) + '" data-id="' + esc(a.id) + '"><span><strong>' + esc(a.titolo || 'Assegno') + '</strong><small>Lezione di ' + esc(dataIt(a.data)) + (a.perTe ? ' · solo per te' : '') + '</small></span></label>' + cpCorpo(a) + '</div>';
+      let x = '<section class="co-c cp-' + cat.c + '"><header class="co-h">' + corsoIco(cat.c) + '<div><h2>' + esc(g.nome) + '</h2><p>' + esc([cat.t].concat(prof).join(' · ')) + '</p></div>' +
+        (nF ? '<em class="co-n">' + nF + ' da fare</em>' : !nN ? '<em class="co-n ok">Tutto fatto</em>' : '') + '</header>';
+      nuove.forEach(n => { x += '<div class="cp-nota"><p><strong>Nota ' + (n.perTe ? 'per te' : 'dell’insegnante') + '</strong><small>' + esc(fmtData(n.creato)) + '</small></p><p class="nt-t">' + esc(n.testo) + '</p><button type="button" class="mini" data-act="cp-letta" data-g="' + esc(g.id) + '" data-id="' + esc(n.id) + '">Ho letto</button></div>'; });
+      x += aperti.map(a => riga(a, false)).join('');
+      // il motore manda gli ultimi 5 compiti fatti e le ultime 10 note: il resto si chiede solo se serve
+      const altri = !g.tutto && (fatti.length >= 5 || g.note.length >= 10) ? '<button type="button" class="mini" data-act="cp-tutti" data-id="' + esc(g.id) + '"' + (COMP.storico === g.id ? ' disabled' : '') + '>' + (COMP.storico === g.id ? 'Carico…' : 'Mostra anche i più vecchi') + '</button>' : '';
+      if (fatti.length || lette.length) x += '<details class="cp-old" data-det="' + esc(kD) + '"' + (DET_OPEN[kD] ? ' open' : '') + '><summary>Già fatti e note lette <span>' + (fatti.length + lette.length) + '</span></summary>' + fatti.map(a => riga(a, true)).join('') +
+        lette.map(n => '<div class="cp-it done"><p class="as-meta">Nota · ' + esc(fmtData(n.creato)) + '</p><p class="nt-t">' + esc(n.testo) + '</p></div>').join('') + altri + '</details>';
+      else x += altri;
+      return x + '<footer><button type="button" class="co-m" data-act="cl-open" data-id="' + esc(g.id) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO.folder + '</svg>Materiali del corso</button></footer></section>';
+    }).join('') + '</div>';
   }
 
   /* ---------- progressi degli allievi nella dashboard ---------- */
@@ -3375,17 +3396,26 @@ const NOTA = (function () {
   /* ---------- Domus Form Ear · la palestra del tuo orecchio ----------
      Area con due app separate: ear-training.html (Ear Training) e domus-form-ear.html (solfeggio ritmico e cantato + esercizi dei docenti).
      Si vede solo se la segreteria la abilita (motore Ear.gs, funzione earStato). Se il motore non ha ancora Ear.gs resta visibile a tutti, come prima. */
-  const EAR_NOME = 'Domus Form Ear', EAR_SUB = 'La palestra del tuo orecchio';
+  const EAR_NOME = 'La palestra del tuo orecchio', EAR_SUB = 'Ear Training, Drum Ear, Voice Ear e Sax Ear';
   const earUid = () => SESS && SESS.user ? encodeURIComponent(SESS.user.id || SESS.user.utente || '') : '';
   const earUrl = () => 'ear-training.html' + (earUid() ? '?u=' + earUid() : '');
   const dfeUrl = () => 'domus-form-ear.html' + (earUid() ? '?u=' + earUid() : '');
   const earQ = (file, ear) => file + '?' + (earUid() ? 'u=' + earUid() + '&' : '') + 'ear=' + ear;
-  /* i quattro ingressi dell'area: Ear Training, Drum Ear (ritmo), Voice Ear (canto e polifonia), Sax Ear (percorso sassofono) */
-  const EAR_APPS = () => [
-    ['ET', 'Ear Training', 'Allenamento dell\'orecchio: intervalli, accordi, scale e modi, ascolto tonale, tonalità, dettato melodico e ritmico, orecchio assoluto.', '9 aree · livelli da Base a Esperto', earUrl()],
-    ['DR', 'Drum Ear', 'Solfeggio ritmico sul pad o sulla tastiera: battute in eco, esercizi da 16 battute ed esercizi del docente, con valutazione del tempo.', 'Pad USB-MIDI o barra spaziatrice', earQ('domus-form-ear.html', 'drum')],
-    ['VO', 'Voice Ear', 'Solfeggio cantato e polifonia a due voci al microfono, con accompagnamento facoltativo e valutazione di intonazione e tempo.', 'Microfono e cuffie', earQ('domus-form-ear.html', 'voice')],
-    ['SX', 'Sax Ear', 'Il percorso per sassofonisti: trasposizione, dettato trasposto, intonazione, arpeggi e il Jazz Drum Metronome per suonare a tempo.', 'Soprano, contralto, tenore, baritono', earQ('ear-training.html', 'sax')]];
+  /* Le quattro aree della palestra: ogni esercizio compare una volta sola, dentro la sua area.
+     [nome, descrizione (tutte della stessa lunghezza), indirizzo, esercizi, altri pulsanti] */
+  const earAree = () => {
+    const et = earUrl(), dr = earQ('domus-form-ear.html', 'drum'), vo = earQ('domus-form-ear.html', 'voice'), sx = earQ('ear-training.html', 'sax'), tipo = k => et + '#tipo-' + k;
+    return [
+      ['Ear Training', 'Riconosci intervalli, accordi, scale e melodie all’ascolto.', et,
+        [['Intervalli', tipo('intervalli')], ['Accordi', tipo('accordi')], ['Rivolti', tipo('rivolti')], ['Scale e modi', tipo('scale')], ['Progressioni', tipo('progressioni')], ['Gradi della scala', tipo('gradi')], ['Funzioni armoniche', tipo('funzioni')], ['Tonalità', tipo('tonalita')], ['Dettato melodico', tipo('melodie')], ['Riconosci la nota', tipo('note')]],
+        [['Crea esercizio', et + '#crea'], ['Statistiche', et + '#statistiche']]],
+      ['Drum Ear', 'Leggi e suona i ritmi a tempo, sul pad o con la tastiera.', dr,
+        [['Solfeggio ritmico in eco', dr + '#modo-eco'], ['Solfeggio ritmico, 16 battute', dr + '#modo-long'], ['Dettato ritmico', tipo('ritmo')], ['Jazz Drum Metronome', et + '#jazz-drum'], ['Esercizi dei docenti', dr + '#modo-dr']]],
+      ['Voice Ear', 'Leggi e canta le melodie al microfono, a una o due voci.', vo,
+        [['Solfeggio cantato', vo + '#modo-sing'], ['Polifonia a due voci', vo + '#modo-poly'], ['Esercizi dei docenti', vo + '#modo-dc']]],
+      ['Sax Ear', 'Allena l’orecchio e l’intonazione con il suono del sax.', sx,
+        [['Dal suono alla nota scritta', sx + '#sax-trasp-1'], ['Dettato trasposto', sx + '#sax-mel-1'], ['Intonazione', sx + '#sax-tune-1'], ['Arpeggi', sx + '#sax-arp-1']]]];
+  };
   let EAR = null; // { on, puo, n, ids (solo segreteria), off (motore senza Ear.gs), at, busy }
   const earKey = () => 'dfa-ear-' + (SESS && SESS.user ? SESS.user.id : '');
   function earCache() { if (EAR || !SESS) return; try { const c = JSON.parse(localStorage.getItem(earKey()) || 'null'); if (c) EAR = { on: !!c.on, puo: !!c.puo, off: !!c.off, n: c.n || 0, ids: c.ids || null, at: 0 }; } catch (e) { } }
@@ -3410,30 +3440,36 @@ const NOTA = (function () {
   }
   const earVis = () => isSeg() || !!(EAR && (EAR.on || EAR.off));
   const earHas = id => !!(EAR && EAR.ids && EAR.ids.indexOf(id) >= 0);
+  const earConta = r => { const us = ((adm && adm.users) || []).filter(u => u.ruolo === r && u.stato === 'attivo'); return { tot: us.length, on: us.filter(u => earHas(u.id)).length }; };
   const earGestibile = () => isSeg() && !!EAR && !EAR.off && !!EAR.ids;
-  function earCards() {
-    const n = EAR && EAR.n ? ' · ' + EAR.n + (EAR.n === 1 ? ' esercizio' : ' esercizi') + ' dei docenti' : '';
-    return EAR_APPS().map((x, i) => '<article class="sec-card ear-card' + (i ? ' dfe-card' : '') + '"><h3>' + esc(x[1]) + '</h3><p>' + esc(x[2]) + '</p><p class="sec-n">' + esc(x[3] + (i === 1 || i === 2 ? n : '')) + '</p>' +
-      (i === 1 && EAR && EAR.puo && !isSeg() ? '<p class="note">Puoi caricare i tuoi esercizi (MuseScore, MusicXML o PDF) da «Esercizi del docente».</p>' : '') +
-      '<a class="btn" href="' + esc(x[4]) + '">Apri ' + esc(x[1]) + '</a></article>').join('');
+  function earAreeHTML() {
+    return '<div class="pal">' + earAree().map(x => '<section class="pal-a"><h2>' + esc(x[0]) + '</h2><p>' + esc(x[1]) + '</p><ul>' + x[3].map(e => '<li><a href="' + esc(e[1]) + '">' + esc(e[0]) + '</a></li>').join('') + '</ul><div class="pal-b"><a class="btn" href="' + esc(x[2]) + '">Apri ' + esc(x[0]) + '</a>' +
+      (x[4] || []).map(b => '<a class="btn ghost" href="' + esc(b[1]) + '">' + esc(b[0]) + '</a>').join('') + '</div></section>').join('') + '</div>' +
+      (EAR && EAR.puo ? '<p class="note">Per caricare un tuo esercizio (MuseScore, MusicXML o PDF) apri «Esercizi dei docenti» in Drum Ear o Voice Ear.</p>' : '');
   }
-  function earSection(extra) {
-    return '<section class="card ear-area" aria-labelledby="ear-h"><header class="ear-h"><span class="ear-ic" aria-hidden="true">' + earIco() + '</span><div><h2 id="ear-h">' + EAR_NOME + '</h2><p class="ear-sub">' + EAR_SUB + '</p></div></header>' + (extra || '') + '<div class="sec-grid">' + earCards() + '</div></section>';
+  /* «Abilita tutti»: nella pagina della palestra e in cima agli elenchi di allievi e docenti */
+  function earTuttiHTML(quali, titolo) {
+    if (!earGestibile() || !adm.users) return '';
+    return '<section class="card"><h2>' + esc(titolo) + '</h2><ul class="ab-l">' + quali.map(x => {
+      const c = earConta(x[0]), spento = adm.earBusy ? ' disabled' : '', b = (on, testo, cl) => '<button type="button" class="btn ' + cl + '" data-act="ear-tutti" data-r="' + x[0] + '" data-on="' + on + '"' + spento + '>' + testo + '</button>';
+      return '<li><div><strong>' + x[1] + '</strong><span>' + (c.tot ? c.on === c.tot ? 'Tutti abilitati (' + c.tot + ')' : c.on + ' di ' + c.tot + ' abilitati' : 'Nessuno in elenco') + '</span></div><div class="row">' +
+        (adm.earConf === x[0] ? '<span>Togliere l’accesso a tutti?</span>' + b(0, 'Sì, togli', 'bad') + '<button type="button" class="btn ghost" data-act="ear-no">Annulla</button>'
+          : (c.on < c.tot ? b(1, 'Abilita tutti', '') : '') + (c.on ? '<button type="button" class="btn ghost" data-act="ear-chiedi" data-r="' + x[0] + '"' + spento + '>Togli a tutti</button>' : '')) + '</div></li>';
+    }).join('') + '</ul>' + (adm.earMsg ? '<p class="alert ' + (adm.earBad ? 'bad' : 'ok') + '" role="status">' + esc(adm.earMsg) + '</p>' : '') +
+      '<p class="note">Si salva subito. Chi si iscrive dopo va abilitato a parte: la Home ti avvisa quando manca qualcuno.</p></section>';
   }
-  const earIco = () => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15a6 6 0 1 1 11.3 2.8c-.9 1.6-2.3 2-2.3 3.2a2 2 0 0 1-3.8.8"/><path d="M9 13a3 3 0 1 1 5.2 2"/></svg>';
-  /* pagina della segreteria: chi vede l'area Domus Form Ear */
+  /* pagina della segreteria: chi vede la palestra dell'orecchio */
   function earAbilView() {
-    let h = pageHead('Segreteria · ' + EAR_SUB, EAR_NOME, 'Scegli gli allievi e i docenti che vedono l\'area: Ear Training e Solfeggio ritmico e cantato. I docenti abilitati possono anche caricare esercizi (file MuseScore, MusicXML o PDF) come solfeggio ritmico, cantato o polifonia.') + waiting();
+    let h = pageHead('Didattica', EAR_NOME, 'Scegli chi vede Ear Training, Drum Ear, Voice Ear e Sax Ear. I docenti abilitati possono anche caricare i loro esercizi.') + waiting();
     if (!EAR || (EAR.busy && !EAR.ids && !EAR.off)) return h + '<p class="empty">Caricamento…</p>';
-    if (EAR.off) return h + '<section class="card"><p class="alert bad" role="alert">Per abilitare l\'area persona per persona va installato il file <strong>Ear.gs</strong> nel motore (Apps Script). Finché non c\'è, l\'area Domus Form Ear resta visibile a tutti, come prima.</p></section>';
+    if (EAR.off) return h + '<section class="card"><p class="alert bad" role="alert">Per abilitare l\'area persona per persona va installato il file <strong>Ear.gs</strong> nel motore (Apps Script). Finché non c\'è, l\'area resta visibile a tutti, come prima.</p></section>';
     if (!adm.users) return h;
     if (!adm.earSel) adm.earSel = (EAR.ids || []).slice();
     const sel = adm.earSel, R = adm.earR || 'tutti', q = String(adm.earQ || '').toLowerCase();
     const tutti = (adm.users || []).filter(u => u.ruolo === 'allievo' || u.ruolo === 'docente').sort((a, b) => String(a.nome).localeCompare(String(b.nome), 'it'));
     const list = tutti.filter(u => R === 'tutti' || u.ruolo === R);
-    const nA = tutti.filter(u => u.ruolo === 'allievo' && sel.indexOf(u.id) >= 0).length, nD = tutti.filter(u => u.ruolo === 'docente' && sel.indexOf(u.id) >= 0).length;
     const cambiato = sel.slice().sort().join('|') !== (EAR.ids || []).slice().sort().join('|');
-    h += '<section class="card"><div class="stat-grid ear-st"><div class="stat"><b>' + nA + '</b><span>Allievi abilitati</span></div><div class="stat"><b>' + nD + '</b><span>Docenti abilitati</span></div><div class="stat"><b>' + (EAR.n || 0) + '</b><span>Esercizi dei docenti</span></div></div>' +
+    h += earTuttiHTML([['allievo', 'Allievi'], ['docente', 'Docenti']], 'Abilita tutti') + '<section class="card"><h2>Scegli persona per persona</h2>' +
       '<div class="ear-tools"><div class="seg-f" role="group" aria-label="Mostra">' + [['tutti', 'Tutti'], ['allievo', 'Allievi'], ['docente', 'Docenti']].map(x => '<button type="button" class="mini' + (R === x[0] ? ' on' : '') + '" data-act="ear-r" data-r="' + x[0] + '" aria-pressed="' + (R === x[0]) + '">' + x[1] + '</button>').join('') + '</div>' +
       '<label class="srch"><span class="sr">Cerca per nome</span><input type="search" data-earq placeholder="Cerca per nome o gruppo…" value="' + esc(adm.earQ || '') + '" autocomplete="off"></label>' +
       '<button type="button" class="mini" data-act="ear-all">Seleziona i mostrati</button><button type="button" class="mini" data-act="ear-none">Togli i mostrati</button></div>' +
@@ -3441,19 +3477,19 @@ const NOTA = (function () {
         return '<li data-earn="' + esc((String(u.nome) + ' ' + g).toLowerCase()) + '"' + (vis ? '' : ' hidden') + '><label class="chk"><input type="checkbox" data-earchk value="' + esc(u.id) + '"' + (on ? ' checked' : '') + '> <strong>' + esc(u.nome) + '</strong> <em class="tag' + (u.ruolo === 'docente' ? ' grp' : '') + '">' + esc(RUOLI[u.ruolo] || u.ruolo) + '</em>' + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + (g ? '<span class="u-meta">' + esc(g) + '</span>' : '') + '</label></li>'; }).join('') + '</ul>' +
       (list.length ? '' : '<p class="empty">Nessuna persona in elenco.</p>') +
       '<div class="row ear-save"><button type="button" class="btn" data-act="ear-save"' + (adm.earBusy ? ' disabled' : '') + '>' + (adm.earBusy ? 'Salvo…' : 'Salva le abilitazioni') + '</button>' + (cambiato ? '<span class="cp-sum">Modifiche non ancora salvate</span>' : '') + '</div>' +
-      (adm.earMsg ? '<p class="alert ' + (adm.earBad ? 'bad' : 'ok') + '" role="status">' + esc(adm.earMsg) + '</p>' : '') + '</section>';
-    h += earSection('<p class="note">Anteprima delle app: la segreteria le vede sempre e può caricare esercizi come i docenti.</p>');
+      '</section>';
+    h += '<h2 class="pal-t">Le quattro aree</h2>' + earAreeHTML();
     return h;
   }
   /* spunta «Domus Form Ear» nei moduli di allievi e docenti */
-  const earCheck = (id, ruolo) => earGestibile() ? '<fieldset class="chk-set"><legend>' + EAR_NOME + ' · ' + EAR_SUB + '</legend><label class="chk"><input type="checkbox" name="ear"' + (id && earHas(id) ? ' checked' : '') + '> Abilita l\'area (Ear Training e Solfeggio ritmico e cantato)' + (ruolo === 'docente' ? ': il docente può anche caricare esercizi' : '') + '</label></fieldset>' : '';
+  const earCheck = (id, ruolo) => earGestibile() ? '<fieldset class="chk-set"><legend>' + EAR_NOME + '</legend><label class="chk"><input type="checkbox" name="ear"' + (id && earHas(id) ? ' checked' : '') + '> Abilita ' + EAR_SUB + (ruolo === 'docente' ? ': il docente può anche caricare esercizi' : '') + '</label></fieldset>' : '';
   function earSalvaUno(id, form) {
     const box = form && form.elements && form.elements.ear;
     if (!box || !earGestibile() || !id) return Promise.resolve();
     const on = !!box.checked; if (on === earHas(id)) return Promise.resolve();
     return tcall('earAbilitaUno', id, on).then(r => { EAR.ids = r.ids; adm.earSel = null; earSave(); }).catch(e => toast(EAR_NOME + ': ' + e.message));
   }
-  const earCheckNew = f => earGestibile() ? '<fieldset class="chk-set"><legend>' + EAR_NOME + ' · ' + EAR_SUB + '</legend><label class="chk"><input type="checkbox" name="ear"' + (f.ear ? ' checked' : '') + '> Abilita l\'area (Ear Training e Solfeggio ritmico e cantato)' + (f.ruolo === 'docente' ? ': il docente può anche caricare esercizi' : '') + '</label></fieldset>' : '';
+  const earCheckNew = f => earGestibile() ? '<fieldset class="chk-set"><legend>' + EAR_NOME + '</legend><label class="chk"><input type="checkbox" name="ear"' + (f.ear ? ' checked' : '') + '> Abilita ' + EAR_SUB + (f.ruolo === 'docente' ? ': il docente può anche caricare esercizi' : '') + '</label></fieldset>' : '';
   function earSegRiga() {
     let t;
     if (!EAR || (!EAR.ids && !EAR.off)) t = 'Carico le abilitazioni…';
@@ -3464,6 +3500,28 @@ const NOTA = (function () {
   document.addEventListener('input', e => { const t = e.target; if (!t || !t.matches || !t.matches('input[data-earq]')) return; adm.earQ = t.value; const q = t.value.trim().toLowerCase(); $$('li[data-earn]').forEach(li => { li.hidden = !!q && li.dataset.earn.indexOf(q) < 0; }); });
   document.addEventListener('change', e => { const t = e.target; if (!t || !t.matches || !t.matches('input[data-earchk]') || !adm || !adm.earSel) return; const i = adm.earSel.indexOf(t.value); if (t.checked && i < 0) adm.earSel.push(t.value); if (!t.checked && i >= 0) adm.earSel.splice(i, 1); adm.earMsg = ''; const b = $('.ear-save'); if (b && !$('.ear-save .cp-sum')) b.insertAdjacentHTML('beforeend', '<span class="cp-sum">Modifiche non ancora salvate</span>'); });
   function earAct(act, el) {
+    if (act === 'ear-chiedi' || act === 'ear-no') { adm.earConf = act === 'ear-no' ? '' : el.dataset.r; adm.earMsg = ''; render(); return; }
+    if (act === 'ear-uno') {
+      if (adm.earBusy) return;
+      const id = el.dataset.id, on = !earHas(id); adm.earBusy = true; adm.earMsg = ''; render();
+      tcall('earAbilitaUno', id, on).then(r => { EAR.ids = r.ids; adm.earSel = null; earSave(); toast(on ? 'Palestra dell’orecchio abilitata.' : 'Palestra dell’orecchio tolta.'); }).catch(e => toast(e.message)).then(() => { adm.earBusy = false; render(); });
+      return;
+    }
+    if (act === 'ear-tutti') {
+      if (adm.earBusy) return;
+      const r = el.dataset.r, on = el.dataset.on === '1';
+      if (adm.earSel && adm.earSel.slice().sort().join('|') !== (EAR.ids || []).slice().sort().join('|')) { adm.earConf = ''; adm.earBad = true; adm.earMsg = 'Hai modifiche non salvate nell\'elenco: prima premi «Salva le abilitazioni».'; render(); return; }
+      adm.earBusy = true; adm.earConf = ''; adm.earMsg = ''; render();
+      // Si riparte dall'elenco aggiornato del motore: nessuna abilitazione data nel frattempo va persa.
+      tcall('earStato').then(s => {
+        if (!Array.isArray(s.ids)) throw new Error('Elenco delle abilitazioni non disponibile. Riprova.');
+        const ids = new Set(s.ids);
+        adm.users.filter(u => u.ruolo === r && (!on || u.stato === 'attivo')).forEach(u => on ? ids.add(u.id) : ids.delete(u.id));
+        return tcall('earAbilita', [...ids]);
+      }).then(x => { EAR.ids = x.ids; adm.earSel = x.ids.slice(); earSave(); adm.earBad = false; adm.earMsg = (r === 'docente' ? 'Docenti: ' : 'Allievi: ') + (on ? 'palestra dell’orecchio abilitata per tutti.' : 'palestra dell’orecchio tolta a tutti.'); })
+        .catch(e => { adm.earBad = true; adm.earMsg = e.message; }).then(() => { adm.earBusy = false; render(); });
+      return;
+    }
     if (act === 'ear-r') { adm.earR = el.dataset.r; render(); return; }
     if (act === 'ear-all' || act === 'ear-none') {
       $$('li[data-earn]:not([hidden]) input[data-earchk]').forEach(x => { const i = adm.earSel.indexOf(x.value); if (act === 'ear-all' && i < 0) adm.earSel.push(x.value); if (act === 'ear-none' && i >= 0) adm.earSel.splice(i, 1); });
@@ -3502,12 +3560,12 @@ const NOTA = (function () {
     if (DC.busy || Date.now() - DC.at < 60000) return;
     const grp = (PORTAL && PORTAL.grp) || [];
     if (!grp.length) return;
-    DC.busy = true; if (isPortal() && suHome()) setTimeout(render, 0);
+    DC.busy = true; DC.err = 0; if (isPortal() && suHome()) setTimeout(render, 0);
     const uid = SESS.user.id, coda = grp.map(g => g.id);
-    const lavora = () => { const gid = coda.shift(); if (!gid) return Promise.resolve(); return tcall('elencoAssegni', gid).then(r => { if (SESS && SESS.user.id === uid) dcMetti(gid, r); }).catch(() => { }).then(lavora); };
+    const lavora = () => { const gid = coda.shift(); if (!gid) return Promise.resolve(); return tcall('elencoAssegni', gid).then(r => { if (SESS && SESS.user.id === uid) dcMetti(gid, r); }).catch(() => { if (DC) DC.err++; }).then(lavora); };
     Promise.all([lavora(), lavora(), lavora(), lavora()]).then(() => {
       if (!DC || !SESS || SESS.user.id !== uid) return;
-      DC.busy = false; DC.at = Date.now(); dcSalva();
+      DC.busy = false; if (!DC.err) DC.at = Date.now(); dcSalva();
       if (isPortal() && suHome()) render();
     });
   }
@@ -3516,6 +3574,8 @@ const NOTA = (function () {
   let DGQ = '', DCMAX = 8;
   const daAssegnare = d => !!(d && d.scrive && (!d.assegni.length || giorniDa(d.assegni[0].data) > 7));
   const individuale = g => g.area === 'Corsi individuali';
+  const grScheda = (x, riga, avviso, nasc) => '<button type="button" class="dg-btn" data-act="cl-open" data-id="' + esc(x.id) + '" data-n="' + esc(x.nome.toLowerCase()) + '"' + (nasc ? ' hidden' : '') + '>' + corsoIco(catCorso(x.area).c) + '<span class="dg-x"><strong>' + esc(x.nome) + '</strong><small>' + esc(riga) + '</small>' + (avviso ? '<em class="co-n">' + esc(avviso) + '</em>' : '') + '</span></button>';
+  const grArea = (o, schede) => '<div class="dg-area cp-' + catCorso(o.a === AREA_VUOTA ? '' : o.a).c + '"><h2>' + esc(o.a === AREA_SOLF ? 'Classi di teoria e solfeggio' : o.a) + ' <small>' + o.items.length + '</small></h2><div class="dg-grid">' + schede + '</div></div>';
   function docGruppiCard(ind) {
     const nome = ind ? 'I tuoi allievi' : 'I tuoi gruppi', cerca = ind ? 'Cerca un allievo' : 'Cerca un gruppo';
     const g = ((PORTAL && PORTAL.grp) || []).filter(x => individuale(x) === ind).sort((a, b) => docOrd(a.area) - docOrd(b.area) || a.nome.localeCompare(b.nome, 'it'));
@@ -3523,66 +3583,52 @@ const NOTA = (function () {
     const aree = [];
     g.forEach(x => { const a = x.area || AREA_VUOTA; let o = aree.filter(y => y.a === a)[0]; if (!o) { o = { a: a, items: [] }; aree.push(o); } o.items.push(x); });
     const nDa = DC ? g.filter(x => daAssegnare(DC.g[x.id])).length : 0, bz = bzLeggi();
-    let h = '<section class="card"><div class="dp-h"><h2>' + nome + ' <small class="dg-n">(' + g.length + ')</small></h2>' + (nDa ? '<span class="cp-sum"><b>' + nDa + '</b> senza assegno da più di una settimana</span>' : '') + '</div>';
+    let h = '<section class="gr">';
     if (g.length > 8) h += '<label class="srch dg-srch"><span class="sr">' + cerca + '</span><input type="search" data-dgq placeholder="' + cerca + '…" value="' + esc(DGQ) + '" autocomplete="off"></label>';
-    h += aree.map(o => {
-      const cat = catCorso(o.a === AREA_VUOTA ? '' : o.a);
-      const tit = o.a === AREA_SOLF ? 'Classi di Teoria e solfeggio' : o.a;
-      const kDet = 'dga-' + o.a, nDaA = DC ? o.items.filter(x => daAssegnare(DC.g[x.id])).length : 0, apri = (DET_OPEN[kDet] == null ? aree.length === 1 : DET_OPEN[kDet]) || (DGQ && o.items.some(x => x.nome.toLowerCase().indexOf(DGQ.toLowerCase()) >= 0));
-      return '<details class="dg-area cp-' + cat.c + '" data-det="' + esc(kDet) + '"' + (apri ? ' open' : '') + '><summary class="dg-t"><span class="cp-cat">' + esc(tit) + '</span> <small>' + o.items.length + (ind ? (o.items.length === 1 ? ' allievo' : ' allievi') : o.items.length === 1 ? ' gruppo' : ' gruppi') + '</small>' + (nDaA ? ' <em class="dg-da">' + nDaA + ' da assegnare</em>' : '') + '</summary><div class="dg-grid">' + o.items.map(x => {
-        const d = DC && DC.g[x.id], ult = d && d.assegni[0];
-        const riga = bz[x.id] ? 'Bozza da pubblicare' : !d ? 'Assegni, note e materiali' : ult ? 'Ultimo: ' + dataBreve(ult.data) + ' · fatto ' + (ult.fattiNomi || []).length + (ult.iscritti ? '/' + ult.iscritti : '') : 'Nessun assegno';
-        const da = daAssegnare(d);
-        const nasc = DGQ && x.nome.toLowerCase().indexOf(DGQ.toLowerCase()) < 0;
-        return '<button type="button" class="dg-btn' + (da ? ' da' : '') + '" data-act="cl-open" data-id="' + esc(x.id) + '" data-n="' + esc(x.nome.toLowerCase()) + '"' + (nasc ? ' hidden' : '') + '><strong>' + esc(x.nome) + '</strong><span>' + esc(riga) + (d && d.nNote ? ' · ' + d.nNote + ' note' : '') + '</span>' + (da ? '<em class="dg-da">Da assegnare</em>' : '') + '</button>';
-      }).join('') + '</div></details>';
-    }).join('');
+    if (nDa) h += '<p class="gr-da"><b>' + nDa + '</b> senza assegno da più di una settimana</p>';
+    h += aree.map(o => grArea(o, o.items.map(x => {
+      const d = DC && DC.g[x.id], ult = d && d.assegni[0], da = daAssegnare(d);
+      const riga = bz[x.id] ? 'Bozza da pubblicare' : !d ? 'Assegni, note e materiali' : ult ? 'Ultimo: ' + dataBreve(ult.data) + ' · fatto ' + (ult.fattiNomi || []).length + (ult.iscritti ? '/' + ult.iscritti : '') : 'Nessun assegno';
+      return grScheda(x, riga + (d && d.nNote ? ' · ' + d.nNote + (d.nNote === 1 ? ' nota' : ' note') : ''), da ? 'Da assegnare' : '', DGQ && x.nome.toLowerCase().indexOf(DGQ.toLowerCase()) < 0);
+    }).join(''))).join('');
     return h + '<p class="empty" id="dg-none" hidden>Nessun risultato.</p></section>';
   }
-  /* gruppi dell'allievo, divisi per area in riquadri che si aprono (come per i docenti) */
+  /* gruppi dell'allievo, divisi per area (solo se l'elenco dei compiti non è disponibile) */
   function allGruppiCard() {
     const g = ((PORTAL && PORTAL.grp) || []).slice().sort((a, b) => docOrd(a.area) - docOrd(b.area) || a.nome.localeCompare(b.nome, 'it'));
     const aree = [];
     g.forEach(x => { const a = x.area || AREA_VUOTA; let o = aree.filter(y => y.a === a)[0]; if (!o) { o = { a: a, items: [] }; aree.push(o); } o.items.push(x); });
     const cg = {}; ((COMP && COMP.gruppi) || []).forEach(c => { cg[c.id] = c; });
-    let h = '<section class="card"><div class="dp-h"><h2>I tuoi gruppi <small class="dg-n">(' + g.length + ')</small></h2></div><p class="note">Apri un gruppo per vedere spartiti, basi, documenti, assegni e note.</p>';
-    h += aree.map(o => {
-      const cat = catCorso(o.a === AREA_VUOTA ? '' : o.a), tit = o.a === AREA_SOLF ? 'Classi di Teoria e solfeggio' : o.a, kDet = 'aga-' + o.a;
-      const nF = o.items.reduce((t, x) => t + (cg[x.id] ? cg[x.id].assegni.filter(a => !a.fatto).length : 0), 0);
-      return '<details class="dg-area cp-' + cat.c + '" data-det="' + esc(kDet) + '"' + (DET_OPEN[kDet] ? ' open' : '') + '><summary class="dg-t"><span class="cp-cat">' + esc(tit) + '</span> <small>' + o.items.length + (o.items.length === 1 ? ' gruppo' : ' gruppi') + '</small>' + (nF ? ' <em class="dg-da">' + nF + ' da fare</em>' : '') + '</summary><div class="dg-grid">' + o.items.map(x => {
-        const c = cg[x.id], f = c ? c.assegni.filter(a => !a.fatto).length : 0;
-        return '<button type="button" class="dg-btn' + (f ? ' da' : '') + '" data-act="cl-open" data-id="' + esc(x.id) + '"><strong>' + esc(x.nome) + '</strong><span>' + (f ? f + (f === 1 ? ' compito da fare' : ' compiti da fare') : 'Materiali, assegni e note') + '</span></button>';
-      }).join('') + '</div></details>';
-    }).join('');
-    return h + '<div class="row" style="margin-top:12px">' + go_('materiali') + ' class="btn ghost">Tutti i materiali</a></div></section>';
+    return '<section class="gr">' + aree.map(o => grArea(o, o.items.map(x => {
+      const f = cg[x.id] ? cg[x.id].assegni.filter(a => !a.fatto).length : 0;
+      return grScheda(x, 'Materiali, assegni e note', f ? f + ' da fare' : '', false);
+    }).join(''))).join('') + '</section>';
   }
   function docCompitiCard() {
     const g = (PORTAL && PORTAL.grp) || [];
     if (!g.length) return '';
-    const apriA = DET_OPEN.ass !== false, testa = sub => '<details class="card dc-det" id="compiti-doc" data-det="ass"' + (apriA ? ' open' : '') + '><summary><span class="dc-sum-t">Ultimi assegni pubblicati</span><span class="dc-sum-s">' + sub + (DC && DC.busy ? ' · aggiorno…' : '') + '</span></summary>';
-    let h = '';
-    if (!DC || (!Object.keys(DC.g).length && DC.busy)) return testa('Carico gli assegni dei tuoi gruppi…') + '<p class="empty">Carico gli assegni dei tuoi gruppi…</p></details>';
+    if (!DC || (!Object.keys(DC.g).length && DC.busy)) return '<p class="empty">Carico gli assegni dei tuoi gruppi…</p>';
+    if (!Object.keys(DC.g).length && DC.err) return '<p class="alert bad" role="alert">Non riesco a caricare gli assegni. Controlla la connessione e riapri questa pagina.</p>';
     const tutti = [];
     g.forEach(x => { const d = DC.g[x.id]; if (d) d.assegni.forEach((a, i) => tutti.push({ a: a, g: x, k: isoDi(a.data), i: i })); });
-    if (!tutti.length) return testa('Nessun assegno pubblicato') + '<p class="note">Non hai ancora pubblicato assegni. Apri un gruppo o un allievo dal menu e premi «+ Nuovo assegno».</p></details>';
+    if (!tutti.length) return '<p class="empty">Non hai ancora pubblicato assegni. Apri un gruppo o un allievo e premi «+ Nuovo assegno».</p>';
     tutti.sort((p, q) => q.k.localeCompare(p.k) || p.i - q.i || p.g.nome.localeCompare(q.g.nome, 'it'));
-    const sett = tutti.filter(t => giorniDa(t.a.data) <= 7).length, nGr = new Set(tutti.map(t => t.g.id)).size;
-    h = testa((sett ? sett + (sett === 1 ? ' assegno' : ' assegni') + ' negli ultimi 7 giorni' : 'Nessun assegno negli ultimi 7 giorni') + ' · ' + nGr + (nGr === 1 ? ' gruppo' : ' gruppi'));
-    h += '<p class="note">' + (sett ? sett + (sett === 1 ? ' assegno' : ' assegni') + ' negli ultimi 7 giorni.' : 'Nessun assegno negli ultimi 7 giorni.') + ' Per vedere tutto il dettaglio apri il gruppo.</p>';
+    const sett = tutti.filter(t => giorniDa(t.a.data) <= 7).length;
+    let h = '<p class="gr-da">' + (sett ? '<b>' + sett + '</b>' + (sett === 1 ? ' assegno' : ' assegni') + ' negli ultimi 7 giorni' : 'Nessun assegno negli ultimi 7 giorni') + (DC.busy ? ' · aggiorno…' : '') + '</p>';
     // un blocco per allievo (corsi individuali) o per gruppo, con i suoi assegni dal più recente
     const blocchi = [], perG = {};
     tutti.forEach(t => { let o = perG[t.g.id]; if (!o) { o = perG[t.g.id] = { g: t.g, items: [] }; blocchi.push(o); } o.items.push(t); });
     const MAXR = 3;
-    h += '<ul class="dc-list">' + blocchi.slice(0, DCMAX).map(o => {
+    h += '<div class="co">' + blocchi.slice(0, DCMAX).map(o => {
       const cat = catCorso(o.g.area), id = esc(o.g.id), nA = o.items.length;
       const righe = o.items.slice(0, MAXR).map(t => {
         const a = t.a, n = (a.fattiNomi || []).length, tot = a.iscritti || 0;
         return '<li><button type="button" class="dcg-r" data-act="cl-open" data-id="' + id + '"><span class="dc-d">' + esc(dataBreve(a.data)) + '</span><span class="dcg-t">' + esc(a.titolo || 'Assegno') + (a.destinatariNomi && a.destinatariNomi.length ? '<small>solo per ' + esc(a.destinatariNomi.join(', ')) + '</small>' : '') + '</span><span class="dc-f' + (tot && n >= tot ? ' ok' : '') + '" title="' + esc(n ? 'Fatto da: ' + a.fattiNomi.join(', ') : 'Nessuno ha ancora segnato «Fatto»') + '">✓ ' + n + (tot ? '/' + tot : '') + '</span></button></li>';
       }).join('');
-      return '<li class="dcg cp-' + cat.c + '"><button type="button" class="dcg-h" data-act="cl-open" data-id="' + id + '"><strong>' + esc(o.g.nome) + '</strong><small>' + nA + (nA === 1 ? ' assegno' : ' assegni') + '</small></button><ul class="dcg-l">' + righe + (nA > MAXR ? '<li class="dcg-more">e altri ' + (nA - MAXR) + ': apri per vederli tutti</li>' : '') + '</ul></li>';
-    }).join('') + '</ul>';
+      return '<section class="co-c cp-' + cat.c + '"><header class="co-h">' + corsoIco(cat.c) + '<div><h2>' + esc(o.g.nome) + '</h2><p>' + cat.t + ' · ' + nA + (nA === 1 ? ' assegno' : ' assegni') + '</p></div></header><ul class="dcg-l">' + righe + '</ul><footer><button type="button" class="co-m" data-act="cl-open" data-id="' + id + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO.folder + '</svg>' + (nA > MAXR ? 'Apri e vedi gli altri ' + (nA - MAXR) : 'Apri') + '</button></footer></section>';
+    }).join('') + '</div>';
     if (blocchi.length > DCMAX) h += '<div class="row"><button type="button" class="btn ghost sm" data-act="dc-more">Mostra altri</button></div>';
-    return h + '</details>';
+    return h;
   }
 
   /* ---------- presenze di band e classi di solfeggio (motore: Presenze.gs) ---------- */
@@ -3641,7 +3687,7 @@ const NOTA = (function () {
     const P = PRS; if (!P || P.off || !P.all || !P.all.length) return '';
     return '<section class="card prs-all"><h2>Le mie presenze</h2>' + P.all.map(g => {
       const c = g.cfg, cat = catCorso(g.area), max = g.assenze >= c.soglia, warn = !max && g.assenze === c.soglia - 1 && g.assenze > 0;
-      let x = '<article class="prs-g cp-' + cat.c + '"><header class="cp-h"><span class="cp-cat">' + esc(cat.t) + '</span><strong>' + esc(g.nome) + '</strong><small>' + esc(c.giornoNome ? c.giornoNome + (c.ora ? ' alle ' + c.ora : '') : '') + '</small></header>' +
+      let x = '<article class="prs-g cp-' + cat.c + '"><header class="cp-h">' + corsoIco(cat.c) + '<strong>' + esc(g.nome) + '</strong><small>' + esc(c.giornoNome ? c.giornoNome + (c.ora ? ' alle ' + c.ora : '') : '') + '</small></header>' +
         '<div class="prs-row"><div class="prs-big' + (max ? ' max' : warn ? ' warn' : '') + '"><b>' + g.assenze + '</b><span>assenze su ' + c.soglia + '</span></div>' +
         '<div class="prs-bar" role="img" aria-label="' + g.assenze + ' assenze su ' + c.soglia + '"><i style="width:' + Math.min(100, Math.round(g.assenze / c.soglia * 100)) + '%"></i></div>' +
         '<p class="note">' + g.lezioni + (g.lezioni === 1 ? ' lezione svolta' : ' lezioni svolte') + (g.giustificate ? ' · ' + g.giustificate + (g.giustificate === 1 ? ' assenza giustificata' : ' assenze giustificate') + ' (non contano)' : '') + '</p></div>';
@@ -3797,7 +3843,7 @@ const NOTA = (function () {
     if (!isPortal()) return;
     if (isAll()) lezAvviso();
     if (suHome()) { if (isAll()) loadCompiti(); else if (isDoc()) loadDocCompiti(); }
-    else if (route.v === 'materiali' && MAT && MAT.gid) { loadMat(MAT.cart && MAT.cart.cartella ? MAT.cart.cartella.id : ''); loadAss(); }
+    else if (route.v === 'materiali' && MAT && MAT.gid) { loadMat(MAT.cart && MAT.cart.cartella ? MAT.cart.cartella.id : ''); if (assQui()) loadAss(); }
   }
   function pushCard() {
     if (!SESS || isSeg() || !PUSH || !PUSH.appId || PUSH.on) return '';
@@ -4091,14 +4137,9 @@ const NOTA = (function () {
     return h + '<section class="card msg-box' + (aperta || speciale ? ' open' : '') + '">' + L + T + '</section>' + (M.busy ? '<p class="sync-note" role="status">Aggiorno i messaggi…</p>' : '');
   }
   /* riquadro nella pagina iniziale */
-  function msgHomeCard() { // solo segreteria: allievi e docenti hanno gli avvisi nella home
-    if (!msgOn()) return '';
-    const M = msgStato(), n = M.n;
-    return '<section class="card msg-home' + (n ? ' new' : '') + '"><div class="msg-home-in"><span class="msg-bell" aria-hidden="true">✉️</span><div><h2>' + (n ? (n === 1 ? 'Un messaggio nuovo per la Direzione' : n + ' messaggi nuovi per la Direzione') : 'Messaggi') + '</h2><p class="note">' + (n ? 'Da allievi o docenti. Apri i messaggi per leggerli e rispondere.' : 'Scrivi a un allievo, a un docente, a un gruppo o a tutti.') + '</p></div>' + go_('messaggi') + ' class="btn">' + (n ? 'Leggi' : 'Apri i messaggi') + '</a></div></section>';
-  }
   const msgTopBtn = () => msgOn() ? '<a href="#messaggi" data-go="messaggi" class="btn ghost sm msg-top" aria-label="Messaggi">✉️ <span class="msg-top-t">Messaggi</span><b class="msg-n" data-msg-n' + (MSG && MSG.n ? '' : ' hidden') + '>' + (MSG && MSG.n ? MSG.n : '') + '</b></a>' : '';
 
-  /* ---------- menu laterale del portale: gruppi con icone ---------- */
+  /* ---------- menu del portale: cinque sezioni, ognuna con le sue pagine ---------- */
   const NAV_ICO = {
     ear: '<path d="M6 15a6 6 0 1 1 11.3 2.8c-.9 1.6-2.3 2-2.3 3.2a2 2 0 0 1-3.8.8"/><path d="M9 13a3 3 0 1 1 5.2 2"/>',
     home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>',
@@ -4121,46 +4162,63 @@ const NOTA = (function () {
     foglio: '<path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v5H19M9 12.5h6.5M9 16.5h6.5"/>',
     gente: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>'
   };
-  const navIco = k => '<span class="pn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + (NAV_ICO[k] || '') + '</svg></span>';
-  function navItem(route_, label, ico, extra) {
-    const cur = route.v === route_;
-    return go_(route_) + ' class="pn-i' + (cur ? ' cur' : '') + '"' + (cur ? ' aria-current="page"' : '') + '>' + navIco(ico) + '<span class="pn-l">' + esc(label) + '</span>' + (extra || '') + '</a>';
-  }
   const navCount = n => (n || n === 0) && n !== '' ? '<span class="pn-c">' + esc(n) + '</span>' : '';
-  const navGroup = (title, items) => '<div class="pn-g">' + (title ? '<div class="pn-t">' + esc(title) + '</div>' : '') + items.join('') + '</div>';
 
-  /* Un solo elenco di voci: da qui nascono sia i pulsanti della home sia il menu laterale. */
+  /* Un solo elenco di voci: da qui nascono le sezioni, le schede e i pulsanti della home. */
   function menuVoci() {
     const v = (r, nome, ico, testo, extra) => ({ r: r, nome: nome, ico: ico, testo: testo, extra: extra || '' }), num = n => n ? navCount(n) : '';
     const grp = (PORTAL && PORTAL.grp) || [], secs = (PORTAL && PORTAL.secs) || [], prs = !(PRS && PRS.off);
     const msg = msgOn() && v('messaggi', 'Messaggi', 'mail', isSeg() ? 'Scrivi ad allievi e docenti' : isDoc() ? 'Allievi e Direzione' : 'Docenti e Direzione', '<b class="msg-n" data-msg-n' + (MSG && MSG.n ? '>' + MSG.n : ' hidden>') + '</b>');
-    const avvisi = PUSH && PUSH.appId && { act: 'push-menu', nome: 'Notifiche', ico: 'bell', testo: 'Avvisi sul telefono', extra: PUSH.on ? '<span class="pn-c">attive</span>' : '' };
-    const teoria = secs.length && v('teoria', 'Teoria', 'book', isDoc() ? 'Lezioni ed esercizi da consultare' : 'Lezioni ed esercizi'), orecchio = earVis() && v('orecchio', 'Orecchio', 'ear', 'Ear, Drum, Voice e Sax Ear');
-    let g;
+    const teoria = secs.length && v('teoria', 'Teoria', 'book', isDoc() ? 'Lezioni ed esercizi da consultare' : 'Lezioni ed esercizi'), orecchio = earVis() && v('orecchio', EAR_NOME, 'ear', 'Ear, Drum, Voice e Sax Ear');
+    const materiali = v('materiali', 'Materiali', 'folder', 'Spartiti, basi e documenti'), rec = num(LEZ && LEZ.r && LEZ.r.recuperi && LEZ.r.recuperi.length);
+    let g; // nome della sezione, icona, pagine
     if (isSeg()) {
       const d = (PORTAL && PORTAL.dash) || {};
-      g = [['Oggi', [msg, v('p-recupero', 'Recupero password', 'key', 'Nuova password provvisoria')]],
-        ['Persone', [v('p-allievi', 'Allievi', 'cap', 'Elenco, sezioni e gruppi', navCount(d.allievi)), v('p-elenco-doc', 'Docenti', 'teach', 'Elenco e credenziali', navCount(d.docenti)), v('p-account', 'Account e inviti', 'invite', 'Crea e invia su WhatsApp'), v('p-docenti', 'Assegnazioni dei docenti', 'link', 'Sezioni e gruppi di ognuno')]],
-        ['Didattica', [v('p-corsi', 'Corsi e sezioni', 'book', 'Sezioni di studio e gruppi'), v('p-solfeggio', 'Classi di solfeggio', 'note', 'Allievi e docenti delle classi'), v('presenze', 'Presenze', 'cal', 'Band e classi di solfeggio'), v('p-progressi', 'Progressi allievi', 'chart', 'Risultati e chi seguire'), v('teoria', 'Teoria musicale', 'book', 'Apri le sezioni di studio'), v('p-ear', 'Domus Form Ear', 'ear', 'App e abilitazioni'), v('materiali', 'Materiali', 'folder', 'Spartiti, basi e documenti'), v('p-archivio', 'Archivio Google Drive', 'drive', 'Cartelle dei materiali')]]];
+      g = [['Persone', 'gente', [v('p-allievi', 'Allievi', 'cap', 'Elenco, sezioni e gruppi', navCount(d.allievi)), v('p-elenco-doc', 'Docenti', 'teach', 'Elenco e credenziali', navCount(d.docenti)), v('p-docenti', 'Assegnazioni dei docenti', 'link', 'Sezioni e gruppi di ognuno'), v('p-account', 'Account e inviti', 'invite', 'Crea e invia su WhatsApp'), v('p-recupero', 'Recupero password', 'key', 'Nuova password provvisoria')]],
+        ['Classi', 'cal', [v('p-corsi', 'Corsi e gruppi', 'gente', 'Sezioni di studio e gruppi'), v('p-solfeggio', 'Classi di solfeggio', 'note', 'Allievi e docenti delle classi'), v('presenze', 'Presenze', 'spunta', 'Band e classi di solfeggio'), v('p-progressi', 'Progressi', 'chart', 'Risultati e chi seguire')]],
+        ['Didattica', 'book', [v('p-ear', EAR_NOME, 'ear', 'Chi lo vede e le quattro app'), v('teoria', 'Teoria', 'book', 'Apri le sezioni di studio'), materiali, v('p-archivio', 'Archivio Google Drive', 'drive', 'Cartelle dei materiali')]],
+        ['Messaggi', 'mail', [msg]]];
     } else if (isDoc()) {
       const ind = grp.filter(individuale).length;
-      g = [['Lezioni', [v('lezioni', 'Calendario', 'cal', 'Le tue lezioni della settimana'), v('recuperi', 'Recuperi', 'giro', 'Da fissare e già fissati', num(LEZ && LEZ.r && LEZ.r.recuperi && LEZ.r.recuperi.length)), prs && v('presenze', 'Presenze', 'spunta', 'Band e classi di solfeggio')]],
-        ['Allievi', [(grp.length > ind || !ind) && v('gruppi', 'Gruppi e band', 'gente', 'Assegni, note e materiali'), ind && v('individuali', 'Allievi individuali', 'cap', 'Assegni, note e materiali'), v('assegni', 'Assegni e note', 'foglio', 'Gli ultimi pubblicati'), v('p-progressi', 'Progressi', 'chart', 'Risultati e chi seguire')]],
-        ['Prepara', [grp.length && v('materiali', 'Materiali', 'folder', 'Spartiti, basi e documenti'), teoria, orecchio]],
-        ['Comunicazioni', [msg, avvisi]]];
+      g = [['Lezioni', 'cal', [v('lezioni', 'Calendario', 'cal', 'Le tue lezioni della settimana'), v('recuperi', 'Recuperi', 'giro', 'Da fissare e già fissati', rec), prs && v('presenze', 'Presenze', 'spunta', 'Band e classi di solfeggio')]],
+        ['Allievi', 'gente', [(grp.length > ind || !ind) && v('gruppi', 'Gruppi e band', 'gente', 'Assegni, note e materiali'), ind && v('individuali', 'Allievi individuali', 'cap', 'Assegni, note e materiali'), v('assegni', 'Assegni e note', 'foglio', 'Gli ultimi pubblicati'), v('p-progressi', 'Progressi', 'chart', 'Risultati e chi seguire')]],
+        ['Didattica', 'book', [grp.length && materiali, teoria, orecchio]],
+        ['Messaggi', 'mail', [msg]]];
     } else {
+      const rate = (LEZ && LEZ.r && LEZ.r.pagamenti) || [], rata = rate.filter(p => p.stato === 'Scaduto')[0] || rate.filter(p => p.stato === 'Da saldare').sort((a, b) => String(a.scadenza).localeCompare(String(b.scadenza)))[0];
       const daFare = ((COMP && !COMP.off && COMP.gruppi) || []).reduce((t, x) => t + x.assegni.filter(a => !a.fatto).length, 0);
-      g = [['Scuola', [v('lezioni', 'Lezioni', 'cal', 'Calendario del mese'), v('recuperi', 'Recuperi', 'giro', 'Lezioni da recuperare', num(LEZ && LEZ.r && LEZ.r.recuperi && LEZ.r.recuperi.length)), v('pagamenti', 'Pagamenti', 'carta', 'Rate e scadenze'), prs && v('assenze', 'Assenze', 'spunta', 'Solfeggio e band'), msg, avvisi]],
-        ['Studio', [v('assegni', 'Assegni', 'foglio', 'Compiti e note dei docenti', num(daFare)), teoria, orecchio, grp.length && v('materiali', 'Materiali', 'folder', 'Spartiti, basi e documenti')]]];
+      g = [['Lezioni', 'cal', [v('lezioni', 'Calendario', 'cal', 'Calendario del mese'), v('recuperi', 'Recuperi', 'giro', 'Lezioni da recuperare', rec), prs && v('assenze', 'Assenze', 'spunta', 'Solfeggio e band')]],
+        ['Studio', 'book', [v('assegni', 'Assegni', 'foglio', 'Compiti e note dei docenti', num(daFare)), teoria, orecchio, grp.length && materiali]],
+        ['Messaggi', 'mail', [msg]],
+        ['Pagamenti', 'carta', [v('pagamenti', 'Pagamenti', 'carta', rata ? (rata.stato === 'Scaduto' ? 'Rata scaduta: ' : 'Prossima rata: ') + lezFmt(rata.scadenza, { day: 'numeric', month: 'long' }) : 'Rate e scadenze')]]];
     }
-    return g.map(x => ({ t: x[0], v: x[1].filter(Boolean) })).filter(x => x.v.length);
+    return g.map(x => ({ t: x[0], ico: x[1], v: x[2].filter(Boolean) })).filter(x => x.v.length);
   }
-  function portalNav() {
-    if (route.v === 'portal' && !isSeg()) return ''; // la home ha già tutti i pulsanti
-    return '<nav class="side pnav" aria-label="Menu">' + navGroup('', [navItem('portal', isSeg() ? 'Dashboard' : 'Home', 'home')]) +
-      menuVoci().map(g => navGroup(g.t, g.v.map(x => x.act ? '<button type="button" class="pn-i" data-act="' + x.act + '">' + navIco(x.ico) + '<span class="pn-l">' + esc(x.nome) + '</span>' + x.extra + '</button>' : navItem(x.r, x.nome, x.ico, x.extra)))).join('') + '</nav>';
+  /* Sezione a cui appartiene la pagina aperta; una cartella resta nella sezione dell'elenco da cui è stata aperta. */
+  function areaQui() {
+    const r = daLezione() ? 'lezioni' : route.v === 'materiali' && MAT_DA ? MAT_DA : route.v;
+    return menuVoci().filter(g => g.v.some(x => x.r === r))[0];
   }
-
+  /* Le sezioni: in alto sul computer, in basso sul telefono. */
+  function areeNav() {
+    const qui = areaQui(), voce = (r, nome, ico, on, extra) => go_(r) + (on ? ' class="on"' : '') + (on ? ' aria-current="true"' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[ico] + '</svg><span>' + esc(nome) + '</span>' + (extra || '') + '</a>';
+    return '<nav class="aree" aria-label="Sezioni">' + voce('portal', 'Home', 'home', route.v === 'portal') + menuVoci().map(g => voce(g.v[0].r, g.t, g.ico, !!qui && qui.t === g.t, g.v.length === 1 ? g.v[0].extra : '')).join('') + '</nav>';
+  }
+  /* Le pagine della sezione aperta. */
+  function schedeNav() {
+    const g = areaQui();
+    if (!g || g.v.length < 2 || daLezione() || (route.v === 'materiali' && MAT_DA)) return '';
+    return '<nav class="schede" aria-label="' + esc(g.t) + '">' + g.v.map(x => go_(x.r) + (x.r === route.v ? ' class="on" aria-current="page"' : '') + '>' + esc(x.nome) + x.extra + '</a>').join('') + '</nav>';
+  }
+  /* Nome, notifiche, password e uscita. */
+  function contoMenu() {
+    const u = SESS.user, iniziali = String(u.nome || '?').trim().split(/\s+/).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+    return '<details class="conto"><summary aria-label="Il tuo account"><b aria-hidden="true">' + esc(iniziali) + '</b></summary><div class="conto-m"><p><strong>' + esc(u.nome) + '</strong><small>' + esc(RUOLI[u.ruolo]) + '</small></p>' +
+      (PUSH && PUSH.appId ? '<button type="button" data-act="push-menu">Notifiche sul telefono' + (PUSH.on ? '<span class="pn-c">attive</span>' : '') + '</button>' : '') +
+      '<button type="button" data-act="pw-open">Cambia password</button><button type="button" data-act="logout">Esci</button></div></details>';
+  }
+  document.addEventListener('click', e => { const d = $('.conto[open]'); if (d && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', e => { const d = e.key === 'Escape' && $('.conto[open]'); if (d) { d.open = false; $('summary', d).focus(); } });
   /* ---------- lezioni, recuperi e pagamenti (motore: Gestionale.gs) ---------- */
   let LEZ = null; // { allievo, nomi, mese, giorno, r, busy, err, off, conf, seq }
   // Pagine che mostrano assegni, gruppi o presenze: si ridisegnano quando arrivano i dati.
@@ -4173,7 +4231,7 @@ const NOTA = (function () {
     const mio = () => SESS && SESS.user.id === uid && LEZ === L && L.seq === seq;
     L.busy = true; L.err = ''; render();
     (isDoc() ? tcall('lezioniDocente', L.giorno) : tcall('lezioniUtente', L.allievo, L.mese))
-      .then(r => { if (mio()) { L.r = r; L.nomi = r.allievi; L.off = false; L.buona = { allievo: L.allievo, mese: L.mese, giorno: L.giorno }; } })
+      .then(r => { if (mio()) { L.r = rateScadute(r); L.nomi = r.allievi; L.off = false; L.buona = { allievo: L.allievo, mese: L.mese, giorno: L.giorno }; } })
       .catch(e => {
         if (!mio()) return;
         // Solo la rete non ha risposto: restano gli ultimi dati ricevuti, con i loro mese e settimana.
@@ -4187,7 +4245,14 @@ const NOTA = (function () {
   let NOV = { toccata: Date.now(), dopo: Date.now() + 60000, letta: 0, busy: false, vecchio: false };
   const novAttesa = () => { const ferma = Date.now() - NOV.toccata; return (ferma < 300000 ? 60000 : ferma < 1200000 ? 180000 : 300000) * (0.85 + Math.random() * 0.3); };
   const lezLibera = L => L && SESS && LEZ === L && !document.hidden && lezVisibile() && L.r && !L.busy && !L.conf && !L.scegli;
+  /* Una rata non saldata è «Scaduto» dal decimo giorno dopo la scadenza (il 5 → dal 15), come nel gestionale.
+     Il motore in uso manda solo «Saldato» e «Da saldare»: se un giorno manderà «Scaduto», qui non cambia nulla. */
+  function rateScadute(r) {
+    ((r && r.pagamenti) || []).forEach(p => { if (p.stato === 'Da saldare' && /^\d{4}-\d{2}-\d{2}$/.test(isoDi(p.scadenza)) && giorniDa(p.scadenza) >= 10) p.stato = 'Scaduto'; });
+    return r;
+  }
   function lezNovita(r, L, seq) {
+    rateScadute(r);
     if (!r || !lezLibera(L) || L.seq !== seq) return;
     const senzaOra = x => JSON.stringify(Object.assign({}, x, { aggiornato: '' })), nuovo = senzaOra(r) !== senzaOra(L.r);
     const errore = !!L.err; L.r = r; L.letto = Date.now(); L.err = ''; if (!nuovo && !errore) return;
@@ -4240,7 +4305,7 @@ const NOTA = (function () {
   /* ---------- barra per tornare indietro ---------- */
   let MAT_DA = ''; // elenco da cui è stata aperta una cartella
   function percorsoHTML() {
-    const inizio = ['portal', isSeg() ? 'Dashboard' : 'Home'];
+    const inizio = ['portal', 'Home'];
     if (!isPortal()) {
       const sez = SEZ ? SEZ.nome : 'Sezione', casa = ['teoria', 'Teoria'];
       const qui = route.v === 'cap' ? 'Capitolo ' + (route.i + 1) : route.v === 'gloss' ? 'Glossario' : route.v === 'progressi' ? 'Progressi' : '';
@@ -4251,7 +4316,7 @@ const NOTA = (function () {
     if (daLezione()) return vaiBarra(['lezioni', 'Lezioni'], [inizio, ['lezioni', 'Lezioni'], ['', lezChiamata(DALEZ.l)]]);
     // Una cartella aperta da un elenco torna a quell'elenco.
     const da = route.v === 'materiali' && MAT_DA ? [MAT_DA, nomi[MAT_DA] || 'Indietro'] : null, g = da && ((PORTAL && PORTAL.grp) || []).filter(x => MAT && x.id === MAT.gid)[0];
-    return vaiBarra(da || inizio, [inizio].concat(da ? [da] : [], [['', g ? g.nome : nomi[route.v] || '']]));
+    return da ? vaiBarra(da, [inizio, da, ['', g ? g.nome : 'Materiali']]) : '';
   }
   function vaiBarra(indietro, strada) {
     return '<nav class="vai" aria-label="Torna indietro"><div class="vai-in">' + go_(indietro[0]) + ' class="vai-b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>' + esc(indietro[1]) + '</span></a><ol>' +
@@ -4281,7 +4346,7 @@ const NOTA = (function () {
     const L = lezStato(), nomi = L.nomi || [], scelto = L.r ? L.r.scelto : L.allievo;
     return nomi.length < 2 ? '' : '<div class="lz-chi" role="group" aria-label="Scegli l’allievo">' + nomi.map(x => '<button type="button" aria-pressed="' + (x.id === scelto) + '" data-lez="allievo" data-id="' + esc(x.id) + '">' + esc(x.nome) + '</button>').join('') + '</div>';
   }
-  const banda = (sopra, titolo, testo, dove, bottone) => '<section class="lz-pr"><h2>' + sopra + '</h2><p class="lz-pr-d">' + titolo + '</p>' + (testo || '') + (dove ? '<div class="ho-b">' + go_(dove) + '>' + bottone + '</a></div>' : '') + '</section>';
+  const banda = (sopra, titolo, testo, dove, bottone, giorno) => '<section class="lz-pr' + (giorno ? ' con-d' : '') + '">' + (giorno ? '<time class="ho-d" datetime="' + esc(giorno) + '"><small>' + esc(lezFmt(giorno, { weekday: 'short' })) + '</small><b>' + esc(lezFmt(giorno, { day: 'numeric' })) + '</b><small>' + esc(lezFmt(giorno, { month: 'short' })) + '</small></time>' : '') + '<h2>' + sopra + '</h2><p class="lz-pr-d">' + titolo + '</p>' + (testo || '') + (dove ? '<div class="ho-b">' + go_(dove) + '>' + bottone + '</a></div>' : '') + '</section>';
   function homeBanda() {
     const L = lezStato(), r = L.r, sopra = isDoc() ? 'Oggi' : 'Prossima lezione', bottone = isDoc() ? 'Apri il calendario' : 'Vedi le lezioni';
     if (!r && !L.busy && !L.err && !L.off) setTimeout(() => { if (SESS && route.v === 'portal' && LEZ === L && !L.r && !L.busy) loadLez(); }, 0);
@@ -4295,12 +4360,14 @@ const NOTA = (function () {
     }
     const s = r.allievi.filter(x => x.id === r.scelto)[0], p = s && s.prossima;
     if (!s) return banda(sopra, 'Nessun allievo collegato', '<p>Contatta la segreteria.</p>');
-    return p ? banda(sopra, esc(lezMaiu(lezGiorno(p.data))), '<p>' + lezOrario(p) + ' · ' + esc(p.aula) + ' · ' + lezTitolo(p) + '</p>', 'lezioni', bottone) : banda(sopra, r.disponibile ? 'Nessuna in programma' : 'Dati non ancora disponibili', '', 'lezioni', bottone);
+    const fra = p ? -giorniDa(p.data) : 9;
+    return p ? banda(sopra, fra === 0 ? 'Oggi' : fra === 1 ? 'Domani' : esc(lezMaiu(lezFmt(p.data, { weekday: 'long' }))), '<p>' + lezOrario(p) + ' · ' + esc(p.aula) + ' · ' + lezTitolo(p) + '</p>', 'lezioni', bottone, p.data) : banda(sopra, r.disponibile ? 'Nessuna in programma' : 'Dati non ancora disponibili', '', 'lezioni', bottone);
   }
+  const avvisoHTML = (dove, ico, titolo, testo, forte) => '<li' + (forte ? ' class="forte"' : '') + '>' + go_(dove) + '><svg viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[ico] + '</svg><span><strong>' + esc(titolo) + '</strong>' + (testo ? '<small>' + esc(testo) + '</small>' : '') + '</span><i aria-hidden="true">›</i></a></li>';
   /* Avvisi della home: solo ciò che chiede attenzione, ognuno con il suo collegamento. */
   function homeAvvisi() {
     const A = [], r = LEZ && LEZ.r, conta = (n, uno, piu) => n === 1 ? uno : n + ' ' + piu;
-    const dai = (dove, ico, titolo, testo, forte) => A.push('<li' + (forte ? ' class="forte"' : '') + '>' + go_(dove) + '><svg viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[ico] + '</svg><span><strong>' + esc(titolo) + '</strong>' + (testo ? '<small>' + esc(testo) + '</small>' : '') + '</span><i aria-hidden="true">›</i></a></li>');
+    const dai = (...x) => A.push(avvisoHTML(...x));
     const nMsg = msgOn() && MSG ? MSG.n : 0; let pronto;
     if (isDoc()) {
       const d = PRS && !PRS.off && PRS.doc, grp = (PORTAL && PORTAL.grp) || [];
@@ -4334,21 +4401,33 @@ const NOTA = (function () {
     if (nMsg) dai('messaggi', 'mail', conta(nMsg, 'Un messaggio nuovo', 'messaggi nuovi'), isDoc() ? 'Dai tuoi allievi o dalla Direzione' : 'Dai tuoi docenti o dalla Direzione');
     return '<section class="ho-av" aria-label="Avvisi"><h2>Da vedere</h2>' + (A.length ? '<ul>' + A.join('') + '</ul>' : '<p class="ho-ok">' + (pronto ? 'Tutto in ordine: nessun avviso.' : LEZ && LEZ.err ? 'Avvisi non aggiornati: controlla la connessione.' : 'Carico gli avvisi…') + '</p>') + '</section>';
   }
-  const homeVoci = () => menuVoci().map(g => '<section class="ho-g"><h2>' + esc(g.t) + '</h2><div class="ho-v">' + g.v.map(x => {
-    const dentro = ' class="ho-t"><svg viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[x.ico] + '</svg><span><strong>' + esc(x.nome) + '</strong><small>' + esc(x.testo) + '</small></span>' + x.extra;
-    return x.act ? '<button type="button" data-act="' + x.act + '"' + dentro + '</button>' : go_(x.r) + dentro + '</a>';
-  }).join('') + '</div></section>').join('');
+  /* Scorciatoie della home: poche, il resto è nelle sezioni. */
+  /* disegni dentro i pulsanti della home; per le altre voci si usa l'icona ingrandita */
+  const HO_DIS = {
+    foglio: '<path d="M44 18h96M44 50h96M44 82h96"/><circle cx="24" cy="18" r="9"/><path d="m20 18 3 3 6-6"/><circle cx="24" cy="50" r="9"/><path d="m20 50 3 3 6-6"/><circle cx="24" cy="82" r="9"/>',
+    book: '<path d="M0 30h150M0 43h150M0 56h150M0 69h150M0 82h150" stroke-width="1.3"/><ellipse class="p" cx="38" cy="69" rx="9" ry="6.5" transform="rotate(-20 38 69)"/><path d="M46 67V28"/><ellipse class="p" cx="78" cy="56" rx="9" ry="6.5" transform="rotate(-20 78 56)"/><ellipse class="p" cx="114" cy="43" rx="9" ry="6.5" transform="rotate(-20 114 43)"/><path d="M86 54V15l36-9v35M86 23l36-9"/>',
+    ear: '<path d="M8 36v14M22 28v30M36 18v50M50 31v24M64 10v66M78 24v38M92 34v18M106 16v54M120 28v30M134 36v14" stroke-width="5"/>',
+    folder: '<rect x="62" y="8" width="62" height="78" rx="7" transform="rotate(12 93 47)"/><rect x="40" y="14" width="62" height="78" rx="7" transform="rotate(-4 71 53)"/><path d="M53 38l34-2.4M54 52l34-2.4M55 66l20-1.4"/>',
+    carta: '<rect x="22" y="20" width="106" height="68" rx="10" transform="rotate(-10 75 54)"/><path d="m21 47 104-18.500M23 58l104-18.500" stroke-width="1.6"/><circle cx="102" cy="68" r="9"/><circle cx="113" cy="66" r="9"/>'
+  };
+  const hoDis = ico => HO_DIS[ico] ? '<svg class="ho-dis" viewBox="0 0 150 112" aria-hidden="true">' + HO_DIS[ico] + '</svg>' : '<svg class="ho-dis gr" viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[ico] + '</svg>';
+  function homeVoci(titolo, quali) {
+    const tutte = {}; menuVoci().forEach(g => g.v.forEach(x => { tutte[x.r] = x; }));
+    const v = quali.map(r => tutte[r]).filter(Boolean);
+    return v.length ? '<section class="ho-g"><h2>' + esc(titolo) + '</h2><div class="ho-v">' + v.map(x => go_(x.r) + ' class="ho-t" data-c="' + x.ico + '">' + hoDis(x.ico) + '<svg viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[x.ico] + '</svg><span><strong>' + esc(x.nome) + '</strong><small>' + esc(x.testo) + '</small></span>' + x.extra + '</a>').join('') + '</div></section>' : '';
+  }
+  const homeCiao = () => '<header class="ho-h"><h1>Ciao ' + esc(String(SESS.user.nome).split(' ')[0]) + '</h1><p>' + esc(lezMaiu(new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }))) + '</p></header>';
   function inizioView() {
-    return '<header class="ho-h"><h1>Ciao ' + esc(String(SESS.user.nome).split(' ')[0]) + '</h1><p>' + esc(lezMaiu(new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }))) + '</p></header>' +
+    return homeCiao() +
       (adm && adm.err ? '<p class="alert bad" role="alert">' + esc(adm.err) + '</p>' : '') + (isDoc() ? '' : chiAllievo()) +
-      '<div class="ho-top">' + homeBanda() + homeAvvisi() + '</div>' + homeVoci() + pushCard();
+      '<div class="ho-top">' + homeBanda() + homeAvvisi() + '</div>' + (isDoc() ? homeVoci('Scorciatoie', ['gruppi', 'individuali', 'presenze', 'orecchio']) : homeVoci('Scorciatoie', ['assegni', 'teoria', 'orecchio', 'materiali', 'pagamenti'])) + pushCard();
   }
 
   /* ---------- pagine aperte dal menu ---------- */
   function assegniView() {
     const h = pageHead(isDoc() ? 'Allievi' : 'Studio', isDoc() ? 'Assegni e note' : 'Assegni', isDoc() ? 'Gli ultimi assegni pubblicati e chi li ha già fatti.' : 'I compiti e le note di tutti i tuoi corsi.') + waiting();
     if (isDoc()) return h + (docCompitiCard() || (PORTAL && PORTAL.grp ? '<p class="empty">Non hai ancora nessun gruppo assegnato. Scrivi alla segreteria.</p>' : ''));
-    return h + compitiCard() + (PORTAL && PORTAL.grp && PORTAL.grp.length ? allGruppiCard() : '');
+    return h + compitiCard() + (assQui() && PORTAL && PORTAL.grp && PORTAL.grp.length ? allGruppiCard() : '');
   }
   const gruppiView = ind => pageHead('Allievi', ind ? 'Allievi individuali' : 'Gruppi e band', 'Apri una cartella per scrivere assegni e note o caricare materiali.') + waiting() + (PORTAL && PORTAL.grp ? docGruppiCard(ind) : '');
   function teoriaView() {
@@ -4356,16 +4435,7 @@ const NOTA = (function () {
     return pageHead(isSeg() ? 'Didattica' : isDoc() ? 'Prepara' : 'Studio', 'Teoria musicale', isSeg() ? 'Sezioni di teoria e armonia. Si abilitano per ogni allievo; ai docenti si mettono a disposizione come supporto.' : isDoc() ? 'Supporto alla didattica in sola consultazione: teoria, esercizi con soluzioni, note per il docente, giochi e schede.' : 'Le sezioni di studio abilitate per te.') + waiting() +
       (!secs ? '' : secs.length ? '<div class="sec-grid">' + secs.map(s => secCard(s, isSeg() ? ' · ' + s.allievi + ' allievi' : '')).join('') + '</div>' : '<p class="empty">Non hai ancora nessuna sezione abilitata. Scrivi alla segreteria.</p>');
   }
-  /* gli esercizi per tipo: un tocco apre l'elenco giusto dentro Ear Training, Drum Ear, Voice Ear o Sax Ear */
-  const ORECCHIO = [
-    ['Esercizi principali', [['Intervalli', 'intervalli'], ['Accordi', 'accordi'], ['Rivolti', 'rivolti'], ['Scale e modi', 'scale'], ['Progressioni', 'progressioni'], ['Dettato melodico', 'melodie']]],
-    ['Ascolto tonale', [['Gradi della scala', 'gradi'], ['Funzioni armoniche', 'funzioni'], ['Tonalità', 'tonalita']]],
-    ['Ritmo e canto', [['Dettato ritmico', 'ritmo'], ['Solfeggio ritmico', '=drum'], ['Solfeggio cantato', '=voice']]],
-    ['Strumento e orecchio assoluto', [['Sassofono', 'sax'], ['Jazz Drum Metronome', '#jazz-drum'], ['Riconosci la nota', 'note']]]];
-  const orecchioLink = k => k[0] === '=' ? earQ('domus-form-ear.html', k.slice(1)) : earUrl() + (k[0] === '#' ? k : '#tipo-' + k);
-  const orecchioTipi = () => ORECCHIO.map(g => '<section class="or-g"><h2>' + esc(g[0]) + '</h2><div class="or-t">' + g[1].map(t => '<a href="' + esc(orecchioLink(t[1])) + '">' + esc(t[0]) + '</a>').join('') + '</div></section>').join('') +
-    '<p class="or-s"><a class="btn ghost" href="' + esc(earUrl()) + '#crea">Crea esercizio</a><a class="btn ghost" href="' + esc(earUrl()) + '#statistiche">Statistiche dell’orecchio</a></p>';
-  const orecchioView = () => pageHead(isDoc() ? 'Prepara' : 'Studio', 'Orecchio', '') + (earVis() ? orecchioTipi() + earSection() : '<p class="empty">Quest’area non è abilitata per il tuo accesso. Scrivi alla segreteria.</p>');
+  const orecchioView = () => pageHead('Studio', EAR_NOME, '') + (earVis() ? earAreeHTML() : '<p class="empty">Quest’area non è abilitata per il tuo accesso. Scrivi alla segreteria.</p>');
   const assenzeView = () => pageHead('Scuola', 'Assenze', 'Le tue presenze nelle classi di solfeggio e nelle band.') + (prsAllCard() || '<p class="empty">' + (PRS && (PRS.all || PRS.off) ? 'Nessuna presenza da mostrare.' : 'Caricamento…') + '</p>');
 
   /* ---------- allievi e genitori ---------- */
@@ -4401,17 +4471,14 @@ const NOTA = (function () {
   }
   const lezTesta = (titolo, sotto) => '<header class="lz-h"><h1>' + esc(titolo) + '</h1>' + (sotto ? '<p>' + esc(sotto) + '</p>' : '') + '</header>';
   const lezVuoto = t => '<section class="card"><p class="empty">' + t + '</p></section>';
-  function lezSchede(r) {
-    const s = (v, testo) => go_(v) + (route.v === v ? ' aria-current="page"' : '') + '>' + testo + '</a>';
-    return '<nav class="lz-al" aria-label="Lezioni">' + s('lezioni', isDoc() ? 'Calendario' : 'Lezioni') + s('recuperi', 'Recuperi' + (r && r.recuperi ? ' (' + r.recuperi.length + ')' : '')) + (isDoc() ? '' : s('pagamenti', 'Pagamenti')) + '</nav>';
-  }
+
   function lezioniView() {
     const L = lezStato(), r = L.r;
     if (L.scegli && isDoc()) return scegliCartellaHTML(L.scegli);
     const avviso = (L.err ? '<p class="alert bad" role="alert">' + esc(L.err) + ' <button type="button" class="mini" data-lez="aggiorna">Riprova</button></p>' : '') + (L.off ? lezVuoto('Questa pagina non è ancora attiva. Per informazioni scrivi alla segreteria.') : '') + (L.busy && !r ? lezVuoto('Caricamento…') : '');
     if (isDoc()) return lezDocView(L, r, avviso);
     const s = r && r.allievi.filter(x => x.id === r.scelto)[0];
-    let h = lezTesta({ recuperi: 'Recuperi', pagamenti: 'Pagamenti' }[route.v] || 'Lezioni', s && r.allievi.length === 1 ? s.nome : '') + chiAllievo() + lezSchede(r) + avviso;
+    let h = lezTesta({ recuperi: 'Recuperi', pagamenti: 'Pagamenti' }[route.v] || 'Lezioni', s && r.allievi.length === 1 ? s.nome : '') + chiAllievo() + avviso;
     if (!r) return h;
     if (!s) return h + lezVuoto('Nessun allievo collegato a questo accesso. Contatta la segreteria.');
     if (!r.disponibile) return h + lezVuoto('Dati non ancora disponibili per questo allievo.') + lezPiede(r);
@@ -4431,7 +4498,7 @@ const NOTA = (function () {
     let h = lezTesta(route.v === 'recuperi' ? 'Recuperi' : 'Calendario', '') + avviso;
     if (!r) return h;
     if (!r.collegato) return h + lezVuoto('Il tuo accesso non è ancora collegato al calendario. Contatta la segreteria.');
-    h += lezSchede(r);
+
     if (route.v === 'recuperi') return h + lezDocRecuperi(r) + lezPiede(r);
     const ora = r.oggi >= r.da && r.oggi <= r.a, freccia = (id, testo, d) => '<button type="button" class="lz-fr" data-lez="giorno" data-id="' + esc(id) + '" aria-label="' + testo + '"' + (L.busy ? ' disabled' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg></button>';
     // I giorni già passati non servono al docente: la settimana in corso parte da oggi.
@@ -4730,11 +4797,15 @@ const NOTA = (function () {
   /* dashboard della segreteria */
   function portalHome() {
     const d = PORTAL && PORTAL.dash;
-    let h = pageHead('Segreteria · Domus Form Academy', 'Dashboard', 'Allievi, docenti, sezioni di studio e archivio materiali in un unico posto.');
-    h += waiting() + msgHomeCard();
+    let h = homeCiao() + waiting();
     if (!d) return h;
-    h += '<div class="stat-grid"><div class="stat"><b>' + d.allievi + '</b><span>Allievi</span></div><div class="stat"><b>' + d.docenti + '</b><span>Docenti</span></div><div class="stat"><b>' + d.segreteria + '</b><span>Segreteria</span></div><div class="stat' + (d.sospesi ? ' warn' : '') + '"><b>' + d.sospesi + '</b><span>Sospesi</span></div></div>';
-    h += homeVoci();
+    const A = [], nMsg = msgOn() && MSG ? MSG.n : 0, dai = (...x) => A.push(avvisoHTML(...x));
+    if (nMsg) dai('messaggi', 'mail', nMsg === 1 ? 'Un messaggio nuovo' : nMsg + ' messaggi nuovi', 'Da allievi e docenti');
+    if (earGestibile() && adm.users) [['allievo', 'allievi'], ['docente', 'docenti']].forEach(x => { const c = earConta(x[0]), m = c.tot - c.on; if (m) dai('p-ear', 'ear', 'Palestra dell’orecchio: ' + m + ' ' + (m === 1 ? x[0] : x[1]) + ' senza accesso', 'Abilita tutti con un tocco'); });
+    if (d.sospesi) dai('p-allievi', 'gente', d.sospesi === 1 ? 'Un accesso sospeso' : d.sospesi + ' accessi sospesi', 'Allievi e docenti');
+    h += '<div class="ho-top"><section class="lz-pr ho-num"><h2>La scuola</h2><div>' + go_('p-allievi') + '><b>' + d.allievi + '</b><span>' + (d.allievi === 1 ? 'allievo' : 'allievi') + '</span></a>' + go_('p-elenco-doc') + '><b>' + d.docenti + '</b><span>' + (d.docenti === 1 ? 'docente' : 'docenti') + '</span></a></div><p>' + d.segreteria + (d.segreteria === 1 ? ' accesso' : ' accessi') + ' di segreteria</p></section>' +
+      '<section class="ho-av" aria-label="Avvisi"><h2>Da vedere</h2>' + (A.length ? '<ul>' + A.join('') + '</ul>' : '<p class="ho-ok">Tutto in ordine: nessun avviso.</p>') + '</section></div>';
+    h += homeVoci('Scorciatoie', ['p-account', 'p-recupero', 'presenze', 'p-ear']);
     h += dpCard();
     return h;
   }
@@ -4759,7 +4830,7 @@ const NOTA = (function () {
       }
       return x + '</li>';
     }).join('') + '</ul>';
-    return h + '<p class="note">Per rinominare una classe usa «Corsi e sezioni». Ogni classe ha anche una cartella su Google Drive per spartiti ed esercizi da scaricare.</p>';
+    return h + '<p class="note">Per rinominare una classe usa «Corsi e gruppi». Ogni classe ha anche una cartella su Google Drive per spartiti ed esercizi da scaricare.</p>';
   }
 
   function userRow(u, o) {
@@ -4768,6 +4839,7 @@ const NOTA = (function () {
     let h = '<li class="u-row ' + (u.stato !== 'attivo' ? 'off' : '') + '"><div class="u-main"><strong>' + esc(u.nome) + '</strong>' + (me ? ' <em class="tag">tu</em>' : '') + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + (u.ruolo !== 'segreteria' && !/\s/.test(String(u.nome || '').trim()) ? ' <em class="tag wait" title="Nei messaggi si vede solo il nome: premi Modifica e scrivi nome e cognome">manca il cognome</em>' : '') + (u.cambio ? ' <em class="tag wait">non ha ancora fatto il primo accesso</em>' : '') +
       '<span class="u-meta">' + esc(u.utente) + ' · ' + esc(RUOLI[u.ruolo] || u.ruolo) + ' · ' + esc(telVista(u.telefono)) + '</span>' + (u.ruolo !== 'segreteria' ? '<span class="u-tags">' + (tags(u) || '<em class="note">Nessuna sezione né gruppo</em>') + '</span>' : '') + '<span class="u-meta">Ultimo accesso: ' + esc(fmtData(u.accesso)) + '</span></div><div class="u-act">';
     if (!o.soloCred) h += '<button type="button" class="mini" data-act="uedit" data-id="' + esc(u.id) + '">Modifica</button>';
+    if (!o.soloCred && u.ruolo !== 'segreteria' && earGestibile()) h += '<button type="button" class="mini" data-act="ear-uno" data-id="' + esc(u.id) + '" aria-pressed="' + earHas(u.id) + '"' + (adm.earBusy ? ' disabled' : '') + '>' + (earHas(u.id) ? 'Togli la palestra dell’orecchio' : 'Abilita la palestra dell’orecchio') + '</button>';
     if (!o.soloCred && u.ruolo === 'allievo') h += '<button type="button" class="mini" data-act="indiv-open" data-id="' + esc(u.id) + '">Cartella individuale</button>';
     h += '<button type="button" class="mini ' + (adm.confirm === 'c' + u.id ? 'bad' : '') + '" data-act="ucred" data-id="' + esc(u.id) + '">' + (adm.confirm === 'c' + u.id ? 'Conferma: nuova password' : 'Nuove credenziali') + '</button>';
     if (!me && !o.soloCred) h += '<button type="button" class="mini ' + (u.stato === 'attivo' ? 'bad' : '') + '" data-act="ustato" data-id="' + esc(u.id) + '">' + (u.stato === 'attivo' ? 'Sospendi' : 'Riattiva') + '</button>';
@@ -4805,14 +4877,14 @@ const NOTA = (function () {
     let h = pageHead('Segreteria', 'Allievi', 'Sezioni di studio e gruppi di ogni allievo. Per aggiungerne uno nuovo usa «Account e inviti».') + credCard() + waiting();
     if (!adm.users) return h;
     const list = filtraUtenti('allievo');
-    h += '<section class="card"><div class="cerca-nu">' + searchBar(false) + '<button type="button" class="btn" data-act="nu-open" data-ruolo="allievo">+ Nuovo allievo</button></div>' + cercaRisultati(list, { chi: 'l\'allievo' }) + '</section>';
+    h += earTuttiHTML([['allievo', 'Tutti gli allievi']], EAR_NOME) + '<section class="card"><div class="cerca-nu">' + searchBar(false) + '<button type="button" class="btn" data-act="nu-open" data-ruolo="allievo">+ Nuovo allievo</button></div>' + cercaRisultati(list, { chi: 'l\'allievo' }) + '</section>';
     return h;
   }
   function elencoDocentiView() {
     let h = pageHead('Segreteria', 'Docenti', 'Elenco dei docenti: modifica, nuove credenziali, sospendi. I gruppi di ogni docente si scelgono in «Assegnazioni dei docenti».') + credCard() + waiting();
     if (!adm.users) return h;
     const list = filtraUtenti('docente');
-    return h + '<section class="card"><div class="cerca-nu">' + searchBar(false) + '<button type="button" class="btn" data-act="nu-open" data-ruolo="docente">+ Nuovo docente</button></div>' + cercaRisultati(list, { chi: 'il docente' }) + '<div class="row">' + go_('p-docenti') + ' class="btn ghost">Assegnazioni dei docenti</a></div></section>';
+    return h + earTuttiHTML([['docente', 'Tutti i docenti']], EAR_NOME) + '<section class="card"><div class="cerca-nu">' + searchBar(false) + '<button type="button" class="btn" data-act="nu-open" data-ruolo="docente">+ Nuovo docente</button></div>' + cercaRisultati(list, { chi: 'il docente' }) + '<div class="row">' + go_('p-docenti') + ' class="btn ghost">Assegnazioni dei docenti</a></div></section>';
   }
   function recuperoView() {
     let h = pageHead('Segreteria', 'Recupero password', 'Cerca la persona e genera una nuova password provvisoria: l\'app prepara il messaggio WhatsApp. La vecchia password smette di funzionare.') + credCard() + waiting();
@@ -4830,10 +4902,10 @@ const NOTA = (function () {
   }
   function corsiView() {
     const d = PORTAL && PORTAL.dash;
-    let h = pageHead('Segreteria', 'Corsi e sezioni', 'Le sezioni di studio e i gruppi con l\'archivio dei materiali.') + waiting();
+    let h = pageHead('Segreteria', 'Corsi e gruppi', 'Le sezioni di studio e i gruppi con l\'archivio dei materiali.') + waiting();
     if (!d) return h;
     h += '<section class="card"><h2>Teoria musicale</h2><div class="sec-grid">' + d.sezioni.map(s => secCard(s, ' · ' + s.allievi + ' allievi')).join('') + '</div></section>';
-    h += earSection(earSegRiga());
+    h += '<section class="card"><h2>' + EAR_NOME + '</h2>' + earSegRiga() + '</section>';
     h += '<section class="card"><h2>Gruppi e corsi (materiali)</h2><p class="note">I gruppi sono raggruppati per macro area (per esempio Band, Recitazione, Altri corsi). Ogni gruppo ha la sua cartella su Google Drive. Assegna i gruppi alle persone dalle pagine «Allievi», «Account e inviti» e «Assegnazioni dei docenti».</p>' + areeOpts() +
       perArea(adm.grp || []).map(ar => areaBox('c', ar, '<ul class="u-list">' + ar.items.map(g => '<li class="u-row"><div class="u-main"><strong>' + esc(g.nome) + '</strong><span class="u-meta">' + g.iscritti + ' persone</span></div><div class="u-act"><button type="button" class="mini" data-act="gedit" data-id="' + esc(g.id) + '">Modifica</button></div>' +
         (adm.gEdit === g.id ? '<form class="u-edit" data-form="gruppo" data-id="' + esc(g.id) + '">' + fld('Nome del gruppo', '<input name="nome" value="' + esc(g.nome) + '" required maxlength="60">') + fld('Macro area', '<input name="area" list="aree-list" value="' + esc(g.area || '') + '" maxlength="40" placeholder="Es. Band, Recitazione, Altri corsi">') + '<div class="row"><button class="btn" type="submit">Salva</button><button class="btn ghost" type="button" data-act="gcancel">Annulla</button></div></form>' : '') + '</li>').join('') + '</ul>')).join('') +
@@ -4911,7 +4983,7 @@ const NOTA = (function () {
     if (gid) MAT.gid = gid;
     if (!MAT.gid || !g.some(x => x.id === MAT.gid)) MAT.gid = g.length ? g[0].id : '';
     if (!MAT.gid) { MAT.cart = null; render(); return; }
-    loadMat(''); loadAss();
+    loadMat(''); if (assQui()) loadAss();
   }
   function loadMat(idCartella) {
     MAT.busy = true; MAT.err = ''; MAT.del = null; render();
@@ -4965,7 +5037,7 @@ const NOTA = (function () {
     const chi = al.filter(x => !(a.destinatari || []).length || a.destinatari.indexOf(x.id) >= 0);
     return L.map(l => '<div class="er-a"><strong>' + esc(l.t || 'Esercizio d’orecchio') + '</strong><ul>' + chi.map(x => {
       const s = x.sessioni.filter(y => y.c === l.c && y.t >= da), top = s.reduce((p, y) => Math.max(p, y.p), 0);
-      return '<li><span>' + esc(x.nome) + '</span>' + (s.length ? '<b class="' + earCls(top) + '">' + top + '%</b><small>' + (s.length === 1 ? 'una volta' : s.length + ' volte, il migliore') + ' · ' + esc(earGiorno(s[0].t)) + '</small>' : '<small>' + (x.on ? 'non ancora svolto' : 'Domus Form Ear non abilitato') + '</small>') + '</li>';
+      return '<li><span>' + esc(x.nome) + '</span>' + (s.length ? '<b class="' + earCls(top) + '">' + top + '%</b><small>' + (s.length === 1 ? 'una volta' : s.length + ' volte, il migliore') + ' · ' + esc(earGiorno(s[0].t)) + '</small>' : '<small>' + (x.on ? 'non ancora svolto' : 'palestra dell’orecchio non abilitata') + '</small>') + '</li>';
     }).join('') + '</ul></div>').join('');
   }
   /* riquadro del gruppo: quanto si allena ciascuno, come va e che cosa confonde */
@@ -4975,7 +5047,7 @@ const NOTA = (function () {
     if (!al) return testa + '</summary><p class="' + (EARR.err ? 'alert bad' : 'empty') + '">' + (EARR.err ? esc(EARR.err) : 'Caricamento…') + '</p></details>';
     const sett = Date.now() - 7 * 86400000, attivi = al.filter(x => x.sessioni.some(s => s.t >= sett)).length;
     return testa + '<span class="note">' + (al.length ? attivi + ' su ' + al.length + (attivi === 1 ? ' si è allenato' : ' si sono allenati') + ' negli ultimi 7 giorni' : 'Nessun allievo in questo gruppo') + '</span></summary>' + al.map(x => {
-      if (!x.sessioni.length) return '<div class="er-p"><p><strong>' + esc(x.nome) + '</strong> <small>' + (x.on ? 'Nessun esercizio svolto' : 'Domus Form Ear non abilitato') + '</small></p></div>';
+      if (!x.sessioni.length) return '<div class="er-p"><p><strong>' + esc(x.nome) + '</strong> <small>' + (x.on ? 'Nessun esercizio svolto' : 'palestra dell’orecchio non abilitata') + '</small></p></div>';
       const S7 = x.sessioni.filter(s => s.t >= sett), dom = S7.reduce((n, s) => n + s.n, 0), U = x.sessioni.slice(0, 20), nU = U.reduce((n, s) => n + s.n, 0), med = Math.round(U.reduce((n, s) => n + s.p * s.n, 0) / nU), W = {};
       U.forEach(s => s.e.forEach(k => { W[k] = (W[k] || 0) + 1; }));
       const deb = Object.keys(W).filter(k => W[k] > 1).sort((a, b) => W[b] - W[a]).slice(0, 4), kD = 'er-' + x.id;
@@ -5039,8 +5111,11 @@ const NOTA = (function () {
     return h + '</section>';
   }
   const dim = n => n > 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  /* Allievi e genitori: assegni e note stanno solo in «Assegni», qui ci sono i file. Restano anche qui se l'elenco dei compiti non è disponibile. */
+  const assQui = () => !isAll() || !COMP || COMP.off || (!COMP.gruppi && !COMP.busy);
   function materialiView() {
     const v = materialiBase();
+    if (!assQui()) return v;
     if (!(MAT && MAT.gid && PORTAL && PORTAL.grp && PORTAL.grp.length)) return v;
     const gc = PORTAL.grp.filter(x => x.id === MAT.gid)[0], extra = daLezioneHTML() + assegniHTML() + earRisHTML() + noteHTML();
     if (gc) { const i = v.indexOf('<section class="card">'); if (i >= 0) return v.slice(0, i) + extra + v.slice(i); } // prima assegni e note, poi i file
@@ -5049,7 +5124,7 @@ const NOTA = (function () {
   function materialiBase() {
     const g = (PORTAL && PORTAL.grp) || [];
     const gc = MAT && g.filter(x => x.id === MAT.gid)[0];
-    let h = (gc && gc.area === AREA_SOLF ? pageHead('Teoria e solfeggio', gc.nome, 'Assegni e note della classe, più la cartella con spartiti ed esercizi da scaricare.') : gc ? pageHead(catCorso(gc.area).t, gc.nome, 'Assegni e note del gruppo, poi spartiti, basi, documenti e registrazioni.') : pageHead('Domus Form Academy', 'Materiali', 'Spartiti, basi, documenti, registrazioni e assegni delle lezioni dei tuoi gruppi.')) + waiting();
+    let h = (!assQui() ? pageHead(gc ? catCorso(gc.area).t : 'Studio', gc ? 'Materiali · ' + gc.nome : 'Materiali', 'Spartiti, basi, documenti e registrazioni. I compiti sono in «Assegni».') : gc && gc.area === AREA_SOLF ? pageHead('Teoria e solfeggio', gc.nome, 'Assegni e note della classe, più la cartella con spartiti ed esercizi da scaricare.') : gc ? pageHead(catCorso(gc.area).t, gc.nome, 'Assegni e note del gruppo, poi spartiti, basi, documenti e registrazioni.') : pageHead('Domus Form Academy', 'Materiali', 'Spartiti, basi, documenti, registrazioni e assegni delle lezioni dei tuoi gruppi.')) + waiting();
     if (!PORTAL || !PORTAL.grp) return h;
     if (!g.length) return h + '<p class="empty">Non hai ancora nessun gruppo abilitato. Scrivi alla segreteria.</p>';
     h += '<section class="card"><label class="fld sm"><span>Gruppo</span><select data-mat="gid">' + perArea(g).map(ar => '<optgroup label="' + esc(ar.area) + '">' + ar.items.map(x => '<option value="' + esc(x.id) + '" ' + (MAT && MAT.gid === x.id ? 'selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</optgroup>').join('') + '</select></label>';
@@ -5180,6 +5255,7 @@ const NOTA = (function () {
   function render() {
     if (scriveOra()) return;
     const fuoco = fuocoPrendi();
+    document.body.classList.toggle('portale', !!SESS && !SESS.user.cambio && !pwOpen && isPortal());
     document.body.classList.toggle('kids', !!(SESS && SEZ && SEZ.id === 'kids' && !isPortal()));
     if (!SESS) { app.innerHTML = loginView(); return; }
     if (SESS.user.cambio || pwOpen) { app.innerHTML = pwView(!!SESS.user.cambio); return; }
@@ -5188,7 +5264,7 @@ const NOTA = (function () {
       adm = adm || newAdm();
       const v = route.v;
       main = v === 'p-ear' ? earAbilView() : v === 'p-allievi' ? allieviView() : v === 'p-corsi' ? corsiView() : v === 'p-recupero' ? recuperoView() : v === 'p-archivio' ? archivioView() : v === 'p-account' ? accountView() : v === 'p-elenco-doc' ? elencoDocentiView() : v === 'p-docenti' ? docentiView() : v === 'materiali' ? materialiView() : v === 'p-progressi' ? dpView() : v === 'p-solfeggio' ? solfView() : v === 'messaggi' ? msgView() : v === 'presenze' ? prsView() : PAG_LEZ.indexOf(v) >= 0 ? lezioniView() : v === 'assegni' ? assegniView() : v === 'gruppi' || v === 'individuali' ? gruppiView(v === 'individuali') : v === 'teoria' ? teoriaView() : v === 'orecchio' ? orecchioView() : v === 'assenze' ? assenzeView() : isSeg() ? portalHome() : inizioView();
-      side = portalNav();
+      main = schedeNav() + main;
     } else {
       if (!DATA) { app.innerHTML = '<div class="loading">Domus Form Academy</div>'; return; }
       if (route.v === 'home') main = homeView();
@@ -5197,10 +5273,10 @@ const NOTA = (function () {
       else main = glossView();
       side = nav();
     }
-    const u = SESS.user;
     const modeSw = isStaff() && !isPortal() ? '<div class="seg" role="group" aria-label="Vista"><button type="button" class="' + (mode === 'allievo' ? 'on' : '') + '" data-act="mode" data-m="allievo">Vista allievo</button><button type="button" class="' + (mode === 'docente' ? 'on' : '') + '" data-act="mode" data-m="docente">Vista docente</button></div>' : '';
-    app.innerHTML = '<div class="top"><div class="top-in"><a class="brand" href="#portal" data-go="portal" aria-label="Domus Form Academy, torna all\'inizio">' + brandHTML() + '</a><div class="top-r">' + modeSw + msgTopBtn() + '<span class="who"><strong>' + esc(u.nome) + '</strong><small>' + esc(RUOLI[u.ruolo]) + '</small></span><button type="button" class="btn ghost sm" data-act="pw-open">Password</button><button type="button" class="btn ghost sm" data-act="logout">Esci</button><button type="button" class="btn ghost idx-btn" data-act="idx" aria-expanded="' + document.body.classList.contains('idx-open') + '">' + (isPortal() ? 'Menu' : 'Capitoli') + '</button></div></div>' + percorsoHTML() + '</div><div class="shell">' + side + '<main id="main" tabindex="-1">' + main + '</main></div>';
+    app.innerHTML = '<div class="top"><div class="top-in"><a class="brand" href="#portal" data-go="portal" aria-label="Domus Form Academy, torna all\'inizio">' + brandHTML() + '</a>' + (isPortal() ? areeNav() : '') + '<div class="top-r">' + modeSw + (isPortal() ? '' : msgTopBtn()) + '<button type="button" class="btn ghost idx-btn" data-act="idx" aria-expanded="' + document.body.classList.contains('idx-open') + '">Capitoli</button>' + contoMenu() + '</div></div>' + percorsoHTML() + '</div><div class="shell">' + side + '<main id="main" tabindex="-1">' + main + '</main></div>';
     if (route.v === 'gloss' && !isPortal()) wireGloss();
+    const sch = $('.schede .on'); if (sch) sch.parentNode.scrollLeft = sch.offsetLeft - sch.parentNode.offsetLeft - 40; // sul telefono la scheda aperta resta in vista
     storiaSegna();
     fuocoRimetti(fuoco);
     loadMedia();
@@ -5351,6 +5427,7 @@ const NOTA = (function () {
       case 'dl-cambia': { const l = DALEZ && DALEZ.l; if (!l) return; lzrScrivi(l, ''); go('lezioni'); LEZ.scegli = l; render(); return; }
       case 'dc-more': DCMAX += 12; render(); return;
       case 'dc-new': PEND_NEW = el.dataset.id; MAT = MAT || { gid: '', cart: null, busy: false, err: '', msg: '', del: null }; if (MAT.gid !== el.dataset.id) { MAT.gid = el.dataset.id; MAT.cart = null; ASS = null; } go('materiali'); return;
+      case 'cp-tutti': compitiTutti(el.dataset.id); return;
       case 'cl-open': MAT_DA = PAG_GRUPPI.indexOf(route.v) >= 0 ? route.v : ''; MAT = MAT || { gid: '', cart: null, busy: false, err: '', msg: '', del: null }; if (MAT.gid !== el.dataset.id) { MAT.gid = el.dataset.id; MAT.cart = null; ASS = null; } go('materiali'); return;
       case 'solf-edit': adm.solfEdit = adm.solfEdit === el.dataset.id ? null : el.dataset.id; adm.solfMsg = ''; render(); return;
       case 'nt-new': ASS.nform = nuovaNota(); ASS.ndel = null; render(); { const t = $('[data-form="nota"] textarea'); if (t) t.focus(); } return;
@@ -5420,7 +5497,7 @@ const NOTA = (function () {
       }
       case 'nu-close': adm.nuOpen = false; adm.formErr = ''; render(); break;
       case 'set-toggle': adm.setOpen = !adm.setOpen; render(); break;
-      case 'ear-r': case 'ear-all': case 'ear-none': case 'ear-save': earAct(act, el); break;
+      case 'ear-uno': case 'ear-tutti': case 'ear-chiedi': case 'ear-no': case 'ear-r': case 'ear-all': case 'ear-none': case 'ear-save': earAct(act, el); break;
       case 'uedit': adm.editId = el.dataset.id; render(); break;
       case 'ucancel': adm.editId = null; render(); break;
       case 'indiv-open': adm.indId = adm.indId === el.dataset.id ? null : el.dataset.id; render(); break;
