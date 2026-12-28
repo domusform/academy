@@ -2,6 +2,9 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>/* Anteprima della segreteria: dentro quella finestra la pagina usa solo persone inventate (anteprima.js), mai il motore. Altrove non fa nulla. */
+(function(){try{for(var w=window;w!==w.parent;w=w.parent){var f=w.frameElement;if(f&&f.dataset.anteprima){window.DFA_ANTEPRIMA=f.dataset.anteprima;window.DFA_ANTEPRIMA_DA=w.parent.DFA_ANT;document.write('<script src="anteprima.js?v=1"><\/script>');return}}}catch(e){}})();</script>
+<script>if(window.DFA_ANTEPRIMA&&!window.DFA_FINTO){document.write('<p style="font:18px system-ui;padding:40px;text-align:center">L’anteprima non si è caricata. Chiudi questa finestra e riprova.</p>');window.stop()}</script>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -297,6 +300,17 @@ tbody tr:last-child > * { border-bottom: 0; }
 .er-a small, .er-p small { color: var(--muted); font-size: 13.5px; } .er-ok { color: var(--ok); } .er-no { color: var(--bad); }
 .er-card > summary { cursor: pointer; } .er-card > summary h2 { display: inline; } .er-card > summary .note { display: block; margin: 4px 0 0; }
 .er-p { padding: 12px 0; border-top: 1px solid var(--line); } .er-card[open] > summary { margin-bottom: 12px; } .er-p p { margin: 0 0 4px; } .er-p summary { cursor: pointer; min-height: 32px; font-size: 14.5px; color: var(--accent); }
+.ant { position: fixed; inset: 0; z-index: 1000; background: #0A1430; display: grid; grid-template-rows: auto 1fr; }
+html:has(body.portale > .ant) { scrollbar-gutter: auto; }
+.ant header { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 18px; color: #fff; }
+.ant header p { flex: 1 1 260px; margin: 0; line-height: 1.3; } .ant header strong { display: block; } .ant header small { font-size: 14px; color: #C3D0F2; }
+.ant-s { display: inline-flex; padding: 3px; gap: 3px; border-radius: 12px; background: rgba(255, 255, 255, .12); }
+.ant button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.ant button[aria-pressed="true"] { background: #fff; color: #0A2A6B; } .ant button.b { background: rgba(255, 255, 255, .12); }
+.ant button:focus-visible { outline: 3px solid #8FB4FF; outline-offset: 2px; }
+.ant-q { min-height: 0; display: grid; place-items: center; } .ant iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.ant.tel .ant-q { padding: 4px 16px 18px; } .ant.tel iframe { width: 390px; max-width: 100%; max-height: 844px; border-radius: 28px; box-shadow: 0 0 0 8px #1D2A52; }
+@media (max-width: 700px) { .ant header { gap: 8px; padding: 8px 10px; } .ant header p { flex: 1 1 190px; } .ant header > * { order: 2; } .ant header p, .ant [data-k="chiudi"] { order: 1; } .ant-s.d { display: none; } .ant button { padding: 0 11px; font-size: 15px; } .ant.tel .ant-q { padding: 0; } .ant.tel iframe { width: 100%; max-height: none; border-radius: 0; box-shadow: none; } }
 .ear-fin { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 14, 30, .55); display: grid; place-items: center; padding: 20px; }
 .ear-fin-b { width: min(900px, 100%); height: min(820px, 100%); background: var(--surface); color: var(--ink); border-radius: 16px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .ear-fin header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
@@ -418,6 +432,87 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .u-main { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .u-meta { font-size: 14px; color: var(--muted); }
 .u-act { display: flex; gap: 8px; flex-wrap: wrap; }
+.ac-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.ac-cer { flex: 1 1 260px; position: relative; display: block; }
+.ac-cer svg { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.ac-cer input { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px 12px 46px; min-height: 52px; box-shadow: var(--ombra); }
+.ac-cer input:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+.ac-bar .btn { min-height: 52px; border-radius: 14px; padding-inline: 22px; }
+.ac-gr { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.ac-gr button { font: inherit; text-align: left; cursor: pointer; border: 0; border-radius: 18px; padding: 18px 20px; background: var(--surface); color: var(--ink); box-shadow: var(--ombra); display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 14px; align-items: center; transition: transform .15s; }
+.ac-gr button:hover { transform: translateY(-2px); } .ac-gr button:focus-visible, .ac-set:focus-visible, .ac-b:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ac-ic { width: 46px; height: 46px; padding: 11px; border-radius: 14px; background: var(--accent-soft); fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ac-gr strong { display: block; font-size: 1.08rem; line-height: 1.25; } .ac-gr small { color: var(--muted); font-size: 14px; }
+.ac-gr b { font-family: var(--f-display); font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.ac-gr button[aria-expanded="true"] { background: var(--blu); color: #fff; } .ac-gr button[aria-expanded="true"] small { color: #D6E6FF; }
+.ac-gr button[aria-expanded="true"] .ac-ic { background: rgba(255, 255, 255, .16); stroke: #fff; }
+.ac-el { background: var(--surface); border-radius: 18px; box-shadow: var(--ombra); padding: 20px 22px 10px; margin-bottom: 18px; min-width: 0; }
+.ac-eh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin-bottom: 10px; } .ac-eh h2 { font-family: var(--f-display); font-size: 1.3rem; } .ac-eh h2 small { color: var(--muted); font-weight: 600; font-size: 1rem; } .ac-eh .row { margin: 0; }
+.ac-az { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; } .ac-az button { font: inherit; font-size: 14px; font-weight: 700; min-width: 38px; min-height: 38px; padding: 0 8px; border: 0; border-radius: 10px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.ac-az button:hover { color: var(--accent); } .ac-az button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.ac-l { list-style: none; margin: 0; padding: 0; }
+.ac-r { border-top: 1px solid var(--line); min-width: 0; } .ac-r.off .ac-b { opacity: .6; }
+.ac-b { font: inherit; color: var(--ink); background: none; border: 0; border-radius: 12px; width: 100%; text-align: left; padding: 12px 34px 12px 0; display: grid; grid-template-columns: 42px minmax(0, 1fr) minmax(0, auto); gap: 2px 14px; align-items: center; cursor: pointer; position: relative; }
+.ac-b::after { content: ""; position: absolute; right: 8px; top: 50%; width: 8px; height: 8px; margin-top: -7px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ac-b[aria-expanded="true"]::after { transform: translateY(4px) rotate(225deg); } .ac-b:hover strong { color: var(--accent); }
+.ac-av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 15px; }
+.ac-w { display: grid; min-width: 0; line-height: 1.35; } .ac-w .u-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-n { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; overflow-wrap: anywhere; } .ac-n .tag { margin-left: 0; }
+.ac-p { font-size: 14px; color: var(--muted); text-align: right; }
+.ac-set { font: inherit; width: 100%; text-align: left; cursor: pointer; border: 0; border-radius: 18px; padding: 16px 20px; margin-bottom: 18px; background: var(--surface); color: var(--ink); box-shadow: var(--ombra); display: grid; grid-template-columns: 46px minmax(0, 1fr) 20px; gap: 14px; align-items: center; }
+.ac-set strong { display: block; } .ac-set small { color: var(--muted); font-size: 14px; } .ac-set i { width: 9px; height: 9px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); } .ac-set[aria-expanded="true"] i { transform: rotate(225deg); }
+@media (max-width: 640px) {
+  .ac-gr { grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; } .ac-gr button { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px 12px; border-radius: 16px; } .ac-gr small { display: none; } .ac-gr strong { font-size: 15px; } .ac-ic { width: 38px; height: 38px; padding: 9px; border-radius: 12px; } .ac-gr b { font-size: 1.7rem; }
+  .ac-bar .btn { flex: 1 1 100%; } .ac-el { padding: 16px 16px 6px; } .ac-b { grid-template-columns: 42px minmax(0, 1fr); } .ac-p { grid-column: 2; text-align: left; }
+}
+.ac-o { padding: 4px 0 22px; display: grid; gap: 16px; }
+.ac-f { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; align-items: start; scroll-margin-top: 84px; margin-bottom: 22px; }
+.ac-m { display: grid; gap: 16px; min-width: 0; }
+.ac-f .ac-s { border: 0; margin: 0; min-width: 0; padding: 20px 22px 22px; border-radius: 20px; background: var(--surface); box-shadow: var(--ombra); display: grid; gap: 14px; }
+.ac-o .ac-f .ac-s { background: var(--bg); box-shadow: none; }
+.ac-s > legend { float: left; width: 100%; padding: 0; font-family: var(--f-display); font-weight: 800; font-size: 1.12rem; letter-spacing: -.01em; }
+.ac-f .ac-ico { width: 44px; height: 44px; padding: 11px; border-radius: 14px; background: var(--accent-soft); fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ac-t { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.ac-t label { position: relative; display: grid; gap: 3px; align-content: start; padding: 16px; border-radius: 16px; background: var(--bg); cursor: pointer; transition: transform .15s; } .ac-o .ac-t label { background: var(--surface); }
+.ac-t label:hover, .sw:hover { transform: translateY(-2px); }
+.ac-t strong { margin-top: 10px; font-size: 1.05rem; } .ac-t span { font-size: 14px; line-height: 1.35; color: var(--muted); }
+.ac-t input, .ac-f .chk input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ac-f .ac-t label:has(:checked) { background: var(--blu); color: #fff; } .ac-t label:has(:checked) span { color: #D6E6FF; } .ac-t label:has(:checked) .ac-ico { background: rgba(255, 255, 255, .16); stroke: #fff; }
+.ac-t label:has(:focus-visible), .sw:has(:focus-visible), .ac-f .chk:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ac-f .fld input { background: var(--bg); border: 2px solid transparent; border-radius: 13px; min-height: 50px; padding: 10px 15px; } .ac-o .ac-f .fld input { background: var(--surface); } .ac-f .fld input:focus { border-color: var(--accent); outline: 0; }
+.ac-sw { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.sw { position: relative; display: grid; align-content: start; gap: 12px; padding: 16px; border-radius: 16px; background: var(--bg); border: 2px solid transparent; cursor: pointer; transition: transform .15s; } .ac-o .sw { background: var(--surface); }
+.ac-f .sw:has(:checked) { background: var(--accent-soft); border-color: var(--accent); } .ac-f .sw:has(:checked) .ac-ico { background: var(--accent); stroke: var(--accent-ink); }
+.sw > span { display: grid; gap: 2px; font-weight: 700; line-height: 1.3; } .sw small { font-weight: 400; font-size: 14px; color: var(--muted); }
+.sw input { appearance: none; position: absolute; right: 16px; top: 24px; width: 48px; height: 28px; border-radius: 99px; background: var(--line); margin: 0; cursor: pointer; transition: background .15s; outline: 0; }
+.sw input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s; }
+.sw input:checked { background: var(--accent); } .sw input:checked::after { transform: translateX(20px); }
+.ac-f .chk-set, .ac-f .chk-area { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; } .ac-f .chk-area { width: 100%; } .ac-f .chk-area + .chk-area { border: 0; margin-top: 4px; padding: 0; }
+.ac-f .chk-set legend { float: left; width: 100%; padding: 0; margin-bottom: 2px; font-size: 14px; color: var(--muted); } .ac-f .chk-set .area-h { width: 100%; }
+.ac-f .chk { position: relative; margin: 0; min-height: 42px; padding: 8px 17px; border-radius: 99px; background: var(--bg); font-size: 15px; font-weight: 600; gap: 7px; } .ac-o .ac-f .chk { background: var(--surface); }
+.ac-f .chk:hover { color: var(--accent); } .ac-f .chk:has(:checked) { background: var(--accent); color: var(--accent-ink); } .ac-f .chk:has(:checked)::before { content: "✓"; font-weight: 800; }
+.ac-f details.chk-area > summary { cursor: pointer; } .ac-f details.chk-area:not([open]) { display: block; }
+.ac-sub { float: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; } .ac-sub .note { flex: 1 1 260px; } .ac-sub .mini { flex: 0 0 auto; border-radius: 99px; padding: 4px 14px; }
+.ac-sz { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.ac-f .ac-sz .chk { display: grid; grid-template-columns: 38px minmax(0, 1fr) 22px; gap: 12px; align-items: center; border-radius: 16px; padding: 12px 14px; font-weight: 700; line-height: 1.25; border: 2px solid transparent; }
+.ac-f .ac-sz .ac-ico, .ac-ah .ac-ico { width: 38px; height: 38px; padding: 9px; border-radius: 12px; }
+.ac-f .ac-sz .chk::before { content: ""; order: 3; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 13px; }
+.ac-f .ac-sz .chk:has(:checked) { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); } .ac-f .ac-sz .chk:has(:checked)::before { content: "✓"; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } .ac-f .ac-sz .chk:has(:checked) .ac-ico { background: var(--accent); stroke: var(--accent-ink); }
+.ac-as { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.ac-ar { min-width: 0; padding: 16px; border-radius: 16px; background: var(--bg); display: grid; gap: 12px; align-content: start; border: 2px solid transparent; } .ac-o .ac-ar { background: var(--surface); } .ac-ar[hidden] { display: none; }
+.ac-ar:has(:checked) { border-color: var(--accent); }
+.ac-ah { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 12px; align-items: center; } .ac-ah strong { line-height: 1.2; } .ac-ah small { font-size: 14px; color: var(--muted); } .ac-ah b { font-size: 14px; background: var(--accent); color: var(--accent-ink); border-radius: 99px; padding: 2px 10px; } .ac-ah b:empty { display: none; }
+.ac-cs { display: flex; flex-wrap: wrap; gap: 8px; } .ac-f .ac-ar .chk { background: var(--surface); } .ac-o .ac-f .ac-ar .chk { background: var(--bg); } .ac-f .ac-ar .chk:has(:checked) { background: var(--accent); } .ac-cs .chk[hidden] { display: none; } .ac-al { font-size: 14px; color: var(--muted); }
+.ac-sw .sw:only-child { grid-template-columns: 44px minmax(0, 1fr); align-items: center; padding-right: 80px; } .ac-sw .sw:only-child input { top: calc(50% - 14px); }
+.ac-g { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; } .ac-g li[hidden] { display: none; } .ac-g:not(:has(li:not([hidden]))) { display: none; }
+.ac-f .srch { margin: 0; max-width: none; } .ac-f .srch input { background: var(--bg); border-color: transparent; } .ac-o .ac-f .srch input { background: var(--surface); }
+.ac-d > summary { cursor: pointer; font-family: var(--f-display); font-weight: 800; font-size: 1.12rem; } .ac-d > div { display: grid; gap: 14px; } .ac-f .note { margin: 0; }
+.ac-ri { position: sticky; top: 84px; border-radius: 22px; padding: 24px 22px; background: var(--blu-notte); color: #fff; display: grid; gap: 16px; min-width: 0; }
+.ac-ch { display: grid; justify-items: center; text-align: center; gap: 4px; overflow-wrap: anywhere; } .ac-ch > span { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .16); font-family: var(--f-display); font-weight: 800; font-size: 1.6rem; margin-bottom: 8px; } .ac-ch strong { font-family: var(--f-display); font-size: 1.25rem; line-height: 1.2; } .ac-ch small { color: #D6E6FF; font-size: 15px; }
+.ac-ri ul { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid rgba(255, 255, 255, .2); display: grid; gap: 8px; font-size: 15px; } .ac-ri li { display: flex; gap: 9px; line-height: 1.35; } .ac-ri li::before { content: "✓"; font-weight: 800; } .ac-ri li.no { color: #B9CDF0; } .ac-ri li.no::before { content: "–"; }
+body.portale .ac-f .ac-ri .btn { width: 100%; min-height: 50px; border-radius: 14px; } body.portale .ac-f .ac-ri .btn:not(.ghost) { background: #fff !important; border-color: #fff !important; color: #0A2A6B !important; } body.portale .ac-f .ac-ri .btn.ghost { background: transparent; border-color: rgba(255, 255, 255, .35); color: #fff; box-shadow: none; } body.portale .ac-f .ac-ri .btn:hover { filter: brightness(.94); } body.portale .ac-f .ac-ri .btn.ghost:hover { filter: none; background: rgba(255, 255, 255, .14); } .ac-vivo { display: grid; gap: 18px; } .ac-ri .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; } .ac-ri .row { display: grid; gap: 10px; margin: 0; } .ac-ri .alert { margin: 0; }
+@media (max-width: 940px) { .ac-f { grid-template-columns: minmax(0, 1fr); } .ac-ri { position: static; } }
+@media (max-width: 640px) { .ac-f .ac-s { padding: 18px 16px; } .ac-sw { grid-template-columns: minmax(0, 1fr); } .sw { grid-template-columns: 44px minmax(0, 1fr); align-items: center; padding: 14px 76px 14px 14px; } .sw input { top: calc(50% - 14px); } }
 .u-edit { display: grid; gap: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
 .tag { font-style: normal; font-size: 12px; font-weight: 800; background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: 2px 9px; margin-left: 6px; white-space: nowrap; }
 .tag.off { background: var(--bad-soft); color: var(--bad); }
@@ -1548,7 +1643,7 @@ const NOTA = (function () {
       if (!u) return;
       const staff = u.ruolo !== 'allievo';
       Object.keys(localStorage).forEach(k => {
-        if (k === 'dfa-pc-' + u.id || k === 'dfa-dp-' + u.id || k === 'dfa-cp-' + u.id || k === 'dfa-dc-' + u.id || k === 'dfa-ear-' + u.id || k.indexOf('dfa-key-' + u.id + '-') === 0 || (staff && k.indexOf('dfa-cc2-' + u.id + '-') === 0)) localStorage.removeItem(k);
+        if (k === 'dfa-pc-' + u.id || k === 'dfa-dp-' + u.id || k === 'dfa-cp-' + u.id || k === 'dfa-dc-' + u.id || k === 'dfa-ear-' + u.id || k === 'dfa-pag-' + u.id || k.indexOf('dfa-key-' + u.id + '-') === 0 || (staff && k.indexOf('dfa-cc2-' + u.id + '-') === 0)) localStorage.removeItem(k);
       });
     } catch (e) { }
   }
@@ -1604,6 +1699,7 @@ const NOTA = (function () {
   }
   function api(fn) {
     const args = Array.prototype.slice.call(arguments, 1);
+    if (window.DFA_ANTEPRIMA) return window.DFA_FINTO(fn, args); // anteprima: mai una richiesta al motore
     if (!(window.google && google.script && google.script.run)) {
       const cfg = String(window.DFA_EXEC_URL || ''); const url = /^https:\/\/script\.google\.com\//.test(cfg) || /^https:\/\/script\.test\//.test(cfg) ? cfg : 'https://script.google.com/macros/s/AKfycbydv0K9dp-st9UFi2AfGNmdiKqtQl_le8_D4xjghuPO2alcsZ3DNenhBa4G4qGJu4_O/exec';
       if (!url) return Promise.reject(new Error('Servizio non raggiungibile da questa pagina.'));
@@ -1624,7 +1720,8 @@ const NOTA = (function () {
     });
   }
   function expire(msg) {
-    pushLogout(); PRS = null; EAR = null; LEZ = null; STORIA = null; ASS = null; DALEZ = null;
+    antChiudi();
+    pushLogout(); PRS = null; EAR = null; ACC = null; LEZ = null; STORIA = null; ASS = null; DALEZ = null;
     pulisciCache(SESS && SESS.user); MSG = null; try { document.title = TITOLO0; } catch (e) { } DPG = null; COMP = null; DC = null; PEND_NEW = null; PRE_P = null; PRE_C = null;
     SESS = null; DATA = null; SEZ = null; PROG = {}; tries = {}; savedT = {}; adm = null; pg = null; PORTAL = null; MAT = null; editing = false; dirty = false; route = { v: 'portal', i: 0, tab: 'teoria' };
     login.msg = msg || 'La sessione è scaduta. Accedi di nuovo.'; login.busy = false;
@@ -3073,7 +3170,7 @@ const NOTA = (function () {
   const SEZ_LIST = [{ id: 'kids', nome: 'Teoria Musicale Kids' }, { id: 'basic', nome: 'Teoria Musicale Basic' }, { id: 'teoria', nome: 'Teoria Musicale' }, { id: 'armonia1', nome: 'Armonia 1' }, { id: 'armonia2', nome: 'Armonia 2' }];
   const sezNome = id => (SEZ_LIST.filter(s => s.id === id)[0] || {}).nome || id;
   const gNome = id => ((adm && adm.grp || PORTAL && PORTAL.grp || []).filter(g => g.id === id)[0] || {}).nome || id;
-  const PAGES_SEG = [['portal', 'Home'], ['p-account', 'Account e inviti'], ['p-solfeggio', 'Classi di solfeggio'], ['p-allievi', 'Allievi'], ['p-elenco-doc', 'Docenti'], ['p-corsi', 'Corsi e gruppi'], ['p-recupero', 'Recupero password'], ['p-archivio', 'Archivio Google Drive'], ['p-progressi', 'Progressi allievi'], ['p-docenti', 'Assegnazioni dei docenti'], ['materiali', 'Materiali'], ['p-ear', 'La palestra del tuo orecchio']];
+  const PAGES_SEG = [['portal', 'Home'], ['p-account', 'Account e inviti'], ['p-solfeggio', 'Classi di solfeggio'], ['p-allievi', 'Allievi e genitori'], ['p-elenco-doc', 'Docenti'], ['p-corsi', 'Corsi e gruppi'], ['p-recupero', 'Recupero password'], ['p-archivio', 'Archivio Google Drive'], ['p-progressi', 'Progressi allievi'], ['p-docenti', 'Assegnazioni dei docenti'], ['materiali', 'Materiali'], ['p-ear', 'La palestra del tuo orecchio']];
   const PAG_LEZ = ['lezioni', 'recuperi', 'pagamenti'], PAG_GRUPPI = ['gruppi', 'individuali', 'assegni'];
   const PORTAL_ROUTES = PAGES_SEG.map(p => p[0]).concat(['messaggi', 'presenze', 'teoria', 'orecchio', 'assenze'], PAG_LEZ, PAG_GRUPPI);
   /* pagine che ogni ruolo può aprire; i permessi sui dati li controlla sempre il motore */
@@ -3122,7 +3219,7 @@ const NOTA = (function () {
   const readChecks = (form, name) => $$('input[name="' + name + '"]:checked', form).map(x => x.value);
   const tags = u => (u.sezioni || []).map(s => '<em class="tag">' + esc(sezNome(s)) + '</em>').join('') + (earHas(u.id) ? '<em class="tag ear">Palestra dell’orecchio</em>' : '') + (u.gruppi || []).map(g => '<em class="tag grp">' + esc(gNome(g)) + '</em>').join('');
 
-  function newAdm() { return { users: null, grp: null, set: null, err: '', busy: false, q: '', ruolo: '', f: { nome: '', utente: '', telefono: '', ruolo: 'allievo', sezioni: [], gruppi: [], indiv: false, strumento: '', indDoc: [] }, uTouched: false, formErr: '', formBusy: false, cred: null, editId: null, confirm: null, setMsg: '', setMsgBad: false, gEdit: null, gMsg: '', gBad: false, aperte: {} }; }
+  function newAdm() { return { users: null, grp: null, set: null, err: '', busy: false, q: '', ruolo: '', f: accNuova(), uTouched: false, formErr: '', formBusy: false, cred: null, editId: null, confirm: null, setMsg: '', setMsgBad: false, gEdit: null, gMsg: '', gBad: false, aperte: {} }; }
   let LOADSEQ = 0;
   let PRE_P = null, PRE_C = null; // dati della pagina iniziale arrivati insieme al login (niente seconda attesa)
   const preLogin = r => { PRE_P = r && r.portale || null; PRE_C = r && r.compiti || null; };
@@ -3135,7 +3232,7 @@ const NOTA = (function () {
     if (PORTAL.secs && dpVisible()) loadDashProg();
     if (isAll()) { loadCompiti(); loadPrsAll(); }
     if (isDoc()) { loadDocCompiti(); loadPrsDoc(); }
-    loadEar();
+    loadEar(); loadAcc();
     msgPoll(false);
     const legacy = () => {
       const j = [tcall('elencoSezioni').then(cur(r => { PORTAL.secs = r; })), tcall('elencoGruppi').then(cur(r => { PORTAL.grp = r; }))];
@@ -3440,7 +3537,7 @@ const NOTA = (function () {
   }
   const earVis = () => isSeg() || !!(EAR && (EAR.on || EAR.off));
   const earHas = id => !!(EAR && EAR.ids && EAR.ids.indexOf(id) >= 0);
-  const earConta = r => { const us = ((adm && adm.users) || []).filter(u => u.ruolo === r && u.stato === 'attivo'); return { tot: us.length, on: us.filter(u => earHas(u.id)).length }; };
+  const earConta = r => { const us = ((adm && adm.users) || []).filter(u => accTipo(u) === r && u.stato === 'attivo'); return { tot: us.length, on: us.filter(u => earHas(u.id)).length }; };
   const earGestibile = () => isSeg() && !!EAR && !EAR.off && !!EAR.ids;
   function earAreeHTML() {
     return '<div class="pal">' + earAree().map(x => '<section class="pal-a"><h2>' + esc(x[0]) + '</h2><p>' + esc(x[1]) + '</p><ul>' + x[3].map(e => '<li><a href="' + esc(e[1]) + '">' + esc(e[0]) + '</a></li>').join('') + '</ul><div class="pal-b"><a class="btn" href="' + esc(x[2]) + '">Apri ' + esc(x[0]) + '</a>' +
@@ -3489,7 +3586,6 @@ const NOTA = (function () {
     const on = !!box.checked; if (on === earHas(id)) return Promise.resolve();
     return tcall('earAbilitaUno', id, on).then(r => { EAR.ids = r.ids; adm.earSel = null; earSave(); }).catch(e => toast(EAR_NOME + ': ' + e.message));
   }
-  const earCheckNew = f => earGestibile() ? '<fieldset class="chk-set"><legend>' + EAR_NOME + '</legend><label class="chk"><input type="checkbox" name="ear"' + (f.ear ? ' checked' : '') + '> Abilita ' + EAR_SUB + (f.ruolo === 'docente' ? ': il docente può anche caricare esercizi' : '') + '</label></fieldset>' : '';
   function earSegRiga() {
     let t;
     if (!EAR || (!EAR.ids && !EAR.off)) t = 'Carico le abilitazioni…';
@@ -3516,7 +3612,7 @@ const NOTA = (function () {
       tcall('earStato').then(s => {
         if (!Array.isArray(s.ids)) throw new Error('Elenco delle abilitazioni non disponibile. Riprova.');
         const ids = new Set(s.ids);
-        adm.users.filter(u => u.ruolo === r && (!on || u.stato === 'attivo')).forEach(u => on ? ids.add(u.id) : ids.delete(u.id));
+        adm.users.filter(u => on ? accTipo(u) === r && u.stato === 'attivo' : u.ruolo === r).forEach(u => on ? ids.add(u.id) : ids.delete(u.id));
         return tcall('earAbilita', [...ids]);
       }).then(x => { EAR.ids = x.ids; adm.earSel = x.ids.slice(); earSave(); adm.earBad = false; adm.earMsg = (r === 'docente' ? 'Docenti: ' : 'Allievi: ') + (on ? 'palestra dell’orecchio abilitata per tutti.' : 'palestra dell’orecchio tolta a tutti.'); })
         .catch(e => { adm.earBad = true; adm.earMsg = e.message; }).then(() => { adm.earBusy = false; render(); });
@@ -4174,7 +4270,7 @@ const NOTA = (function () {
     let g; // nome della sezione, icona, pagine
     if (isSeg()) {
       const d = (PORTAL && PORTAL.dash) || {};
-      g = [['Persone', 'gente', [v('p-allievi', 'Allievi', 'cap', 'Elenco, sezioni e gruppi', navCount(d.allievi)), v('p-elenco-doc', 'Docenti', 'teach', 'Elenco e credenziali', navCount(d.docenti)), v('p-docenti', 'Assegnazioni dei docenti', 'link', 'Sezioni e gruppi di ognuno'), v('p-account', 'Account e inviti', 'invite', 'Crea e invia su WhatsApp'), v('p-recupero', 'Recupero password', 'key', 'Nuova password provvisoria')]],
+      g = [['Persone', 'gente', [v('p-allievi', 'Allievi e genitori', 'cap', 'Account e che cosa possono fare', navCount(d.allievi)), v('p-elenco-doc', 'Docenti', 'teach', 'Elenco e credenziali', navCount(d.docenti)), v('p-docenti', 'Assegnazioni dei docenti', 'link', 'Sezioni e gruppi di ognuno'), v('p-account', 'Account e inviti', 'invite', 'Crea e invia su WhatsApp'), v('p-recupero', 'Recupero password', 'key', 'Nuova password provvisoria')]],
         ['Classi', 'cal', [v('p-corsi', 'Corsi e gruppi', 'gente', 'Sezioni di studio e gruppi'), v('p-solfeggio', 'Classi di solfeggio', 'note', 'Allievi e docenti delle classi'), v('presenze', 'Presenze', 'spunta', 'Band e classi di solfeggio'), v('p-progressi', 'Progressi', 'chart', 'Risultati e chi seguire')]],
         ['Didattica', 'book', [v('p-ear', EAR_NOME, 'ear', 'Chi lo vede e le quattro app'), v('teoria', 'Teoria', 'book', 'Apri le sezioni di studio'), materiali, v('p-archivio', 'Archivio Google Drive', 'drive', 'Cartelle dei materiali')]],
         ['Messaggi', 'mail', [msg]]];
@@ -4190,7 +4286,7 @@ const NOTA = (function () {
       g = [['Lezioni', 'cal', [v('lezioni', 'Calendario', 'cal', 'Calendario del mese'), v('recuperi', 'Recuperi', 'giro', 'Lezioni da recuperare', rec), prs && v('assenze', 'Assenze', 'spunta', 'Solfeggio e band')]],
         ['Studio', 'book', [v('assegni', 'Assegni', 'foglio', 'Compiti e note dei docenti', num(daFare)), teoria, orecchio, grp.length && materiali]],
         ['Messaggi', 'mail', [msg]],
-        ['Pagamenti', 'carta', [v('pagamenti', 'Pagamenti', 'carta', rata ? (rata.stato === 'Scaduto' ? 'Rata scaduta: ' : 'Prossima rata: ') + lezFmt(rata.scadenza, { day: 'numeric', month: 'long' }) : 'Rate e scadenze')]]];
+        ['Pagamenti', 'carta', [pagVede() && v('pagamenti', 'Pagamenti', 'carta', rata ? (rata.stato === 'Scaduto' ? 'Rata scaduta: ' : 'Prossima rata: ') + lezFmt(rata.scadenza, { day: 'numeric', month: 'long' }) : 'Rate e scadenze')]]];
     }
     return g.map(x => ({ t: x[0], ico: x[1], v: x[2].filter(Boolean) })).filter(x => x.v.length);
   }
@@ -4219,6 +4315,183 @@ const NOTA = (function () {
   }
   document.addEventListener('click', e => { const d = $('.conto[open]'); if (d && !d.contains(e.target)) d.open = false; });
   document.addEventListener('keydown', e => { const d = e.key === 'Escape' && $('.conto[open]'); if (d) { d.open = false; $('summary', d).focus(); } });
+  /* ---------- segreteria: account di allievi, genitori e docenti in una scheda sola (motore: Gestionale.gs) ---------- */
+  let ACC = null; // { schede: { id: { t, p, a, f, auto } }, dal: { id: [allievi collegati nel gestionale] }, off: motore non aggiornato }
+  function loadAcc(forza) {
+    if (!isSeg() || (ACC && (ACC.busy || (!forza && Date.now() - ACC.at < 60000)))) return Promise.resolve();
+    const uid = SESS.user.id, X = ACC = ACC || { schede: null, dal: {}, off: false, at: 0, busy: false };
+    X.busy = true;
+    return tcall('accountStato').then(r => accMetti(r, X)).catch(e => { if (/Operazione non valida/.test(e.message)) X.off = true; else X.err = e.message; })
+      .then(() => { X.busy = false; X.at = Date.now(); if (SESS && SESS.user.id === uid && ACC === X && isPortal()) render(); });
+  }
+  function accMetti(r, X) { X = X || ACC; if (!r || !r.schede || !X) return; X.schede = r.schede; X.dal = r.dal || {}; X.off = false; X.err = ''; X.at = Date.now(); }
+  const accOk = () => isSeg() && !!ACC && !!ACC.schede && !ACC.off;
+  const accSch = id => (accOk() && ACC.schede[id]) || { t: 'allievo', p: 0, a: 0, f: [] };
+  const accTipo = u => u.ruolo === 'allievo' && accSch(u.id).t === 'genitore' ? 'genitore' : u.ruolo;
+  const accUt = id => ((adm && adm.users) || []).filter(u => u.id === id)[0];
+  const ACC_T = { allievo: ['Allievo', 'Segue le lezioni e studia'], genitore: ['Genitore', 'Segue lezioni e rate dei figli'], docente: ['Docente', 'Insegna e assegna'], segreteria: ['Segreteria', 'Gestisce tutto'] };
+  /* figli di un genitore: account scelti qui e allievi collegati nel gestionale */
+  function accFigli(id) {
+    const n = ((ACC && ACC.dal[id]) || []).slice();
+    accSch(id).f.forEach(f => { const d = (ACC && ACC.dal[f]) || [], u = accUt(f); if (d.length) d.forEach(x => { if (n.indexOf(x) < 0) n.push(x); }); else if (u) n.push(u.nome); });
+    return n;
+  }
+  const accGenitori = id => accOk() ? (adm.users || []).filter(u => accTipo(u) === 'genitore' && accSch(u.id).f.indexOf(id) >= 0) : [];
+  const accCollegato = id => !!(ACC && ACC.dal[id]) || accSch(id).f.some(f => ACC.dal[f]);
+  const accNuova = tipo => ({ nome: '', utente: '', telefono: '', tipo: tipo || 'allievo', sezioni: [], gruppi: [], indiv: false, strumento: '', indDoc: [], figli: [], pag: tipo === 'genitore', ann: tipo === 'genitore', ear: false });
+  const accDa = u => { const s = accSch(u.id); return { id: u.id, nome: u.nome, utente: u.utente, telefono: telVista(u.telefono), tipo: accTipo(u), sezioni: (u.sezioni || []).slice(), gruppi: (u.gruppi || []).slice(), figli: s.f.slice(), pag: !!s.p, ann: !!s.a, ear: earHas(u.id) }; };
+  const accRuolo = f => f.tipo === 'genitore' ? 'allievo' : f.tipo;
+  const accDati = f => ({ nome: f.nome, utente: f.utente, telefono: f.telefono, ruolo: accRuolo(f), sezioni: f.sezioni, gruppi: f.gruppi, scheda: { t: f.tipo, p: !!f.pag, a: !!f.ann, f: f.tipo === 'genitore' ? f.figli : [] } });
+  function accLeggi(form, f) {
+    ['nome', 'utente', 'telefono', 'tipo', 'strumento'].forEach(n => { if (form.elements[n]) f[n] = form.elements[n].value; });
+    ['pag', 'ann', 'ear', 'indiv'].forEach(n => { if (form.elements[n]) f[n] = form.elements[n].checked; });
+    [['sezioni', '.ac-sz'], ['gruppi', '.ac-as'], ['figli', '.ac-g'], ['indDoc', '[name="strumento"]']].forEach(x => { if ($(x[1], form)) f[x[0]] = readChecks(form, x[0]); });
+  }
+  const ACC_I = { allievo: 'cap', genitore: 'gente', docente: 'teach', segreteria: 'key', pag: 'carta', ear: 'ear' };
+  const accIco = k => '<svg class="ac-ico" viewBox="0 0 24 24" aria-hidden="true">' + (k === 'ann' ? '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M10 13.5l4 4M14 13.5l-4 4"/>' : k === 'indiv' ? '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>' : NAV_ICO[ACC_I[k]] || '') + '</svg>';
+  const accSw = (n, on, t, d) => '<label class="sw">' + accIco(n) + '<span>' + t + '<small>' + d + '</small></span><input type="checkbox" name="' + n + '"' + (on ? ' checked' : '') + '></label>';
+  const accDis = d => '<svg class="ac-ico" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+  const ACC_LIBRO = '<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/>';
+  const accAreaIco = a => accDis(/teoria|solfeg/i.test(a) ? ACC_LIBRO : /band|gruppi/i.test(a) ? '<path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>' : /recita|teatr/i.test(a) ? '<path d="M5 5c4.500 1.500 9.500 1.500 14 0v7c0 4.500-3 8-7 8s-7-3.500-7-8z"/><path d="M9 10.500h.01M15 10.500h.01M9 14.500c1.500 1.500 4.500 1.500 6 0"/>' : /individual/i.test(a) ? '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/>' : '<path d="m12 4 2.400 5 5.600.7-4.100 3.800 1.100 5.500-5-2.800-5 2.800 1.100-5.500L4 9.700 9.600 9z"/>');
+  /* sezioni di teoria: riquadri con «Tutte» */
+  function accSezioni(f, nota) {
+    const tutte = SEZ_LIST.length > 0 && SEZ_LIST.every(s => f.sezioni.indexOf(s.id) >= 0);
+    return '<div class="ac-sub"><p class="note">' + nota + '</p><button type="button" class="mini" data-act="ac-tutte" data-on="' + (tutte ? 0 : 1) + '">' + (tutte ? 'Nessuna' : 'Tutte') + '</button></div><div class="ac-sz">' +
+      SEZ_LIST.map(s => '<label class="chk"><input type="checkbox" name="sezioni" value="' + esc(s.id) + '"' + (f.sezioni.indexOf(s.id) >= 0 ? ' checked' : '') + '>' + accDis(ACC_LIBRO) + '<span>' + esc(s.nome) + '</span></label>').join('') + '</div>';
+  }
+  /* gruppi divisi per area; nelle aree con tanti nomi si vedono quelli scelti e si cercano gli altri */
+  const ACC_POCHI = 8;
+  function accGruppi(f, nota) {
+    const G = adm.grp || [], aree = perArea(G), molti = G.length > 12;
+    if (!G.length) return '<p class="note">Non ci sono ancora gruppi: si creano in «Corsi e gruppi».</p>';
+    return '<p class="note">' + nota + '</p>' + (molti ? '<label class="srch"><span class="sr">Cerca un gruppo o un allievo</span><input type="search" data-grq placeholder="Cerca un gruppo o un allievo…" autocomplete="off"></label>' : '') + '<div class="ac-as">' + aree.map(a => {
+      const tanti = molti && a.items.length > ACC_POCHI, n = a.items.filter(g => f.gruppi.indexOf(g.id) >= 0).length, ind = /individual/i.test(a.area);
+      return '<section class="ac-ar" data-tanti="' + (tanti ? 1 : '') + '"><div class="ac-ah">' + accAreaIco(a.area) + '<span><strong>' + esc(a.area) + '</strong><br><small>' + (ind ? (a.items.length === 1 ? '1 cartella' : a.items.length + ' cartelle') : a.items.length === 1 ? '1 gruppo' : a.items.length + ' gruppi') + '</small></span><b>' + (n || '') + '</b></div>' +
+        '<div class="ac-cs">' + a.items.map(g => { const on = f.gruppi.indexOf(g.id) >= 0; return '<label class="chk" data-grn="' + esc(g.nome.toLowerCase()) + '"' + (tanti && !on ? ' hidden' : '') + '><input type="checkbox" name="gruppi" value="' + esc(g.id) + '"' + (on ? ' checked' : '') + '> ' + esc(g.nome) + '</label>'; }).join('') + '</div>' + (tanti ? '<p class="ac-al">Sono tanti: scrivi un nome nella ricerca qui sopra.</p>' : '') + '</section>';
+    }).join('') + '</div>';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('input[data-grq]')) e.preventDefault(); });
+  document.addEventListener('input', e => {
+    const x = e.target; if (!x || !x.matches || !x.matches('input[data-grq]')) return;
+    const q = x.value.trim().toLowerCase();
+    $$('.ac-ar', x.form).forEach(s => {
+      let v = 0; const tanti = !!s.dataset.tanti;
+      $$('.chk', s).forEach(l => { const on = $('input', l).checked, si = q ? l.dataset.grn.indexOf(q) >= 0 : on || !tanti; l.hidden = !si; if (si) v++; });
+      s.hidden = !!q && !v; const p = $('.ac-al', s); if (p) p.hidden = !!q;
+    });
+  });
+  /* scheda a lato: si compone mentre si scrive */
+  function accSchedina(f) {
+    const T = f.tipo, perm = accOk() && (T === 'allievo' || T === 'genitore'), r = [], si = (on, a, no) => { if (on) r.push([a, 1]); else if (no) r.push([no, 0]); };
+    if (T === 'genitore' && perm) { const n = f.figli.map(accUt).filter(Boolean).map(u => u.nome).concat((f.id && ACC.dal[f.id]) || []); si(n.length, 'Genitore di ' + n.join(', '), 'Figli da scegliere'); }
+    if (perm) { si(f.pag, 'Vede i pagamenti', 'Non vede i pagamenti'); si(f.ann, 'Può annullare le lezioni', 'Non annulla le lezioni'); }
+    if (T === 'segreteria') si(1, 'Vede e gestisce tutto');
+    else { if (earGestibile()) si(f.ear, 'Palestra dell’orecchio'); const s = f.sezioni.length, g = f.gruppi.length; if (T === 'docente') { const n = f.gruppi.map(gNome); si(g, 'Insegna in: ' + n.slice(0, 5).join(', ') + (g > 5 ? ' e altri ' + (g - 5) : ''), 'Nessun gruppo: non vedrà allievi'); si(s, s === SEZ_LIST.length ? 'Consulta tutta la teoria' : 'Consulta ' + (s === 1 ? '1 sezione' : s + ' sezioni') + ' di teoria', 'Nessun materiale di teoria'); }
+      else { si(s, s === 1 ? '1 sezione' : s + ' sezioni'); si(g, g === 1 ? '1 gruppo' : g + ' gruppi'); } si(!f.id && T === 'allievo' && f.indiv, 'Cartella personale'); }
+    return '<div class="ac-ch"><span aria-hidden="true">' + (f.nome.trim() ? esc(accIni(f.nome)) : '?') + '</span><strong>' + esc(f.nome.trim() || 'Nuova persona') + '</strong><small>' + ACC_T[T][0] + (f.utente ? ' · ' + esc(f.utente) : '') + '</small></div>' + (r.length ? '<ul>' + r.map(x => '<li' + (x[1] ? '' : ' class="no"') + '>' + esc(x[0]) + '</li>').join('') + '</ul>' : '');
+  }
+  function accAggiorna(form, f) { accLeggi(form, f); const s = $('.ac-vivo', form); if (s) s.innerHTML = accSchedina(f);
+    $$('.ac-ar', form).forEach(x => { $('.ac-ah b', x).textContent = $$('input:checked', x).length || ''; });
+    const b = $('[data-act="ac-tutte"]', form); if (b) { const tutte = f.sezioni.length === SEZ_LIST.length; b.textContent = tutte ? 'Nessuna' : 'Tutte'; b.dataset.on = tutte ? 0 : 1; }
+  }
+  function accForm(f, nuovo) {
+    const T = f.tipo, all = T === 'allievo', gen = T === 'genitore', perm = accOk() && (all || gen), busy = nuovo ? adm.formBusy : adm.edBusy;
+    let h = '<form class="ac-f" data-form="' + (nuovo ? 'nuova' : 'uedit') + '" data-id="' + esc(f.id || '') + '" autocomplete="off"><div class="ac-m">';
+    const tipi = nuovo ? ['allievo', 'genitore', 'docente', 'segreteria'].filter(t => t !== 'genitore' || accOk()) : perm ? ['allievo', 'genitore'] : [];
+    if (tipi.length) h += '<fieldset class="ac-s"><legend>Chi è?</legend><div class="ac-t">' + tipi.map(t => '<label><input type="radio" name="tipo" value="' + t + '"' + (T === t ? ' checked' : '') + '>' + accIco(t) + '<strong>' + ACC_T[t][0] + '</strong><span>' + ACC_T[t][1] + '</span></label>').join('') + '</div></fieldset>';
+    h += '<fieldset class="ac-s"><legend>Dati</legend><div class="nu-grid">' + fld('Nome e cognome', '<input name="nome" value="' + esc(f.nome) + '" required maxlength="60" placeholder="Giulia Bianchi">') +
+      (nuovo ? fld('Nome utente', '<input name="utente" value="' + esc(f.utente) + '" required maxlength="30" autocapitalize="none" spellcheck="false" placeholder="giulia.bianchi">') : '') +
+      fld('Telefono WhatsApp', '<input name="telefono" value="' + esc(f.telefono) + '" required inputmode="tel" placeholder="333 123 4567">') + '</div></fieldset>';
+    if (gen && perm) {
+      const dal = (f.id && ACC.dal[f.id]) || [], pos = (adm.users || []).filter(u => u.id !== f.id && accTipo(u) === 'allievo').sort((a, b) => String(a.nome).localeCompare(String(b.nome), 'it')), pochi = pos.length <= 6;
+      h += '<fieldset class="ac-s"><legend>Di chi è genitore?</legend>' + (dal.length ? '<p class="note">Già collegato dal gestionale: <strong>' + esc(dal.join(', ')) + '</strong>.</p>' : '') +
+        (pochi ? '' : '<label class="srch"><span class="sr">Cerca il figlio</span><input type="search" data-figq placeholder="Scrivi il nome del figlio…" autocomplete="off"></label>') +
+        '<ul class="ac-g">' + pos.map(u => '<li data-fign="' + esc(u.nome.toLowerCase()) + '"' + (pochi || f.figli.indexOf(u.id) >= 0 ? '' : ' hidden') + '>' + chk1('figli', u, f.figli) + '</li>').join('') + '</ul>' +
+        '<p class="note">Vedrà le loro lezioni e rate. Se il figlio non ha un suo account, collega questo account dalla scheda dell’allievo nel gestionale.</p></fieldset>';
+    }
+    if (T !== 'segreteria') {
+      const sw = (perm ? accSw('pag', f.pag, 'Vede i pagamenti', 'Rate, scadenze e promemoria') + accSw('ann', f.ann, 'Può annullare le lezioni', 'Altrimenti chiede a un genitore') : '') +
+        (earGestibile() ? accSw('ear', f.ear, 'Palestra dell’orecchio', T === 'docente' ? 'Può anche caricare esercizi' : 'Ear, Drum, Voice e Sax Ear') : '');
+      const puo = sw ? '<fieldset class="ac-s"><legend>' + (T === 'docente' ? 'Quali strumenti usa?' : 'Che cosa può fare?') + '</legend><div class="ac-sw">' + sw + '</div>' + (perm && all ? '<p class="note">Per un minorenne lascia spenti pagamenti e annullamento.</p>' : '') + '</fieldset>' : '';
+      if (T === 'docente') h += '<fieldset class="ac-s"><legend>Dove insegna?</legend>' + accGruppi(f, 'Tocca i suoi gruppi e i suoi allievi individuali: potrà pubblicare assegni e materiali e segnare le presenze.') + '</fieldset>' +
+        '<fieldset class="ac-s"><legend>Che cosa può consultare?</legend>' + accSezioni(f, 'La teoria da usare come supporto a lezione, con le soluzioni.') + '</fieldset>' + puo +
+        '<p class="note ac-nota">Il suo calendario delle lezioni si collega dalla scheda del docente nel gestionale.</p>';
+      else {
+        const sez = accSezioni(f, 'Le sezioni di teoria che trova in «Studio».'), gru = accGruppi(f, 'Da qui riceve assegni e materiali.');
+        h += puo + (gen ? '<details class="ac-s ac-d"' + (f.sezioni.length || f.gruppi.length ? ' open' : '') + '><summary>Studio e materiali</summary><div><p class="note">Servono solo se il figlio studia da questo account.</p>' + sez + gru + '</div></details>'
+          : '<fieldset class="ac-s"><legend>Che cosa studia?</legend>' + sez + '</fieldset><fieldset class="ac-s"><legend>In quali gruppi è?</legend>' + gru + '</fieldset>');
+      }
+      if (nuovo && all) h += '<fieldset class="ac-s"><legend>Lezioni individuali</legend><div class="ac-sw">' + accSw('indiv', f.indiv, 'Crea la cartella personale', 'La vedono solo l’allievo e i suoi docenti') + '</div>' + (f.indiv ? indivCampi(f.strumento, f.indDoc) : '') + '</fieldset>';
+    }
+    return h + '</div><aside class="ac-ri" aria-label="Riepilogo"><div class="ac-vivo">' + accSchedina(f) + '</div>' + (nuovo && adm.formErr ? '<p class="alert bad" role="alert">' + esc(adm.formErr) + '</p>' : '') +
+      '<div class="row"><button class="btn" type="submit"' + (busy ? ' disabled' : '') + '>' + (busy ? (nuovo ? 'Creo l’account…' : 'Salvo…') : nuovo ? 'Crea l’account' : 'Salva') + '</button>' + (busy ? '' : '<button type="button" class="btn ghost" data-act="' + (nuovo ? 'nu-close' : 'ucancel') + '">Annulla</button>') + '</div></aside></form>';
+  }
+  const accAperto = () => adm.nuOpen || adm.formBusy || !!adm.formErr;
+  const accPagNuovo = () => pageHead('Segreteria', 'Nuovo account', 'Scegli chi è e tocca quello che può usare.') + waiting() + accAvviso() + accForm(adm.f, true);
+  const accIni = n => { const p = String(n || '').trim().split(/\s+/); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); };
+  function accRiga(u) {
+    const t = accTipo(u), s = accSch(u.id), aperto = adm.editId === u.id && adm.ed, on = u.stato === 'attivo', perm = accOk() && u.ruolo === 'allievo', tag = (x, c) => '<em class="tag ' + (c || '') + '">' + esc(x) + '</em>';
+    const figli = perm ? accFigli(u.id) : [], gen = t === 'allievo' ? accGenitori(u.id) : [];
+    const sez = (u.sezioni || []).length, puo = [perm && s.p && 'Pagamenti', perm && s.a && 'Annullamento', earHas(u.id) && 'Orecchio', sez && (sez === 1 ? '1 sezione' : sez + ' sezioni')].filter(Boolean);
+    let h = '<li class="ac-r' + (on ? '' : ' off') + '"><button type="button" class="ac-b" data-act="uedit" data-id="' + esc(u.id) + '" aria-expanded="' + !!aperto + '"><span class="ac-av" aria-hidden="true">' + esc(accIni(u.nome)) + '</span><span class="ac-w"><span class="ac-n"><strong>' + esc(u.nome) + '</strong>' + (on ? '' : tag('sospeso', 'off')) + (!/\s/.test(String(u.nome || '').trim()) ? tag('manca il cognome', 'wait') : '') + (u.cambio ? tag('mai entrato', 'wait') : '') + '</span>' +
+      '<span class="u-meta">' + (t === 'genitore' ? (figli.length ? 'Genitore di ' + esc(figli.join(', ')) : 'Figli da scegliere') : [gen.length ? (gen.length > 1 ? 'Genitori: ' : 'Genitore: ') + gen.map(g => g.nome).join(', ') : '', (u.gruppi || []).map(gNome).join(', ')].filter(Boolean).map(esc).join(' · ') || esc(u.utente)) + '</span></span>' +
+      '<span class="ac-p">' + puo.join(' · ') + '</span></button>';
+    if (!aperto) return h + '</li>';
+    const mini = (a, x, c) => '<button type="button" class="mini ' + (c || '') + '" data-act="' + a + '" data-id="' + esc(u.id) + '">' + x + '</button>', cf = adm.confirm === 'c' + u.id;
+    h += '<div class="ac-o"><p class="note">Nome utente: <strong>' + esc(u.utente) + '</strong> · Ultimo accesso: ' + esc(fmtData(u.accesso)) + (perm ? ' · ' + (accCollegato(u.id) ? 'Lezioni collegate' : t === 'genitore' ? 'Lezioni non ancora collegate' : 'Lezioni non ancora collegate: si fa dalla scheda dell’allievo nel gestionale') : '') + '</p>' + accForm(adm.ed, false) +
+      '<div class="u-act">' + (t === 'allievo' && accOk() ? mini('nu-gen', '+ Account del genitore') : '') + (u.ruolo === 'allievo' && t === 'allievo' ? mini('indiv-open', 'Cartella individuale') : '') + mini('ucred', cf ? 'Conferma: nuova password' : 'Nuove credenziali', cf ? 'bad' : '') + mini('ustato', on ? 'Sospendi' : 'Riattiva', on ? 'bad' : '') + '</div>';
+    if (adm.indId === u.id) h += '<form class="u-edit" data-form="indiv" data-id="' + esc(u.id) + '"><p class="note">Crea la cartella personale di ' + esc(u.nome) + ' nell’area «Corsi individuali» e assegnala ai docenti scelti.</p>' + indivCampi('', []) + '<div class="row"><button class="btn" type="submit">Crea la cartella individuale</button><button class="btn ghost" type="button" data-act="indiv-cancel">Annulla</button></div></form>';
+    return h + '</div></li>';
+  }
+  /* Persone divise in gruppi: se ne apre uno per volta. La ricerca guarda in tutti, anche per nome del figlio. quali: gruppi della pagina; aperto: quello già aperto */
+  const ACC_G = { allievo: ['Allievi', 'cap', 'Lezioni e studio', '+ Nuovo allievo'], genitore: ['Genitori', 'gente', 'Lezioni e rate dei figli', '+ Nuovo genitore'], docente: ['Docenti', 'teach', 'Classi e assegni', '+ Nuovo docente'] };
+  function accLista(list) {
+    const n = adm.quanti || 25;
+    return '<ul class="ac-l">' + list.slice(0, n).map(accRiga).join('') + '</ul>' + (list.length > n ? '<div class="row"><button type="button" class="btn ghost" data-act="ac-piu">Mostra altri (' + (list.length - n) + ')</button></div>' : '');
+  }
+  const accLett = u => { const l = (String(u.nome || '').trim()[0] || '#').normalize('NFD')[0].toUpperCase(); return /[A-Z]/.test(l) ? l : '#'; };
+  function accElenco(quali, aperto, bottoni) {
+    quali = quali.filter(g => g !== 'genitore' || accOk());
+    const q = adm.q.trim().toLowerCase(), G = {}, nomeG = g => g === 'allievo' && !accOk() ? 'Allievi e genitori' : ACC_G[g][0];
+    quali.forEach(g => { G[g] = []; });
+    (adm.users || []).forEach(u => { const g = accTipo(u); if (G[g]) G[g].push(u); });
+    quali.forEach(g => G[g].sort((a, b) => String(a.nome).localeCompare(String(b.nome), 'it')));
+    let h = '<div class="ac-bar"><label class="ac-cer"><span class="sr">Cerca una persona</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" data-adm="q" value="' + esc(adm.q) + '" placeholder="Cerca per nome…" autocomplete="off"></label>' + bottoni + '</div>';
+    if (q) {
+      const trova = u => (u.nome + ' ' + u.utente + ' ' + (u.ruolo === 'allievo' && accOk() ? accFigli(u.id).join(' ') : '')).toLowerCase().indexOf(q) >= 0, r = quali.map(g => [g, G[g].filter(trova)]).filter(x => x[1].length);
+      return h + (r.length ? r.map(x => '<section class="ac-el"><div class="ac-eh"><h2>' + nomeG(x[0]) + ' <small>' + x[1].length + '</small></h2></div>' + accLista(x[1]) + '</section>').join('') : '<section class="ac-el"><p class="empty">Nessun risultato per «' + esc(adm.q.trim()) + '».</p></section>');
+    }
+    const scelto = adm.gr && adm.gr[route.v] !== undefined ? adm.gr[route.v] : aperto, g = quali.length === 1 ? quali[0] : quali.indexOf(scelto) >= 0 ? scelto : '';
+    if (quali.length > 1) h += '<div class="ac-gr">' + quali.map(x => '<button type="button" data-act="ac-g" data-r="' + x + '" aria-expanded="' + (g === x) + '"><svg class="ac-ic" viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[ACC_G[x][1]] + '</svg><span><strong>' + nomeG(x) + '</strong><small>' + ACC_G[x][2] + '</small></span><b>' + G[x].length + '</b></button>').join('') + '</div>';
+    if (!g) return h;
+    const sosp = G[g].filter(u => u.stato !== 'attivo').length, S = adm.sosp && sosp, base = S ? G[g].filter(u => u.stato !== 'attivo') : G[g], lett = base.length > 20 ? [...new Set(base.map(accLett))].sort() : [], L = lett.indexOf(adm.let) >= 0 ? adm.let : '';
+    const list = L ? base.filter(u => accLett(u) === L) : base, az = (l, s) => '<button type="button" data-act="ac-l" data-r="' + l + '" aria-pressed="' + (L === l) + '">' + s + '</button>';
+    return h + '<section class="ac-el"><div class="ac-eh"><h2>' + nomeG(g) + ' <small>' + G[g].length + '</small></h2><div class="row">' + (sosp ? '<button type="button" class="mini' + (S ? ' bad' : '') + '" data-act="ac-s" aria-pressed="' + !!S + '">Sospesi (' + sosp + ')</button>' : '') + (accAperto() ? '' : '<button type="button" class="btn ghost" data-act="nu-open" data-ruolo="' + g + '">' + ACC_G[g][3] + '</button>') + '</div></div>' +
+      (lett.length > 1 ? '<div class="ac-az" role="group" aria-label="Iniziale del nome">' + az('', 'Tutti') + lett.map(l => az(l, l)).join('') + '</div>' : '') + (list.length ? accLista(list) : '<p class="empty">Ancora nessuno in questo gruppo.</p>') + '</section>';
+  }
+  const accAvviso = () => ACC && ACC.off ? '<p class="alert warn" role="status">Per creare i genitori e scegliere chi vede i pagamenti va aggiornato il file <strong>Gestionale.gs</strong> nel motore. Tutto il resto funziona come prima.</p>' : ACC && ACC.err && !ACC.schede ? '<p class="alert bad" role="alert">' + esc(ACC.err) + '</p>' : '';
+  function accApri(tipo, figlio) {
+    if (['p-allievi', 'p-elenco-doc', 'p-account'].indexOf(route.v) < 0) go('p-account');
+    const f = adm.f; adm.nuOpen = true; adm.formErr = ''; adm.editId = null; adm.cred = null;
+    if (figlio) { adm.f = accNuova('genitore'); adm.f.figli = [figlio.id]; adm.f.telefono = telVista(figlio.telefono); adm.uTouched = false; }
+    else if (tipo) { f.tipo = tipo; f.pag = f.ann = tipo === 'genitore'; }
+    render();
+    const n = $('form[data-form="nuova"] input[name="nome"]'); if (n) { window.scrollTo({ top: 0 }); if (window.innerWidth > 800) n.focus({ preventScroll: true }); }
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches && e.target.matches('input[data-figq]')) e.preventDefault(); }); // Invio cerca, non salva
+  document.addEventListener('input', e => { const t = e.target; if (!t || !t.matches || !t.matches('input[data-figq]')) return; const q = t.value.trim().toLowerCase(); $$('li[data-fign]', t.form).forEach(li => { li.hidden = !$('input', li).checked && (q.length < 2 || li.dataset.fign.indexOf(q) < 0); }); });
+
+  /* Allievi e genitori: che cosa può fare questo account lo decide il motore («puo»). Senza quella voce, cioè con il motore di prima, tutto.
+     Nel browser resta solo il sì o no dei pagamenti, mai le rate: serve a non far comparire e sparire la voce del menu. */
+  const lezPuo = (r, k) => !r || !r.puo || r.puo[k] !== false;
+  const pagKey = () => 'dfa-pag-' + (SESS && SESS.user ? SESS.user.id : '');
+  function pagVede() {
+    if (LEZ && LEZ.r) return lezPuo(LEZ.r, 'pagamenti');
+    if (LEZ && LEZ.off) return true;
+    try { return localStorage.getItem(pagKey()) === '1'; } catch (e) { return false; }
+  }
+  function pagRicorda(r) { if (isAll() && r) try { localStorage.setItem(pagKey(), lezPuo(r, 'pagamenti') ? '1' : '0'); } catch (e) { } }
+
   /* ---------- lezioni, recuperi e pagamenti (motore: Gestionale.gs) ---------- */
   let LEZ = null; // { allievo, nomi, mese, giorno, r, busy, err, off, conf, seq }
   // Pagine che mostrano assegni, gruppi o presenze: si ridisegnano quando arrivano i dati.
@@ -4231,7 +4504,7 @@ const NOTA = (function () {
     const mio = () => SESS && SESS.user.id === uid && LEZ === L && L.seq === seq;
     L.busy = true; L.err = ''; render();
     (isDoc() ? tcall('lezioniDocente', L.giorno) : tcall('lezioniUtente', L.allievo, L.mese))
-      .then(r => { if (mio()) { L.r = rateScadute(r); L.nomi = r.allievi; L.off = false; L.buona = { allievo: L.allievo, mese: L.mese, giorno: L.giorno }; } })
+      .then(r => { if (mio()) { L.r = rateScadute(r); pagRicorda(r); L.nomi = r.allievi; L.off = false; L.buona = { allievo: L.allievo, mese: L.mese, giorno: L.giorno }; } })
       .catch(e => {
         if (!mio()) return;
         // Solo la rete non ha risposto: restano gli ultimi dati ricevuti, con i loro mese e settimana.
@@ -4255,7 +4528,7 @@ const NOTA = (function () {
     rateScadute(r);
     if (!r || !lezLibera(L) || L.seq !== seq) return;
     const senzaOra = x => JSON.stringify(Object.assign({}, x, { aggiornato: '' })), nuovo = senzaOra(r) !== senzaOra(L.r);
-    const errore = !!L.err; L.r = r; L.letto = Date.now(); L.err = ''; if (!nuovo && !errore) return;
+    const errore = !!L.err; L.r = r; pagRicorda(r); L.letto = Date.now(); L.err = ''; if (!nuovo && !errore) return;
     const aperte = !!document.querySelector('.lz-x[open]'); render();
     const x = aperte && document.querySelector('.lz-x'); if (x) x.open = true;
   }
@@ -4462,6 +4735,7 @@ const NOTA = (function () {
     const tag = (l.gruppo ? lezTag('Di gruppo') : '') + (l.tipo === 'recupero' ? lezTag('Recupero', 'si') : l.tipo === 'prova' ? lezTag('Prova') : '') + (stato && stato[0] ? lezTag(stato[0], stato[1]) : '');
     let h = '<li class="lz-r' + (/^(eligible|docente|recuperabile|late|annullata)$/.test(l.stato) ? ' off' : '') + '">' + lezData(l.data) + '<div class="lz-c"><h3>' + lezTitolo(l) + '</h3><p>' + lezOrario(l) + ' · ' + esc(l.aula) + '</p>' + (tag ? '<p class="lz-tags">' + tag + '</p>' : '');
     if (stato) return h + (stato[2] ? '<p class="lz-n">' + stato[2] + '</p>' : '') + '</div></li>';
+    if (!lezPuo(LEZ.r, 'annulla')) return h + '</div></li>';
     const diritto = l.diritto ? 'Se annulli entro ' + esc(lezOra(l.termine)) + ', la lezione si recupera.' : 'Termine superato: se annulli, la lezione non si recupera.';
     if (L.conf === l.id) return h + '<div class="lz-si" role="alert"><p><strong>Vuoi annullare questa lezione?</strong><br>' + diritto + '</p><div class="row"><button type="button" class="btn bad" data-lez="si"' + id + '>Sì, annulla</button><button type="button" class="btn ghost" data-lez="no">No, mantieni</button></div></div></div></li>';
     return h + '<p class="lz-n">' + diritto + '</p></div><button type="button" class="btn ghost sm lz-a" data-lez="chiedi"' + id + '>Annulla</button></li>';
@@ -4483,12 +4757,14 @@ const NOTA = (function () {
     if (!s) return h + lezVuoto('Nessun allievo collegato a questo accesso. Contatta la segreteria.');
     if (!r.disponibile) return h + lezVuoto('Dati non ancora disponibili per questo allievo.') + lezPiede(r);
     if (route.v === 'recuperi') return h + '<section class="card"><h2>Recuperi da fare</h2>' + (r.recuperi.length ? '<ul class="lz-k">' + r.recuperi.map(l => '<li><strong>' + lezTitolo(l) + '</strong><span>Lezione del ' + esc(lezFmt(l.data, { day: 'numeric', month: 'long' })) + '</span><span>' + lezRecupero(l.recupero) + '</span></li>').join('') + '</ul>' : '<p class="empty">Nessun recupero da fare.</p>') + '</section>' + lezPiede(r);
+    if (route.v === 'pagamenti' && !lezPuo(r, 'pagamenti')) return h + lezVuoto('Le rate si vedono dall’account del genitore. Per informazioni scrivi alla segreteria.');
     if (route.v === 'pagamenti') return h + '<section class="card"><h2>Rate</h2>' + (r.pagamenti.length ? '<ul class="lz-k">' + r.pagamenti.map(x => '<li class="lz-pg"><span>' + esc(lezBreve(x.scadenza)) + '</span>' + lezTag(esc(x.stato), x.stato === 'Saldato' ? 'si' : x.stato === 'Scaduto' ? 'no' : 'giallo') + '</li>').join('') + '</ul>' : '<p class="empty">Nessuna rata registrata.</p>') + '</section>' + lezPiede(r);
     const p = s.prossima, passate = r.lezioni.filter(l => l.stato === 'trascorsa'), altre = r.lezioni.filter(l => l.stato !== 'trascorsa');
     if (p) h += '<section class="lz-pr"><h2>Prossima lezione</h2><p class="lz-pr-d">' + esc(lezMaiu(lezGiorno(p.data))) + '</p><p>' + lezOrario(p) + ' · ' + esc(p.aula) + ' · ' + lezTitolo(p) + '</p></section>';
     h += '<section class="card lz-m"><div class="lz-mh"><h2>' + esc(lezMese(r.mese) + ' ' + r.mese.slice(0, 4)) + '</h2><div class="seg" role="group" aria-label="Scegli il mese">' + r.mesi.map(m => '<button type="button" class="' + (m === r.mese ? 'on' : '') + '" aria-pressed="' + (m === r.mese) + '" data-lez="mese" data-id="' + esc(m) + '">' + esc(lezMese(m)) + '</button>').join('') + '</div></div>';
     if (passate.length) h += '<details class="lz-x"><summary>Lezioni passate (' + passate.length + ')</summary><ol class="lz-l">' + passate.map(lezRiga).join('') + '</ol></details>';
     h += altre.length ? '<ol class="lz-l">' + altre.map(lezRiga).join('') + '</ol>' : '<p class="empty">' + (passate.length ? 'Nessun’altra lezione in programma questo mese.' : 'Nessuna lezione in programma questo mese.') + '</p>';
+    if (!lezPuo(r, 'annulla') && altre.some(l => l.stato === 'annullabile')) h += '<p class="lz-reg"><strong>Non puoi venire a lezione?</strong> Per annullarla chiedi a un genitore o alla segreteria.</p>';
     if (r.lezioni.some(l => l.gruppo)) h += '<p class="lz-reg"><strong>Solfeggio, band e corsi collettivi.</strong> Se l’allievo manca, la lezione non si recupera. Si recupera solo se manca il docente.</p>';
     return h + '</section>' + lezPiede(r);
   }
@@ -4795,6 +5071,56 @@ const NOTA = (function () {
       go_('lezioni') + ' class="btn' + (d.fatto ? '' : ' ghost') + '">Torna alle lezioni</a><button type="button" class="as-link" data-act="dl-cambia">Cambia cartella</button></div></section>';
   }
   /* dashboard della segreteria */
+  /* ---------- la segreteria guarda l'app come la vedono allievi, genitori e docenti ----------
+     Persone e dati inventati, in anteprima.js. Dal motore arrivano solo i testi di teoria, letti con l'accesso della segreteria. */
+  let ANT = null; // finestra aperta: { el, ruolo, tel }
+  const ANT_R = [['allievo', 'Allievo'], ['genitore', 'Genitore'], ['docente', 'Docente']];
+  const antVoci = () => '<section class="ho-g"><h2>Guarda l’app come…</h2><div class="ho-v">' + [['allievo', 'Allievo', 'book', 'Un ragazzo, senza pagamenti'], ['genitore', 'Genitore', 'gente', 'Due figli e i pagamenti'], ['docente', 'Docente', 'folder', 'Orario, assegni e presenze']]
+    .map(x => '<button type="button" class="ho-t" data-act="ant" data-r="' + x[0] + '">' + hoDis(x[2]) + '<svg viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[x[2]] + '</svg><span><strong>' + x[1] + '</strong><small>' + x[3] + '</small></span></button>').join('') + '</div></section>';
+  function antNuovi() {
+    window.DFA_ANT = {
+      mem: {}, stato: '',
+      sezioni: () => ((PORTAL && PORTAL.secs) || []).map(s => ({ id: s.id, nome: s.nome, desc: s.desc, capitoli: s.capitoli, esercizi: s.esercizi })),
+      corso: id => fetchCorso(id), salvato: id => { const c = ccGet(id); return c ? c.dati : null; }, media: nome => tcall('leggiMedia', nome)
+    };
+  }
+  function antApri(ruolo) {
+    if (!isSeg() || !PORTAL || !PORTAL.secs || window.DFA_ANTEPRIMA) return;
+    if (!ANT) {
+      antNuovi();
+      const d = document.createElement('div');
+      d.className = 'ant'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Anteprima dell’app');
+      d.innerHTML = '<header><p><strong>Anteprima con persone di esempio</strong><small>Prova tutto liberamente: nulla viene inviato o salvato.</small></p><span class="ant-s">' + ANT_R.map(x => '<button type="button" data-r="' + x[0] + '">' + x[1] + '</button>').join('') + '</span><span class="ant-s d"><button type="button" data-t="1">Telefono</button><button type="button" data-t="">Computer</button></span><button type="button" class="b" data-k="zero">Ricomincia</button><button type="button" class="b" data-k="chiudi">Chiudi</button></header><div class="ant-q"></div>';
+      ANT = { el: d, ruolo: '', tel: true, da: document.activeElement };
+      d.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.k === 'chiudi') antChiudi();
+        else if (b.dataset.k === 'zero') { antNuovi(); antVista(ANT.ruolo); }
+        else if (b.dataset.r) antVista(b.dataset.r);
+        else { ANT.tel = !!b.dataset.t; antSegna(); }
+      });
+      document.body.appendChild(d); document.body.style.overflow = 'hidden';
+    }
+    antVista(ruolo); $('button[data-k="chiudi"]', ANT.el).focus();
+  }
+  function antSegna() {
+    ANT.el.classList.toggle('tel', ANT.tel);
+    $$('button[data-r]', ANT.el).forEach(b => b.setAttribute('aria-pressed', b.dataset.r === ANT.ruolo));
+    $$('button[data-t]', ANT.el).forEach(b => b.setAttribute('aria-pressed', !!b.dataset.t === ANT.tel));
+  }
+  function antVista(ruolo) {
+    ANT.ruolo = ruolo;
+    const f = document.createElement('iframe'); // sempre nuova: non lascia passi nella cronologia
+    f.title = 'Anteprima: ' + ruolo; f.dataset.anteprima = ruolo; f.allow = 'autoplay; microphone; midi'; f.src = './';
+    $('.ant-q', ANT.el).replaceChildren(f); antSegna();
+  }
+  function antChiudi() {
+    if (!ANT) return;
+    const da = ANT.da; ANT.el.remove(); ANT = null; window.DFA_ANT = null; document.body.style.overflow = '';
+    if (da && da.isConnected) da.focus();
+  }
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') antChiudi(); });
+
   function portalHome() {
     const d = PORTAL && PORTAL.dash;
     let h = homeCiao() + waiting();
@@ -4803,9 +5129,9 @@ const NOTA = (function () {
     if (nMsg) dai('messaggi', 'mail', nMsg === 1 ? 'Un messaggio nuovo' : nMsg + ' messaggi nuovi', 'Da allievi e docenti');
     if (earGestibile() && adm.users) [['allievo', 'allievi'], ['docente', 'docenti']].forEach(x => { const c = earConta(x[0]), m = c.tot - c.on; if (m) dai('p-ear', 'ear', 'Palestra dell’orecchio: ' + m + ' ' + (m === 1 ? x[0] : x[1]) + ' senza accesso', 'Abilita tutti con un tocco'); });
     if (d.sospesi) dai('p-allievi', 'gente', d.sospesi === 1 ? 'Un accesso sospeso' : d.sospesi + ' accessi sospesi', 'Allievi e docenti');
-    h += '<div class="ho-top"><section class="lz-pr ho-num"><h2>La scuola</h2><div>' + go_('p-allievi') + '><b>' + d.allievi + '</b><span>' + (d.allievi === 1 ? 'allievo' : 'allievi') + '</span></a>' + go_('p-elenco-doc') + '><b>' + d.docenti + '</b><span>' + (d.docenti === 1 ? 'docente' : 'docenti') + '</span></a></div><p>' + d.segreteria + (d.segreteria === 1 ? ' accesso' : ' accessi') + ' di segreteria</p></section>' +
+    h += '<div class="ho-top"><section class="lz-pr ho-num"><h2>La scuola</h2><div>' + go_('p-allievi') + '><b>' + d.allievi + '</b><span>' + (ACC && ACC.schede ? 'allievi e genitori' : d.allievi === 1 ? 'allievo' : 'allievi') + '</span></a>' + go_('p-elenco-doc') + '><b>' + d.docenti + '</b><span>' + (d.docenti === 1 ? 'docente' : 'docenti') + '</span></a></div><p>' + d.segreteria + (d.segreteria === 1 ? ' accesso' : ' accessi') + ' di segreteria</p></section>' +
       '<section class="ho-av" aria-label="Avvisi"><h2>Da vedere</h2>' + (A.length ? '<ul>' + A.join('') + '</ul>' : '<p class="ho-ok">Tutto in ordine: nessun avviso.</p>') + '</section></div>';
-    h += homeVoci('Scorciatoie', ['p-account', 'p-recupero', 'presenze', 'p-ear']);
+    h += homeVoci('Scorciatoie', ['p-account', 'p-recupero', 'presenze', 'p-ear']) + antVoci();
     h += dpCard();
     return h;
   }
@@ -4833,33 +5159,18 @@ const NOTA = (function () {
     return h + '<p class="note">Per rinominare una classe usa «Corsi e gruppi». Ogni classe ha anche una cartella su Google Drive per spartiti ed esercizi da scaricare.</p>';
   }
 
-  function userRow(u, o) {
-    o = o || {};
-    const me = SESS.user.id === u.id;
-    let h = '<li class="u-row ' + (u.stato !== 'attivo' ? 'off' : '') + '"><div class="u-main"><strong>' + esc(u.nome) + '</strong>' + (me ? ' <em class="tag">tu</em>' : '') + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + (u.ruolo !== 'segreteria' && !/\s/.test(String(u.nome || '').trim()) ? ' <em class="tag wait" title="Nei messaggi si vede solo il nome: premi Modifica e scrivi nome e cognome">manca il cognome</em>' : '') + (u.cambio ? ' <em class="tag wait">non ha ancora fatto il primo accesso</em>' : '') +
-      '<span class="u-meta">' + esc(u.utente) + ' · ' + esc(RUOLI[u.ruolo] || u.ruolo) + ' · ' + esc(telVista(u.telefono)) + '</span>' + (u.ruolo !== 'segreteria' ? '<span class="u-tags">' + (tags(u) || '<em class="note">Nessuna sezione né gruppo</em>') + '</span>' : '') + '<span class="u-meta">Ultimo accesso: ' + esc(fmtData(u.accesso)) + '</span></div><div class="u-act">';
-    if (!o.soloCred) h += '<button type="button" class="mini" data-act="uedit" data-id="' + esc(u.id) + '">Modifica</button>';
-    if (!o.soloCred && u.ruolo !== 'segreteria' && earGestibile()) h += '<button type="button" class="mini" data-act="ear-uno" data-id="' + esc(u.id) + '" aria-pressed="' + earHas(u.id) + '"' + (adm.earBusy ? ' disabled' : '') + '>' + (earHas(u.id) ? 'Togli la palestra dell’orecchio' : 'Abilita la palestra dell’orecchio') + '</button>';
-    if (!o.soloCred && u.ruolo === 'allievo') h += '<button type="button" class="mini" data-act="indiv-open" data-id="' + esc(u.id) + '">Cartella individuale</button>';
-    h += '<button type="button" class="mini ' + (adm.confirm === 'c' + u.id ? 'bad' : '') + '" data-act="ucred" data-id="' + esc(u.id) + '">' + (adm.confirm === 'c' + u.id ? 'Conferma: nuova password' : 'Nuove credenziali') + '</button>';
-    if (!me && !o.soloCred) h += '<button type="button" class="mini ' + (u.stato === 'attivo' ? 'bad' : '') + '" data-act="ustato" data-id="' + esc(u.id) + '">' + (u.stato === 'attivo' ? 'Sospendi' : 'Riattiva') + '</button>';
-    h += '</div>';
-    if (adm.indId === u.id && !o.soloCred && u.ruolo === 'allievo') {
-      h += '<form class="u-edit" data-form="indiv" data-id="' + esc(u.id) + '"><p class="note">Crea la cartella personale di ' + esc(u.nome) + ' nell\'area «Corsi individuali» e assegnala a lui e ai docenti scelti.</p>' + indivCampi('', []) +
-        '<div class="row"><button class="btn" type="submit">Crea la cartella individuale</button><button class="btn ghost" type="button" data-act="indiv-cancel">Annulla</button></div></form>';
-    }
-    if (adm.editId === u.id && !o.soloCred) {
-      h += '<form class="u-edit" data-form="uedit" data-id="' + esc(u.id) + '">' + fld('Nome e cognome', '<input name="nome" value="' + esc(u.nome) + '" required maxlength="60">') + fld('Telefono WhatsApp', '<input name="telefono" inputmode="tel" value="' + esc(telVista(u.telefono)) + '" required>') +
-        (u.ruolo !== 'segreteria' ? checks('sezioni', SEZ_LIST, u.sezioni || [], u.ruolo === 'docente' ? 'Sezioni di teoria a disposizione del docente (solo consultazione)' : 'Sezioni di studio') : '') + (u.ruolo !== 'segreteria' ? checks('gruppi', (adm.grp || []), u.gruppi || [], 'Gruppi e materiali') + earCheck(u.id, u.ruolo) : '') +
-        '<div class="row"><button class="btn" type="submit">Salva</button><button class="btn ghost" type="button" data-act="ucancel">Annulla</button></div></form>';
-    }
-    return h + '</li>';
-  }
   const waOk = u => /^https:\/\/wa\.me\/\d+\?text=/.test(String(u || ''));
+  /* riga della pagina «Recupero password»: le altre pagine usano accRiga */
+  function userRow(u) {
+    const c = adm.confirm === 'c' + u.id;
+    return '<li class="u-row ' + (u.stato !== 'attivo' ? 'off' : '') + '"><div class="u-main"><strong>' + esc(u.nome) + '</strong>' + (SESS.user.id === u.id ? ' <em class="tag">tu</em>' : '') + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + (u.cambio ? ' <em class="tag wait">non ha ancora fatto il primo accesso</em>' : '') +
+      '<span class="u-meta">' + esc(u.utente) + ' · ' + esc(ACC_T[accTipo(u)][0]) + ' · ' + esc(telVista(u.telefono)) + '</span><span class="u-meta">Ultimo accesso: ' + esc(fmtData(u.accesso)) + '</span></div><div class="u-act"><button type="button" class="mini ' + (c ? 'bad' : '') + '" data-act="ucred" data-id="' + esc(u.id) + '">' + (c ? 'Conferma: nuova password' : 'Nuove credenziali') + '</button></div></li>';
+  }
+
   function credCard() {
     const c = adm.cred; if (!c) return '';
     const u = c.user;
-    return '<section class="cred" aria-live="polite"><h2>' + esc(c.titolo) + '</h2><p class="cred-who">' + esc(u.nome) + ' · ' + esc(RUOLI[u.ruolo] || '') + ' · ' + esc(telVista(u.telefono)) + '</p><dl class="cred-dl"><div><dt>Nome utente</dt><dd>' + esc(u.utente) + '</dd></div><div><dt>Password provvisoria</dt><dd class="pw">' + esc(c.password) + '</dd></div></dl><p class="note">La password viene mostrata solo adesso e non è salvata da nessuna parte. Alla prima entrata la persona sceglierà la sua.</p><div class="row">' + (waOk(c.whatsapp) ? '<a class="btn wa" href="' + esc(c.whatsapp) + '" target="_blank" rel="noopener">Invia su WhatsApp</a>' : '') + '<button type="button" class="btn ghost" data-act="copymsg">Copia il messaggio</button><button type="button" class="btn ghost" data-act="credclose">Ho finito</button></div><details><summary>Anteprima del messaggio</summary><pre class="msg-prev">' + esc(c.messaggio) + '</pre></details></section>';
+    return '<section class="cred" aria-live="polite"><h2>' + esc(c.titolo) + '</h2><p class="cred-who">' + esc(u.nome) + ' · ' + esc(ACC_T[accTipo(u)][0]) + ' · ' + esc(telVista(u.telefono)) + '</p><dl class="cred-dl"><div><dt>Nome utente</dt><dd>' + esc(u.utente) + '</dd></div><div><dt>Password provvisoria</dt><dd class="pw">' + esc(c.password) + '</dd></div></dl><p class="note">La password viene mostrata solo adesso e non è salvata da nessuna parte. Alla prima entrata la persona sceglierà la sua.</p><div class="row">' + (waOk(c.whatsapp) ? '<a class="btn wa" href="' + esc(c.whatsapp) + '" target="_blank" rel="noopener">Invia su WhatsApp</a>' : '') + '<button type="button" class="btn ghost" data-act="copymsg">Copia il messaggio</button>' + (c.nuovo && accOk() && accTipo(u) === 'allievo' ? '<button type="button" class="btn ghost" data-act="nu-gen" data-id="' + esc(u.id) + '">Crea anche l’account del genitore</button>' : '') + '<button type="button" class="btn ghost" data-act="credclose">Ho finito</button></div><details><summary>Anteprima del messaggio</summary><pre class="msg-prev">' + esc(c.messaggio) + '</pre></details></section>';
   }
   const searchBar = (ruoli) => '<div class="adm-bar"><label class="fld sm"><span>Cerca</span><input type="search" data-adm="q" value="' + esc(adm.q) + '" placeholder="Nome o nome utente"></label>' + (ruoli ? '<label class="fld sm"><span>Ruolo</span><select data-adm="ruolo"><option value="">Tutti</option>' + Object.keys(RUOLI).map(r => '<option value="' + r + '" ' + (adm.ruolo === r ? 'selected' : '') + '>' + RUOLI[r] + '</option>').join('') + '</select></label>' : '') + '</div>';
   const CERCA_MIN = 2, CERCA_MAX = 25;
@@ -4874,17 +5185,19 @@ const NOTA = (function () {
     return (adm.users || []).filter(u => (ruoloFisso ? u.ruolo === ruoloFisso : (!adm.ruolo || u.ruolo === adm.ruolo)) && (!q || (u.nome + ' ' + u.utente).toLowerCase().includes(q)));
   }
   function allieviView() {
-    let h = pageHead('Segreteria', 'Allievi', 'Sezioni di studio e gruppi di ogni allievo. Per aggiungerne uno nuovo usa «Account e inviti».') + credCard() + waiting();
+    const h = pageHead('Segreteria', 'Allievi e genitori', 'Tocca un nome per vedere e cambiare che cosa può fare.') + credCard() + waiting();
     if (!adm.users) return h;
-    const list = filtraUtenti('allievo');
-    h += earTuttiHTML([['allievo', 'Tutti gli allievi']], EAR_NOME) + '<section class="card"><div class="cerca-nu">' + searchBar(false) + '<button type="button" class="btn" data-act="nu-open" data-ruolo="allievo">+ Nuovo allievo</button></div>' + cercaRisultati(list, { chi: 'l\'allievo' }) + '</section>';
-    return h;
+    loadAcc();
+    if (accAperto()) return accPagNuovo();
+    return h + accAvviso() + accElenco(['allievo', 'genitore'], 'allievo', '<button type="button" class="btn ghost" data-act="ant" data-r="allievo">Guarda come allievo</button>') +
+      earTuttiHTML([['allievo', 'Tutti gli allievi']], EAR_NOME);
   }
   function elencoDocentiView() {
-    let h = pageHead('Segreteria', 'Docenti', 'Elenco dei docenti: modifica, nuove credenziali, sospendi. I gruppi di ogni docente si scelgono in «Assegnazioni dei docenti».') + credCard() + waiting();
+    const h = pageHead('Segreteria', 'Docenti', 'Tocca un nome per vedere e cambiare sezioni, gruppi e credenziali.') + credCard() + waiting();
     if (!adm.users) return h;
-    const list = filtraUtenti('docente');
-    return h + earTuttiHTML([['docente', 'Tutti i docenti']], EAR_NOME) + '<section class="card"><div class="cerca-nu">' + searchBar(false) + '<button type="button" class="btn" data-act="nu-open" data-ruolo="docente">+ Nuovo docente</button></div>' + cercaRisultati(list, { chi: 'il docente' }) + '<div class="row">' + go_('p-docenti') + ' class="btn ghost">Assegnazioni dei docenti</a></div></section>';
+    if (accAperto()) return accPagNuovo();
+    return h + accElenco(['docente'], 'docente', '<button type="button" class="btn ghost" data-act="ant" data-r="docente">Guarda come docente</button>') +
+      earTuttiHTML([['docente', 'Tutti i docenti']], EAR_NOME) + '<div class="row">' + go_('p-docenti') + ' class="btn ghost">Assegnazioni dei docenti</a></div>';
   }
   function recuperoView() {
     let h = pageHead('Segreteria', 'Recupero password', 'Cerca la persona e genera una nuova password provvisoria: l\'app prepara il messaggio WhatsApp. La vecchia password smette di funzionare.') + credCard() + waiting();
@@ -4921,21 +5234,13 @@ const NOTA = (function () {
     return h + '<p class="note">La cartella deve essere accessibile all\'account Google che gestisce l\'app. Gli allievi e i docenti vedono solo i gruppi che assegni loro e non hanno bisogno di un account Google.</p>';
   }
   function accountView() {
-    const f = adm.f;
-    let h = pageHead('Segreteria', 'Account e inviti', 'Cerca un allievo o un docente per modificarlo, mandargli nuove credenziali o sospenderlo; oppure crea un nuovo account.') + credCard() + waiting();
-    const apri = adm.nuOpen || adm.formBusy || !!adm.formErr;
-    h += '<section class="card"><div class="cerca-nu"><div class="adm-bar"><label class="fld sm"><span>Cerca allievo o docente</span><input type="search" data-adm="q" value="' + esc(adm.q) + '" placeholder="Nome, cognome o nome utente"></label></div>' +
-      (apri ? '' : '<button type="button" class="btn" data-act="nu-open">+ Nuovo account</button>') + '</div>' +
-      (adm.users ? (adm.q.trim() ? cercaRisultati(filtraUtenti('').filter(u => u.ruolo !== 'segreteria')) : '') : '') + '</section>';
-    if (apri) h += '<form class="card nu" data-form="nuova" autocomplete="off"><h2>Nuovo account</h2><div class="nu-grid">' +
-      fld('Nome e cognome', '<input name="nome" value="' + esc(f.nome) + '" required maxlength="60" placeholder="Giulia Bianchi">') +
-      fld('Nome utente', '<input name="utente" value="' + esc(f.utente) + '" required maxlength="30" autocapitalize="none" spellcheck="false" placeholder="giulia.bianchi">') +
-      fld('Telefono WhatsApp', '<input name="telefono" value="' + esc(f.telefono) + '" required inputmode="tel" placeholder="333 123 4567">') +
-      fld('Ruolo', '<select name="ruolo">' + Object.keys(RUOLI).map(r => '<option value="' + r + '" ' + (f.ruolo === r ? 'selected' : '') + '>' + RUOLI[r] + '</option>').join('') + '</select>') + '</div>' +
-      (f.ruolo === 'allievo' ? checks('sezioni', SEZ_LIST, f.sezioni, 'Sezioni di studio abilitate') + checks('gruppi', adm.grp || [], f.gruppi, 'Gruppi e corsi (materiali)') + earCheckNew(f) + '<fieldset class="chk-set"><legend>Lezioni individuali</legend><label class="chk"><input type="checkbox" name="indiv" ' + (f.indiv ? 'checked' : '') + '> Crea la cartella personale dell\'allievo per i materiali delle lezioni singole</label>' + (f.indiv ? indivCampi(f.strumento, f.indDoc) + '<p class="note">L\'app crea il gruppo con il nome dell\'allievo nell\'area «Corsi individuali» e lo assegna a lui e ai docenti scelti. Gli altri allievi non lo vedono.</p>' : '') + '</fieldset>' : f.ruolo === 'docente' ? checks('sezioni', SEZ_LIST, f.sezioni, 'Sezioni di teoria a disposizione del docente (solo consultazione)') + checks('gruppi', adm.grp || [], f.gruppi, 'Gruppi e corsi (materiali)') + earCheckNew(f) : '<p class="note">La segreteria vede tutte le sezioni e tutti i gruppi.</p>') +
-      (adm.formErr ? '<p class="alert bad" role="alert">' + esc(adm.formErr) + '</p>' : '') + '<div class="row"><button class="btn" type="submit" ' + (adm.formBusy ? 'disabled' : '') + '>' + (adm.formBusy ? 'Creo l\'account…' : 'Crea account e genera link') + '</button>' + (adm.formBusy ? '' : '<button type="button" class="btn ghost" data-act="nu-close">Annulla</button>') + '</div></form>';
+    let h = pageHead('Segreteria', 'Account e inviti', 'Cerca una persona, apri un gruppo oppure crea un nuovo account.') + credCard() + waiting();
+    loadAcc();
+    if (accAperto() && adm.users) return accPagNuovo();
+    h += accAvviso();
+    if (adm.users) h += accElenco(['allievo', 'genitore', 'docente'], '', accAperto() ? '' : '<button type="button" class="btn" data-act="nu-open">+ Nuovo account</button>');
     const s = adm.set;
-    h += '<div class="row"><button type="button" class="btn ghost" data-act="set-toggle" aria-expanded="' + (adm.setOpen ? 'true' : 'false') + '">' + (adm.setOpen ? 'Chiudi le impostazioni' : 'Impostazioni: messaggio WhatsApp, recupero password, notifiche') + '</button></div>';
+    h += '<button type="button" class="ac-set" data-act="set-toggle" aria-expanded="' + !!adm.setOpen + '"><svg class="ac-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span><strong>Impostazioni</strong><small>Messaggio WhatsApp, recupero password, notifiche</small></span><i aria-hidden="true"></i></button>';
     if (!adm.setOpen) return h;
     if (s) {
       h += '<section class="card"><h2>Messaggio WhatsApp</h2><form data-form="modello"><p class="note">Puoi usare {nome}, {utente}, {password} e {link}. Servono almeno {utente} e {password}.</p>' +
@@ -5359,6 +5664,7 @@ const NOTA = (function () {
     const ch = DATA && DATA.capitoli[route.i];
     switch (act) {
       case 'showpw': { const on = el.checked; $$('input[type="password"],input[data-pw="1"]', el.closest('form')).forEach(i => { i.type = on ? 'text' : 'password'; i.dataset.pw = '1'; }); return; }
+      case 'ant': antApri(el.dataset.r); return;
       case 'logout': if (!esciConBozze()) return; expire('Sei uscito. A presto!'); pwOpen = false; lastPwd = ''; return;
       case 'push-on': pushAttiva(); return;
       case 'prs-week': { const P = prsStato(); P.sett = el.dataset.d || ''; P.msg = ''; loadPrsDoc(true); return; }
@@ -5488,17 +5794,17 @@ const NOTA = (function () {
       case 'gcancel': adm.gEdit = null; render(); return;
       case 'copymsg': if (adm && adm.cred) copyText(adm.cred.messaggio); break;
       case 'credclose': adm.cred = null; render(); break;
-      case 'nu-open': {
-        const r = el.dataset.ruolo;
-        if (route.v !== 'p-account') go('p-account');
-        adm.nuOpen = true; adm.formErr = ''; if (r) adm.f.ruolo = r; render();
-        const n = $('form[data-form="nuova"] input[name="nome"]'); if (n) { n.scrollIntoView({ block: 'center' }); n.focus(); }
-        break;
-      }
+      case 'nu-open': accApri(el.dataset.ruolo); break;
+      case 'nu-gen': { const u = accUt(el.dataset.id); if (u) accApri('', u); break; }
+      case 'ac-tutte': { const fm = el.closest('form'), f = fm.dataset.form === 'nuova' ? adm.f : adm.ed, on = el.dataset.on === '1'; $$('input[name="sezioni"]', fm).forEach(x => { x.checked = on; }); accAggiorna(fm, f); break; }
+      case 'ac-g': { const G = adm.gr = adm.gr || {}, r = el.dataset.r; G[route.v] = el.getAttribute('aria-expanded') === 'true' ? '' : r; adm.let = ''; adm.sosp = false; adm.quanti = 25; adm.editId = null; render(); break; }
+      case 'ac-l': adm.let = el.dataset.r; adm.quanti = 25; adm.editId = null; render(); break;
+      case 'ac-s': adm.sosp = !adm.sosp; adm.let = ''; adm.quanti = 25; adm.editId = null; render(); break;
+      case 'ac-piu': adm.quanti = (adm.quanti || 25) + 50; render(); break;
       case 'nu-close': adm.nuOpen = false; adm.formErr = ''; render(); break;
       case 'set-toggle': adm.setOpen = !adm.setOpen; render(); break;
       case 'ear-uno': case 'ear-tutti': case 'ear-chiedi': case 'ear-no': case 'ear-r': case 'ear-all': case 'ear-none': case 'ear-save': earAct(act, el); break;
-      case 'uedit': adm.editId = el.dataset.id; render(); break;
+      case 'uedit': { const u = accUt(el.dataset.id); adm.editId = !u || adm.editId === u.id ? null : u.id; adm.ed = u ? accDa(u) : null; adm.indId = null; adm.confirm = null; render(); break; }
       case 'ucancel': adm.editId = null; render(); break;
       case 'indiv-open': adm.indId = adm.indId === el.dataset.id ? null : el.dataset.id; render(); break;
       case 'indiv-cancel': adm.indId = null; render(); break;
@@ -5555,16 +5861,12 @@ const NOTA = (function () {
     else if (el.name === 'achi' && ASS && ASS.form) { leggiAssForm(el.form); render(); }
     else if (el.name === 'nchi' && ASS && ASS.nform) { leggiNotaForm(el.form); render(); }
     else if (el.dataset.pg) { pg[el.dataset.pg] = el.value; render(); }
-    else if (el.form && el.form.dataset.form === 'nuova' && (el.name === 'ruolo' || el.name === 'indiv')) { readNew(el.form); render(); }
+    else if (el.form && /^(nuova|uedit)$/.test(el.form.dataset.form) && (el.name === 'tipo' || el.name === 'indiv')) {
+      const f = el.form.dataset.form === 'nuova' ? adm.f : adm.ed, nome = el.name, val = el.value; accLeggi(el.form, f);
+      if (nome === 'tipo') f.pag = f.ann = val === 'genitore';
+      render(); const n = $('form[data-form="' + el.form.dataset.form + '"] [name="' + nome + '"]' + (nome === 'tipo' ? ':checked' : '')); if (n) n.focus({ preventScroll: true });
+    }
   });
-  function readNew(form) {
-    const f = adm.f; ['nome', 'utente', 'telefono', 'ruolo'].forEach(n => { if (form.elements[n]) f[n] = form.elements[n].value; });
-    f.sezioni = readChecks(form, 'sezioni'); f.gruppi = readChecks(form, 'gruppi');
-    f.ear = !!(form.elements.ear && form.elements.ear.checked);
-    f.indiv = !!(form.elements.indiv && form.elements.indiv.checked);
-    if (form.elements.strumento) f.strumento = form.elements.strumento.value;
-    f.indDoc = readChecks(form, 'indDoc');
-  }
   app.addEventListener('input', ev => {
     const el = ev.target;
     if (el.dataset.act === 'note') {
@@ -5579,8 +5881,9 @@ const NOTA = (function () {
     else if (el.form && el.form.dataset.form === 'nuova') {
       if (el.name === 'nome' && !adm.uTouched) { const u = el.form.elements.utente; u.value = slug(el.value); }
       if (el.name === 'utente') adm.uTouched = true;
-      readNew(el.form);
+      accAggiorna(el.form, adm.f);
     }
+    else if (el.form && el.form.dataset.form === 'uedit' && adm.ed) accAggiorna(el.form, adm.ed);
   });
   function updateProgress() {
     const ch = DATA.capitoli[route.i]; if (!ch || route.v !== 'cap') return;
@@ -5666,13 +5969,15 @@ const NOTA = (function () {
       }).catch(e => { pw.busy = false; pw.msg = e.message; if (SESS) render(); });
     } else if (kind === 'nuova') {
       if (adm.formBusy) return;
-      readNew(form);
+      accLeggi(form, adm.f);
       adm.formBusy = true; adm.formErr = ''; render();
-      tcall('nuovaUtenza', Object.assign({}, adm.f, { individuale: adm.f.indiv && adm.f.ruolo === 'allievo' ? { strumento: adm.f.strumento, docenti: adm.f.indDoc } : null })).then(r => {
+      tcall(accOk() ? 'accountCrea' : 'nuovaUtenza', Object.assign(accDati(adm.f), { individuale: adm.f.indiv && adm.f.tipo === 'allievo' ? { strumento: adm.f.strumento, docenti: adm.f.indDoc } : null })).then(r => {
         if (r.avviso) toast(r.avviso); else if (r.gruppoIndividuale) toast('Creata la cartella individuale «' + r.gruppoIndividuale + '».');
-        adm.cred = { user: r.user, password: r.password, messaggio: r.messaggio, whatsapp: r.whatsapp, titolo: 'Credenziali pronte' };
+        adm.cred = { user: r.user, password: r.password, messaggio: r.messaggio, whatsapp: r.whatsapp, titolo: 'Credenziali pronte', nuovo: true };
+        (adm.gr = adm.gr || {})[route.v] = adm.f.tipo; // si apre il gruppo della persona appena creata
+        accMetti(r.stato);
         if (adm.f.ear && r.user && r.user.id && earGestibile()) tcall('earAbilitaUno', r.user.id, true).then(x => { EAR.ids = x.ids; adm.earSel = null; earSave(); render(); }).catch(e => toast(EAR_NOME + ': ' + e.message));
-        adm.f = { nome: '', utente: '', telefono: '', ruolo: adm.f.ruolo, sezioni: [], gruppi: [], indiv: false, strumento: '', indDoc: [] }; adm.uTouched = false; adm.nuOpen = false;
+        adm.f = accNuova(adm.f.tipo); adm.uTouched = false; adm.nuOpen = false;
         return refreshSeg();
       }).catch(e => { adm.formErr = e.message; }).then(() => { adm.formBusy = false; render(); if (adm.cred) window.scrollTo({ top: 0 }); });
     } else if (kind === 'indiv') {
@@ -5680,9 +5985,12 @@ const NOTA = (function () {
       tcall('creaCartellaIndividuale', id, fe.strumento ? fe.strumento.value : '', readChecks(form, 'indDoc'))
         .then(r => refreshSeg().then(() => { adm.indId = null; toast('Creata la cartella individuale «' + r.nome + '».'); })).catch(e => toast(e.message)).then(render);
     } else if (kind === 'uedit') {
-      const id = form.dataset.id;
-      tcall('modificaUtenza', id, { nome: fe.nome.value, telefono: fe.telefono.value, sezioni: readChecks(form, 'sezioni'), gruppi: readChecks(form, 'gruppi') })
-        .then(() => earSalvaUno(id, form)).then(() => refreshSeg()).then(() => { adm.editId = null; toast('Dati salvati.'); }).catch(e => toast(e.message)).then(render);
+      const id = form.dataset.id, f = adm.ed; if (!f || f.id !== id || adm.edBusy) return;
+      accLeggi(form, f); const d = accDati(f); let p = Promise.resolve();
+      if (form.elements.ear && f.ear !== earHas(id)) p = tcall('earAbilitaUno', id, f.ear).then(r => { EAR.ids = r.ids; adm.earSel = null; earSave(); });
+      adm.edBusy = true; render();
+      p.then(() => accOk() && d.ruolo === 'allievo' ? tcall('accountSalva', id, d).then(r => accMetti(r.stato)) : tcall('modificaUtenza', id, { nome: d.nome, telefono: d.telefono, sezioni: d.sezioni, gruppi: d.gruppi }))
+        .then(() => refreshSeg()).then(() => { adm.editId = null; adm.ed = null; toast('Dati salvati.'); }).catch(e => toast(e.message)).then(() => { adm.edBusy = false; render(); });
     } else if (kind === 'assegna') {
       const id = form.dataset.id, u = (adm.users || []).filter(x => x.id === id)[0]; if (!u) return;
       tcall('modificaUtenza', id, { nome: u.nome, telefono: u.telefono, sezioni: readChecks(form, 'sezioni'), gruppi: readChecks(form, 'gruppi') })
