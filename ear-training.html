@@ -67,7 +67,7 @@ body.suona .mtop{display:none}
 </style>
 <aside class="side" id="side" aria-label="Navigazione">
   <div class="brand"><svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="currentColor"/><path d="M9 12h16M9 16h16M9 20h16M9 24h16" stroke="var(--pn)" stroke-opacity=".4" stroke-width="1.2"/><ellipse cx="14" cy="22" rx="3.4" ry="2.6" fill="var(--pn)" transform="rotate(-20 14 22)"/><path d="M17 22V9l6 2" stroke="var(--pn)" stroke-width="1.8" fill="none"/></svg><div><b>Ear Training</b><small>Domus Form Ear · La palestra del tuo orecchio</small></div></div>
-  <a class="home-acad" href="./">← Torna alla Domus Form Academy</a>
+  <a class="home-acad" href="./#vai=palestra">← Torna alla Domus Form Academy</a>
   <a class="dfe-l" id="toDFE" href="domus-form-ear.html">Solfeggio ritmico e cantato ›</a>
   <nav class="nav"><button data-go="home">Esercizi</button><button data-go="stats">Statistiche</button><button data-go="set">Impostazioni</button></nav>
   <div class="mh">Mappa dei percorsi</div>
@@ -76,7 +76,7 @@ body.suona .mtop{display:none}
 </aside>
 
 <div class="main">
-<header class="mtop"><button id="menu" aria-label="Apri la mappa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b>Ear Training</b><nav class="tabs" aria-label="Sezioni"><button data-go="home">Esercizi</button><button data-go="stats">Statistiche</button><button data-go="set">Impostazioni</button></nav><a class="home-acad sm" href="./">← Academy</a></header>
+<header class="mtop"><button id="menu" aria-label="Apri la mappa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><b>Ear Training</b><nav class="tabs" aria-label="Sezioni"><button data-go="home">Esercizi</button><button data-go="stats">Statistiche</button><button data-go="set">Impostazioni</button></nav><a class="home-acad sm" href="./#vai=palestra">← Academy</a></header>
 
 <!-- HOME -->
 <section id="v-home" class="view">
@@ -317,7 +317,7 @@ input[type=range]{width:200px;accent-color:var(--ink)}
 .jd-mx input{width:100%;accent-color:#a8741a}.jd-mx b{min-width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.jd-top{grid-template-columns:1fr;justify-items:center;text-align:center}.jd-row{justify-content:center}.jd-bpm{justify-content:center}}
 </style>
-<button class="bk" data-area="sax">← Sassofono</button>
+<button class="bk" id="jd-bk" data-area="sax">← Sassofono</button><a class="bk" id="jd-st-l" href="strumenti.html" style="text-decoration:none" hidden>← Strumenti</a>
 <header class="dh"><h1>Jazz Drum Metronome</h1><p>Una batteria jazz registrata dal vero che suona a tempo con te: cassa in 4, ride in swing, charleston su 2 e 4. Scegli stile e velocità, regola il mixer e suonaci sopra con il sax.</p></header>
 <div class="jd" id="jd"></div>
 </section>
@@ -721,11 +721,13 @@ const TIPI=[
   {id:'tonalita',name:'Tonalità',cat:'key',ex:['key-mode','key-name','key-mod']}]],
  ['Ritmo e canto',[
   {id:'ritmo',name:'Dettato ritmico',cat:'rit',ex:['rit-dic']},
-  {name:'Solfeggio ritmico',cat:'rit',app:'drum',nota:'Drum Ear'},
-  {name:'Solfeggio cantato',cat:'mel',app:'voice',nota:'Voice Ear'}]],
+  {name:'Solfeggio ritmico',cat:'rit',app:'drum',modo:'eco',nota:'Drum Ear'},
+  {name:'Solfeggio cantato',cat:'mel',app:'voice',modo:'sing',nota:'Voice Ear'},
+  {name:'Polifonia a due voci',cat:'mel',app:'voice',modo:'poly',nota:'Voice Ear'},
+  {name:'Ritmici dei docenti',cat:'rit',app:'drum',modo:'dr',nota:'Drum Ear'},
+  {name:'Cantati dei docenti',cat:'mel',app:'voice',modo:'dc',nota:'Voice Ear'}]],
  ['Strumento e orecchio assoluto',[
   {id:'sax',name:'Sassofono',cat:'sax',ex:['sax-trasp','sax-mel','sax-tune','sax-arp']},
-  {name:'Jazz Drum Metronome',cat:'sax',jdm:1,nota:'▶'},
   {id:'note',name:'Riconosci la nota',cat:'ass',ex:['ass-note']}]]];
 const catOf=id=>CATS.find(c=>c.id===id);
 TIPI.forEach(g=>g[1].forEach(t=>{t.c=catOf(t.cat).c;if(t.ex){t.ex=t.ex.map(x=>EX[x]);t.d=t.id==='sax'?catOf('sax').d:''}}));
@@ -841,7 +843,7 @@ function recommend(){const all=[];CATS.forEach(c=>c.ex.forEach(e=>all.push(e)));
  for(let k=0;k<all.length;k++){const e=all[(st+k)%all.length];for(let l=0;l<e.lv.length;l++)if(unlocked(e,l)&&(best(e,l)||0)<PASS)return[e,l]}return[all[0],0]}
 function home(){const [ne,nl]=recommend(),u=UID?'u='+encodeURIComponent(UID)+'&':'';
  const tipo=t=>{const p=t.ex&&catProg(t),dentro=`<span class="ic">${ico(t.cat)}</span><span class="n">${t.name}</span><em>${p?p.p+'/'+p.t:t.nota}</em>`;
-  return t.app?`<a class="tipo" href="domus-form-ear.html?${u}ear=${t.app}" style="--c:${t.c}">${dentro}</a>`:`<button class="tipo" ${t.jdm?'data-jdm="1"':`data-area="${t.id}"`} style="--c:${t.c}">${dentro}</button>`};
+  return t.app?`<a class="tipo" href="domus-form-ear.html?${u}ear=${t.app}#modo-${t.modo}" style="--c:${t.c}">${dentro}</a>`:`<button class="tipo" ${t.jdm?'data-jdm="1"':`data-area="${t.id}"`} style="--c:${t.c}">${dentro}</button>`};
  $('home').innerHTML=`<header class="hh"><h1>Esercizi</h1><p>${SCEGLI?'Scegli un esercizio pronto oppure creane uno tuo.':'Scegli che cosa allenare.'}</p></header>
  <div class="rip"><div><small>${S.last?'Riprendi':'Per iniziare'}</small><b>${ne.name}</b><span>Livello ${nl+1} · ${sunto(ne,nl)}</span></div><div class="az"><button class="btn" id="h-weak">Ripassa gli errori</button><button class="btn pri" data-gioca="${ne.id}" data-l="${nl}">Inizia</button></div></div>
  <section class="gr"><h2>I miei esercizi</h2><div class="tipi">${miei().map(m=>{const c=catOf(crT(m.t).cat);return `<button class="tipo" data-mio="${m.id}" style="--c:${c.c}"><span class="ic">${ico(c.id)}</span><span class="n">${esc(crNome(m))}</span><em>${m.n} dom.</em></button>`}).join('')}<button class="tipo" data-mio="" style="--c:var(--ink)"><span class="ic" aria-hidden="true">＋</span><span class="n">Crea esercizio</span></button></div></section>
@@ -994,7 +996,7 @@ $('sets').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if
 /* ---------- eventi ---------- */
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g){go(g.dataset.go);return}
  const t=ev.target.closest('[data-ta]');if(t){const id=t.dataset.ta;if(openA===id&&view==='area'&&curArea===id){openA=null;tree()}else area(id);return}
- const jm=ev.target.closest('[data-jdm]');if(jm){jdView();return}
+ const jm=ev.target.closest('[data-jdm]');if(jm){jdDa(false);jdView();return}
  const mi=ev.target.closest('[data-mio]');if(mi){crea(miei().find(m=>m.id===mi.dataset.mio));return}
   const gi=ev.target.closest('[data-gioca]');if(gi){if(!gi.disabled)gioca(gi.dataset.gioca,+gi.dataset.l,!!gi.dataset.dato);return}
   const da=ev.target.closest('[data-dai]');if(da){daiLivello(EX[da.dataset.dai],+da.dataset.l);return}
@@ -1025,7 +1027,7 @@ function route(){if(location.hash==='#crea'){crea();return}const es=location.has
   if(!UID&&DFE.uid){location.replace(location.pathname+'?u='+encodeURIComponent(DFE.uid)+location.hash);return} // progressi sempre sotto lo stesso allievo
   if(es&&EX[es[1]]&&EX[es[1]].lv[+es[2]-1]){dato(EX[es[1]],+es[2]-1);return}
   const d=!es&&crLeggi(location.hash.slice(5));if(d)crea(d,true);else toast('Questo esercizio non si può aprire: chiedi un nuovo link');return}
- if(location.hash==='#jazz-drum'){jdView();return}if(location.hash==='#statistiche'){go('stats');return}const tp=location.hash.match(/^#tipo-([a-z]+)$/);if(tp){area(tp[1]);return}const m=location.hash.slice(1).match(/^([a-z]+-[a-z0-9]+)-(\d)$/);if(m&&EX[m[1]])detail(m[1],Math.min(+m[2]-1,EX[m[1]].lv.length-1))}
+ if(location.hash==='#jazz-drum'){jdDa(true);jdView();return}if(location.hash==='#statistiche'){go('stats');return}const tp=location.hash.match(/^#tipo-([a-z]+)$/);if(tp){area(tp[1]);return}const m=location.hash.slice(1).match(/^([a-z]+-[a-z0-9]+)-(\d)$/);if(m&&EX[m[1]])detail(m[1],Math.min(+m[2]-1,EX[m[1]].lv.length-1))}
 /* ================= JAZZ DRUM METRONOME (percorso Sassofono) ================= */
 const JD_DEF={bpm:100,sty:'four',sw:66,cnt:true,m_ride:.85,m_hat:.7,m_kick:.9,m_sn:.55,m_sw:.35,comp:1,hum:60,vol:.9,tr:false,trStep:5,trBars:8,trMax:220};
 const JD_STY=[
@@ -1154,6 +1156,8 @@ function jdStop(){if(!JD.on)return;JD.on=false;clearInterval(JD.tmr);cancelAnima
 function jdGoUI(){const b=$('jd-go');if(b){b.setAttribute('aria-pressed',JD.on);b.textContent=JD.on?'Stop':'Play'}}
 function jdSetBpm(v){const o=jdS();o.bpm=Math.max(40,Math.min(320,Math.round(v)));save();jdBpmUI()}
 function jdBpmUI(){const o=jdS();if(!$('jd-bpm'))return;$('jd-bpm').textContent=o.bpm;$('jd-nm').textContent=jdName(o.bpm);$('jd-sl').value=o.bpm}
+/* aperto dagli strumenti si torna agli strumenti, aperto dal sassofono si torna lì */
+function jdDa(str){$('jd-bk').hidden=str;const a=$('jd-st-l');a.hidden=!str;a.href='strumenti.html'+(UID?'?u='+encodeURIComponent(UID):'')}
 function jdView(){
  go('jdm');openA='sax';const o=jdS(),ts=jdTs();try{history.replaceState(null,'','#jazz-drum')}catch(e){}
  $('jd').innerHTML=`<div class="jd-top"><div>

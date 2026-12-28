@@ -1202,13 +1202,11 @@ body.portale .btn.ghost.sm { min-height: 40px; }
 .dcg-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .dcg-r { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 12px 14px; border: 0; border-radius: 14px; background: var(--bg); color: var(--ink); font: inherit; text-align: left; cursor: pointer; } .dcg-r:hover { background: var(--accent-soft); } .dcg-r .dc-d { grid-column: 1; font-weight: 400; } .dcg-t { grid-row: 1; min-width: 0; font-weight: 700; overflow-wrap: anywhere; } .dcg-t small { display: block; color: var(--muted); font-weight: 400; } .dcg-r .dc-f { grid-column: 2; grid-row: 1 / span 2; border-radius: 999px; padding: 4px 10px; }
 @media (prefers-reduced-motion: reduce) { .dg-btn { transition: none; } .dg-btn:hover { transform: none; } }
 @media (max-width: 560px) { .co-c { padding: 16px; } .co-h { gap: 12px; flex-wrap: wrap; } .co-h > div { flex-basis: 60%; } .cp-it ul.as-v, .cp-it .as-links { margin-left: 0; } }
-.pal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
-.pal-a { display: flex; flex-direction: column; min-width: 0; padding: 22px; border-radius: 18px; background: var(--surface); box-shadow: var(--ombra); } .pal-a:first-child { grid-column: 1 / -1; }
-.pal-a h2 { font-size: 1.3rem; } .pal-a p { margin: 6px 0 16px; color: var(--muted); line-height: 1.4; }
-.pal-a ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; } .pal-a:first-child ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.pal-a li a { display: flex; align-items: center; min-height: 48px; height: 100%; padding: 8px 14px; border-radius: 12px; background: var(--bg); color: var(--ink); font-weight: 600; line-height: 1.25; text-decoration: none; } .pal-a li a:hover { background: var(--accent-soft); color: var(--accent); } .pal-a li a:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
-.pal-b { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; } .pal-t { font-size: 1.2rem; margin: 8px 0 14px; }
-@media (max-width: 860px) { .pal { grid-template-columns: minmax(0, 1fr); } .pal-a ul, .pal-a:first-child ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pal-a { padding: 18px; } }
+.pal-t { font-size: 1.2rem; margin: 8px 0 14px; }
+.pal-e { display: flex; align-items: center; justify-content: space-between; gap: 20px; position: relative; overflow: hidden; margin-bottom: 26px; padding: 28px; border-radius: 22px; background: linear-gradient(125deg, #0A2A6B 0%, #0B57DE 100%); color: #fff; text-decoration: none; box-shadow: var(--ombra); } .pal-e > div { flex: 1; max-width: 34rem; } .pal-e h2 { color: #fff !important; font-size: 1.6rem !important; } .pal-e p { margin: 8px 0 18px; color: #D6E6FF; line-height: 1.4; } .pal-e .btn { background: #fff !important; color: #0A2A6B !important; } .pal-e .ho-dis { position: static; flex: none; width: 190px; height: auto; opacity: .55; fill: none; stroke: #6FA8FF; stroke-linecap: round; }
+.pal-e:hover { filter: brightness(1.05); } .pal-e:focus-visible, .pal-s a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pal-s { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } .pal-s a { display: grid; align-content: start; gap: 2px; height: 100%; padding: 18px; border-radius: 18px; background: var(--surface); box-shadow: var(--ombra); color: var(--ink); text-decoration: none; } .pal-s a:hover { background: var(--accent-soft); } .pal-s svg { margin-bottom: 10px; } .pal-s strong { line-height: 1.25; } .pal-s span { color: var(--muted); line-height: 1.35; }
+@media (max-width: 700px) { .pal-s { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .pal-s a { padding: 14px; } .pal-e { padding: 22px; } .pal-e .ho-dis { position: absolute; right: -30px; bottom: -14px; opacity: .22; } .pal-e > div { position: relative; z-index: 1; } }
 .ab-l { list-style: none; margin: 0; padding: 0; } .ab-l li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; padding: 14px 0; border-top: 1px solid var(--line); } .ab-l li > div:first-child { display: grid; line-height: 1.35; } .ab-l li > div:first-child span { color: var(--muted); } .ab-l .row { align-items: center; margin: 0; }
 body.portale { --accent: #0B5FE0; --accent-soft: #E2ECFF; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body.portale { --accent: #7DB2FF; --accent-soft: #15305F; } }
@@ -3610,28 +3608,21 @@ const NOTA = (function () {
     return h;
   }
   /* ---------- Domus Form Ear · la palestra del tuo orecchio ----------
-     Area con due app separate: ear-training.html (Ear Training) e domus-form-ear.html (solfeggio ritmico e cantato + esercizi dei docenti).
+     Pagine separate: ear-training.html (tutti gli esercizi), domus-form-ear.html (solfeggio ritmico e cantato, esercizi dei docenti), strumenti.html (accordatore, metronomo e altri).
      Si vede solo se la segreteria la abilita (motore Ear.gs, funzione earStato). Se il motore non ha ancora Ear.gs resta visibile a tutti, come prima. */
-  const EAR_NOME = 'La palestra del tuo orecchio', EAR_SUB = 'Ear Training, Drum Ear, Voice Ear e Sax Ear';
+  const EAR_NOME = 'La palestra del tuo orecchio', EAR_SUB = 'Ear Training e gli strumenti';
   const earUid = () => SESS && SESS.user ? encodeURIComponent(SESS.user.id || SESS.user.utente || '') : '';
   const earUrl = () => 'ear-training.html' + (earUid() ? '?u=' + earUid() : '');
   const dfeUrl = () => 'domus-form-ear.html' + (earUid() ? '?u=' + earUid() : '');
   const earQ = (file, ear) => file + '?' + (earUid() ? 'u=' + earUid() + '&' : '') + 'ear=' + ear;
-  /* Le quattro aree della palestra: ogni esercizio compare una volta sola, dentro la sua area.
-     [nome, descrizione (tutte della stessa lunghezza), indirizzo, esercizi, altri pulsanti] */
-  const earAree = () => {
-    const et = earUrl(), dr = earQ('domus-form-ear.html', 'drum'), vo = earQ('domus-form-ear.html', 'voice'), sx = earQ('ear-training.html', 'sax'), tipo = k => et + '#tipo-' + k;
-    return [
-      ['Ear Training', 'Riconosci intervalli, accordi, scale e melodie all’ascolto.', et,
-        [['Intervalli', tipo('intervalli')], ['Accordi', tipo('accordi')], ['Rivolti', tipo('rivolti')], ['Scale e modi', tipo('scale')], ['Progressioni', tipo('progressioni')], ['Gradi della scala', tipo('gradi')], ['Funzioni armoniche', tipo('funzioni')], ['Tonalità', tipo('tonalita')], ['Dettato melodico', tipo('melodie')], ['Riconosci la nota', tipo('note')]],
-        [['Crea esercizio', et + '#crea'], ['Statistiche', et + '#statistiche']]],
-      ['Drum Ear', 'Leggi e suona i ritmi a tempo, sul pad o con la tastiera.', dr,
-        [['Solfeggio ritmico in eco', dr + '#modo-eco'], ['Solfeggio ritmico, 16 battute', dr + '#modo-long'], ['Dettato ritmico', tipo('ritmo')], ['Jazz Drum Metronome', et + '#jazz-drum'], ['Esercizi dei docenti', dr + '#modo-dr']]],
-      ['Voice Ear', 'Leggi e canta le melodie al microfono, a una o due voci.', vo,
-        [['Solfeggio cantato', vo + '#modo-sing'], ['Polifonia a due voci', vo + '#modo-poly'], ['Esercizi dei docenti', vo + '#modo-dc']]],
-      ['Sax Ear', 'Allena l’orecchio e l’intonazione con il suono del sax.', sx,
-        [['Dal suono alla nota scritta', sx + '#sax-trasp-1'], ['Dettato trasposto', sx + '#sax-mel-1'], ['Intonazione', sx + '#sax-tune-1'], ['Arpeggi', sx + '#sax-arp-1']]]];
-  };
+  /* La palestra: una sola entrata per tutti gli esercizi, poi gli strumenti. [nome, descrizione, indirizzo, disegno] */
+  const palStrumenti = () => { const st = 'strumenti.html' + (earUid() ? '?u=' + earUid() : ''); return [
+    ['Accordatore', 'Preciso, per ogni strumento', st + '#accordatore', '<path d="M4 17a8 8 0 0 1 16 0"/><path d="m12 17 3.500-6"/><circle cx="12" cy="17" r="1"/>'],
+    ['Metronomo', 'Accenti, suddivisioni, velocità', st + '#metronomo', '<path d="M9 3h6l4 18H5z"/><path d="M12 16 18 6M6.500 16h11"/>'],
+    ['Jazz Drum Metronome', 'Una batteria jazz a tempo', earUrl() + '#jazz-drum', '<ellipse cx="12" cy="9" rx="8" ry="3.500"/><path d="M4 9v7c0 2 3.600 3.500 8 3.500s8-1.500 8-3.500V9M3 3l7 5M21 3l-7 5"/>'],
+    ['Nota fissa', 'Un suono su cui intonarsi', st + '#nota', '<path d="M8 3v8a4 4 0 0 0 8 0V3M12 15v6M9 21h6"/>'],
+    ['Rallenta un brano', 'Più piano, stessa tonalità', st + '#rallenta', '<path d="M3 11v2M7 8v8M11 5v14M15 9v6M19 11v2"/>'],
+    ['Registratore', 'Registrati e riascoltati', st + '#registra', '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6"/>']]; };
   let EAR = null; // { on, puo, n, ids (solo segreteria), off (motore senza Ear.gs), at, busy }
   const earKey = () => 'dfa-ear-' + (SESS && SESS.user ? SESS.user.id : '');
   function earCache() { if (EAR || !SESS) return; try { const c = JSON.parse(localStorage.getItem(earKey()) || 'null'); if (c) EAR = { on: !!c.on, puo: !!c.puo, off: !!c.off, n: c.n || 0, ids: c.ids || null, at: 0 }; } catch (e) { } }
@@ -3659,9 +3650,9 @@ const NOTA = (function () {
   const earConta = r => { const us = ((adm && adm.users) || []).filter(u => accTipo(u) === r && u.stato === 'attivo'); return { tot: us.length, on: us.filter(u => earHas(u.id)).length }; };
   const earGestibile = () => isSeg() && !!EAR && !EAR.off && !!EAR.ids;
   function earAreeHTML() {
-    return '<div class="pal">' + earAree().map(x => '<section class="pal-a">' + accDis({ 'Ear Training': NAV_ICO.ear, 'Drum Ear': '<ellipse cx="12" cy="9" rx="8" ry="3.500"/><path d="M4 9v7c0 2 3.600 3.500 8 3.500s8-1.500 8-3.500V9M3 3l7 5M21 3l-7 5"/>', 'Voice Ear': '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3M9 21h6"/>' }[x[0]] || NAV_ICO.note) + '<h2>' + esc(x[0]) + '</h2><p>' + esc(x[1]) + '</p><ul>' + x[3].map(e => '<li><a href="' + esc(e[1]) + '">' + esc(e[0]) + '</a></li>').join('') + '</ul><div class="pal-b"><a class="btn" href="' + esc(x[2]) + '">Apri ' + esc(x[0]) + '</a>' +
-      (x[4] || []).map(b => '<a class="btn ghost" href="' + esc(b[1]) + '">' + esc(b[0]) + '</a>').join('') + '</div></section>').join('') + '</div>' +
-      (EAR && EAR.puo ? '<p class="note">Per caricare un tuo esercizio (MuseScore, MusicXML o PDF) apri «Esercizi dei docenti» in Drum Ear o Voice Ear.</p>' : '');
+    return '<a class="pal-e" href="' + esc(earUrl()) + '"><div><h2>Ear Training</h2><p>Intervalli, accordi, scale, ritmo, canto e sassofono: tutti gli esercizi in un solo posto.</p><span class="btn">Apri gli esercizi</span></div>' + hoDis('ear') + '</a>' +
+      '<h2 class="pal-t">Strumenti</h2><ul class="pal-s">' + palStrumenti().map(x => '<li><a href="' + esc(x[2]) + '">' + accDis(x[3]) + '<strong>' + esc(x[0]) + '</strong><span>' + esc(x[1]) + '</span></a></li>').join('') + '</ul>' +
+      (EAR && EAR.puo ? '<p class="note">Per caricare un tuo esercizio (MuseScore, MusicXML o PDF) apri Ear Training e poi «Ritmici dei docenti» o «Cantati dei docenti».</p>' : '');
   }
   /* «Abilita tutti»: nella pagina della palestra e in cima agli elenchi di allievi e docenti */
   function earTuttiHTML(quali, titolo) {
@@ -3676,7 +3667,7 @@ const NOTA = (function () {
   }
   /* pagina della segreteria: chi vede la palestra dell'orecchio */
   function earAbilView() {
-    let h = pageHead('Didattica', EAR_NOME, 'Scegli chi vede Ear Training, Drum Ear, Voice Ear e Sax Ear. I docenti abilitati possono anche caricare i loro esercizi.') + waiting();
+    let h = pageHead('Didattica', EAR_NOME, 'Scegli chi vede Ear Training e gli strumenti. I docenti abilitati possono anche caricare i loro esercizi.') + waiting();
     if (!EAR || (EAR.busy && !EAR.ids && !EAR.off)) return h + '<p class="empty">Caricamento…</p>';
     if (EAR.off) return h + '<section class="card"><p class="alert bad" role="alert">Per abilitare l\'area persona per persona va installato il file <strong>Ear.gs</strong> nel motore (Apps Script). Finché non c\'è, l\'area resta visibile a tutti, come prima.</p></section>';
     if (!adm.users) return h;
@@ -3694,7 +3685,7 @@ const NOTA = (function () {
       (list.length ? '' : '<p class="empty">Nessuna persona in elenco.</p>') +
       '<div class="row ear-save"><button type="button" class="btn" data-act="ear-save"' + (adm.earBusy ? ' disabled' : '') + '>' + (adm.earBusy ? 'Salvo…' : 'Salva le abilitazioni') + '</button>' + (cambiato ? '<span class="cp-sum">Modifiche non ancora salvate</span>' : '') + '</div>' +
       '</section>';
-    h += '<h2 class="pal-t">Le quattro aree</h2>' + earAreeHTML();
+    h += '<h2 class="pal-t">Che cosa contiene</h2>' + earAreeHTML();
     return h;
   }
   /* spunta «Domus Form Ear» nei moduli di allievi e docenti */
@@ -4084,7 +4075,7 @@ const NOTA = (function () {
     const m = /^#vai=([^&]*)/.exec(h); if (!m) return null;
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
     let v = ''; try { v = decodeURIComponent(m[1]); } catch (e) { v = ''; }
-    return /^(compiti|presenze|lez:[\w-]{1,60}(:\d{4}-\d{2})?|g:[\w-]{1,40}|msg:[\w-]{1,40})?$/.test(v) ? (v || 'portal') : null;
+    return /^(compiti|presenze|palestra|lez:[\w-]{1,60}(:\d{4}-\d{2})?|g:[\w-]{1,40}|msg:[\w-]{1,40})?$/.test(v) ? (v || 'portal') : null;
   }
   function vaiA(v, avvio) {
     VAI = null;
@@ -4098,7 +4089,7 @@ const NOTA = (function () {
       return true;
     }
     if (v === 'presenze' && isStaff()) { if (avvio) { route = { v: 'presenze', i: 0, tab: 'teoria' }; loadPrsDoc(true); } else go('presenze'); return true; }
-    const dove = isSeg() ? 'portal' : v === 'compiti' ? 'assegni' : v === 'presenze' ? 'assenze' : 'portal';
+    const dove = v === 'palestra' ? (isSeg() ? 'p-ear' : 'orecchio') : isSeg() ? 'portal' : v === 'compiti' ? 'assegni' : v === 'presenze' ? 'assenze' : 'portal';
     if (avvio) route = { v: dove, i: 0, tab: 'teoria' }; else go(dove);
     return true;
   }
@@ -4392,14 +4383,14 @@ const NOTA = (function () {
     const v = (r, nome, ico, testo, extra) => ({ r: r, nome: nome, ico: ico, testo: testo, extra: extra || '' }), num = n => n ? navCount(n) : '';
     const grp = (PORTAL && PORTAL.grp) || [], secs = (PORTAL && PORTAL.secs) || [], prs = !(PRS && PRS.off);
     const msg = msgOn() && v('messaggi', 'Messaggi', 'mail', isSeg() ? 'Scrivi ad allievi e docenti' : isDoc() ? 'Allievi e Direzione' : 'Docenti e Direzione', '<b class="msg-n" data-msg-n' + (MSG && MSG.n ? '>' + MSG.n : ' hidden>') + '</b>');
-    const teoria = secs.length && v('teoria', 'Teoria', 'book', isDoc() ? 'Lezioni ed esercizi da consultare' : 'Lezioni ed esercizi'), orecchio = earVis() && v('orecchio', EAR_NOME, 'ear', 'Ear, Drum, Voice e Sax Ear');
+    const teoria = secs.length && v('teoria', 'Teoria', 'book', isDoc() ? 'Lezioni ed esercizi da consultare' : 'Lezioni ed esercizi'), orecchio = earVis() && v('orecchio', EAR_NOME, 'ear', 'Esercizi, accordatore e metronomo');
     const materiali = v('materiali', 'Materiali', 'folder', 'Spartiti, basi e documenti'), rec = num(LEZ && LEZ.r && LEZ.r.recuperi && LEZ.r.recuperi.length);
     let g; // nome della sezione, icona, pagine
     if (isSeg()) {
       const d = (PORTAL && PORTAL.dash) || {};
       g = [['Persone', 'gente', [v('p-allievi', 'Allievi e genitori', 'cap', 'Account e che cosa possono fare', navCount(d.allievi)), v('p-elenco-doc', 'Docenti', 'teach', 'Elenco e credenziali', navCount(d.docenti)), v('p-docenti', 'Assegnazioni dei docenti', 'link', 'Sezioni e gruppi di ognuno'), v('p-account', 'Account e inviti', 'invite', 'Crea e invia su WhatsApp'), v('p-recupero', 'Recupero password', 'key', 'Nuova password provvisoria')]],
         ['Classi', 'cal', [v('p-corsi', 'Corsi e gruppi', 'gente', 'Sezioni di studio e gruppi'), v('p-solfeggio', 'Classi di solfeggio', 'note', 'Allievi e docenti delle classi'), v('presenze', 'Presenze', 'spunta', 'Band e classi di solfeggio'), v('p-progressi', 'Progressi', 'chart', 'Risultati e chi seguire')]],
-        ['Didattica', 'book', [v('p-ear', EAR_NOME, 'ear', 'Chi lo vede e le quattro app'), v('teoria', 'Teoria', 'book', 'Apri le sezioni di studio'), materiali, v('p-archivio', 'Archivio Google Drive', 'drive', 'Cartelle dei materiali')]],
+        ['Didattica', 'book', [v('p-ear', EAR_NOME, 'ear', 'Chi la vede e che cosa contiene'), v('teoria', 'Teoria', 'book', 'Apri le sezioni di studio'), materiali, v('p-archivio', 'Archivio Google Drive', 'drive', 'Cartelle dei materiali')]],
         ['Messaggi', 'mail', [msg]]];
     } else if (isDoc()) {
       const ind = grp.filter(individuale).length;
@@ -4538,7 +4529,7 @@ const NOTA = (function () {
     }
     if (T !== 'segreteria') {
       const sw = (perm ? accSw('pag', f.pag, 'Vede i pagamenti', 'Rate, scadenze e promemoria') + accSw('ann', f.ann, 'Può annullare le lezioni', 'Altrimenti chiede a un genitore') : '') +
-        (earGestibile() ? accSw('ear', f.ear, 'Palestra dell’orecchio', T === 'docente' ? 'Può anche caricare esercizi' : 'Ear, Drum, Voice e Sax Ear') : '');
+        (earGestibile() ? accSw('ear', f.ear, 'Palestra dell’orecchio', T === 'docente' ? 'Può anche caricare esercizi' : 'Ear Training e gli strumenti') : '');
       const puo = sw ? '<fieldset class="ac-s"><legend>' + (T === 'docente' ? 'Quali strumenti usa?' : 'Che cosa può fare?') + '</legend><div class="ac-sw">' + sw + '</div>' + (perm && all ? '<p class="note">Per un minorenne lascia spenti pagamenti e annullamento.</p>' : '') + '</fieldset>' : '';
       if (T === 'docente') h += '<fieldset class="ac-s"><legend>Dove insegna?</legend>' + accGruppi(f, 'Tocca i suoi gruppi e i suoi allievi individuali: potrà pubblicare assegni e materiali e segnare le presenze.') + '</fieldset>' +
         '<fieldset class="ac-s"><legend>Che cosa può consultare?</legend>' + accSezioni(f, 'La teoria da usare come supporto a lezione, con le soluzioni.') + '</fieldset>' + puo +
@@ -4785,8 +4776,9 @@ const NOTA = (function () {
       pronto = PORTAL && PORTAL.grp && r && (!DC || !DC.busy);
     } else {
       const G = (COMP && !COMP.off && COMP.gruppi) || [], nA = G.reduce((t, g) => t + g.assegni.filter(a => !a.fatto).length, 0), nN = G.reduce((t, g) => t + g.note.filter(n => !n.letta).length, 0);
-      if (nA) dai('assegni', 'foglio', conta(nA, 'Un assegno da fare', 'assegni da fare'), G.filter(g => g.assegni.some(a => !a.fatto)).map(g => g.nome).join(', '));
-      if (nN) dai('assegni', 'note', conta(nN, 'Una nota da leggere', 'note da leggere'), 'Dai tuoi docenti');
+      // Assegni e note stanno nella stessa pagina: un avviso solo.
+      if (nA || nN) dai('assegni', nA ? 'foglio' : 'note', nA && nN ? conta(nA, 'Un assegno', 'assegni') + ' da fare e ' + conta(nN, 'una nota', 'note') + ' da leggere' : nA ? conta(nA, 'Un assegno da fare', 'assegni da fare') : conta(nN, 'Una nota da leggere', 'note da leggere'),
+        G.filter(g => g.assegni.some(x => !x.fatto) || g.note.some(n => !n.letta)).map(g => g.nome).join(', '));
       if (r) {
         const scaduta = r.pagamenti.filter(p => p.stato === 'Scaduto')[0], vicina = r.pagamenti.filter(p => p.stato === 'Da saldare' && giorniDa(p.scadenza) >= -10)[0];
         if (scaduta) dai('pagamenti', 'carta', 'Rata scaduta', 'Scadenza ' + lezBreve(scaduta.scadenza), true);
@@ -4820,7 +4812,7 @@ const NOTA = (function () {
   function inizioView() {
     return homeCiao() +
       (adm && adm.err ? '<p class="alert bad" role="alert">' + esc(adm.err) + '</p>' : '') + (isDoc() ? '' : chiAllievo()) +
-      '<div class="ho-top">' + homeBanda() + homeAvvisi() + '</div>' + (isDoc() ? homeVoci('Scorciatoie', ['gruppi', 'individuali', 'presenze', 'orecchio']) : homeVoci('Scorciatoie', ['assegni', 'teoria', 'orecchio', 'materiali', 'pagamenti'])) + pushCard();
+      '<div class="ho-top">' + homeBanda() + homeAvvisi() + '</div>' + (isDoc() ? homeVoci('Scorciatoie', ['gruppi', 'individuali', 'presenze', 'orecchio']) : homeVoci('Scorciatoie', ['teoria', 'orecchio', 'materiali', 'pagamenti'])) + pushCard();
   }
 
   /* ---------- pagine aperte dal menu ---------- */
