@@ -199,15 +199,16 @@ body.suona .mtop{display:none}
 @media(max-width:700px){.stop{padding:12px 16px}.sb{padding:8px 16px 24px}.plw{margin:22px 0 24px}}
 </style>
 <div class="sx" id="ws">
-  <div class="stop"><button class="x" id="quit" aria-label="Termina l'esercizio">✕</button><div class="prog"><i id="pbar"></i></div><span id="cnt"></span></div>
+  <div class="stop"><button class="x" id="quit" aria-label="Termina l'esercizio">✕</button><div class="prog"><i id="pbar"></i></div><span id="cnt"></span><button class="btn pri" id="next" disabled>Avanti</button></div>
   <div class="sb" id="sb">
     <small class="sk" id="q-ex"></small>
-    <h2 id="q-title"></h2>
+    <div class="hd" id="hd"><h2 id="q-title"></h2>
     <p class="sub" id="q-sub"></p>
+    <div class="fb" id="fb" role="status" hidden><div><b id="fb-t"></b><span id="fb-s"></span></div></div>
+    </div>
     <div class="plw"><button class="play" id="play" aria-label="Ascolta (barra spaziatrice)"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></button><div class="tl" id="tools"></div></div>
     <div class="ans" id="ans"></div>
     <div class="dact" id="dict" hidden><button class="btn" id="d-del">Cancella ultima nota</button><button class="btn pri" id="d-chk">Verifica</button></div>
-    <div class="fb" id="fb" hidden><div><b id="fb-t"></b><span id="fb-s"></span></div><button class="btn pri" id="next">Avanti</button></div>
     <div class="stw" id="staffw" hidden><div id="staff"></div></div>
     <button class="kbt" id="kbt">Mostra tastiera</button>
   </div>
@@ -351,6 +352,18 @@ h3{font-weight:700;letter-spacing:0}.hh h1,.ah h1,.dh h1{font-size:clamp(26px,3.
 .prog,.pb,.bar{height:7px}.days i{background:var(--ac);border-radius:6px 6px 0 0}input[type=range]{accent-color:var(--ac)}.set b{font-weight:700}
 .jd-sty button,.jd-mx label,.jd-chk label{border:2px solid transparent;border-radius:14px}.jd-card h3{font-family:Montserrat,sans-serif;font-weight:800;font-size:16px;color:var(--ink)}.jd-go{background:var(--blu);box-shadow:0 14px 34px -12px #0B57DE}.jd-go[aria-pressed=true]{background:light-dark(#0A1F52,#EEF1F5)}.jd-sty button[aria-pressed=true]{border-color:var(--ac);background:var(--ac-s);box-shadow:none}.jd-beats i.on{background:#0B5FE0;border-color:#0B5FE0}.jd-beats i.hh{border-color:var(--ac)}.jd-sl,.jd-chk input,.jd-line input[type=range],.jd-mx input{accent-color:var(--ac)}.jd-bpm em{background:var(--ac-s);color:var(--ac)}
 .gate{background:var(--notte)}.gate-b{background:var(--pn);border-radius:24px;padding:34px 30px}#toast{border-radius:13px!important}
+/* Esercizio: «Avanti» sempre in alto; l'esito prende il posto della domanda. f1, f2 e f3 (adatta) stringono le misure finché tutto entra nello schermo. */
+.stop{position:sticky;top:0;z-index:6;background:var(--bg)}#next{min-height:44px;padding:0 20px;white-space:nowrap}#next:disabled{opacity:.35;cursor:default;filter:none}
+.sx{min-height:100dvh}.hd{order:1;display:flex;flex-direction:column;justify-content:center}.sb .fb{margin:0;padding:10px 16px}.sb.fatto #q-title,.sb.fatto #q-sub{display:none}
+@media(max-width:700px){
+.stop{padding:8px 14px;gap:10px}.x{width:44px;height:44px}.sb{padding:4px 14px 10px}.sb h2{font-size:22px;margin-top:2px}.sub{margin-top:2px;line-height:1.3;min-height:1.3em}.sk{line-height:1.3}
+.plw{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:12px 0}.play{width:68px;height:68px}.tl{flex:0 1 auto}.tl button{padding:6px 14px}
+.ans{grid-template-columns:repeat(2,minmax(0,1fr))}.ans.rh{grid-template-columns:minmax(0,1fr)}.opt{min-height:54px;padding:6px 12px;font-size:16px;line-height:1.2}.opt kbd{display:none}
+.sb .fb{padding:8px 14px}.fb span{font-size:14px;line-height:1.3}.stw{margin-top:8px;padding:2px 6px}.sb.dict .stw{margin-bottom:10px}.kbt{margin-top:8px}.kbw{padding:8px 0 6px}}
+.sb.f1 .plw{margin:8px 0;gap:6px 10px}.sb.f1 .play{width:56px;height:56px}.sb.f1 .ans{gap:6px}.sb.f1 .opt{min-height:46px;font-size:15.5px}.sb.f1 .stw{margin-top:6px}.sb.f1 .kbt{margin-top:6px;min-height:36px}.sb.f1 h2{font-size:20px}
+.sb.f2 .ans:not(.rh){grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.sb.f2 .ans.ampie{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.sb.f2 .opt{min-height:42px;padding:4px 8px;font-size:14.5px;border-radius:12px}.sb.f2 .opt kbd{display:none}.sb.f2 .rsv{max-height:46px}
+.sb.f3 .plw{margin:5px 0}.sb.f3 .play{width:46px;height:46px}.sb.f3 .ans{gap:5px}.sb.f3 .opt{min-height:38px;font-size:14px;line-height:1.1}.sb.f3 .stf{max-height:104px}.sb.f3 .sk{display:none}.sb.f3 .opt.lungo{font-size:13px;letter-spacing:-.01em;padding:2px 6px;min-height:35px}.sb.f3 .fb{padding:5px 12px}.sb.f3 .fb span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.sb.f3.fatto .kbt{display:none}
+.opt span{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;min-width:0}.sb.f3 .rsv{max-height:38px}.sb.f3 .kbt{min-height:32px;padding:2px 14px;margin-top:4px}
 </style>
 <div class="gate" id="gate" hidden><div class="gate-b"><img class="logo" alt="" id="gateLogo"><h2 id="gateT">Controllo l'accesso…</h2><p id="gateP"></p><a class="b" href="./" id="gateA" hidden>← Torna alla Domus Form Academy</a></div></div>
 <script>
@@ -667,7 +680,7 @@ const altSVG=(x,y,a,att)=>a<=-2?altSVG(x-7,y,-1,att)+altSVG(x+1,y,-1,att):`<path
 const SP=[[0,0],[0,1],[1,0],[2,-1],[2,0],[3,0],[3,1],[4,0],[5,-1],[5,0],[6,-1],[6,0]];
 const dia=m=>(Math.floor(m/12)-1)*7+SP[m%12][0];
 function staffSVG(cols,labels,msg){
- const n=Math.max(cols.length,1),gap=Math.max(44,Math.min(84,600/n)),W=Math.max(560,124+n*gap);
+ const st=innerWidth<=700,n=Math.max(cols.length,1),gap=Math.max(44,Math.min(84,600/n)),W=Math.max(st?480:560,124+n*gap),mw=!st?460:W<=560?0:Math.round(W*.62);
  const yT=d=>80-(d-30)*5,yB=d=>160-(d-18)*5,led=(x,y)=>`<line x1="${x-11}" x2="${x+11}" y1="${y}" y2="${y}" class="sl"/>`;
  let s='';for(let i=0;i<5;i++)s+=`<line x1="8" x2="${W-8}" y1="${40+i*10}" y2="${40+i*10}" class="sl"/><line x1="8" x2="${W-8}" y1="${120+i*10}" y2="${120+i*10}" class="sl"/>`;
  s+=`<line x1="8" x2="8" y1="40" y2="160" class="sl"/><line x1="${W-8}" x2="${W-8}" y1="40" y2="160" class="sl" style="stroke-width:2"/>`;
@@ -679,7 +692,7 @@ function staffSVG(cols,labels,msg){
    s+=`<ellipse cx="${xx}" cy="${y}" rx="6.6" ry="4.8" transform="rotate(-20 ${xx} ${y})" class="nh ${nt.c||''}"/>`});
   if(labels&&labels[i])s+=`<text x="${x}" y="192" class="nl" text-anchor="middle">${esc(labels[i])}</text>`});
  if(msg)s+=`<text x="${W/2}" y="105" text-anchor="middle" class="nl">${esc(msg)}</text>`;
- return `<svg viewBox="0 0 ${W} 200" class="stf" role="img" aria-label="Pentagramma">${s}</svg>`}
+ return `<svg viewBox="0 0 ${W} 200" class="stf" style="min-width:${mw}px" role="img" aria-label="Pentagramma">${s}</svg>`}
 function groupCols(ev){const g=new Map();ev.filter(e=>!e.k).forEach(e=>{const k=Math.round(e.t*100);if(!g.has(k))g.set(k,[]);const m=Math.round(e.m);if(!g.get(k).includes(m))g.get(k).push(m)});return [...g.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
 function showStaff(cols,cls,lbl){$('staffw').hidden=false;const lb=lbl||cols.map(c=>cols.length<=2?c.slice().sort((a,b)=>a-b).map(nn).join(' '):c.length===1?nn(c[0]):'');$('staff').innerHTML=staffSVG(cols.map(c=>c.map(m=>({m,c:cls}))),lb)}
 function dictStaff(){const q=ses.q,T=q.T||0,W=q.mel.map(m=>m+T),cols=[[{m:W[0],c:'giv'}]],lb=[nn(W[0])];
@@ -897,12 +910,23 @@ function next(){
  $('q-title').textContent=e.k==='mel'?(q.T?'Trascrivi per il tuo sax':'Trascrivi la melodia'):e.k==='rit'?'Quale ritmo hai sentito?':{int:'Quale intervallo?',chord:'Quale accordo?',inv:'Quale rivolto?',scale:'Quale scala?',deg:'Quale grado?',fun:'Quale accordo segue la tonica?',prog:'Quale progressione?',abs:'Quale nota?',mode:'Quale modo?',key:'Quale tonalità?',mod:'Verso quale tonalità modula?',trasp:'Come si scrive per il tuo sax?',tune:'La seconda nota è intonata?'}[e.k];
  $('q-sub').textContent=e.k==='mel'?q.info:e.k==='rit'?'Quattro tempi di attacco, poi '+(e.lv[l].beats>4?'due battute':'una battuta')+' in 4/4':e.k==='deg'?'Cadenza, poi la nota':e.k==='key'?'La a 440 Hz, poi la cadenza':e.k==='mod'?'Tonalità iniziale, poi la modulazione':e.k==='trasp'?'Prima il Do scritto del '+saxN()+', poi la nota':e.k==='tune'?(l===3?'Due note insieme: ascolta i battimenti':'Riferimento, poi la nota da valutare'):'';
  $('tools').innerHTML=(q.tools||[]).map((t,i)=>`<button data-tool="${i}">${t[0]}</button>`).join('');
- const isD=e.k==='mel',isR=e.k==='rit';$('sb').classList.toggle('dict',isD);$('dict').hidden=!isD;$('ans').hidden=isD;$('fb').hidden=true;$('staffw').hidden=true;$('kbt').hidden=isR||isD;
+ const isD=e.k==='mel',isR=e.k==='rit';$('sb').classList.toggle('dict',isD);$('dict').hidden=!isD;$('ans').hidden=isD;$('fb').hidden=true;$('sb').classList.remove('fatto');$('next').disabled=true;$('next').textContent='Avanti';$('staffw').hidden=true;$('kbt').hidden=isR||isD;
  showKb(isD||(!isR&&S.set.kb===true));hl([]);
  if(isD)dictStaff();
- else{const opts=isR?q.opts:pool;$('ans').className='ans'+(isR?(e.lv[l].beats>4?' rh rh2':' rh'):'');
-  $('ans').innerHTML=opts.map((k,i)=>`<button class="opt" data-k="${esc(k)}">${i<9?`<kbd>${i+1}</kbd>`:'<kbd></kbd>'}${isR?rsvg(k.split(',')):`<span>${esc(lab(e,k))}</span>`}</button>`).join('')}
+ else{const opts=isR?q.opts:pool;$('ans').className='ans'+(isR?(e.lv[l].beats>4?' rh rh2':' rh'):opts.length<10&&opts.some(k=>/\S{11}/.test(lab(e,k)))?' ampie':'');
+  $('ans').innerHTML=opts.map((k,i)=>`<button class="opt${opts.length>12?' lungo':''}" data-k="${esc(k)}">${i<9?`<kbd>${i+1}</kbd>`:'<kbd></kbd>'}${isR?rsvg(k.split(',')):`<span>${esc(lab(e,k))}</span>`}</button>`).join('')}
+ adatta();window.scrollTo(0,0);
  setTimeout(()=>play(q.ev),300)}
+/* Sceglie le misure più comode con cui l'esercizio entra nello schermo. Le prova già con l'esito e il pentagramma, così dopo la risposta nulla si sposta;
+   se proprio non basta conta solo la domanda, e il pentagramma si raggiunge scorrendo: «Avanti» resta comunque in alto. */
+function adatta(){if(!ses||!ses.q||$('v-ex').hidden)return;
+ const sb=$('sb'),hd=$('hd'),fb=$('fb'),sw=$('staffw'),k=ses.cur.e.k,entra=()=>{for(let i=0;i<4;i++){for(let j=1;j<4;j++)sb.classList.toggle('f'+j,j<=i);if($('ws').scrollHeight<=innerHeight+1)return true}return false};
+ let ok=false,h=0;if(!ses.done)hd.style.minHeight='';
+ if(!ses.done&&k!=='mel'){fb.hidden=false;$('fb-t').textContent='Era: '+(k==='rit'?'la scrittura in verde':'');$('fb-s').textContent=(ses.q.info||'')+(k==='rit'?'':' · Tocca le altre risposte per confrontarle.');sb.classList.add('fatto');
+  if(k!=='rit'){sw.hidden=false;$('staff').innerHTML=staffSVG(ses.q.cols?ses.q.cols.map(()=>[]):[[]])}
+  ok=entra();h=hd.offsetHeight;fb.hidden=true;sb.classList.remove('fatto');sw.hidden=true;$('fb-t').textContent=$('fb-s').textContent=''}
+ if(!ok)entra();if(h){hd.style.minHeight=h+'px';if(!ok&&$('ws').scrollHeight>innerHeight+1)hd.style.minHeight=''}}
+addEventListener('resize',()=>adatta());try{document.fonts.ready.then(()=>adatta())}catch(e){}
 function rec(ik,ok){const it=S.items[ik]||(S.items[ik]={a:0,c:0});it.a++;if(ok)it.c++;S.ans++;if(ok)S.ok++;const d=today();S.days[d]=(S.days[d]||0)+1;
  const lg=ses.log[ik]||(ses.log[ik]={a:0,c:0});lg.a++;if(ok)lg.c++;ses.rt.push((performance.now()-ses.qt)/1000);
  if(ok){ses.ok++;ses.run++;ses.best=Math.max(ses.best,ses.run);S.xp+=10}else ses.run=0;save()}
@@ -913,7 +937,7 @@ function answer(k){const q=ses.q,e=ses.cur.e;
  if(e.k!=='rit'){showStaff(q.cols||groupCols(q.ev),ok?'ok':'',q.lbl);hl(q.show)}
  feedback(ok,ok?'Corretto':'Era: '+(e.k==='rit'?'la scrittura in verde':lab(e,q.key)),q.info+(e.k==='rit'?'':' · Tocca le altre risposte per confrontarle.'));
  if(ok&&S.set.auto)setTimeout(()=>{if(ses&&ses.done&&!$('v-ex').hidden)adv()},1300)}
-function feedback(ok,t,s){$('fb').hidden=false;$('fb').className='fb '+(ok?'ok':'ko');$('fb-t').textContent=t;$('fb-s').textContent=s;$('next').textContent=ses.i+1>=ses.n?'Vedi il risultato':'Avanti'}
+function feedback(ok,t,s){$('fb').hidden=false;$('sb').classList.add('fatto');$('next').disabled=false;$('fb').className='fb '+(ok?'ok':'ko');$('fb-t').textContent=t;$('fb-s').textContent=s;$('next').textContent=ses.i+1>=ses.n?'Risultato':'Avanti'}
 function adv(){ses.i++;next()}
 function check(){const q=ses.q,e=ses.cur.e;if(ses.done)return;if(ses.inp.length<q.mel.length-1){toast('Mancano '+(q.mel.length-1-ses.inp.length)+' note');return}
  ses.done=true;const T=q.T||0;const ok=q.mel.slice(1).every((m,i)=>(m+T)%12===ses.inp[i]%12);rec(e.id+':mel',ok);dictStaff();hl(q.mel.map(m=>m+T));
@@ -1010,7 +1034,7 @@ $('play').onclick=()=>{if(!ses)return;play(ses.q.ev,ses.done);if(ses.done&&ses.c
 $('tools').addEventListener('click',ev=>{const b=ev.target.closest('[data-tool]');if(b)play(ses.q.tools[+b.dataset.tool][1](),ses.done)});
 $('ans').addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(b)answer(b.dataset.k)});
 $('next').onclick=adv;
-$('kbt').onclick=()=>showKb($('kbw').hidden);
+$('kbt').onclick=()=>{showKb($('kbw').hidden);adatta()};
 $('quit').onclick=()=>{if(bus)bus.gain.value=0;fuori()};
 $('d-del').onclick=()=>{if(!ses.done){ses.inp.pop();dictStaff()}};
 $('d-chk').onclick=check;

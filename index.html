@@ -1292,6 +1292,8 @@ body.portale .rg:has(:focus-visible) { outline: 3px solid var(--accent); outline
 body.portale .ear-list { border: 0; border-radius: 0; } body.portale .ear-list li { padding: 0; border: 0; } body.portale .ear-tools { margin: 0; } body.portale .ear-save { padding: 0; }
 body.portale .msg-pick { border: 0; padding: 3px; background: none; max-height: 340px; } body.portale .rg .tag { margin: 0; }
 /* righe ed elenchi */
+.ac-co { max-width: 420px; margin: 0 0 14px; }
+body.portale .ac-due small { display: block; } body.portale .ac-gr + .note { margin-bottom: 22px; } body.portale .card .ac-gr { margin: 8px 0 14px; } body.portale .card .ac-gr button { background: var(--bg); box-shadow: none; }
 body.portale .u-row { border: 0; border-radius: 18px; padding: 16px 18px; background: var(--surface); box-shadow: var(--ombra); } body.portale :is(.card, .area-box) .u-row { background: var(--bg); box-shadow: none; } body.portale .card .area-box .u-row { background: var(--surface); }
 body.portale .u-row.con-av { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 14px; } body.portale .con-av > .u-edit { grid-column: 1 / -1; } body.portale .u-main strong { font-size: 1.05rem; }
 body.portale .u-edit { gap: 16px; border-top: 1px solid var(--line); padding-top: 16px; } body.portale .u-edit.nb, body.portale .card > .u-edit { border: 0; padding: 0; }
@@ -3493,7 +3495,7 @@ const NOTA = (function () {
   }
 
   /* ---------- progressi degli allievi nella dashboard ---------- */
-  let DPG = null; const DPF = { s: '', q: '', ord: 'seguire' };
+  let DPG = null; const DPF = { s: '', q: '', ord: 'seguire', g: '', n: 25 };
   const dpKey = () => 'dfa-dp-' + (SESS && SESS.user ? SESS.user.id : '');
   const dpVisible = () => !!SESS && isStaff() && ((route.v === 'portal' && isSeg()) || route.v === 'p-progressi');
   function dpSezioni() {
@@ -3555,6 +3557,12 @@ const NOTA = (function () {
     if (!DPG) return '';
     return '<span class="dp-st">' + (DPG.busy ? 'Aggiorno…' : DPG.at ? 'Aggiornati alle ' + new Date(DPG.at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) : '') + '</span><button type="button" class="mini" data-act="dp-reload"' + (DPG.busy ? ' disabled' : '') + '>Aggiorna</button>';
   };
+  /* Segreteria: gli allievi da seguire sono divisi per motivo. Un gruppo si apre con un tocco, gli altri allievi si cercano per nome. p è il peso di dpMotivi. */
+  const DP_G = [['low', 3, 'Risultati bassi', 'Esatte sotto il 60%', 'chart'], ['mid', 2, 'Fermi', 'Nessuna attività da 2 settimane', 'cal'], ['no', 1, 'Da iniziare', 'Non hanno ancora iniziato', 'book']];
+  const dpNel = (x, g) => { const p = (DP_G.filter(y => y[0] === g)[0] || [])[1]; return x.mot.some(m => m.p === p); };
+  function dpGruppi(righe, scelto) {
+    return '<div class="ac-gr" role="group" aria-label="Allievi da seguire">' + DP_G.map(g => '<button type="button" data-act="dp-g" data-r="' + g[0] + '" aria-expanded="' + (scelto === g[0]) + '"><svg class="ac-ic" viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[g[4]] + '</svg><span><strong>' + g[2] + '</strong><small>' + g[3] + '</small></span><b>' + new Set(righe.filter(x => dpNel(x, g[0])).map(x => x.r.id || x.r.nome)).size + '</b></button>').join('') + '</div>';
+  }
   function dpCard(solo) {
     const secs = dpSezioni();
     if (!secs) return '';
@@ -3571,7 +3579,8 @@ const NOTA = (function () {
     const seg = d.righe.filter(x => x.mot.length).sort((a, b) => b.mot[0].p - a.mot[0].p || (a.acc == null ? 101 : a.acc) - (b.acc == null ? 101 : b.acc));
     const forti = seg.filter(x => x.mot[0].p >= 2);
     h += '<h3 class="dp-sub">Da seguire</h3>';
-    if (!forti.length) h += '<p class="note">Nessun allievo con risultati bassi o fermo da più di due settimane.' + (seg.length ? ' ' + seg.length + ' non hanno ancora iniziato.' : '') + '</p>';
+    if (isSeg()) h += dpGruppi(d.righe, '');
+    else if (!forti.length) h += '<p class="note">Nessun allievo con risultati bassi o fermo da più di due settimane.' + (seg.length ? ' ' + seg.length + ' non hanno ancora iniziato.' : '') + '</p>';
     else h += '<ul class="dp-list">' + forti.slice(0, 6).map(x => '<li><span class="dp-nm"><strong>' + esc(x.r.nome) + '</strong><small>' + esc(x.sez.nome) + ' · ' + x.comp + '% completato</small></span><span class="dp-bd">' + dpBadge(x.mot) + '</span>' + dpOpen(x) + '</li>').join('') + '</ul>' + (forti.length > 6 ? '<p class="note">e altri ' + (forti.length - 6) + '.</p>' : '');
     return h + (solo ? '' : '<div class="row">' + go_('p-progressi') + ' class="btn ghost">Tutti i progressi degli allievi</a></div>') + '</section>';
   }
@@ -3588,8 +3597,10 @@ const NOTA = (function () {
     const errs = d.sum.filter(o => o.err);
     if (errs.length) h += '<p class="alert bad" role="alert">' + errs.map(o => esc(o.nome) + ': ' + esc(o.err)).join(' · ') + '</p>';
     const q = DPF.q.trim().toLowerCase();
-    if (q.length < CERCA_MIN) return h + '<p class="empty">Scrivi almeno ' + CERCA_MIN + ' lettere del nome per vedere i progressi dell\'allievo.</p>';
-    let L = d.righe.filter(x => (!DPF.s || x.sez.id === DPF.s) && (!q || String(x.r.nome).toLowerCase().includes(q)));
+    const cerca = q.length >= CERCA_MIN, G = isSeg() && !cerca ? DPF.g : '';
+    if (isSeg()) h += '<h2 class="pal-t">Allievi da seguire</h2>' + dpGruppi(d.righe.filter(x => !DPF.s || x.sez.id === DPF.s), G);
+    if (!cerca && !G) return h + '<p class="empty">' + (isSeg() ? 'Tocca un gruppo per vedere chi seguire, oppure cerca un allievo per nome.' : 'Scrivi almeno ' + CERCA_MIN + ' lettere del nome per vedere i progressi dell\'allievo.') + '</p>';
+    let L = d.righe.filter(x => (!DPF.s || x.sez.id === DPF.s) && (cerca ? String(x.r.nome).toLowerCase().includes(q) : dpNel(x, G)));
     const nm = (a, b) => String(a.r.nome).localeCompare(String(b.r.nome), 'it');
     const sorters = {
       nome: nm,
@@ -3599,12 +3610,12 @@ const NOTA = (function () {
       seguire: (a, b) => ((b.mot[0] || {}).p || 0) - ((a.mot[0] || {}).p || 0) || (a.acc == null ? 101 : a.acc) - (b.acc == null ? 101 : b.acc) || nm(a, b)
     };
     L.sort(sorters[DPF.ord] || nm);
-    if (!L.length) return h + '<p class="empty">' + (d.righe.length ? 'Nessun allievo corrisponde alla ricerca.' : 'Nessun allievo attivo nelle sezioni di studio.') + '</p>';
+    if (!L.length) return h + '<p class="empty">' + (d.righe.length ? (G ? 'Nessun allievo in questo gruppo.' : 'Nessun allievo corrisponde alla ricerca.') : 'Nessun allievo attivo nelle sezioni di studio.') + '</p>';
     h += '<p class="hint">' + L.length + (L.length === 1 ? ' riga' : ' righe') + ' (un allievo compare una volta per ogni sezione abilitata). «Esatte» = risposte giuste al primo tentativo nelle domande a scelta.</p>';
     h += '<div class="dp-wrap"><table class="pg-tab dp-tab"><thead><tr><th>Allievo</th><th>Sezione</th><th>Completamento</th><th>Esatte</th><th class="hide-s">Ultima attività</th><th class="hide-s">Da ripassare</th><th></th></tr></thead><tbody>' +
-      L.map(x => '<tr><td><strong>' + esc(x.r.nome) + '</strong>' + (x.mot.length ? '<div class="dp-bd">' + dpBadge(x.mot) + '</div>' : '') + '</td><td>' + esc(x.sez.nome) + '</td><td class="dp-c">' + bar(x.r.fatti || 0, x.r.totale || 0) + '<span>' + (x.r.fatti || 0) + '/' + (x.r.totale || 0) + ' · ' + x.comp + '%</span></td>' +
+      L.slice(0, DPF.n).map(x => '<tr><td><strong>' + esc(x.r.nome) + '</strong>' + (x.mot.length ? '<div class="dp-bd">' + dpBadge(x.mot) + '</div>' : '') + '</td><td>' + esc(x.sez.nome) + '</td><td class="dp-c">' + bar(x.r.fatti || 0, x.r.totale || 0) + '<span>' + (x.r.fatti || 0) + '/' + (x.r.totale || 0) + ' · ' + x.comp + '%</span></td>' +
         '<td class="n"><span class="pg-es"><span class="' + dpCls(x.acc) + '">' + (x.acc == null ? '—' : x.acc + '%') + '</span></span></td><td class="hide-s">' + esc(fmtData(x.r.quando)) + '</td><td class="hide-s">' + ((x.r.deboli && x.r.deboli.length) ? x.r.deboli.map(esc).join(', ') : '—') + '</td><td>' + dpOpen(x) + '</td></tr>').join('') +
-      '</tbody></table></div>';
+      '</tbody></table></div>' + (L.length > DPF.n ? '<div class="row"><button type="button" class="btn ghost" data-act="dp-piu">Mostra altri (' + (L.length - DPF.n) + ')</button></div>' : '');
     return h;
   }
   /* ---------- Domus Form Ear · la palestra del tuo orecchio ----------
@@ -3672,19 +3683,26 @@ const NOTA = (function () {
     if (EAR.off) return h + '<section class="card"><p class="alert bad" role="alert">Per abilitare l\'area persona per persona va installato il file <strong>Ear.gs</strong> nel motore (Apps Script). Finché non c\'è, l\'area resta visibile a tutti, come prima.</p></section>';
     if (!adm.users) return h;
     if (!adm.earSel) adm.earSel = (EAR.ids || []).slice();
-    const sel = adm.earSel, R = adm.earR || 'tutti', q = String(adm.earQ || '').toLowerCase();
-    const tutti = (adm.users || []).filter(u => u.ruolo === 'allievo' || u.ruolo === 'docente').sort((a, b) => String(a.nome).localeCompare(String(b.nome), 'it'));
-    const list = tutti.filter(u => R === 'tutti' || u.ruolo === R);
+    const sel = adm.earSel, R = adm.earR || '', q = String(adm.earQ || '').trim().toLowerCase(), F = adm.earF || '', max = adm.earN || 25;
     const cambiato = sel.slice().sort().join('|') !== (EAR.ids || []).slice().sort().join('|');
-    h += earTuttiHTML([['allievo', 'Allievi'], ['docente', 'Docenti']], 'Abilita tutti') + '<section class="card"><h2>Scegli persona per persona</h2>' +
-      '<div class="ear-tools"><div class="seg-f" role="group" aria-label="Mostra">' + [['tutti', 'Tutti'], ['allievo', 'Allievi'], ['docente', 'Docenti']].map(x => '<button type="button" class="mini' + (R === x[0] ? ' on' : '') + '" data-act="ear-r" data-r="' + x[0] + '" aria-pressed="' + (R === x[0]) + '">' + x[1] + '</button>').join('') + '</div>' +
-      '<label class="srch"><span class="sr">Cerca per nome</span><input type="search" data-earq placeholder="Cerca per nome o gruppo…" value="' + esc(adm.earQ || '') + '" autocomplete="off"></label>' +
-      '<button type="button" class="mini" data-act="ear-all">Seleziona i mostrati</button><button type="button" class="mini" data-act="ear-none">Togli i mostrati</button></div>' +
-      '<ul class="ear-list rg-l">' + list.map(u => { const g = (u.gruppi || []).map(gNome).join(', '), on = sel.indexOf(u.id) >= 0, vis = !q || (String(u.nome) + ' ' + g).toLowerCase().indexOf(q) >= 0;
-        return '<li data-earn="' + esc((String(u.nome) + ' ' + g).toLowerCase()) + '"' + (vis ? '' : ' hidden') + '><label class="sw rg"><span class="ac-av" aria-hidden="true">' + esc(accIni(u.nome)) + '</span><span class="rg-t"><span class="ac-n"><strong>' + esc(u.nome) + '</strong> <em class="tag' + (u.ruolo === 'docente' ? ' grp' : '') + '">' + esc(ACC_T[accTipo(u)][0]) + '</em>' + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + '</span>' + (g ? '<small>' + esc(g) + '</small>' : '') + '</span><input type="checkbox" data-earchk value="' + esc(u.id) + '"' + (on ? ' checked' : '') + '></label></li>'; }).join('') + '</ul>' +
-      (list.length ? '' : '<p class="empty">Nessuna persona in elenco.</p>') +
-      '<div class="row ear-save"><button type="button" class="btn" data-act="ear-save"' + (adm.earBusy ? ' disabled' : '') + '>' + (adm.earBusy ? 'Salvo…' : 'Salva le abilitazioni') + '</button>' + (cambiato ? '<span class="cp-sum">Modifiche non ancora salvate</span>' : '') + '</div>' +
-      '</section>';
+    // Due aree: se ne apre una per volta. I genitori stanno con gli allievi e si trovano cercandoli.
+    h += '<div class="ac-gr ac-due">' + [['docente', 'Docenti', 'teach'], ['allievo', 'Allievi', 'cap']].map(x => { const c = earConta(x[0]); return '<button type="button" data-act="ear-r" data-r="' + x[0] + '" aria-expanded="' + (R === x[0]) + '"><svg class="ac-ic" viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[x[2]] + '</svg><span><strong>' + x[1] + '</strong><small>' + (c.tot && c.on === c.tot ? 'Tutti abilitati' : 'Abilitati ' + c.on + ' su ' + c.tot) + '</small></span><b>' + c.tot + '</b></button>'; }).join('') + '</div>';
+    const salva = '<div class="row ear-save"><button type="button" class="btn" data-act="ear-save"' + (adm.earBusy ? ' disabled' : '') + '>' + (adm.earBusy ? 'Salvo…' : 'Salva le abilitazioni') + '</button>' + (cambiato ? '<span class="cp-sum">Modifiche non ancora salvate</span>' : '') + '</div>';
+    if (!R) h += (adm.earMsg ? '<p class="alert ' + (adm.earBad ? 'bad' : 'ok') + '" role="status">' + esc(adm.earMsg) + '</p>' : '') + (cambiato ? salva : '<p class="note">Tocca Docenti o Allievi per scegliere chi vede la palestra.</p>');
+    else {
+      const area = (adm.users || []).filter(u => u.ruolo === R).sort((a, b) => String(a.nome).localeCompare(String(b.nome), 'it')), base = area.filter(u => accTipo(u) === R), testo = u => (String(u.nome) + ' ' + (u.gruppi || []).map(gNome).join(', ')).toLowerCase();
+      const si = base.filter(u => earHas(u.id)), no = base.filter(u => !earHas(u.id) && u.stato === 'attivo'), corto = base.length <= ACC_MAX;
+      const list = q ? area.filter(u => testo(u).indexOf(q) >= 0) : F === 'si' ? si : F === 'no' ? no : corto ? base : [];
+      h += earTuttiHTML([R === 'docente' ? ['docente', 'Tutti i docenti'] : ['allievo', 'Tutti gli allievi']], R === 'docente' ? 'Docenti' : 'Allievi') + '<section class="card"><h2>Scegli persona per persona</h2>' +
+        cercaBox('data-earq', adm.earQ || '', 'Cerca per nome o gruppo') +
+        '<div class="ear-tools"><div class="seg-f" role="group" aria-label="Mostra">' + [['no', 'Da abilitare', no], ['si', 'Abilitati', si]].map(x => '<button type="button" class="mini' + (!q && F === x[0] ? ' on' : '') + '" data-act="ear-f" data-r="' + x[0] + '" aria-pressed="' + (!q && F === x[0]) + '">' + x[1] + ' (' + x[2].length + ')</button>').join('') + '</div>' +
+        (list.length ? '<button type="button" class="mini" data-act="ear-all">Seleziona i mostrati</button><button type="button" class="mini" data-act="ear-none">Togli i mostrati</button>' : '') + '</div>' +
+        (list.length ? '<ul class="ear-list rg-l">' + list.slice(0, max).map(u => { const g = (u.gruppi || []).map(gNome).join(', '), on = sel.indexOf(u.id) >= 0;
+          return '<li data-earn><label class="sw rg"><span class="ac-av" aria-hidden="true">' + esc(accIni(u.nome)) + '</span><span class="rg-t"><span class="ac-n"><strong>' + esc(u.nome) + '</strong>' + (accTipo(u) !== R ? ' <em class="tag">' + esc(ACC_T[accTipo(u)][0]) + '</em>' : '') + (u.stato !== 'attivo' ? ' <em class="tag off">sospeso</em>' : '') + '</span>' + (g ? '<small>' + esc(g) + '</small>' : '') + '</span><input type="checkbox" data-earchk value="' + esc(u.id) + '"' + (on ? ' checked' : '') + '></label></li>'; }).join('') + '</ul>' +
+          (list.length > max ? '<div class="row"><button type="button" class="btn ghost" data-act="ear-piu">Mostra altri (' + (list.length - max) + ')</button></div>' : '')
+          : '<p class="empty">' + (q ? 'Nessun risultato per «' + esc(adm.earQ.trim()) + '».' : F === 'no' ? 'Sono già tutti abilitati.' : F === 'si' ? 'Nessuno è ancora abilitato.' : !base.length ? 'Nessuna persona in elenco.' : 'Cerca una persona per nome, oppure tocca «Da abilitare» o «Abilitati».') + '</p>') +
+        (R === 'allievo' && area.length > base.length ? '<p class="note">I genitori si trovano scrivendo il loro nome.</p>' : '') + salva + '</section>';
+    }
     h += '<h2 class="pal-t">Che cosa contiene</h2>' + earAreeHTML();
     return h;
   }
@@ -3703,7 +3721,7 @@ const NOTA = (function () {
     else { const us = (adm && adm.users) || [], r = x => us.filter(u => u.ruolo === x && EAR.ids.indexOf(u.id) >= 0).length; t = 'Abilitati: allievi e genitori ' + r('allievo') + ', docenti ' + r('docente') + (EAR.n ? ' · ' + EAR.n + ' esercizi caricati dai docenti' : '') + '.'; }
     return '<div class="ear-seg"><span>' + esc(t) + '</span>' + go_('p-ear') + ' class="btn ghost">Gestisci le abilitazioni</a></div>';
   }
-  document.addEventListener('input', e => { const t = e.target; if (!t || !t.matches || !t.matches('input[data-earq]')) return; adm.earQ = t.value; const q = t.value.trim().toLowerCase(); $$('li[data-earn]').forEach(li => { li.hidden = !!q && li.dataset.earn.indexOf(q) < 0; }); });
+  document.addEventListener('input', e => { const t = e.target; if (!t || !t.matches || !t.matches('input[data-earq]')) return; adm.earQ = t.value; adm.earN = 25; const pos = t.selectionStart; render(); const n = $('input[data-earq]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) { } } });
   document.addEventListener('change', e => { const t = e.target; if (!t || !t.matches || !t.matches('input[data-earchk]') || !adm || !adm.earSel) return; const i = adm.earSel.indexOf(t.value); if (t.checked && i < 0) adm.earSel.push(t.value); if (!t.checked && i >= 0) adm.earSel.splice(i, 1); adm.earMsg = ''; const b = $('.ear-save'); if (b && !$('.ear-save .cp-sum')) b.insertAdjacentHTML('beforeend', '<span class="cp-sum">Modifiche non ancora salvate</span>'); });
   function earAct(act, el) {
     if (act === 'ear-chiedi' || act === 'ear-no') { adm.earConf = act === 'ear-no' ? '' : el.dataset.r; adm.earMsg = ''; render(); return; }
@@ -3728,7 +3746,9 @@ const NOTA = (function () {
         .catch(e => { adm.earBad = true; adm.earMsg = e.message; }).then(() => { adm.earBusy = false; render(); });
       return;
     }
-    if (act === 'ear-r') { adm.earR = el.dataset.r; render(); return; }
+    if (act === 'ear-r') { adm.earR = adm.earR === el.dataset.r ? '' : el.dataset.r; adm.earQ = adm.earF = adm.earConf = adm.earMsg = ''; adm.earN = 25; render(); return; }
+    if (act === 'ear-f') { adm.earF = !adm.earQ && adm.earF === el.dataset.r ? '' : el.dataset.r; adm.earQ = ''; adm.earN = 25; render(); return; }
+    if (act === 'ear-piu') { adm.earN = (adm.earN || 25) + 50; render(); return; }
     if (act === 'ear-all' || act === 'ear-none') {
       $$('li[data-earn]:not([hidden]) input[data-earchk]').forEach(x => { const i = adm.earSel.indexOf(x.value); if (act === 'ear-all' && i < 0) adm.earSel.push(x.value); if (act === 'ear-none' && i >= 0) adm.earSel.splice(i, 1); });
       adm.earMsg = ''; render(); return;
@@ -4568,7 +4588,27 @@ const NOTA = (function () {
     return '<ul class="ac-l">' + list.slice(0, n).map(accRiga).join('') + '</ul>' + (list.length > n ? '<div class="row"><button type="button" class="btn ghost" data-act="ac-piu">Mostra altri (' + (list.length - n) + ')</button></div>' : '');
   }
   const accLett = u => { const l = (String(u.nome || '').trim()[0] || '#').normalize('NFD')[0].toUpperCase(); return /[A-Z]/.test(l) ? l : '#'; };
+  /* Elenchi lunghi: oltre ACC_MAX nomi non si mostra nulla finché non si sceglie un'iniziale o un corso, o non si cerca. */
+  const ACC_MAX = 20;
+  /* cambiando pagina si riparte senza iniziale e senza corso */
+  function accPagina() { if (adm.pagina === route.v) return; if (adm.pagina) { adm.let = adm.corso = ''; adm.quanti = 25; } adm.pagina = route.v; }
+  function accAZ(base) {
+    const lett = base.length > ACC_MAX ? [...new Set(base.map(accLett))].sort() : [], L = adm.let === '*' || lett.indexOf(adm.let) >= 0 ? adm.let : '';
+    const az = (l, s) => '<button type="button" data-act="ac-l" data-r="' + (L === l ? '' : l) + '" aria-pressed="' + (L === l) + '">' + s + '</button>';
+    return { lungo: lett.length > 0, L: lett.length ? L : '', lista: lett.length && L && L !== '*' ? base.filter(u => accLett(u) === L) : base,
+      html: lett.length ? '<div class="ac-az" role="group" aria-label="Iniziale del nome">' + lett.map(l => az(l, l)).join('') + az('*', 'Tutti') + '</div>' : '' };
+  }
+  /* scelta del corso: solo quelli frequentati da qualcuno dell'elenco */
+  function accCorsi(base) {
+    const usati = new Set(base.flatMap(u => u.gruppi || [])), aree = perArea((adm.grp || []).filter(g => usati.has(g.id)));
+    if (!aree.length) { return { scelto: '', html: '', ok: () => true }; }
+    const v = String(adm.corso || ''), ids = v.slice(0, 2) === 'a:' ? (aree.filter(a => a.area === v.slice(2))[0] || { items: [] }).items.map(g => g.id) : v && usati.has(v.slice(2)) ? [v.slice(2)] : [], scelto = ids.length ? v : '';
+    const op = (x, t) => '<option value="' + esc(x) + '"' + (scelto === x ? ' selected' : '') + '>' + esc(t) + '</option>';
+    return { scelto: scelto, ok: u => !scelto || (u.gruppi || []).some(g => ids.indexOf(g) >= 0),
+      html: '<label class="fld sm ac-co"><span>Corso o gruppo</span><select data-adm="corso">' + op('', 'Tutti') + aree.map(a => '<optgroup label="' + esc(a.area) + '">' + (a.items.length > 1 ? op('a:' + a.area, a.area + ': tutti') : '') + a.items.map(g => op('g:' + g.id, g.nome)).join('') + '</optgroup>').join('') + '</select></label>' };
+  }
   function accElenco(quali, aperto, bottoni) {
+    accPagina();
     quali = quali.filter(g => g !== 'genitore' || accOk());
     const q = adm.q.trim().toLowerCase(), G = {}, nomeG = g => g === 'allievo' && !accOk() ? 'Allievi e genitori' : ACC_G[g][0];
     quali.forEach(g => { G[g] = []; });
@@ -4582,10 +4622,10 @@ const NOTA = (function () {
     const scelto = adm.gr && adm.gr[route.v] !== undefined ? adm.gr[route.v] : aperto, g = quali.length === 1 ? quali[0] : quali.indexOf(scelto) >= 0 ? scelto : '';
     if (quali.length > 1) h += '<div class="ac-gr">' + quali.map(x => '<button type="button" data-act="ac-g" data-r="' + x + '" aria-expanded="' + (g === x) + '"><svg class="ac-ic" viewBox="0 0 24 24" aria-hidden="true">' + NAV_ICO[ACC_G[x][1]] + '</svg><span><strong>' + nomeG(x) + '</strong><small>' + ACC_G[x][2] + '</small></span><b>' + G[x].length + '</b></button>').join('') + '</div>';
     if (!g) return h;
-    const sosp = G[g].filter(u => u.stato !== 'attivo').length, S = adm.sosp && sosp, base = S ? G[g].filter(u => u.stato !== 'attivo') : G[g], lett = base.length > 20 ? [...new Set(base.map(accLett))].sort() : [], L = lett.indexOf(adm.let) >= 0 ? adm.let : '';
-    const list = L ? base.filter(u => accLett(u) === L) : base, az = (l, s) => '<button type="button" data-act="ac-l" data-r="' + l + '" aria-pressed="' + (L === l) + '">' + s + '</button>';
+    const sosp = G[g].filter(u => u.stato !== 'attivo').length, S = adm.sosp && sosp, tutti = S ? G[g].filter(u => u.stato !== 'attivo') : G[g];
+    const co = tutti.length > ACC_MAX ? accCorsi(tutti) : { scelto: '', html: '', ok: () => true }, AZ = accAZ(tutti.filter(co.ok)), list = AZ.lista, fermo = AZ.lungo && !AZ.L && !co.scelto;
     return h + '<section class="ac-el"><div class="ac-eh"><h2>' + nomeG(g) + ' <small>' + G[g].length + '</small></h2><div class="row">' + (sosp ? '<button type="button" class="mini' + (S ? ' bad' : '') + '" data-act="ac-s" aria-pressed="' + !!S + '">Sospesi (' + sosp + ')</button>' : '') + (accAperto() ? '' : '<button type="button" class="btn ghost" data-act="nu-open" data-ruolo="' + g + '">' + ACC_G[g][3] + '</button>') + '</div></div>' +
-      (lett.length > 1 ? '<div class="ac-az" role="group" aria-label="Iniziale del nome">' + az('', 'Tutti') + lett.map(l => az(l, l)).join('') + '</div>' : '') + (list.length ? accLista(list) : '<p class="empty">Ancora nessuno in questo gruppo.</p>') + '</section>';
+      co.html + AZ.html + (fermo ? '<p class="empty">Scegli l’iniziale' + (co.html ? ' o il corso' : '') + ', oppure cerca per nome.</p>' : list.length ? accLista(list) : '<p class="empty">Ancora nessuno in questo gruppo.</p>') + '</section>';
   }
   const accAvviso = () => ACC && ACC.off ? '<p class="alert warn" role="status">Per creare i genitori e scegliere chi vede i pagamenti va aggiornato il file <strong>Gestionale.gs</strong> nel motore. Tutto il resto funziona come prima.</p>' : ACC && ACC.err && !ACC.schede ? '<p class="alert bad" role="alert">' + esc(ACC.err) + '</p>' : '';
   function accApri(tipo, figlio) {
@@ -5309,7 +5349,7 @@ const NOTA = (function () {
     if (!adm.users) return h;
     loadAcc();
     if (accAperto()) return accPagNuovo();
-    return h + accAvviso() + accElenco(['allievo', 'genitore'], 'allievo', '<button type="button" class="btn ghost" data-act="ant" data-r="allievo">Guarda come allievo</button>') +
+    return h + accAvviso() + accElenco(['allievo', 'genitore'], '', '<button type="button" class="btn ghost" data-act="ant" data-r="allievo">Guarda come allievo</button>') +
       earTuttiHTML([['allievo', 'Tutti gli allievi']], EAR_NOME);
   }
   function elencoDocentiView() {
@@ -5331,7 +5371,10 @@ const NOTA = (function () {
     const list = filtraUtenti('docente');
     if ((adm.users || []).filter(u => u.ruolo === 'docente').length > 6 || adm.q) h += searchBar(false);
     h += '<section class="ac-el"><div class="ac-eh"><h2>Docenti <small>' + list.length + '</small></h2><div class="row">' + go_('p-account') + ' class="btn ghost">+ Nuovo docente</a></div></div>';
-    h += list.length ? '<ul class="ac-l">' + list.map(u => {
+    accPagina();
+    const AZ = adm.q ? { html: '', lista: list } : accAZ(list);
+    h += AZ.html;
+    h += AZ.lungo && !AZ.L ? '<p class="empty">Scegli l’iniziale oppure cerca per nome.</p>' : list.length ? '<ul class="ac-l">' + AZ.lista.map(u => {
       const f = adm.docF && adm.docF.id === u.id ? adm.docF : null, g = (u.gruppi || []).map(gNome), s = (u.sezioni || []).length;
       return '<li class="ac-r' + (u.stato === 'attivo' ? '' : ' off') + '"><button type="button" class="ac-b" data-act="doc-apri" data-id="' + esc(u.id) + '" aria-expanded="' + !!f + '"><span class="ac-av" aria-hidden="true">' + esc(accIni(u.nome)) + '</span><span class="ac-w"><strong>' + esc(u.nome) + '</strong><span class="u-meta">' + (g.length ? esc(g.join(', ')) : 'Nessun gruppo assegnato') + '</span></span><span class="ac-p">' + [g.length ? (g.length === 1 ? '1 gruppo' : g.length + ' gruppi') : '', s ? (s === 1 ? '1 sezione' : s + ' sezioni') : '', earHas(u.id) ? 'Orecchio' : ''].filter(Boolean).join(' · ') + '</span></button>' +
         (f ? '<div class="ac-o"><form class="ac-f" data-form="assegna" data-id="' + esc(u.id) + '"><div class="ac-m"><fieldset class="ac-s"><legend>Dove insegna?</legend>' + accGruppi(f, 'Tocca i suoi gruppi e i suoi allievi individuali.') + '</fieldset><fieldset class="ac-s"><legend>Che cosa può consultare?</legend>' + accSezioni(f, 'La teoria da usare come supporto a lezione, in sola consultazione.') + '</fieldset>' +
@@ -5848,6 +5891,8 @@ const NOTA = (function () {
       case 'addcap': DATA.capitoli.push({ id: 'c' + Date.now().toString(36), percorso: 0, titolo: 'Nuovo capitolo', obiettivi: [], teoria: [{ h: 'Primo paragrafo', p: 'Scrivi qui il testo.' }], ricorda: [], docente: '', aula: [], casa: [] }); dirty = true; editOnArrive = true; go_noguard('cap-' + DATA.capitoli.length); break;
       case 'pg-reload': loadProg(); break;
       case 'dp-reload': loadDashProg(true); return;
+      case 'dp-g': { const r = el.dataset.r, qui = route.v === 'p-progressi'; DPF.g = qui && el.getAttribute('aria-expanded') === 'true' ? '' : r; DPF.q = ''; DPF.n = 25; if (qui) render(); else { DPF.s = ''; go('p-progressi'); } return; }
+      case 'dp-piu': DPF.n += 50; render(); return;
       case 'dp-open': PG_PEND = true; openSez(el.dataset.s); return;
       case 'open-sez': openSez(el.dataset.s); return;
       case 'mat-open': MAT.msg = ''; loadMat(el.dataset.id); return;
@@ -5925,13 +5970,13 @@ const NOTA = (function () {
       case 'ruolo': adm.ruolo = el.dataset.r; render(); break;
       case 'doc-apri': { const u = adm.users.filter(x => x.id === el.dataset.id)[0], ap = adm.docF && adm.docF.id === el.dataset.id; adm.docF = ap || !u ? null : accDa(u); render(); break; }
       case 'ac-tutte': { const fm = el.closest('form'), f = fm.dataset.form === 'nuova' ? adm.f : fm.dataset.form === 'assegna' ? adm.docF : adm.ed, on = el.dataset.on === '1'; $$('input[name="sezioni"]', fm).forEach(x => { x.checked = on; }); accAggiorna(fm, f); break; }
-      case 'ac-g': { const G = adm.gr = adm.gr || {}, r = el.dataset.r; G[route.v] = el.getAttribute('aria-expanded') === 'true' ? '' : r; adm.let = ''; adm.sosp = false; adm.quanti = 25; adm.editId = null; render(); break; }
+      case 'ac-g': { const G = adm.gr = adm.gr || {}, r = el.dataset.r; G[route.v] = el.getAttribute('aria-expanded') === 'true' ? '' : r; adm.let = adm.corso = ''; adm.sosp = false; adm.quanti = 25; adm.editId = null; render(); break; }
       case 'ac-l': adm.let = el.dataset.r; adm.quanti = 25; adm.editId = null; render(); break;
       case 'ac-s': adm.sosp = !adm.sosp; adm.let = ''; adm.quanti = 25; adm.editId = null; render(); break;
       case 'ac-piu': adm.quanti = (adm.quanti || 25) + 50; render(); break;
       case 'nu-close': adm.nuOpen = false; adm.formErr = ''; render(); break;
       case 'set-toggle': adm.setOpen = !adm.setOpen; render(); break;
-      case 'ear-uno': case 'ear-tutti': case 'ear-chiedi': case 'ear-no': case 'ear-r': case 'ear-all': case 'ear-none': case 'ear-save': earAct(act, el); break;
+      case 'ear-uno': case 'ear-tutti': case 'ear-chiedi': case 'ear-no': case 'ear-r': case 'ear-f': case 'ear-piu': case 'ear-all': case 'ear-none': case 'ear-save': earAct(act, el); break;
       case 'uedit': { const u = accUt(el.dataset.id); adm.editId = !u || adm.editId === u.id ? null : u.id; adm.ed = u ? accDa(u) : null; adm.indId = null; adm.confirm = null; render(); break; }
       case 'ucancel': adm.editId = null; render(); break;
       case 'indiv-open': adm.indId = adm.indId === el.dataset.id ? null : el.dataset.id; render(); break;
@@ -5984,8 +6029,8 @@ const NOTA = (function () {
       tcall('segnaAssegno', g.id, a.id, v).then(() => { try { localStorage.setItem(cpKey(), JSON.stringify({ gruppi: COMP.gruppi, at: COMP.at })); } catch (e) { } }).catch(e => { a.fatto = !v; toast(e.message); render(); });
     }
     else if (el.dataset.act === 'mat-up') upMat(el);
-    else if (el.dataset.adm) { adm[el.dataset.adm] = el.value; render(); }
-    else if (el.dataset.dpf && el.dataset.dpf !== 'q') { DPF[el.dataset.dpf] = el.value; render(); }
+    else if (el.dataset.adm) { adm[el.dataset.adm] = el.value; if (el.dataset.adm === 'corso') { adm.let = ''; adm.quanti = 25; } render(); }
+    else if (el.dataset.dpf && el.dataset.dpf !== 'q') { DPF[el.dataset.dpf] = el.value; DPF.n = 25; render(); }
     else if (el.name === 'achi' && ASS && ASS.form) { leggiAssForm(el.form); render(); }
     else if (el.name === 'nchi' && ASS && ASS.nform) { leggiNotaForm(el.form); render(); }
     else if (el.dataset.pg) { pg[el.dataset.pg] = el.value; render(); }
@@ -6004,7 +6049,7 @@ const NOTA = (function () {
     }
     else if (el.dataset.ed && el.tagName !== 'SELECT' && el.type !== 'number') onEdit(el);
     else if (el.hasAttribute && el.hasAttribute('data-solf-q')) { const q = el.value.trim().toLowerCase(); const L = $$('.solf-al label.chk', el.form); L.forEach(l => { l.style.display = (q ? l.dataset.n.includes(q) : L.length <= 16 || $('input', l).checked) ? '' : 'none'; }); }
-    else if (el.dataset.dpf === 'q') { DPF.q = el.value; const pos = el.selectionStart; render(); const n = $('[data-dpf="q"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } } }
+    else if (el.dataset.dpf === 'q') { DPF.q = el.value; DPF.n = 25; const pos = el.selectionStart; render(); const n = $('[data-dpf="q"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } } }
     else if (el.dataset.adm === 'q') { adm.q = el.value; const pos = el.selectionStart; render(); const n = $('[data-adm="q"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) { } } }
     else if (el.form && el.form.dataset.form === 'nuova') {
       if (el.name === 'nome' && !adm.uTouched) { const u = el.form.elements.utente; u.value = slug(el.value); }
@@ -6103,7 +6148,7 @@ const NOTA = (function () {
       tcall(accOk() ? 'accountCrea' : 'nuovaUtenza', Object.assign(accDati(adm.f), { individuale: adm.f.indiv && adm.f.tipo === 'allievo' ? { strumento: adm.f.strumento, docenti: adm.f.indDoc } : null })).then(r => {
         if (r.avviso) toast(r.avviso); else if (r.gruppoIndividuale) toast('Creata la cartella individuale «' + r.gruppoIndividuale + '».');
         adm.cred = { user: r.user, password: r.password, messaggio: r.messaggio, whatsapp: r.whatsapp, titolo: 'Credenziali pronte', nuovo: true };
-        (adm.gr = adm.gr || {})[route.v] = adm.f.tipo; // si apre il gruppo della persona appena creata
+        (adm.gr = adm.gr || {})[route.v] = adm.f.tipo; adm.corso = ''; adm.let = r.user && r.user.nome ? accLett(r.user) : ''; // si apre il gruppo della persona appena creata, alla sua iniziale
         accMetti(r.stato);
         if (adm.f.ear && r.user && r.user.id && earGestibile()) tcall('earAbilitaUno', r.user.id, true).then(x => { EAR.ids = x.ids; adm.earSel = null; earSave(); render(); }).catch(e => toast(EAR_NOME + ': ' + e.message));
         adm.f = accNuova(adm.f.tipo); adm.uTouched = false; adm.nuOpen = false;

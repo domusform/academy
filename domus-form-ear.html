@@ -87,7 +87,7 @@ button,select,input{font:inherit}
 .b:disabled{opacity:.45;cursor:default}
 .res{margin-top:20px;background:var(--stage2);border-radius:14px;padding:16px}
 .res[hidden]{display:none}
-.resb{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.resb:empty{display:none}.resb .b{min-width:150px}.resb .b[disabled]{opacity:.45;cursor:not-allowed}.resb small{flex-basis:100%;color:#b9bdd0;font-size:13px}
+.resb{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}@media(max-width:600px){.resb .b{flex:1 1 0;padding:0 10px;font-size:16px}.resb .b.main{order:-1}#resB.resb .b{min-width:0}}.resb:empty{display:none}.resb .b{min-width:150px}.resb .b[disabled]{opacity:.45;cursor:not-allowed}.resb small{flex-basis:100%;color:#b9bdd0;font-size:13px}
 .verdict{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:baseline}
 .verdict h3{font-size:26px}.verdict .sc{font-family:Sora;font-size:40px;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -178,10 +178,10 @@ body.leggi{overflow:hidden}
 
     <div class="res" id="res" hidden>
       <div class="verdict"><h3 id="vTitle"></h3><span class="sc" id="vScore"></span></div>
+      <div class="resb" id="resB"></div>
       <div class="chips" id="vChips"></div>
       <div id="tl"></div>
       <p class="tip" id="vTip"></p>
-      <div class="resb" id="resB"></div>
     </div>
   </section>
 
@@ -948,7 +948,7 @@ function showResult(v,R){
   else tip='Ci sei quasi: concentrati sulle note colorate di rosso o giallo.';
   $('#vTip').textContent=tip;
 }
-/* pulsanti sotto i risultati: Ripeti sempre, Avanti solo se superato */
+/* pulsanti in cima ai risultati, sotto il voto: Ripeti sempre, Avanti solo se superato */
 let resPass=false;
 function resBtns(pass,noEval){
   resPass=!!pass;const b=$('#resB');
@@ -956,7 +956,7 @@ function resBtns(pass,noEval){
     '<button type="button" class="b main" id="resAv"'+(pass?'':' disabled title="Supera l\'esercizio per andare avanti"')+'>Avanti ›</button>'+
     '<small>'+(noEval?'Premi Invio per passare al successivo.':pass?'Superato: premi Invio o «Avanti» per il successivo.':'Non ancora superato: ripeti l\'esercizio (Invio) per sbloccare «Avanti».')+'</small>';
   $('#resRip').onclick=resRipeti;$('#resAv').onclick=resAvanti;
-  setTimeout(()=>{try{const r=$('#res').getBoundingClientRect();if(r.top>innerHeight-140)$('#res').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}},80);
+  setTimeout(()=>{try{const r=$('#res').getBoundingClientRect();if(r.top<0||r.top>innerHeight-170)scrollTo({top:Math.max(0,scrollY+r.top-12),behavior:'smooth'})}catch(e){}},80);
 }
 function resRipeti(){$('#resB').innerHTML='';$('#go').click()}
 function resAvanti(){if(!resPass)return;$('#resB').innerHTML='';step(1,true);setTimeout(()=>$('#go').click(),60)}
